@@ -71,7 +71,65 @@ extern "C" int func_0012BA54(MagLifePC *arg0)
     return 0;
 }
 
+// NON_MATCHING: 7/104 differ, 7 edits
+#ifdef NON_MATCHING
+#include "mag/maglifebwn.h"
+typedef unsigned int size_t_12ba80;
+inline void *operator new(size_t_12ba80, void *p) { return p; }
+extern void *_vt$22MagLifeBwnCtrlModeNull[];
+extern void *_vt$22MagLifeBwnCtrlModeWait[];
+extern void *_vt$24MagLifeBwnCtrlModeFollow[];
+extern void *_vt$22MagLifeBwnCtrlModeStay[];
+extern void *_vt$22MagLifeBwnCtrlModeFind[];
+extern void *_vt$25MagLifeBwnCtrlModeFindEnd[];
+extern void *_vt$22MagLifeBwnCtrlModeMove[];
+extern void *_vt$25MagLifeBwnCtrlModeMoveEnd[];
+extern void *_vt$21MagLifeBwnCtrlModeRot[];
+extern void *_vt$24MagLifeBwnCtrlModeRotEnd[];
+extern void *_vt$24MagLifeBwnCtrlModeDamage[];
+extern void *_vt$22MagLifeBwnCtrlModeBark[];
+extern void *_vt$23MagLifeBwnCtrlModeWound[];
+extern void *_vt$21MagLifeBwnCtrlModeHug[];
+extern "C" void func_0012BA80(MagLifeBwnCtrl *self)
+{
+    new (self) MagLifeBwnCtrl();
+    self->m_unk04 = -1;
+    self->m_unk00 = 0;
+    self->m_hide = 0;
+    self->m_scene = 0;
+    ((DogVector *)&self->m_targetPos)->clear();
+    self->m_targetRot = 0.0f;
+    self->m_unk44 = 0;
+    utlFindClear(&self->m_find);
+    self->m_unk60 = 0;
+    self->m_modeNull.m_vtbl = _vt$22MagLifeBwnCtrlModeNull;
+    self->m_modeWait.m_vtbl = _vt$22MagLifeBwnCtrlModeWait;
+    self->m_modeFollow.m_vtbl = _vt$24MagLifeBwnCtrlModeFollow;
+    self->m_modeStay.m_vtbl = _vt$22MagLifeBwnCtrlModeStay;
+    self->m_modeFind.m_vtbl = _vt$22MagLifeBwnCtrlModeFind;
+    self->m_unk6C = 0;
+    self->m_bwn = 0;
+    self->m_unk74 = 0;
+    self->m_unk78 = 0;
+    self->m_unk7C = 0;
+    self->m_unk80 = 0;
+    self->m_unk88 = 0;
+    ((DogVector *)&self->m_modeFind.m_unk10)->clear();
+    self->m_modeFindEnd.m_vtbl = _vt$25MagLifeBwnCtrlModeFindEnd;
+    self->m_modeMove.m_vtbl = _vt$22MagLifeBwnCtrlModeMove;
+    self->m_modeMoveEnd.m_vtbl = _vt$25MagLifeBwnCtrlModeMoveEnd;
+    self->m_modeRot.m_vtbl = _vt$21MagLifeBwnCtrlModeRot;
+    self->m_modeRotEnd.m_vtbl = _vt$24MagLifeBwnCtrlModeRotEnd;
+    self->m_modeDamage.m_vtbl = _vt$24MagLifeBwnCtrlModeDamage;
+    self->m_modeBark.m_vtbl = _vt$22MagLifeBwnCtrlModeBark;
+    ((DogVector *)&self->m_modeBark.m_unk10)->clear();
+    self->m_modeHug.m_vtbl = _vt$21MagLifeBwnCtrlModeHug;
+    self->m_modeWound.m_vtbl = _vt$23MagLifeBwnCtrlModeWound;
+    return utlFindClear(&self->m_find);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcbtl", func_0012BA80);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifepcbtl", D_002EC4B0);
 

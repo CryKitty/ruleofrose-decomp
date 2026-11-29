@@ -137,7 +137,9 @@ struct MagLifeBwnCtrlModeHug : public MagLifeBwnCtrlMode {
 struct MagLifeBwnCtrlModeWound : public MagLifeBwnCtrlMode {};    // size 0x04
 
 struct MagLifeBwnCtrlModeBark : public MagLifeBwnCtrlMode {
-    unsigned char m_pad04[0x20];        // +0x04..+0x23
+    unsigned char m_pad04[0xC];         // +0x04..+0x0F
+    MagBwnVec4 m_unk10;                 // +0x10..+0x1F
+    unsigned char m_pad20[0x4];         // +0x20..+0x23
     int m_unk24;                        // +0x24
     int m_unk28;                        // +0x28
     unsigned char m_pad2C[0x4];         // +0x2C..+0x2F
