@@ -13,6 +13,12 @@ extern const char D_002ED200[];
 #include "bed/bedpfh.h"
 #include "dog/dogtexinfo.h"
 #include "sdk/string.h"
+extern "C" void *func_00223298(void *, float);
+extern "C" void *func_0021B550(void *, int, unsigned long long);
+extern "C" unsigned long long func_0021C940(int, int, int);
+extern "C" unsigned long long func_0021C8C8(int, int, int, int, float);
+extern "C" void *func_0021C140(void *, unsigned long long, unsigned long long, unsigned long long);
+extern "C" void func_002232F0(void *, void *);
 extern void *_vt$18MagLifeFadeKeyHole[];
 extern void *_vt$12MagLifeFader[];
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -137,7 +143,43 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifefadekey", MagLifeFader__vfunc_02);
 
 // D_002ED170: the end of mag/maglifemenusp's .rodata now (config/splits_manual.tsv)
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifefadekey", MagLifeFader__vfunc_06);
+extern "C" void MagLifeFader__vfunc_06(MagFader *self, void *renderStage)
+{
+    int alpha = 0;
+    switch (self->m_mode) {
+    case 2:
+    case 3:
+        if (self->m_count > 0 && self->m_time < self->m_count) {
+            alpha = ((self->m_count - self->m_time) * 0x80) / self->m_count;
+        }
+        break;
+    case 6:
+    case 7: {
+        int denom = self->m_count - 2;
+        if (denom <= 0) {
+            denom = 1;
+        }
+        if (self->m_time < denom) {
+            alpha = (self->m_time * 0x80) / denom;
+        } else {
+            alpha = 0x80;
+        }
+        break;
+    }
+    case 1:
+    case 8:
+        alpha = 0x80;
+        break;
+    default:
+        return;
+    }
+
+    void *pkt = func_0021B550(func_00223298(renderStage, 0.0f), 0x42, 0x44);
+    unsigned long long p0 = func_0021C940(0x7000, 0x7200, 0x80000);
+    unsigned long long p1 = func_0021C940(0x9000, 0x8E00, 0x80000);
+    int c = self->m_unk38;
+    func_002232F0(renderStage, func_0021C140(pkt, p0, p1, func_0021C8C8(c, c, c, alpha, 1.0f)));
+}
 
 extern "C" void func_0012F298(MagFadeKeyHole *self)
 {
