@@ -311,7 +311,32 @@ extern "C" void MagLifeMenuNow__vfunc_06(char *self)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", func_0012D58C);
+extern "C" void func_0012D58C(MagLifeMenuBoard3D *self)
+{
+#ifdef TARGET_PS2
+    *(u_long128 *)&self->m_mode = 0;
+#else
+    self->m_mode = self->m_unk04 = self->m_unk08 = self->m_unk0C = 0;
+#endif
+    self->m_unk10 = 1;
+    self->m_unk04 = -1;
+    self->m_mode = 0;
+    self->m_hide = 0;
+    self->m_scene20 = 0;
+    self->m_vtable = _vt$18MagLifeMenuBoard3D;
+    self->m_unk30 = 0;
+    int *p = &self->m_unk40;
+#ifdef TARGET_PS2
+    *(u_long128 *)p = 0;
+#else
+    p[0] = p[1] = p[2] = p[3] = 0;
+#endif
+    self->m_unk50 = -1;
+    self->m_unk30 = 0;
+    self->m_unk34 = -1;
+    p[1] = -1;
+    p[0] = 0;
+}
 
 extern "C" void MagLifeMenuBoard3D__vfunc_01(MagLifeMenuBoard3D *self, int arg1)
 {
