@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+extern "C" int func_001D19A8(void *, unsigned int);
+extern int D_007812C0;
 
 struct PigVtblEntry {
     short m_delta;
@@ -63,6 +65,7 @@ extern "C" int X_func_00166EB4(EmyOut *, int) asm("func_00166EB4");
 extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
 extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
 extern "C" int X_func_001696FC(void *, int) asm("func_001696FC");
+extern "C" void func_001680A0(EmyOut *, int, int);
 
 static inline int PigCheckBlocked(PigMain *self, int idx)
 {
@@ -347,7 +350,6 @@ INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015B8B8);
 
 // NON_MATCHING: 19/21 differ, 1 reloc differs (size 0x54, game 0x64), 15 edits
 #ifdef NON_MATCHING
-extern "C" void func_001680A0(EmyOut *, int, int);
 extern "C" void PigOutParts__vfunc_02(PigOutParts *self)
 {
     PigObjStatView *stat = (PigObjStatView *)self->m_unk08;
@@ -404,7 +406,43 @@ extern "C" void PigOutTest__vfunc_02(PigOutTest *self)
     self->m_unk04 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/PigMain", PigOutTest__vfunc_03);
+static inline int PigAnimDone(EmyOut *self)
+{
+    int ret = func_001D19A8(&D_007812C0, self->m_unk00);
+    if (ret != 0) {
+        self->m_owner->m_unk2C = 1;
+    }
+    return ret;
+}
+
+extern "C" int PigOutTest__vfunc_03(PigOutTest *self)
+{
+    switch (self->m_unk04) {
+    case 0:
+        func_001680A0(self, 0x36, 0);
+        self->m_unk04 = 1;
+        break;
+    case 1:
+        if (PigAnimDone(self) != 0) {
+            func_001680A0(self, 0x36, 0);
+            self->m_unk04 = 1;
+        }
+        break;
+    case 2:
+        if (PigAnimDone(self) != 0) {
+            func_001680A0(self, 0x34, 0);
+            self->m_unk04 = 3;
+        }
+        break;
+    case 3:
+        if (PigAnimDone(self) != 0) {
+            func_001680A0(self, 0x30, 0);
+            self->m_unk04 = 1;
+        }
+        break;
+    }
+    return -1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/unk/PigMain", D_002F0DD8);
 INCLUDE_RODATA("asm/nonmatchings/unk/PigMain", D_002F0DE8);
