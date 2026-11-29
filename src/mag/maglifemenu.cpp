@@ -1,5 +1,6 @@
 #include "ror.h"
 #include "include_asm.h"
+#include "bed/bedpad.h"
 struct MagLifeMenuBoard3D {
     int m_mode;                         // +0x00
     int m_unk04;                        // +0x04
@@ -343,7 +344,21 @@ extern "C" int MagLifeMenuBoard3D__vfunc_11(int arg0)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", MagLifeMenuBoard3D__vfunc_12);
+extern "C" int MagLifeMenuBoard3D__vfunc_12(MagLifeMenuBoard3D *self, BedPad *pad)
+{
+    int *p = &self->m_unk40;
+    if (p[0] == 4) {
+        return 1;
+    }
+    if (p[0] == 2) {
+        unsigned int repeat = pad->m_repeat;
+        if ((repeat >> BEDPAD_BIT_CIRCLE) & 1) {
+            p[1] = -1;
+            p[0] = 3;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifemenu", D_002ECEB8);
 
