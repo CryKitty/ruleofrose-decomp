@@ -56,7 +56,7 @@ struct McdMan {
     void *m_iconTop[1];             // +0x6DC: icon file data pointer
     void *m_pfhBuf;                 // +0x6E0: mcdicon.rpk buffer
     int m_pfhSize;                  // +0x6E4: mcdicon.rpk size
-    sceMcIconSys m_iconSys;         // +0x6E8..+0xAAB: icon.sys data (0x3C4 bytes)
+    sceMcIconSys m_iconSys ALIGNED(8); // +0x6E8..+0xAAB: icon.sys data (0x3C4 bytes)
     int m_chunkKb;                  // +0xAAC: chunk size in KB for dummy write
     unsigned char m_padAB0[0x10];   // +0xAB0..+0xABF
 

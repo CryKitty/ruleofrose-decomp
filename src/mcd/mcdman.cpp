@@ -4,6 +4,7 @@
 #include "utl/filereader.h"
 #include "bed/bedmemory.h"
 #include "bed/bedpfh.h"
+#include "sdk/libvu0.h"
 #include "sdk/string.h"
 
 extern const char *D_002998D0[];
@@ -1831,26 +1832,29 @@ extern "C" int func_00189F58(McdMan *arg0)
     return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7800);
+extern const char D_002F7450[] ALIGNED(8);
+extern const char D_002F7868[] ALIGNED(8);
+extern float D_00299940[4] ALIGNED(8);
 
-INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7830);
-
-// NON_MATCHING: 147/158 differ, 3 relocs differ, 112 edits
-#ifdef NON_MATCHING
-extern float D_002F7800[3][4];
-extern float D_002F7830[3][4];
-extern float D_00299940[4];
-extern const char D_002F7868[];
 extern "C" void func_0018A17C(McdMan *arg0)
 {
-    int colors[4][4];
-    float lightDir[3][4];
-    float lightCol[3][4];
-    memset(colors, 0, sizeof(colors));
-    colors[0][0] = colors[1][1] = colors[2][2] = 0x80;
-    colors[3][0] = colors[3][1] = colors[3][2] = 0x80;
-    memcpy(lightDir, D_002F7800, sizeof(lightDir));
-    memcpy(lightCol, D_002F7830, sizeof(lightCol));
+    int colors[4][4] ALIGNED(8) = {
+        { 0x80, 0, 0, 0 },
+        { 0, 0x80, 0, 0 },
+        { 0, 0, 0x80, 0 },
+        { 0x80, 0x80, 0x80, 0 },
+    };
+    sceVu0FVECTOR lightDir[3] = {
+        { 0.5f, 0.5f, 0.5f, 0.0f },
+        { 0.0f, -0.4f, -0.1f, 0.0f },
+        { -0.5f, -0.5f, 0.5f, 0.0f },
+    };
+    sceVu0FVECTOR lightCol[3] = {
+        { 0.48f, 0.48f, 0.03f, 0.0f },
+        { 0.5f, 0.33f, 0.2f, 0.0f },
+        { 0.14f, 0.14f, 0.38f, 0.0f },
+    };
+
     memset(&arg0->m_iconSys, 0, sizeof(sceMcIconSys));
     strcpy((char *)arg0->m_iconSys.Head, "PS2D");
     memcpy(arg0->m_iconSys.TitleName, D_002F7868, 25);
@@ -1860,13 +1864,10 @@ extern "C" void func_0018A17C(McdMan *arg0)
     memcpy(arg0->m_iconSys.LightDir, lightDir, sizeof(lightDir));
     memcpy(arg0->m_iconSys.LightColor, lightCol, sizeof(lightCol));
     memcpy(arg0->m_iconSys.Ambient, D_00299940, sizeof(arg0->m_iconSys.Ambient));
-    strcpy((char *)arg0->m_iconSys.FnameView, "slime1.ico");
-    strcpy((char *)arg0->m_iconSys.FnameCopy, "slime1.ico");
-    strcpy((char *)arg0->m_iconSys.FnameDel, "slime1.ico");
+    memcpy(arg0->m_iconSys.FnameView, D_002F7450, 11);
+    memcpy(arg0->m_iconSys.FnameCopy, D_002F7450, 11);
+    memcpy(arg0->m_iconSys.FnameDel, D_002F7450, 11);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A17C);
-#endif
 
 extern const char D_002F7888[];
 
