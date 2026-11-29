@@ -543,7 +543,33 @@ INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F9268);
 
 INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F9278);
 
+// NON_MATCHING: 15/80 differ, 3 relocs differ, 11 edits
+#ifdef NON_MATCHING
+extern "C" int func_00279C98(char *, const char *, ...);
+extern "C" int func_001A1C8C(MnuMcd *);
+extern "C" void func_001A6AB8(MnuSvld *arg0, int arg1, char *arg2)
+{
+    int zero = '0';
+    int d1 = arg1 / 10;
+    int d0 = arg1 % 10;
+    char c1 = d1 + zero;
+    int c0 = d0 + zero;
+    *arg2 = 0;
+    func_00279C98(arg2, "%s/%s%d%d________", D_002F9268, D_002F9278, d1, d0);
+    if (func_001A1C8C(&arg0->m_mcd) > 0) {
+        for (int i = 0; i < func_001A1C8C(&arg0->m_mcd); i++) {
+            char *name = arg0->m_mcd.m_card.getName(i);
+            if (name[0] == 'd' && name[1] == 't' && name[2] == c1 && name[3] == c0) {
+                *arg2 = 0;
+                func_00279C98(arg2, "%s/%s", D_002F9268, name);
+                return;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A6AB8);
+#endif
 
 extern "C" void func_001A6BF8(MnuSvld *arg0)
 {
