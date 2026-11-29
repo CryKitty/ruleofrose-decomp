@@ -879,15 +879,13 @@ extern "C" int func_001887C0(const McdMan *arg0, int arg1, const char *arg2, cha
     return arg1 + 1;
 }
 
-// NON_MATCHING: 80/171 differ (size 0x2AC, game 0x2B0), 27 edits
-#ifdef NON_MATCHING
 extern "C" int func_0018894C(McdMan *arg0)
 {
     int temp_a0_2;
     int temp_a1;
     int temp_a2_2;
     int temp_v0;
-    register int temp_v0_2 PS2_REG("$4");
+    int temp_v0_2;
     int var_s2;
     unsigned int temp_v1;
 
@@ -904,72 +902,65 @@ extern "C" int func_0018894C(McdMan *arg0)
         temp_a1 = arg0->m_delIdx;
         if (temp_a1 == -1) {
             strcpy(arg0->m_workName, arg0->m_path);
-            goto block_9;
-        }
-        temp_v0 = func_001887C0(arg0, temp_a1, arg0->m_path, arg0->m_workName);
-        arg0->m_delIdx = temp_v0;
-        if (temp_v0 < 0) {
-            arg0->m_status = 2;
-            arg0->m_step = 5;
-            arg0->m_syncResult = 0;
         } else {
-block_9:
-            arg0->m_retry = 0;
-            arg0->m_step = 3;
-        case 3:
-            arg0->m_step = 5;
-            temp_a0_2 = sceMcDelete(arg0->m_port, arg0->m_slot, arg0->m_workName);
-            arg0->m_status = 3;
-            arg0->m_mcRet = temp_a0_2;
-            switch (temp_a0_2) {
-            case 0:
-                arg0->m_step = 4;
-                arg0->m_status = 1;
-                arg0->m_err = 1;
+            temp_v0 = func_001887C0(arg0, temp_a1, arg0->m_path, arg0->m_workName);
+            arg0->m_delIdx = temp_v0;
+            if (temp_v0 < 0) {
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_syncResult = 0;
                 break;
-            case -210: arg0->m_err = 5; break;
-            case -200: arg0->m_err = 2; break;
-            case -100: arg0->m_err = 4; break;
-            default: arg0->m_err = 2; break;
             }
-            arg0->m_retry = arg0->m_retry + 1;
         }
+        arg0->m_retry = 0;
+        arg0->m_step = 3;
+    case 3:
+        arg0->m_step = 5;
+        temp_a0_2 = sceMcDelete(arg0->m_port, arg0->m_slot, arg0->m_workName);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0_2;
+        switch (temp_a0_2) {
+        case 0:
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
+            break;
+        case -210: arg0->m_err = 5; break;
+        case -200: arg0->m_err = 2; break;
+        case -100: arg0->m_err = 4; break;
+        default: arg0->m_err = 2; break;
+        }
+        arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 4:
-        temp_v0_2 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
-        switch (temp_v0_2) {
+    case 4: {
+        switch (sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult)) {
         case 0:
             break;
         case 1:
             arg0->m_status = 3;
-            temp_a2_2 = arg0->m_syncResult;
-            if (temp_a2_2 == 0) {
-                arg0->m_step = 5;
+            if (arg0->m_syncResult == 0) {
+                // Keep 5 in $a1 so local alloc leaves $a0 free for sync in global alloc.
+                register int step PS2_REG("$5") = 5;
+                arg0->m_step = step;
                 if (arg0->m_delIdx != -1) {
-                    arg0->m_status = temp_v0_2;
+                    arg0->m_status = 1;
                 } else {
                     arg0->m_status = 2;
                 }
-                break;
-            }
-            if (temp_a2_2 == -2) {
+            } else if (arg0->m_syncResult == -2) {
                 arg0->m_err = 7;
                 if (arg0->m_retry < 8) {
                     arg0->m_step = 3;
-                    arg0->m_err = temp_v0_2;
-                    arg0->m_status = temp_v0_2;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
+                } else {
+                    arg0->m_err = 7;
                 }
-                break;
-            }
-            if (temp_a2_2 == -5) {
+            } else if (arg0->m_syncResult == -5) {
                 arg0->m_err = 8;
-                break;
-            }
-            if (temp_a2_2 == -4) {
+            } else if (arg0->m_syncResult == -4) {
                 arg0->m_err = 12;
-                break;
-            }
-            if (temp_a2_2 < -9) {
+            } else if (arg0->m_syncResult <= -10) {
                 arg0->m_err = 9;
             }
             break;
@@ -980,6 +971,7 @@ block_9:
             break;
         }
         break;
+    }
     case 5:
         if (arg0->m_delIdx == -1) {
             var_s2 = 1;
@@ -988,12 +980,8 @@ block_9:
         }
         break;
     }
-    int one = 1;
-    return arg0->m_status == one ? var_s2 : one;
+    return (arg0->m_status == 1) ? var_s2 : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018894C);
-#endif
 
 extern "C" int func_00188BFC(McdMan *arg0)
 {
