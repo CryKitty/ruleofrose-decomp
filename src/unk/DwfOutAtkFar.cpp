@@ -128,7 +128,76 @@ extern "C" void DwfOutStared__vfunc_02(DwfOutStared *self)
     self->m_unk3A = D_002F1068[idx];
 }
 
+// NON_MATCHING: 80/100 differ, 9 relocs differ (size 0x190, game 0x194), 18 edits
+#ifdef NON_MATCHING
+struct DwfAchrView { unsigned char m_pad[0x3EC]; int m_unk3EC; };
+extern int D_007812C0;
+extern const int D_002F1070[];
+extern "C" int func_001CBEDC(void *, unsigned int);
+extern "C" int func_001693EC(EmyOut *, int, int, int);
+extern "C" int func_00144244(void);
+extern "C" void func_0016947C(EmyOut *);
+extern "C" int DwfOutStared__vfunc_03(DwfOutStared *self)
+{
+    int ret = -1;
+
+    switch (self->m_unk04) {
+    case 0:
+        if (self->m_unk28 != 0) {
+            ((EmyOut *)self->m_owner->m_unk1F8)->m_unk04 = 0;
+            DwfAchrView *achr = (DwfAchrView *)self->m_unk08;
+            int flags = achr->m_unk3EC;
+            int motion;
+            if (flags & 8) {
+                if (flags & 0x10) {
+                    motion = 0x26;
+                    goto play;
+                }
+            }
+            if (self->m_unk3C == 2) {
+                int id;
+                X_func_001DA228(achr, 0x67, &id);
+                if (func_001CBEDC(&D_007812C0, id) == 0xA2E) {
+                    motion = 0x50;
+                    goto play;
+                }
+            }
+            if (X_func_0010423C(0, 0x63) < 0x1E) {
+                motion = 0x25;
+            } else {
+                motion = self->m_unk40;
+            }
+        play:
+            X_func_001687BC(self, motion, 0x100);
+            self->m_unk04 = 1;
+        }
+        break;
+    case 1:
+        func_001693EC(self, 8, 0x18, 9);
+        int done;
+        if (func_00144244() == 0) {
+            if (self->m_unk44 == 0) {
+                self->m_unk44 = 1;
+                self->m_unk38 = 0;
+            }
+            self->m_unk38++;
+            done = (unsigned short)self->m_unk38 > (unsigned int)self->m_unk3A / 10U;
+        } else {
+            self->m_unk38++;
+            done = (unsigned short)self->m_unk38 > self->m_unk3A;
+        }
+        if (done) {
+            func_0016947C(self);
+            ret = D_002F1070[self->m_unk3C];
+        }
+        break;
+    }
+
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", DwfOutStared__vfunc_03);
+#endif
 
 extern "C" void DwfOutStared__vfunc_04()
 {
