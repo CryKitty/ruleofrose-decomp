@@ -167,7 +167,7 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7588);
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F75A0);
 
-// NON_MATCHING: 138/143 differ, 21 relocs differ, 45 edits
+// NON_MATCHING: 106/143 differ, 20 relocs differ, 17 edits
 #ifdef NON_MATCHING
 extern "C" void func_00187788(McdMan *arg0)
 {
@@ -196,7 +196,6 @@ extern "C" void func_00187788(McdMan *arg0)
     arg0->m_err = 1;
     arg0->m_cmd = 0;
     arg0->m_status = 0;
-    arg0->m_syncMode = 1;
     arg0->m_port = 0;
     arg0->m_slot = 0;
     arg0->m_type = 0;
@@ -205,30 +204,31 @@ extern "C" void func_00187788(McdMan *arg0)
     arg0->m_dirMode = 0;
     arg0->m_path[0] = 0;
     arg0->m_path2[0] = 0;
-    arg0->m_errStr[1] = "ERR_NoErr\0\0\0\0\0\0";
-    arg0->m_errStr[2] = "ERR_CmdErr\0\0\0\0\0";
-    arg0->m_errStr[3] = "ERR_Capacity\0\0\0";
-    arg0->m_errStr[4] = "ERR_NoInit\0\0\0\0\0";
+    arg0->m_syncMode = 1;
+    arg0->m_errStr[1] = "ERR_NoErr";
+    arg0->m_errStr[2] = "ERR_CmdErr";
+    arg0->m_errStr[3] = "ERR_Capacity";
+    arg0->m_errStr[4] = "ERR_NoInit";
     arg0->m_errStr[5] = "ERR_NotPathName";
-    arg0->m_errStr[6] = "ERR_Semapho\0\0\0\0";
-    arg0->m_errStr[7] = "ERR_NoFormat\0\0\0";
-    arg0->m_errStr[8] = "ERR_DeniedPermit\0\0\0\0\0\0\0";
-    arg0->m_errStr[9] = "ERR_NoMemoryCard\0\0\0\0\0\0\0";
-    arg0->m_errStr[10] = "ERR_NoFunction\0";
-    arg0->m_errStr[11] = "ERR_NotFd\0\0\0\0\0\0";
+    arg0->m_errStr[6] = "ERR_Semapho";
+    arg0->m_errStr[7] = "ERR_NoFormat";
+    arg0->m_errStr[8] = "ERR_DeniedPermit";
+    arg0->m_errStr[9] = "ERR_NoMemoryCard";
+    arg0->m_errStr[10] = "ERR_NoFunction";
+    arg0->m_errStr[11] = "ERR_NotFd";
     arg0->m_errStr[12] = "ERR_NotFileName";
-    arg0->m_errStr[13] = "ERR_NotOpen\0\0\0\0";
-    arg0->m_errStr[14] = "ERR_NotMemCardAccess\0\0\0";
-    arg0->m_errStr[15] = "ERR_NotEmpty\0\0\0";
-    arg0->m_errStr[16] = "ERR_FullDevice\0";
-    arg0->m_errStr[17] = "ERR_ExistEntry\0";
-    arg0->m_errStr[18] = "ERR_UpLimitHandle\0\0\0\0\0\0";
-    arg0->m_errStr[19] = "ERR_NotRead\0\0\0\0";
+    arg0->m_errStr[13] = "ERR_NotOpen";
+    arg0->m_errStr[14] = "ERR_NotMemCardAccess";
+    arg0->m_errStr[15] = "ERR_NotEmpty";
+    arg0->m_errStr[16] = "ERR_FullDevice";
+    arg0->m_errStr[17] = "ERR_ExistEntry";
+    arg0->m_errStr[18] = "ERR_UpLimitHandle";
+    arg0->m_errStr[19] = "ERR_NotRead";
     arg0->m_errStr[20] = "ERR_FailReplace";
     arg0->m_errStr[21] = "ERR_ChangedCard";
     arg0->m_iconSize[0] = 0;
-    arg0->m_iconTop[0] = 0;
     arg0->m_pfhBuf = 0;
+    arg0->m_iconTop[0] = 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00187788);
