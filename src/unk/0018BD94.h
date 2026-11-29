@@ -71,4 +71,27 @@ void func_0018F5E4(void *, int);
 void func_0018F60C(SprTexture *);
 }
 
+// Shared animation setup keeps the two input IDs in their argument homes.
+static inline void applyAnimationIds(MnuRpk *arg0, int arg1, const int &sprite, const int &motion)
+{
+    int temp_v1;
+
+    if (sprite != -1) {
+        func_0018C4D8(arg0, arg1, sprite);
+        temp_v1 = arg1;
+        arg0->m_sprTbl[temp_v1].m_vis0C = 1;
+        arg0->m_sprTbl[temp_v1].m_rgba[0] = 0x80;
+        arg0->m_sprTbl[temp_v1].m_rgba[1] = 0x80;
+        arg0->m_sprTbl[temp_v1].m_rgba[2] = 0x80;
+        arg0->m_sprTbl[temp_v1].m_rgba[3] = 0x80;
+    }
+    // The game reloads the second ID in v0 before setting up the call.
+    register int motionId PS2_REG("$2") = motion;
+    if (motionId != -1) {
+        func_0018C6C4(arg0, arg1, motionId);
+        arg0->m_sprTbl[arg1].m_unk08 = 5;
+    }
+    arg0->m_sprTbl[arg1].m_vis10 = 1;
+}
+
 #endif

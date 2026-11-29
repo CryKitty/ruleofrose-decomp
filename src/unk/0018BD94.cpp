@@ -865,27 +865,11 @@ extern "C" void func_0018F0B4(MnuRpk *arg0)
 }
 
 
-// NON_MATCHING: 44/66 differ, 1 reloc differs, 18 edits
+// NON_MATCHING: 29/65 differ, 1 reloc differs (size 0x104, game 0x108), 6 edits
 #ifdef NON_MATCHING
 extern "C" void func_0018F0EC(MnuRpk *arg0, int arg1, int arg2, int arg3)
 {
-    int ids[2] = { arg2, arg3 };
-    int temp_v1;
-
-    if (arg2 != -1) {
-        func_0018C4D8(arg0, arg1, arg2);
-        temp_v1 = arg1;
-        arg0->m_sprTbl[temp_v1].m_vis0C = 1;
-        arg0->m_sprTbl[temp_v1].m_rgba[0] = 0x80;
-        arg0->m_sprTbl[temp_v1].m_rgba[1] = 0x80;
-        arg0->m_sprTbl[temp_v1].m_rgba[2] = 0x80;
-        arg0->m_sprTbl[temp_v1].m_rgba[3] = 0x80;
-    }
-    if (ids[1] != -1) {
-        func_0018C6C4(arg0, arg1, ids[1]);
-        arg0->m_sprTbl[arg1].m_unk08 = 5;
-    }
-    arg0->m_sprTbl[arg1].m_vis10 = 1;
+    applyAnimationIds(arg0, arg1, arg2, arg3);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018F0EC);
