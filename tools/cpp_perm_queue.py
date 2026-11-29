@@ -146,6 +146,44 @@ def apply_match(name, fn):
         LOCK.rmdir()
 
 
+LEADS = ROOT / "build" / "cpp_perm" / "leads.tsv"
+
+
+def measure_near(name, fn, edits_now):
+    """cpp_permuter's score is not match.py's edit count (it compares only the
+    function's .text words, relocations without addends, no .rodata). Measure
+    its closest outputs (score 1-3) with match.py; one that is really closer
+    than the attempt in src/ becomes a lead in build/cpp_perm/leads.tsv
+    (function, file, edits now -> edits, output dir) for a worker to start
+    from. Nothing in src/ changes."""
+    outs = sorted((ROOT / "build" / "cpp_perm" / fn / "permuter_out").glob("output-[123]-*"),
+                  key=lambda p: int(p.name.split("-")[1]))[:12]
+    best = None
+    for out in outs:
+        try:
+            ok, rep = match.compare(name, source=str(out / "source.cpp"))
+        except Exception as e:             # a candidate that does not compile
+            continue
+        if ok:
+            log(f"  {fn}: {out.name} (score {out.name.split('-')[1]}) is a full MATCH by match.py")
+            return out, 0
+        line = next((ln for ln in rep if fn in ln), "")
+        m = re.search(r"(\d+) edits", line)
+        e = int(m.group(1)) if m else (0 if line.rstrip().endswith("MATCH") else None)
+        if e is not None and (best is None or e < best[1]):
+            best = (out, e)
+    if best:
+        log(f"  {fn}: closest output {best[0].name} measures {best[1]} edits by match.py (attempt: {edits_now})")
+        if best[1] < edits_now:
+            new = not LEADS.exists()
+            with open(LEADS, "a", encoding="utf8") as f:
+                if new:
+                    f.write("time\tfile\tfunction\tedits_attempt\tedits_lead\toutput\n")
+                f.write(f"{time.strftime('%F %H:%M')}\t{name}\t{fn}\t{edits_now}\t{best[1]}\t"
+                        f"{best[0].relative_to(ROOT).as_posix()}\n")
+    return best
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--minutes", type=float, default=3,
@@ -181,6 +219,8 @@ def main():
         log(f"  base {base.group(1) if base else '?'}, best {best[0] if best else 'none'}" + (f"; {err.group(0)[:100]}" if err else ""))
         if best and best[0] == 0 and apply_match(name, fn):
             found += 1
+        elif best and best[0] <= 3:
+            measure_near(name, fn, e)
     log(f"== queue done: {found} merged")
 
 
