@@ -6,6 +6,7 @@ extern "C" int Xii___11FileReadReq(int) asm("__11FileReadReq");
 extern "C" int Xiiii_func_001BE524__10FileReaderP11FileReadReqi(int, int, int) asm("func_001BE524__10FileReaderP11FileReadReqi");
 #include "sdk/string.h"
 #include "utl/filereader.h"
+extern int D_002D8FF4;
 struct BgReadReq {
     int m_unk00;
     int m_unk04;
@@ -217,7 +218,13 @@ TskBGLoadMap::TskBGLoadMap(int arg1, void **arg2)
     vfunc_07(arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadMap__vfunc_07);
+void TskBGLoadMap::vfunc_07(int arg1, void **arg2)
+{
+    m_outBuf = arg2;
+    m_step = 0;
+    func_001FCE40((int)this, D_002D8FF4, (int)&m_buf[0x40 - ((int)m_buf % 0x40)], 0x800, 0, 1);
+    m_step = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadMap__vfunc_04);
 
