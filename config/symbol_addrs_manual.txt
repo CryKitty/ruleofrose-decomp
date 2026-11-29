@@ -571,3 +571,8 @@ __throw_type_match = 0x00272A78; // type:func size:0x38
 // __cp_exception_info returns &CP_EH_INFO->value (eh info + 8); uncaught_exception is `p != 0 && !p->caught` (gcc 2 mangling).
 __cp_exception_info = 0x00276B68; // type:func size:0x28
 uncaught_exception__Fv = 0x002770F8; // type:func size:0x38
+
+// mag/magscene: the strings after func_00135F44's assert expression belong
+// to inline methods emitted later (MagLifeBwnCtrl's mission assert, DogEntity's
+// RTTI name); a label of their own lets the C++ function replace the asm.
+D_002ED7B0 = 0x002ED7B0; // type:u8 size:0x50

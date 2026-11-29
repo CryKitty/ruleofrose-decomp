@@ -1231,8 +1231,6 @@ extern "C" int func_00135E20(MagPrivateColli *theColli, const float *theP1, cons
     return -1;
 }
 
-// NON_MATCHING: function matches (0x60/0x60), blocked on .rodata (D_002ED788 bundles 0x50 bytes of trailing maglifebwnctrl.h / 9DogEntity strings)
-#ifdef NON_MATCHING
 #define MAX_PRIVATE_COLLI 256
 extern "C" void func_00135F44(MagPrivateColli *theColli, int theID)
 {
@@ -1241,6 +1239,5 @@ extern "C" void func_00135F44(MagPrivateColli *theColli, int theID)
     MagPrivateColli *p = &theColli[theID];
     p->m_p1.m_y = p->m_p2.m_y = 0.0f;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00135F44);
-#endif
+
+INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED7B0);
