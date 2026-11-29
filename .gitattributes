@@ -1,3 +1,4 @@
-# The repo is edited from Linux, macOS and Windows (via Docker): keep LF
-# everywhere so a Windows checkout does not rewrite every file.
+# Keep every text file LF in the repository (tools on Windows write CRLF).
 * text=auto eol=lf
+*.png binary
+*.bin binary
