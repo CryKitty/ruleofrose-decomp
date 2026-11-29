@@ -2,6 +2,31 @@
 #include "mnu/mnucommon.h"
 #include "game/gamtrg.h"
 #include "game/gamman.h"
+#include "bed/bedpad.h"
+class GamSndMan;
+struct MnuSelectLanguage {
+    int m_open;
+    int m_unk04;
+    int m_unk08;
+    int m_step;
+    int m_mode;
+    unsigned char m_msgWin[2 * sizeof(MnuMsgWin)];
+    MnuRpk m_rpk;
+    int m_unk1078;
+    int m_unk107C;
+    int m_unk1080;
+    int m_unk1084;
+};
+extern "C" int func_0018C068(MnuRpk *);
+extern "C" void func_0018F060(MnuRpk *);
+extern "C" void func_0018F09C(MnuRpk *);
+extern "C" void func_0018F0B4(MnuRpk *);
+extern "C" void func_001BE004(int);
+extern "C" void func_001BE0CC(int);
+extern "C" int func_001BE110(MnuSelectLanguage *, BedPad *);
+extern "C" void func_001C6CCC(GamMan *, int, void *);
+extern "C" int func_001C9C1C(GamMan *, unsigned int, int);
+extern "C" void func_001E107C(GamSndMan *);
 extern "C" void X_func_001C6A40(GamMan *, int) asm("func_001C6A40");
 extern "C" int X_func_001F184C(...) asm("func_001F184C");
 extern "C" void func_001D5DA0(GamMan *, int);
@@ -400,7 +425,55 @@ INCLUDE_RODATA("asm/nonmatchings/mnu/mnuSelectLanguage", D_002FB330);
 
 INCLUDE_RODATA("asm/nonmatchings/mnu/mnuSelectLanguage", D_002FB350);
 
-INCLUDE_ASM("asm/nonmatchings/mnu/mnuSelectLanguage", func_001BDE58);
+extern "C" int func_001BDE58(MnuSelectLanguage *self, BedPad *pad)
+{
+    int val;
+    int ret = 0;
+
+    if (self->m_open == 0) {
+        return -1;
+    }
+    switch (self->m_step) {
+    case 0:
+        func_0018F09C(&self->m_rpk);
+        func_0018F060(&self->m_rpk);
+        func_001C9C1C(&D_007812C0, 0, 4);
+        func_001E107C((GamSndMan *)D_007812C0.m_snd);
+        self->m_step = 1;
+        break;
+    case 1:
+        func_001BE004((int)self);
+        self->m_step = 2;
+        break;
+    case 2:
+        func_001BE0CC((int)self);
+        self->m_step = 3;
+    case 3:
+        func_001C9C1C(&D_007812C0, 0, 4);
+        self->m_step = 4;
+    case 4:
+        if (func_001BE110(self, pad) == 1) {
+            self->m_step = 5;
+        }
+        func_0018C068(&self->m_rpk);
+        break;
+    case 5:
+        self->m_step = 6;
+    case 6:
+    default:
+        self->m_rpk.setUnk04(0);
+        self->m_step = 0;
+        self->m_mode = 0;
+        ret = -1;
+        func_0018F0B4(&self->m_rpk);
+        D_007812C0.m_cursolInitFlgItem = 1;
+        D_007812C0.m_cursolInitFlgStock = 1;
+        func_001C6CCC(&D_007812C0, 0x10, &val);
+        func_001C9C1C(&D_007812C0, 0, val);
+        break;
+    }
+    return ret;
+}
 
 extern "C" void func_001BDFE0(char *arg0, int arg1)
 {
