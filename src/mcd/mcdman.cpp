@@ -7,13 +7,18 @@
 #include "sdk/libvu0.h"
 #include "sdk/string.h"
 
+extern const char *D_002998C0[];
 extern const char *D_002998D0[];
+extern int D_002998E0[];
+extern const char *D_002998F0[];
 extern BedMemory D_006E9800;
 extern const char *D_0029993C;
 extern const char D_002F7728[];
 extern const char D_002F7898[];
 extern const char D_002F78A0[];
 extern const char D_002F78C8[];
+extern const char D_002F78D8[];
+extern const char D_002F78F8[];
 
 void heapFree(void *);
 
@@ -1908,7 +1913,343 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7898);
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F78A0);
 
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A50C);
+static inline void mcd_setPath(McdMan *m, const char *name)
+{
+    if (!name) {
+        m->m_path[0] = 0;
+    } else {
+        strcpy(m->m_path, name);
+    }
+}
+
+extern "C" int func_0018A50C(McdMan *arg0)
+{
+    int done = 0;
+
+    switch (arg0->m_subStep) {
+    case 0:
+        arg0->m_step = 0;
+        arg0->m_status = 1;
+        arg0->m_subStep = 1;
+        mcd_setPath(arg0, D_002F7888);
+    case 1:
+        if (func_001892B0(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 4;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                if (arg0->m_err != 17) {
+                    done = 1;
+                } else {
+                    arg0->m_subStep = 4;
+                    arg0->m_step = 0;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
+                }
+                break;
+            }
+        }
+        break;
+    case 4:
+        arg0->m_loopIdx = 0;
+    case 5:
+        arg0->m_status = 1;
+        arg0->m_subStep = 10;
+        arg0->m_step = 0;
+        mcd_setPath(arg0, D_002998C0[arg0->m_loopIdx]);
+        switch (func_0018BA68(arg0, D_002998D0[arg0->m_loopIdx], D_002998E0[arg0->m_loopIdx])) {
+        case 0:
+            arg0->m_openMode = 0x203;
+            break;
+        case 1:
+            arg0->m_subStep = 50;
+            break;
+        case 2:
+            arg0->m_openMode = 3;
+            break;
+        }
+        break;
+    case 10:
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 20;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 20:
+        arg0->m_subStep = 30;
+        arg0->m_bufSize = arg0->m_iconSize[arg0->m_loopIdx];
+        arg0->m_buf = arg0->m_iconTop[arg0->m_loopIdx];
+        break;
+    case 30:
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 40;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 40:
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 50;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 50:
+        arg0->m_loopIdx++;
+        if (arg0->m_loopIdx > 0) {
+            arg0->m_subStep = 110;
+        } else {
+            arg0->m_subStep = 5;
+        }
+        break;
+    case 60:
+        arg0->m_subStep = 70;
+        arg0->m_status = 1;
+        arg0->m_step = 0;
+        func_0018A17C(arg0);
+        mcd_setPath(arg0, "/BASLUS-21448/icon.sys");
+        switch (func_0018BA68(arg0, D_002F78C8, 0x3C4)) {
+        case 0:
+            arg0->m_openMode = 0x203;
+            break;
+        case 1:
+            arg0->m_subStep = 999;
+            break;
+        case 2:
+            arg0->m_openMode = 3;
+            break;
+        }
+        break;
+    case 70:
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 80;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 80:
+        arg0->m_subStep = 90;
+        arg0->m_bufSize = 0x3C4;
+        arg0->m_buf = &arg0->m_iconSys;
+        break;
+    case 90:
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 100;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 100:
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 999;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 110:
+        arg0->m_subStep = 120;
+        arg0->m_status = 1;
+        arg0->m_step = 0;
+        mcd_setPath(arg0, D_002F78D8);
+        switch (func_0018BA68(arg0, D_002F78F8, 0x3000)) {
+        case 0:
+            arg0->m_openMode = 0x203;
+            break;
+        case 1:
+            arg0->m_subStep = 200;
+            break;
+        case 2:
+            arg0->m_openMode = 3;
+            break;
+        }
+        break;
+    case 120:
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 130;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
+    case 130:
+        arg0->m_subStep = 140;
+        arg0->m_tmpBuf = D_006E9800.alloc(0x3000, D_002F7728, 0xADC, 0, 2);
+        if (arg0->m_tmpBuf == 0) {
+            done = 1;
+            arg0->m_subStep = 999;
+        } else {
+            memset(arg0->m_tmpBuf, 0, 0x3000);
+            arg0->m_bufSize = 0x3000;
+            arg0->m_buf = arg0->m_tmpBuf;
+        }
+        break;
+    case 140:
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 150;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                func_0018A4D4(arg0);
+                break;
+            }
+        }
+        break;
+    case 150:
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 200;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                func_0018A4D4(arg0);
+                break;
+            }
+        }
+        break;
+    case 200:
+        arg0->m_subStep = 210;
+        arg0->m_loopIdx = 0;
+    case 210:
+        arg0->m_step = 0;
+        arg0->m_status = 1;
+        arg0->m_subStep = 220;
+        func_0018A3F4(arg0, arg0->m_loopIdx, arg0->m_path);
+        switch (func_0018BA68(arg0, D_002998F0[arg0->m_loopIdx], 0x3000)) {
+        case 0:
+            arg0->m_openMode = 0x203;
+            break;
+        case 1:
+            arg0->m_subStep = 260;
+            break;
+        case 2:
+            arg0->m_openMode = 3;
+            break;
+        }
+        break;
+    case 220:
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 230;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                func_0018A4D4(arg0);
+                break;
+            }
+        }
+        break;
+    case 230:
+        arg0->m_subStep = 240;
+        arg0->m_bufSize = 0x3000;
+        arg0->m_buf = arg0->m_tmpBuf;
+    case 240:
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 250;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                func_0018A4D4(arg0);
+                break;
+            }
+        }
+        break;
+    case 250:
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 260;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                func_0018A4D4(arg0);
+                break;
+            }
+        }
+        break;
+    case 260:
+        arg0->m_loopIdx++;
+        if (arg0->m_loopIdx < 12) {
+            arg0->m_subStep = 210;
+        } else {
+            func_0018A4D4(arg0);
+            arg0->m_subStep = 60;
+        }
+        break;
+    case 999:
+        done = 1;
+        arg0->m_status = 2;
+        break;
+    }
+    return done;
+}
 
 extern "C" int func_0018AD0C(McdMan *arg0)
 {
@@ -2155,15 +2496,6 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F78F8);
 
 extern const char *D_00299928[];
 extern const char *D_00299938;
-
-static inline void mcd_setPath(McdMan *m, const char *name)
-{
-    if (!name) {
-        m->m_path[0] = 0;
-    } else {
-        strcpy(m->m_path, name);
-    }
-}
 
 extern "C" int func_0018B2BC(McdMan *arg0)
 {
