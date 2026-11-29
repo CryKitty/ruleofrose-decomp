@@ -13,6 +13,7 @@
 #include "utl/fntcanvas.h"
 
 struct MnuFixedVec3 { int x, y, z; };
+struct MnuColor { int v[4]; };
 
 // Sprite keys have a packed ID/flags word followed by six fixed-point values.
 struct MnuSpriteKey {
@@ -26,8 +27,10 @@ struct MnuSpriteKey {
 struct MnuMotionKey {
     int m_kind;
     int m_frames;
-    float m_from[3];
-    float m_to[3];
+    union {
+        struct { float m_from[3], m_to[3]; };
+        int m_values[6];                // control-key payload
+    };
 }; // size 0x20
 
 struct MnuSpriteTrack {
@@ -68,7 +71,9 @@ struct MnuSprElem {
     int m_vis10;                        // +0x010
     int m_unk14;                        // +0x014
     int m_rgba[4];                      // +0x018..0x027
-    int m_unk28[12];                    // +0x028..0x057
+    MnuColor m_colorFrom;               // +0x028
+    MnuColor m_colorTo;                 // +0x038
+    int m_unk48[4];                     // +0x048..0x057
     int m_unk58;                        // +0x058
     int m_unk5C;                        // +0x05C
     int m_unk60;                        // +0x060
@@ -88,7 +93,9 @@ struct MnuSprElem {
     int m_unkD0;                        // +0x0D0
     int m_unkD4;                        // +0x0D4
     int m_iconId;                       // +0x0D8
-    int m_unkDC[6];                     // +0x0DC..0x0F3
+    float m_colorRate[4];               // +0x0DC..0x0EB
+    int m_colorFrames;                  // +0x0EC
+    int m_colorTotal;                   // +0x0F0
     int m_unkF4;                        // +0x0F4
     int m_unkF8;                        // +0x0F8
     int m_unkFC;                        // +0x0FC

@@ -689,7 +689,57 @@ extern "C" int func_0018D7C8(MnuRpk *arg0, int arg1)
     return p->m_unk14;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018D7EC);
+extern "C" void func_0018D7EC(MnuRpk *arg0, int arg1, int arg2, int arg3, int *arg4, int *arg5)
+{
+    MnuSprElem *p = &arg0->m_sprTbl[arg1];
+    p->m_unk14 = arg2;
+    p->m_colorFrames = arg3;
+    p->m_colorTotal = arg3;
+    p->m_colorRate[0] = 0.0f;
+    p->m_colorRate[1] = 0.0f;
+    p->m_colorRate[2] = 0.0f;
+    p->m_colorRate[3] = 0.0f;
+    p->m_colorFrom = *(MnuColor *)arg4;
+    p->m_colorTo = *(MnuColor *)arg5;
+    if ((p->m_unk14 & 0xFF00) == 0x100) p->m_unk14 = 0x101;
+    unsigned char mode = (unsigned char)p->m_unk14;
+    if ((unsigned int)(mode - 1) < 5) {
+        float frames = (float)arg3;
+        switch (mode) {
+        case 1:
+            p->m_colorRate[0] = (float)(arg5[0] - arg4[0]) / frames;
+            p->m_colorRate[1] = (float)(arg5[1] - arg4[1]) / frames;
+            p->m_colorRate[2] = (float)(arg5[2] - arg4[2]) / frames;
+            p->m_colorRate[3] = (float)(arg5[3] - arg4[3]) / frames;
+            return;
+        case 2:
+            p->m_colorRate[0] = (float)(arg5[0] - arg4[0]) / frames;
+            p->m_colorRate[1] = (float)(arg5[1] - arg4[1]) / frames;
+            p->m_colorRate[2] = (float)(arg5[2] - arg4[2]) / frames;
+            p->m_colorRate[3] = (float)(arg5[3] - arg4[3]) / frames;
+            return;
+        case 4:
+            p->m_colorRate[0] = (float)(arg5[0] - p->m_rgba[0]) / frames;
+            p->m_colorRate[1] = (float)(arg5[1] - p->m_rgba[1]) / frames;
+            p->m_colorRate[2] = (float)(arg5[2] - p->m_rgba[2]) / frames;
+            p->m_colorRate[3] = (float)(arg5[3] - p->m_rgba[3]) / frames;
+            return;
+        case 3:
+            p->m_colorRate[0] = (float)(p->m_rgba[0] - arg4[0]) / frames;
+            p->m_colorRate[1] = (float)(p->m_rgba[1] - arg4[1]) / frames;
+            p->m_colorRate[2] = (float)(p->m_rgba[2] - arg4[2]) / frames;
+            p->m_colorRate[3] = (float)(p->m_rgba[3] - arg4[3]) / frames;
+            return;
+        case 5:
+            float rate = 128.0f / frames;
+            p->m_colorRate[0] = rate;
+            p->m_colorRate[1] = rate;
+            p->m_colorRate[2] = rate;
+            p->m_colorRate[3] = rate;
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018DAFC);
 
