@@ -3,7 +3,7 @@
 extern "C" int X_func_001A1244(...) asm("func_001A1244");
 extern "C" int X_func_001A12A8(...) asm("func_001A12A8");
 extern "C" int X_func_00215998(...) asm("func_00215998");
-extern "C" int X_func_00260110(...) asm("func_00260110");
+extern "C" int X_func_00260110(...) asm("scePrintf");
 extern "C" int X_s(...) asm("s");
 extern int D_002D9E80;
 

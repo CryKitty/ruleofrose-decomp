@@ -489,7 +489,7 @@ extern "C" int func_001EAA38(TskMoveTypeGen *arg0)
 
 // NON_MATCHING: 33/55 differ, 5 relocs differ (size 0xDC, game 0xE4), 16 edits
 #ifdef NON_MATCHING
-extern "C" int X_func_00260110(const char *, ...) asm("func_00260110");
+extern "C" int X_func_00260110(const char *, ...) asm("scePrintf");
 extern "C" int Xii_func_001EAF00(int) asm("func_001EAF00");
 extern "C" int Xiii_func_001D8ADC(int, int) asm("func_001D8ADC");
 extern "C" int Xiiuii_func_001D544C(int, unsigned int, int, int) asm("func_001D544C");
@@ -739,7 +739,7 @@ extern const char roundHitText[] asm("D_002FDBF0");
 extern "C" int roundCheck(int, unsigned int, int *, int) asm("func_001D544C");
 extern "C" int roundHit(int, int) asm("func_001D8ADC");
 extern "C" void roundSet(int, int) asm("func_001D8A8C");
-extern "C" void roundPrint(const char *, int) asm("func_00260110");
+extern "C" void roundPrint(const char *, int) asm("scePrintf");
 extern "C" int TskMoveTypeRound__vfunc_04(TskMoveTypeRound *obj)
 {
     int out[8];
@@ -1360,7 +1360,7 @@ extern "C" int func_001ECBE0(TskMoveSectaFindPath *arg0)
 
 // NON_MATCHING: 39/60 differ, 5 relocs differ (size 0xF0, game 0xE8)
 #ifdef NON_MATCHING
-extern "C" int X_func_00260110(const char *fmt, ...) asm("func_00260110");
+extern "C" int X_func_00260110(const char *fmt, ...) asm("scePrintf");
 extern "C" int Xiii_func_001D8ADC(int a, int b) asm("func_001D8ADC");
 extern "C" int Xiiuii_func_001D544C(int a, unsigned int b, int c, int d) asm("func_001D544C");
 extern "C" int func_001ECDD4(TskMoveSectaFindPath *arg0)
@@ -4355,7 +4355,7 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskMsgMan", D_002FE5E8);
 #ifdef NON_MATCHING
 struct MsgCopy4a { int w[8]; };
 extern "C" void ctor4a(int) asm("func_0018330C");
-extern "C" void print4a(int, ...) asm("func_00260110");
+extern "C" void print4a(int, ...) asm("scePrintf");
 extern "C" char *strcpy(char *, const char *);
 extern "C" int X_strlen(int) asm("strlen");
 extern "C" void X_strncpy(int, int, int) asm("strncpy");

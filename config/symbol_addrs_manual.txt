@@ -539,3 +539,35 @@ func_001C6F08 = 0x001C6F08; // type:func size:0xD8
 // init-function pointer and atexit), with argc/argv: the standard crt0 hand-off.
 // Name also given by RozuRecomp's function table (lead only).
 main = 0x002045A8; // type:func size:0x12C
+
+// R30 (RozuRecomp leads, each checked against the disassembly; see notes/research/R30-rozu-names.md).
+// sceCdInitEeCB: creates the thread named "SceCdCallbackThread" (entry func_0024B598), ThreadParam prio/stack/size from a0/a1/a2.
+sceCdInitEeCB = 0x0024B668; // type:func size:0xA0
+// sceCdSearchFile: sceCdLayerSearchFile(fp, name, 0).
+sceCdSearchFile = 0x0024BD98; // type:func size:0x20
+// sceMpegSetDecodeMode: stores a1..a3 in priv+0xA8/0xAC/0xB0, read back by sceMpegGetDecodeMode (0x24F920).
+sceMpegSetDecodeMode = 0x0024F908; // type:func size:0x18
+// sceMpegSetDefaultPtsGap / ResetDefaultPtsGap: priv+0x8C flag and the 64-bit gap at +0x90 (zeroed by sceMpegCreate).
+sceMpegSetDefaultPtsGap = 0x0024FBA0; // type:func size:0x18
+sceMpegResetDefaultPtsGap = 0x0024FBB8; // type:func size:0x18
+// sceMpegDispWidth / DispHeight: priv+0xE0 / +0xE4, set from the sequence header horizontal/vertical size.
+sceMpegDispWidth = 0x0024FBE0; // type:func size:0x10
+sceMpegDispHeight = 0x0024FBF0; // type:func size:0x10
+// sceMpegDemuxPss: sceMpegDemuxPssRing(mp, buf, size, 0, -1); called by rxmpeg with the PSS stream buffer.
+sceMpegDemuxPss = 0x00253DA0; // type:func size:0x20
+// scePrintf: DIntr, _sceSnprintf(tty putc func_0025FF80, buf, -1, fmt, va), EIntr; follows sceVprintf.
+scePrintf = 0x00260110; // type:func size:0x80
+// sceSifLoadModuleBuffer / sceSifLoadModule: wrappers of the sdb-named _sceSifLoadModuleBuffer / _sceSifLoadModule with a stack result; sceSifLoadModule used by rxfilesif.
+sceSifLoadModuleBuffer = 0x002663C0; // type:func size:0x20
+sceSifLoadModule = 0x00266628; // type:func size:0x20
+// kTLBException / kDebugException: kernel exception glue installed by SetTLBHandler (0x266C68) and SetDebugHandler (0x266CC8).
+kTLBException = 0x00267180; // type:func size:0x140
+kDebugException = 0x002673C0; // type:func size:0x120
+// libgcc 2.9x exception.cc: __sjthrow / __sjpopnthrow (pop chain then __sjthrow) / __eh_rtime_match / __throw_type_match.
+__sjthrow = 0x00273090; // type:func size:0x160
+__sjpopnthrow = 0x002731F0; // type:func size:0x128
+__eh_rtime_match = 0x00273318; // type:func size:0x58
+__throw_type_match = 0x00272A78; // type:func size:0x38
+// __cp_exception_info returns &CP_EH_INFO->value (eh info + 8); uncaught_exception is `p != 0 && !p->caught` (gcc 2 mangling).
+__cp_exception_info = 0x00276B68; // type:func size:0x28
+uncaught_exception__Fv = 0x002770F8; // type:func size:0x38

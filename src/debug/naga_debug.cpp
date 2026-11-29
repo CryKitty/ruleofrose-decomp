@@ -8,14 +8,14 @@
 
 extern BedMemory D_006E9800;        // the global heap
 
-extern "C" int func_00260110(const char *theFormat, ...);   // SDK printf
+extern "C" int scePrintf(const char *theFormat, ...);   // SDK printf
 extern "C" int func_001BE768(const char *theName);
 
 // 0x00216728: this file's own copy of the assert handler (ror_assert at
 // 0x00215A30 is another copy). Never returns.
 static void assertFail(const char *theFile, int theLine, const char *theExpr)
 {
-    func_00260110("Assertion Failed: %s(%d)   %s\n", theFile, theLine, theExpr);
+    scePrintf("Assertion Failed: %s(%d)   %s\n", theFile, theLine, theExpr);
     for (;;) {
         __asm__ volatile("nop");
         __asm__ volatile("nop");

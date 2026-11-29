@@ -151,7 +151,7 @@ extern "C" int X_func_0024A8C8(...) asm("func_0024A8C8");
 extern "C" int X_func_0024A958(...) asm("func_0024A958");
 extern "C" int X_func_0024AE60(...) asm("func_0024AE60");
 extern "C" int X_func_0024F780(...) asm("func_0024F780");
-extern "C" int X_func_00253DA0(...) asm("func_00253DA0");
+extern "C" int X_func_00253DA0(...) asm("sceMpegDemuxPss");
 extern "C" int X_func_00267530(...) asm("func_00267530");
 extern "C" int X_heapFree__FPv(...) asm("heapFree__FPv");
 extern "C" int X_memset(...) asm("memset");

@@ -121,7 +121,7 @@ extern char D_002FBB88[];
 extern char D_002FBB98[];
 extern "C" void *X_memset_D1A5C(void *, int, unsigned int) asm("memset");
 extern "C" int func_0022B3D8(void *, const char *);
-extern "C" int func_00260110(const char *, ...);
+extern "C" int scePrintf(const char *, ...);
 extern "C" void attachActor__9MagSystemiii(void *, int, int, int);
 struct ModelStub_D1A5C {
     char pad00[0x11C];
@@ -3634,7 +3634,7 @@ extern "C" void func_001D1A5C(GamMan *self, unsigned int oid1, unsigned int oid2
         func_001CFBE4((int)self, oid1, (int)buf);
         int node = D_006FE6A0_D1A5C[chr2].getNodeIndexByName(nodeName);
         if (chr1 == -1 || chr2 == -1 || node == -1) {
-            func_00260110("chr_id : %d , %d node %s invalid attach param. \n", chr1, chr2, nodeName);
+            scePrintf("chr_id : %d , %d node %s invalid attach param. \n", chr1, chr2, nodeName);
         } else {
             attachActor__9MagSystemiii(&D_006E9840, chr1, chr2, node);
             if (((oid2 >> 28) & 3) == 1) {
