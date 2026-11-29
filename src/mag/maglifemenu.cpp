@@ -269,7 +269,54 @@ extern "C" void MagLifeMenuMcd__vfunc_06(char *self)
 }
 
 
+// NON_MATCHING: 5/26 differ, 4 edits
+#ifdef NON_MATCHING
+extern void *_vt$16MagLifeMenuPBook[];
+extern "C" void func_00196A9C(void *);
+extern "C" void func_00198720(void *);
+struct MagLifeMenuPBook {
+    int m_mode;                         // +0x00
+    int m_unk04;                        // +0x04
+    int m_unk08;                        // +0x08
+    int m_unk0C;                        // +0x0C
+    int m_unk10;                        // +0x10
+    void *m_vtable;                     // +0x14
+    int m_unk18;                        // +0x18
+    int m_unk1C;                        // +0x1C
+    void *m_scene20;                    // +0x20
+    int m_hide;                         // +0x24
+    int m_unk28;                        // +0x28
+    int m_unk2C;                        // +0x2C
+    void *m_unk30;                      // +0x30
+    int m_unk34;                        // +0x34
+    int m_unk38;                        // +0x38
+    int m_unk3C;                        // +0x3C
+    void *m_unk40;                      // +0x40
+    unsigned char m_unk44[0xC];         // +0x44..+0x4F
+    unsigned char m_pbook[0x8C0];       // +0x50..+0x90F
+    unsigned char m_diary[0x8BC];       // +0x910..+0x11CB
+};
+extern "C" void func_0012D398(MagLifeMenuPBook *self)
+{
+    self->m_vtable = _vt$16MagLifeMenuPBook;
+    self->m_unk10 = 1;
+#ifdef TARGET_PS2
+    *(u_long128 *)&self->m_mode = 0;
+#else
+    self->m_mode = self->m_unk04 = self->m_unk08 = self->m_unk0C = 0;
+#endif
+    self->m_hide = 0;
+    self->m_unk04 = -1;
+    self->m_mode = 0;
+    self->m_scene20 = 0;
+    self->m_unk30 = 0;
+    func_00196A9C(self->m_pbook);
+    func_00198720(self->m_diary);
+    self->m_unk40 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", func_0012D398);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", MagLifeMenuPBook__vfunc_09);
 
