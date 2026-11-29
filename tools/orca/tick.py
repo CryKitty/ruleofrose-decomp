@@ -109,7 +109,26 @@ def resume_passed(resume):
     return 0 <= (target - when) % (24 * 60) < 12 * 60
 
 
+def nightly(dry):
+    """tools/nightly_check.sh once a day, at 03:00 or later (configure from
+    scratch and a full build in a spare worktree)."""
+    path = os.path.join(ST, "nightly.log")
+    today = time.strftime("%F")
+    try:
+        done = today in open(path, encoding="utf-8", errors="replace").read().splitlines()[-1]
+    except (OSError, IndexError):
+        done = False
+    if done or time.localtime().tm_hour < 3:
+        return
+    log(f"nightly check started{' (dry run)' if dry else ''}")
+    if not dry:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{today} {time.strftime('%H:%M')} nightly: started\n")
+        subprocess.Popen([SH, "-c", "nohup sh tools/nightly_check.sh >/dev/null 2>&1 &"], cwd=MAIN)
+
+
 def tick(dry):
+    nightly(dry)
     if os.path.exists(os.path.join(ST, "BUILD_FAILED")):
         log("BUILD_FAILED present: nothing restarted")
         return
