@@ -1941,12 +1941,10 @@ extern "C" int func_0018AD0C(McdMan *arg0)
     return ret;
 }
 
-// NON_MATCHING: 143/212 differ, 6 relocs differ (size 0x350, game 0x34C), 57 edits
-#ifdef NON_MATCHING
 extern "C" int func_0018ADE0(McdMan *arg0)
 {
     int done = 0;
-    int r;
+
     switch (arg0->m_subStep) {
     case 0:
         arg0->m_status = 1;
@@ -1965,18 +1963,22 @@ extern "C" int func_0018ADE0(McdMan *arg0)
         else arg0->m_subStep = 10;
         break;
     case 10:
-        r = func_0018993C(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
+        if (func_0018993C(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
                 arg0->m_subStep = 60;
-                arg0->m_status = r;
+                arg0->m_status = 1;
                 arg0->m_step = 0;
-            } else if (arg0->m_status == 3) {
+                break;
+            case 3:
                 if (arg0->m_err == 12) {
-                    arg0->m_status = r;
+                    arg0->m_status = 1;
                     arg0->m_subStep = 60;
                     arg0->m_step = 0;
-                } else done = 1;
+                } else {
+                    done = 1;
+                }
+                break;
             }
         }
         break;
@@ -1991,12 +1993,11 @@ extern "C" int func_0018ADE0(McdMan *arg0)
         break;
     }
     case 70:
-        r = func_001894D4(arg0);
-        if (r == 1) {
+        if (func_001894D4(arg0) == 1) {
             switch (arg0->m_status) {
             case 2:
                 arg0->m_subStep = 80;
-                arg0->m_status = r;
+                arg0->m_status = 1;
                 arg0->m_step = 0;
                 break;
             case 3:
@@ -2015,45 +2016,59 @@ extern "C" int func_0018ADE0(McdMan *arg0)
     case 80:
         arg0->m_subStep = 90;
     case 90:
-        r = func_00189F58(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                arg0->m_status = r;
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
                 arg0->m_subStep = 100;
                 arg0->m_step = 0;
-            } else if (arg0->m_status == 3) done = 1;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
         }
         break;
     case 100:
-        r = func_001885D4(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                arg0->m_status = r;
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
                 arg0->m_subStep = 101;
                 arg0->m_step = 0;
-            } else if (arg0->m_status == 3) done = 1;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
         }
         break;
     case 101:
-        if (arg0->m_dtPtr) {
+        if (arg0->m_dtPtr == 0) {
+            arg0->m_subStep = 110;
+        } else {
             arg0->m_subStep = 102;
             strcpy(arg0->m_path, arg0->m_path2);
             *arg0->m_dtPtr = '0';
-        } else arg0->m_subStep = 110;
+        }
         break;
     case 102:
-        r = func_0018993C(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                arg0->m_status = r;
+        if (func_0018993C(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
                 arg0->m_subStep = 110;
                 arg0->m_step = 0;
-            } else if (arg0->m_status == 3) {
+                break;
+            case 3:
                 if (arg0->m_err == 12) {
-                    arg0->m_status = r;
+                    arg0->m_status = 1;
                     arg0->m_subStep = 110;
                     arg0->m_step = 0;
-                } else done = 1;
+                } else {
+                    done = 1;
+                }
+                break;
             }
         }
         break;
@@ -2064,9 +2079,6 @@ extern "C" int func_0018ADE0(McdMan *arg0)
     }
     return done;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018ADE0);
-#endif
 
 extern "C" int func_0018B12C(McdMan *arg0)
 {
