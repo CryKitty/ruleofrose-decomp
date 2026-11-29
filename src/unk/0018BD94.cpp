@@ -579,14 +579,12 @@ extern "C" void func_0018CFF0(MnuRpk *arg0, int arg1, int arg2, float *arg3, flo
     temp_v1->m_velocity[2] = arg3[2];
 }
 
-// NON_MATCHING: 67/88 differ, 4 relocs differ (size 0x160, game 0x15C), 19 edits
-#ifdef NON_MATCHING
 extern "C" void func_0018D08C(MnuRpk *arg0, MnuSprElem *arg1)
 {
     float vec[3];
     int temp_a7 = arg1->m_unk108;
     MnuMotionTrack *temp_a6 = &arg1->m_unk140[arg1->m_unk104];
-    MnuMotionKey *temp_a3 = &temp_a6->m_keys[temp_a7];
+    MnuMotionKey *temp_a3 = (MnuMotionKey *)(temp_a7 * sizeof(MnuMotionKey) + (unsigned int)temp_a6->m_keys);
     switch (temp_a3->m_kind) {
     case 0:
         func_0018CD88(arg0, arg1, temp_a3->m_frames, temp_a3->m_from, temp_a3->m_to);
@@ -616,9 +614,6 @@ extern "C" void func_0018D08C(MnuRpk *arg0, MnuSprElem *arg1)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018D08C);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018D1E8);
 
