@@ -13,6 +13,7 @@ extern const char D_002ED200[];
 #include "bed/bedpfh.h"
 #include "dog/dogtexinfo.h"
 #include "sdk/string.h"
+extern void *_vt$18MagLifeFadeKeyHole[];
 extern void *_vt$12MagLifeFader[];
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern BedMemory D_006E9800;
@@ -39,6 +40,12 @@ struct MagFadeReq {
     int m_unk00;
     int m_mode;
     int m_count;
+};
+struct MagFadeKeyHole : public MagFader {
+    float m_unk44;                  // +0x44
+    unsigned char m_unk48[0x8];
+    float m_unk50;                  // +0x50
+    float m_unk54;                  // +0x54
 };
 
 extern "C" void func_0012F008(MagFader *self)
@@ -96,7 +103,25 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifefadekey", MagLifeFader__vfunc_02);
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifefadekey", MagLifeFader__vfunc_06);
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifefadekey", func_0012F298);
+extern "C" void func_0012F298(MagFadeKeyHole *self)
+{
+#ifdef TARGET_PS2
+    *(u_long128 *)&self->m_mode = 0;
+#else
+    self->m_mode = self->m_unk04 = self->m_unk08 = self->m_unk0C = 0;
+#endif
+    self->m_unk10 = 1;
+    self->m_unk04 = -1;
+    self->m_mode = 0;
+    self->m_hide = 0;
+    self->m_scene = 0;
+    self->m_vtable = _vt$18MagLifeFadeKeyHole;
+    self->m_time = 0;
+    self->m_count = 0;
+    self->m_tex = -1;
+    self->m_unk44 = 1.0f;
+    self->m_unk50 = self->m_unk54 = 0.0f;
+}
 
 extern "C" int func_0012F2F0(MagFader *self, DogTexInfo *theTexInfo, int theN)
 {
