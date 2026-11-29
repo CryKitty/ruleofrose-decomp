@@ -345,7 +345,33 @@ INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015B5EC);
 
 INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015B8B8);
 
+// NON_MATCHING: 19/21 differ, 1 reloc differs (size 0x54, game 0x64), 15 edits
+#ifdef NON_MATCHING
+extern "C" void func_001680A0(EmyOut *, int, int);
+extern "C" void PigOutParts__vfunc_02(PigOutParts *self)
+{
+    PigObjStatView *stat = (PigObjStatView *)self->m_unk08;
+    int motion;
+    if (stat->m_partsFlags & 8) {
+        if (stat->m_partsFlags & 0x10) {
+            motion = 0xA;
+            goto done;
+        }
+    }
+    if (!(stat->m_partsFlags & 8)) {
+        if (!(stat->m_partsFlags & 0x10)) {
+            motion = 0x14;
+            goto done;
+        }
+    }
+    motion = 1;
+done:
+    self->m_unk04 = 0;
+    func_001680A0(self, motion, 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/PigMain", PigOutParts__vfunc_02);
+#endif
 
 extern "C" int PigOutParts__vfunc_03(void)
 {
