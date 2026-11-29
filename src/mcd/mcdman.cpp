@@ -1165,8 +1165,6 @@ finish:
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00188CD4);
 #endif
 
-// NON_MATCHING: 3/106 differ, 2 edits
-#ifdef NON_MATCHING
 extern "C" int func_00188EC0(McdMan *arg0)
 {
     int temp_a0;
@@ -1200,9 +1198,6 @@ extern "C" int func_00188EC0(McdMan *arg0)
         }
         arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:
-        var_s3 = 1;
-        break;
     case 4:
         switch (sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult)) {
         case 0:
@@ -1219,18 +1214,18 @@ extern "C" int func_00188EC0(McdMan *arg0)
             }
             break;
         case -1:
+            arg0->m_status = 3;
             arg0->m_err = 0xA;
             arg0->m_step = 5;
-            arg0->m_status = 3;
             break;
         }
+        break;
+    case 5:
+        var_s3 = 1;
         break;
     }
     return (arg0->m_status == 1) ? var_s3 : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00188EC0);
-#endif
 
 // NON_MATCHING: 48/144 differ (size 0x240, game 0x248), 15 edits
 #ifdef NON_MATCHING
