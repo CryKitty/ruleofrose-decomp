@@ -160,6 +160,7 @@ else
     exit 1
   fi
   if [ -n "$DEFER" ]; then
+    echo "merged range: $BEFORE..$(git rev-parse HEAD)"
     echo "merged (full build in the background); progress $P0 -> $(progress)"
   else
     rm -f build/ok
@@ -167,6 +168,7 @@ else
       undo_merge
       echo "full build failed (build/ninja-merge.log); merge undone"; exit 1
     fi
+    echo "merged range: $BEFORE..$(git rev-parse HEAD)"
     echo "merged, build/ok; progress $P0 -> $(progress)"
   fi
 fi

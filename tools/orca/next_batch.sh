@@ -77,6 +77,7 @@ done
 ST=build/workers; mkdir -p "$ST"; ENV="$ST/$NAME.env"; SKIP="$ST/skipped.txt"; touch "$SKIP"
 STATS="$ST/stats.tsv"
 HANDLE=""; BUSY=""; FILE=""; AVOID=""; BATCH=""; STATUS=""; RETRY=""; MODEL=""; SENT=""; LOOPARGS=""
+ENDED=""; RESUME=""
 ZERO=0; FZERO=0; DROPPED=""; SINCE_NEW=0; AGENT=""; PRIMARY=""; RESERVE=""; ON_RESERVE=""
 # shellcheck disable=SC1090
 [ -f "$ENV" ] && . "./$ENV"
@@ -109,7 +110,8 @@ done
 save() {
   { echo "HANDLE='$HANDLE'"; echo "BUSY='$BUSY'"; echo "FILE='$FILE'"; echo "AVOID='$AVOID'"
     echo "BATCH='$BATCH'"; echo "STATUS='$STATUS'"; echo "RETRY='$RETRY'"; echo "MODEL='$MODEL'"
-    echo "SENT='$SENT'"; echo "LOOPARGS='$LOOPARGS'"; echo "ZERO='$ZERO'"; echo "SINCE_NEW='$SINCE_NEW'"
+    echo "SENT='$SENT'"; echo "ENDED='$ENDED'"; echo "RESUME='$RESUME'"
+    echo "LOOPARGS='$LOOPARGS'"; echo "ZERO='$ZERO'"; echo "SINCE_NEW='$SINCE_NEW'"
     echo "FZERO='$FZERO'"; echo "DROPPED='$DROPPED'"
     echo "AGENT='$AGENT'"; echo "PRIMARY='$PRIMARY'"; echo "RESERVE='$RESERVE'"; echo "ON_RESERVE='$ON_RESERVE'"; } > "$ENV"
 }
@@ -165,16 +167,21 @@ fi
 # files workers delete) and still in asm here. Functions it did not really
 # try come back in a later batch, and so does all of a batch the quota cut.
 if [ -n "$BATCH" ] && [ -n "$FILE" ] && [ -n "$MERGE" ]; then
-  subj=$(git log --format=%s "$H0..HEAD")
+  # Only this worker's commits: merge_worker prints the range it merged
+  # (H0..HEAD would also count another worker's merge done meanwhile).
+  range=$(echo "$out" | sed -n 's/^merged range: //p' | tail -1)
+  subj=""; [ -z "$range" ] || subj=$(git log --format=%s "$range")
   ncommit=$(printf '%s' "$subj" | grep -c . || true)
   nnm=$(printf '%s' "$subj" | grep -c 'NON_MATCHING' || true)
   bytes=$(echo "$out" | sed -n 's/.*progress \([0-9,]*\) B.* -> \([0-9,]*\) B.*/\1 \2/p' | tr -d , |
           awk '{print $2 - $1}')
-  mins=""; [ -z "$SENT" ] || mins=$(( ($(date +%s) - SENT) / 60 ))
+  # Working time: from the brief to the report (ENDED), not to this merge,
+  # which may come after a quota wait.
+  mins=""; [ -z "$SENT" ] || { end=${ENDED:-$(date +%s)}; [ "$end" -ge "$SENT" ] || end=$(date +%s); mins=$(( (end - SENT) / 60 )); }
   nsent=$(echo "$BATCH" | tr ',' '\n' | grep -c . || true)
-  [ -e "$STATS" ] || printf 'time\tworker\tmodel\tfile\tsent\tmerged\tnon_matching\tbytes\tminutes\n' > "$STATS"
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %H:%M')" "$NAME" "$MODEL" "$FILE" \
-    "$nsent" "$ncommit" "$nnm" "${bytes:-0}" "$mins" >> "$STATS"
+  [ -e "$STATS" ] || printf 'time\tworker\tmodel\tfile\tsent\tmerged\tnon_matching\tbytes\tminutes\texact\n' > "$STATS"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %H:%M')" "$NAME" "$MODEL" "$FILE" \
+    "$nsent" "$ncommit" "$nnm" "${bytes:-0}" "$mins" "$((ncommit - nnm))" >> "$STATS"
   # Two batches in a row on one file that gained no bytes (NON_MATCHING
   # commits gain none): leave the file to others; this worker gets another.
   if [ "$STATUS" != quota ]; then
@@ -280,7 +287,7 @@ for _ in 1 2 3; do
 done
 [ -n "$sent" ] || { echo "$NAME: the brief was not accepted (3 tries)"; exit 1; }
 MODEL=$(printf '%s' "$scr" | "$PY" tools/orca/screen.py model)
-BATCH=$funcs; STATUS=busy; SENT=$(date +%s); save
+BATCH=$funcs; STATUS=busy; SENT=$(date +%s); ENDED=""; RESUME=""; save
 
 # 5. Wait for the report.
 [ -n "$WATCH" ] || exit 0
@@ -288,7 +295,7 @@ set +e
 runcopy orca/watch_agent.sh "$HANDLE" "$BUSY"; code=$?
 set -e
 case $code in 0) STATUS=idle ;; 3) STATUS=quota ;; 4) STATUS=filter ;; 7) STATUS=stuck ;; *) STATUS=unknown ;; esac
-save
+ENDED=$(date +%s); save
 [ -n "$LOOP" ] || exit $code
 again=""
 if [ $code -eq 3 ]; then
@@ -353,7 +360,13 @@ if [ $code -eq 3 ]; then
     fi
     [ -n "$secs" ] || { echo "$NAME: out of quota, no reset time on screen; loop stopped"; exit 3; }
     echo "$NAME: out of quota; waiting $((secs / 60)) min for the reset"
+    # For the bars and tick.sh: when it comes back, and how long the cut
+    # batch had run (build/workers/quota.tsv).
+    RESUME=$(date -d "@$(( $(date +%s) + secs ))" '+%H:%M' 2>/dev/null); save
+    [ -e "$ST/quota.tsv" ] || printf 'time\tworker\tmodel\tbatch_minutes\treset_seconds\n' > "$ST/quota.tsv"
+    printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %H:%M')" "$NAME" "$MODEL" "$(( ($(date +%s) - ${SENT:-$(date +%s)}) / 60 ))" "$secs" >> "$ST/quota.tsv"
     sleep "$secs"
+    RESUME=""; save
   fi
   again="--new"
 elif [ $code -ne 0 ]; then
