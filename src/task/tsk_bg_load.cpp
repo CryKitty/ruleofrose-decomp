@@ -5,6 +5,53 @@
 extern "C" int Xii___11FileReadReq(int) asm("__11FileReadReq");
 extern "C" int Xiiii_func_001BE524__10FileReaderP11FileReadReqi(int, int, int) asm("func_001BE524__10FileReaderP11FileReadReqi");
 #include "sdk/string.h"
+#include "utl/filereader.h"
+struct BgReadReq {
+    int m_unk00;
+    int m_unk04;
+    int m_unk08;
+    const char *m_name;
+    int m_offset;
+    int m_unk14;
+    void *m_buf;
+    int m_size;
+    int m_unk20;
+};
+class TskBGLoad : public CmnITask {
+public:
+    FileReader m_reader;
+    BgReadReq m_req;
+    int m_unk30;
+    int m_pad34[3];
+    char m_buf[0x840];
+    TskBGLoad() {}
+    virtual int get_task_type() { return 0x11; }
+    virtual ~TskBGLoad();
+};
+class TskBGLoadMap : public TskBGLoad {
+public:
+    int m_step;
+    int m_unk884;
+    void **m_outBuf;
+    TskBGLoadMap(int arg1, void **arg2) asm("func_001FD200");
+    virtual int get_task_type() { return 0x11; }
+    virtual void init() {}
+    virtual int exec(int, int, void *) asm("TskBGLoadMap__vfunc_04");
+    virtual void term() {}
+    virtual void vfunc_07(int arg1, void **arg2) asm("TskBGLoadMap__vfunc_07");
+};
+class TskBGLoadArea : public TskBGLoad {
+public:
+    char m_fileName[0x100];
+    int m_step;
+    int m_unk984;
+    TskBGLoadArea(const char *theName, int arg2, int arg3) asm("func_001FCEF8");
+    virtual int get_task_type() { return 0x11; }
+    virtual void init() {}
+    virtual int exec(int, int, void *) asm("TskBGLoadArea__vfunc_04");
+    virtual void term() {}
+    virtual void vfunc_07(const char *theName, int arg2, int arg3) asm("TskBGLoadArea__vfunc_07");
+};
 extern "C" int Xiii_func_001FCC68(int, int) asm("func_001FCC68");
 extern "C" int Xiiii_memset(int, int, int) asm("memset");
 extern "C" int Xiiii_strncpy(int, int, int) asm("strncpy");
@@ -162,7 +209,10 @@ INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadArea__vfunc_07);
 
 INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadArea__vfunc_04);
 
-INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", func_001FD200);
+TskBGLoadMap::TskBGLoadMap(int arg1, void **arg2)
+{
+    vfunc_07(arg1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadMap__vfunc_07);
 
