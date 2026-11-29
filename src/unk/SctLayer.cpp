@@ -18,17 +18,6 @@ extern "C" int X_func_0017C7B0_17C3F0(void *) asm("func_0017C7B0");
 extern "C" void X_func_0017C58C_17C0F0(SctLayer *) throw() asm("func_0017C58C");
 extern "C" void X_func_0017E464_17C45C(SctLayer *, int, int) asm("func_0017E464");
 
-struct SctMapHeader {
-    int m_unk00;                // +0x00
-    int m_layerOff[4];          // +0x04
-};
-
-struct SctMap {
-    int m_flags;                // +0x00 (bit 1: owns m_data allocation)
-    SctMapHeader *m_data;       // +0x04
-    SctLayer m_layers[4];       // +0x08 (stride 0x18)
-};
-
 extern int vtbl_SctLayer asm("_vt$8SctLayer");
 extern int D_006E9800;
 

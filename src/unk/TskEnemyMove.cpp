@@ -1,95 +1,20 @@
 #include "include_asm.h"
 #include "unk/TskEnemyMove.h"
-extern "C" float ctor700_Xf_func_001D4A3C(void *, int, int) asm("func_001D4A3C");
-extern "C" float ctor700_Xf_func_001D4AEC(void *, unsigned int, int) asm("func_001D4AEC");
-extern "C" int ctor700_X_func_0010423C(int, int) asm("func_0010423C");
-extern "C" int ctor700_X_func_00163DB8(void *, unsigned int) asm("func_00163DB8");
-extern "C" TskEnemyObj *ctor700_X_func_001D2B8C(void *, unsigned int) asm("func_001D2B8C");
-extern float D_002FF260[];
-extern float D_002FF270[];
-extern int D_002FF280[];
-extern "C" float X_FDDB8_10A650(void *) asm("func_0010A650__8DogActor");
-extern "C" int X_FDDB8_1D5A0C(void *, float *, int, int, int, void *) asm("func_001D5A0C");
-extern "C" int X_FDDB8_1D890C(int, float *) asm("func_001D890C");
-extern "C" int X_FDDB8_1D7F48(int, float *, int) asm("func_001D7F48");
+
 extern float D_002FF230[];
 extern float D_002FF240[];
 extern int D_002FF250[];
-struct DogActor_1FF494 {
-    unsigned char pad0[0x50];
-    float rot[4];
-    void getRot(float *out) {
-        out[0] = rot[0];
-        out[1] = rot[1];
-        out[2] = rot[2];
-    }
-};
-extern "C" int Xiiiif_func_001F5410(int, int, int, float) asm("func_001F5410");
-extern "C" int Xiuiiiiui_func_001FAC60(unsigned int, int, int, int, int, unsigned int, int) asm("func_001FAC60");
-extern int D_006FE6A0;
-struct DogActor_1FF664 {
-    unsigned char pad0[0x50];
-    float rot[4];
-    void getRot(float *out) {
-        out[0] = rot[0];
-        out[1] = rot[1];
-        out[2] = rot[2];
-    }
-};
-extern "C" void X_FFFC0_163EE4(int, int, int) asm("func_00163EE4");
-extern "C" int X_2FE4_1640E8(void *) asm("func_001640E8");
-extern "C" int X_2FE4_180CA8(void *, int) asm("func_00180CA8");
-extern "C" int X_2FE4_10423C(int, int) asm("func_0010423C");
-extern "C" int X_2FE4_16A8A4(int, int) asm("func_0016A8A4");
-extern "C" int X_2FE4_169A98(void *, void *, float) asm("func_00169A98");
-extern "C" void X_2FE4_1640AC(void *, int, int) asm("func_001640AC");
-extern int D_002FF5C0[];
-extern int D_002FF600[];
-extern "C" int Xiii_func_0010423C(int, int) asm("func_0010423C");
-extern "C" int X_2234_1D5A0C(void *, float *, int, int, int, void *) asm("func_001D5A0C");
-extern "C" void X_2234_16A594(unsigned int, void *) asm("func_0016A594");
-extern "C" float X_2234_atan2f(float, float) asm("func_0026CB00");
-extern "C" float X_2234_10A650(void *) asm("func_0010A650__8DogActor");
-extern "C" int X_2234_10B1B0(void *, int, int, float, int, int) asm("func_0010B1B0__8DogActoriifii");
-extern "C" float cosf(float);
-extern "C" float Xf_func_0010A650__8DogActor(void *) asm("func_0010A650__8DogActor");
-extern "C" float sinf(float);
-extern "C" int Xiiif_func_00202900(void *, float *, float) asm("func_00202900");
-extern "C" int Xiiiii_func_00202E20(void *, float *, float *, int) asm("func_00202E20");
-extern "C" int Xii_func_001FBB04(int) asm("func_001FBB04");
-extern "C" int Xiiiiiif_func_001F5BDC(int, int, int, int, int, float, float) asm("func_001F5BDC");
-extern "C" int Xiiu_func_001D19A8(int, unsigned int) asm("func_001D19A8");
-extern "C" int X_2E20_1D5A0C(void *, float *, unsigned int, int, int, void *) asm("func_001D5A0C");
-extern "C" void X_2E20_17C340(void *, float *, void *, int, float, float) asm("func_0017C340");
-extern char D_006FBD80[];
-extern "C" int X_v4_200988(void *, void *) asm("func_00200988");
-extern "C" void X_v4_200D18(void *, void *) asm("func_00200D18");
-extern "C" void X_v4_202FE4(void *, void *) asm("func_00202FE4");
-extern "C" void X_v4_16A594(unsigned int, void *) asm("func_0016A594");
-extern float D_006E97D8[];
-extern "C" int X_2874_DogActor(void *, int, int, float, int, int) asm("func_0010B1B0__8DogActoriifii");
-struct v94_1FF25C { char pad[148]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void call(void *, int); };
-extern "C" void X_2F60_180EA8(void *, int) asm("func_00180EA8");
-extern "C" void X_2F10_180EA8(void *, int) asm("func_00180EA8");
-extern "C" void X_2F10_1640AC(void *, unsigned int, int) asm("func_001640AC");
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_vt_12TskEnemyMove asm("_vt$12TskEnemyMove");
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-// Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_0010423C(...) asm("func_0010423C");
-extern "C" int X_func_00163EE4(...) asm("func_00163EE4");
-extern "C" int X_func_001640AC(...) asm("func_001640AC");
-extern "C" int X_func_00180EA8(...) asm("func_00180EA8");
-extern "C" int X_func_001D19A8(...) asm("func_001D19A8");
-extern "C" int X_func_001F5410(...) asm("func_001F5410");
-extern "C" int X_func_001F5BDC(...) asm("func_001F5BDC");
-extern "C" int X_func_001FAC60(...) asm("func_001FAC60");
-extern "C" int X_func_001FBB04(...) asm("func_001FBB04");
+extern float D_002FF260[];
+extern float D_002FF270[];
+extern int D_002FF280[];
 extern const char D_002FF2F0[];
 extern const char D_002FF2F8[];
-extern int D_007812C0;
-extern int D_007B2140;
-extern int D_007B2580;
+extern int D_002FF5C0[];
+extern int D_002FF600[];
+
+#ifdef NON_MATCHING
+#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
+#endif
 
 // NON_MATCHING: 102/161 differ, 12 relocs differ (size 0x284, game 0x298), 22 edits
 #ifdef NON_MATCHING
@@ -101,7 +26,6 @@ extern "C" int d424_X_func_001D19A8(...) asm("func_001D19A8");
 extern "C" int d424_X_func_001F5BDC(int,int,int,int,int,float,float) asm("func_001F5BDC");
 extern "C" int d424_X_func_001FAC60(...) asm("func_001FAC60");
 extern "C" int Xiitif_func_00169F94(int, unsigned short, int, float) asm("func_00169F94");
-extern int D_006E9840;
 extern "C" int func_001FD424(int arg0)
 {
     float var_f1;
@@ -220,7 +144,7 @@ extern "C" int func_001FD6BC(int arg0)
                     }
                     if ((X_func_00118FEC__9MagSystem((int)&sysD6BC) != 9) && (d6_Xiitif_func_00169F94(stack.sp4, stack.sp2, var_s0, stack.sp8) != 0)) {
                         var_s3 = 1;
-                        X_func_001FAC60(0xB, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), var_s0, 0);
+                        func_001FAC60(0xB, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), var_s0, 0);
                     }
                     var_s1 = 0;
                     if (M2C_FIELD((int)&D_007812C0, int *, 0x22094) != 0) {
@@ -228,7 +152,7 @@ extern "C" int func_001FD6BC(int arg0)
                     }
                     if ((X_func_00119090__9MagSystem((int)&sysD6BC) != 0xA) && (X_func_00119090__9MagSystem((int)&sysD6BC) != 0xD) && (d6_Xiitif_func_00169F94(stack.sp4, stack.sp2, var_s1, stack.sp8) != 0)) {
                         var_s3 = 1;
-                        X_func_001FAC60(0xB, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), var_s1, 0);
+                        func_001FAC60(0xB, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), var_s1, 0);
                     }
                     if (var_s3 != 0) {
                         X_func_0016A8A4(M2C_FIELD(arg0, int *, 0x10), 3);
@@ -239,7 +163,7 @@ extern "C" int func_001FD6BC(int arg0)
                 }
             } else if (temp_a1 == 0) {
                 X_func_0016A8A4(M2C_FIELD(arg0, int *, 0x10), 0xB);
-                Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 0.016666667f, Xf_func_0010A650__8DogActor((void *)temp_s0));
+                func_001F5BDC(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 0.016666667f, ((DogActor *)temp_s0)->func_0010A650());
                 M2C_FIELD(arg0, int *, 0x1C) = 0;
                 M2C_FIELD(arg0, int *, 0x20) = (int) (M2C_FIELD(arg0, int *, 0x20) + 1);
             }
@@ -252,7 +176,7 @@ extern "C" int func_001FD6BC(int arg0)
             }
         } else {
             var_v0 = 1;
-            if (X_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, int *, 0x10)) == 0) {
+            if (func_001D19A8(&D_007812C0, M2C_FIELD(arg0, int *, 0x10)) == 0) {
 block_35:
                 goto block_36;
             }
@@ -303,7 +227,7 @@ extern "C" int func_001FD9BC(void *arg0) {
     float rot[4], pos[4], matrix[16], offset[4];
     MotionD9BC motion, temp;
     int mode = M2C_FIELD(arg0, int *, 0x20);
-    char *actor = (char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)D_006FBD80 + 0x2920);
+    char *actor = (char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)&D_006FBD80 + 0x2920);
     switch (mode) {
     case 0: {
         d9_state(M2C_FIELD(arg0, int *, 0x10), 11);
@@ -319,12 +243,12 @@ extern "C" int func_001FD9BC(void *arg0) {
             d9_attach(&sysD9BC, index, -1, 0);
             d9_rot(&D_007812C0, M2C_FIELD(arg0, int *, 0x10), rot);
             const char *name = nameD9BC;
-            char *model = (char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)D_006FBD80 + 0x2920);
+            char *model = (char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)&D_006FBD80 + 0x2920);
             if (!M2C_FIELD(model, int *, 0x11C)) assertD9BC(fileD9BC, 305, rootD9BC);
             if (!name) assertD9BC(fileD9BC, 305, ptrD9BC);
             int bone = d9_bone(M2C_FIELD(model, int *, 0x11C), name);
             offset[0] = 0.0f; offset[1] = 0.0f; offset[2] = 0.0f;
-            ((ModelD9BC *)((char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)D_006FBD80 + 0x2920)))->call(matrix, bone);
+            ((ModelD9BC *)((char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)&D_006FBD80 + 0x2920)))->call(matrix, bone);
             pos[0] = matrix[12] + offset[0];
             pos[1] = matrix[13] + offset[1];
             pos[2] = matrix[14] + offset[2];
@@ -341,7 +265,7 @@ extern "C" int func_001FD9BC(void *arg0) {
             temp.v[1] = y;
             motion = temp;
             d9_setrot(&D_007812C0, M2C_FIELD(arg0, int *, 0x4C), rot);
-            d9_effect(D_006FBD80, index, 1, 0, 0, 0, 0.016666695f);
+            d9_effect(&D_006FBD80, index, 1, 0, 0, 0, 0.016666695f);
             void *task = d9_alloc(128);
             d9_ctor(task, M2C_FIELD(arg0, int *, 0x4C), &motion);
             d9_queue(&queueD9BC, 1, -1, 1, 0, task, 0, 0, mode);
@@ -380,12 +304,12 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF0B8);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF0C8);
 
-extern "C" int func_001FDDB8(int arg0)
+extern "C" int func_001FDDB8(TskEnemyAct *arg0)
 {
     float pos0[4];
     float pos1[4];
-    float baseYaw = X_FDDB8_10A650((char *)&D_006FE6A0 + M2C_FIELD(arg0, int *, 0x14) * 0x4D0);
-    X_FDDB8_1D890C(M2C_FIELD(arg0, int *, 0x18), pos0);
+    float baseYaw = D_006FE6A0[arg0->m_chrID].func_0010A650();
+    func_001D890C(arg0->m_obj, pos0);
     for (int i = 0; i < 3; i++) {
         float yaw = baseYaw - D_002FF230[i];
         if (yaw < -3.14159265358979323846) {
@@ -398,21 +322,21 @@ extern "C" int func_001FDDB8(int arg0)
         pos1[0] = pos0[0] + sinf(yaw) * dist;
         pos1[2] = pos0[2] + cosf(yaw) * dist;
         pos1[1] = 0.0f;
-        if (X_FDDB8_1D7F48((int)&D_007812C0, pos1, 0) != 0 &&
-            X_FDDB8_1D5A0C(&D_007812C0, pos1, M2C_FIELD(arg0, int *, 0x10), 0, 0, 0) == 0) {
+        if (func_001D7F48(&D_007812C0, pos1, 0) != 0 &&
+            func_001D5A0C(&D_007812C0, pos1, arg0->m_oid, 0, 0, 0) == 0) {
             return D_002FF250[i];
         }
     }
-    M2C_FIELD(arg0, int *, 0xC) |= 8;
-    return M2C_FIELD(arg0, int *, 0x20);
+    arg0->m_flags |= 8;
+    return arg0->m_step;
 }
 
-extern "C" int func_001FDF8C(int arg0)
+extern "C" int func_001FDF8C(TskEnemyAct *arg0)
 {
     float pos0[4];
     float pos1[4];
-    float baseYaw = X_FDDB8_10A650((char *)&D_006FE6A0 + M2C_FIELD(arg0, int *, 0x14) * 0x4D0);
-    X_FDDB8_1D890C(M2C_FIELD(arg0, int *, 0x18), pos0);
+    float baseYaw = D_006FE6A0[arg0->m_chrID].func_0010A650();
+    func_001D890C(arg0->m_obj, pos0);
     for (int i = 0; i < 3; i++) {
         float yaw = baseYaw - D_002FF260[i];
         if (yaw < -3.14159265358979323846) {
@@ -425,13 +349,13 @@ extern "C" int func_001FDF8C(int arg0)
         pos1[0] = pos0[0] + sinf(yaw) * dist;
         pos1[2] = pos0[2] + cosf(yaw) * dist;
         pos1[1] = 0.0f;
-        if (X_FDDB8_1D7F48((int)&D_007812C0, pos1, 0) != 0 &&
-            X_FDDB8_1D5A0C(&D_007812C0, pos1, M2C_FIELD(arg0, int *, 0x10), 0, 0, 0) == 0) {
+        if (func_001D7F48(&D_007812C0, pos1, 0) != 0 &&
+            func_001D5A0C(&D_007812C0, pos1, arg0->m_oid, 0, 0, 0) == 0) {
             return D_002FF280[i];
         }
     }
-    M2C_FIELD(arg0, int *, 0xC) |= 8;
-    return M2C_FIELD(arg0, int *, 0x20);
+    arg0->m_flags |= 8;
+    return arg0->m_step;
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FE160);
@@ -458,7 +382,6 @@ extern const char D_002FF0B8[];
 extern const char D_002FF0C8[];
 extern int D_002FF110;
 extern int sysE87 asm("D_006E9840");
-extern int D_007A3D80;
 struct copyE87 { int w[5]; };
 struct e87_ulong { long v; } __attribute__((packed));
 struct e87_v94 { char pad[148]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual int call(int, int); };
@@ -530,66 +453,64 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF110);
 
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FEB38);
 
-extern "C" void func_001FF25C(void *arg0)
+extern "C" void func_001FF25C(TskEnemyAct *arg0)
 {
     struct {
         float m[4][4];
     } stack;
-    v94_1FF25C *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, v94_1FF25C **, 0x50);
-    temp_v1->call(&stack, M2C_FIELD(arg0, int *, 0x54));
-    M2C_FIELD(arg0, float *, 0x58) = stack.m[3][0];
-    M2C_FIELD(arg0, float *, 0x5C) = stack.m[3][1];
-    M2C_FIELD(arg0, float *, 0x60) = stack.m[3][2];
-    M2C_FIELD(arg0, float *, 0x64) = stack.m[3][3];
-    M2C_FIELD(arg0, float *, 0x68) = stack.m[2][0];
-    M2C_FIELD(arg0, float *, 0x6C) = stack.m[2][1];
-    M2C_FIELD(arg0, float *, 0x70) = stack.m[2][2];
-    M2C_FIELD(arg0, float *, 0x74) = stack.m[2][3];
+    arg0->m_unk50->vfunc17(stack.m, arg0->m_unk54);
+    arg0->m_unk58[0] = stack.m[3][0];
+    arg0->m_unk58[1] = stack.m[3][1];
+    arg0->m_unk58[2] = stack.m[3][2];
+    arg0->m_unk58[3] = stack.m[3][3];
+    arg0->m_unk68[0] = stack.m[2][0];
+    arg0->m_unk68[1] = stack.m[2][1];
+    arg0->m_unk68[2] = stack.m[2][2];
+    arg0->m_unk68[3] = stack.m[2][3];
 }
 
-extern "C" int func_001FF2E0(int arg0)
+extern "C" int func_001FF2E0(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
         case 20:
         case 10000:
         case 10020:
-            M2C_FIELD(arg0, int *, 0x24) = 0x20;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x20;
+            arg0->m_flags |= 8;
             break;
         case 10:
         case 30:
         case 10010:
         case 10030:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1D;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1D;
+            arg0->m_flags |= 8;
             break;
         case 60:
         case 10060:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1F;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1F;
+            arg0->m_flags |= 8;
             break;
         case 70:
         case 10070:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1C;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1C;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
@@ -623,231 +544,238 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF2AC);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF2B0);
 
-extern "C" int func_001FF494(int arg0)
+static inline void getActorRot(const DogActor *a, float *out)
 {
-    switch (M2C_FIELD(arg0, int *, 0x20)) {
+    out[0] = a->m_unk50.m_x;
+    out[1] = a->m_unk50.m_y;
+    out[2] = a->m_unk50.m_z;
+}
+
+extern "C" int func_001FF494(TskEnemyAct *arg0)
+{
+    switch (arg0->m_step) {
     case 0: {
         float rot[3];
-        int a0 = M2C_FIELD(arg0, int *, 0x10);
-        int a1 = M2C_FIELD(arg0, int *, 0x24);
-        ((struct DogActor_1FF494 *)((char *)&D_006FE6A0 + M2C_FIELD(arg0, int *, 0x14) * 0x4D0))->getRot(rot);
-        Xiiiiiif_func_001F5BDC(a0, a1, -1, 0, 0, 1.0f / 60.0f, rot[1]);
-        M2C_FIELD(arg0, int *, 0x1C) = 0;
-        M2C_FIELD(arg0, int *, 0x20) = 1;
+        unsigned int a0 = arg0->m_oid;
+        int a1 = arg0->m_mtnNo;
+        getActorRot(&D_006FE6A0[arg0->m_chrID], rot);
+        func_001F5BDC(a0, a1, -1, 0, 0, 1.0f / 60.0f, rot[1]);
+        arg0->m_timer = 0;
+        arg0->m_step = 1;
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, int *, 0x1C) >= M2C_FIELD(arg0, int *, 0x44)) {
-            M2C_FIELD(arg0, int *, 0x20) = 2;
+        if (arg0->m_timer >= arg0->m_unk44) {
+            arg0->m_step = 2;
         }
         break;
     case 2:
-        if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) == 0) {
-            if (M2C_FIELD(arg0, int *, 0x1C) <= M2C_FIELD(arg0, int *, 0x48)) {
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) == 0) {
+            if (arg0->m_timer <= arg0->m_unk48) {
                 const char *s = "b_fg_l";
                 if (s != 0) {
-                    if (Xiiiif_func_001F5410(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x34), (int)s, M2C_FIELD(arg0, float *, 0x40)) != 0 ||
-                        Xiiiif_func_001F5410(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x34), (int)"b_fg_r", M2C_FIELD(arg0, float *, 0x40)) != 0) {
-                        Xiuiiiiui_func_001FAC60(0xBU, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), M2C_FIELD(arg0, unsigned int *, 0x34), 0);
-                        M2C_FIELD(arg0, int *, 0x20) = 4;
+                    if (func_001F5410(arg0->m_oid, arg0->m_targetOid, s, arg0->m_unk40) != 0 ||
+                        func_001F5410(arg0->m_oid, arg0->m_targetOid, "b_fg_r", arg0->m_unk40) != 0) {
+                        func_001FAC60(0xBU, arg0->m_oid, 0, 0, arg0->m_unk3C, arg0->m_targetOid, 0);
+                        arg0->m_step = 4;
                     }
                 }
             }
         } else {
-            M2C_FIELD(arg0, int *, 0x20) = 4;
+            arg0->m_step = 4;
         }
         break;
     case 3:
-        if (M2C_FIELD(arg0, int *, 0x1C) == 0x1E) {
+        if (arg0->m_timer == 0x1E) {
             return 1;
         }
         break;
     case 4:
-        if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
             return 1;
         }
         break;
     case 0x3E7:
         return 1;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_001FF664(int arg0)
+extern "C" int func_001FF664(TskEnemyAct *arg0)
 {
-    switch (M2C_FIELD(arg0, int *, 0x20)) {
+    switch (arg0->m_step) {
     case 0: {
         float rot[3];
-        int a0 = M2C_FIELD(arg0, int *, 0x10);
-        int a1 = M2C_FIELD(arg0, int *, 0x24);
-        ((struct DogActor_1FF664 *)((char *)&D_006FE6A0 + M2C_FIELD(arg0, int *, 0x14) * 0x4D0))->getRot(rot);
-        Xiiiiiif_func_001F5BDC(a0, a1, -1, 0, 0, 1.0f / 60.0f, rot[1]);
-        M2C_FIELD(arg0, int *, 0x1C) = 0;
-        M2C_FIELD(arg0, int *, 0x20) = 1;
+        unsigned int a0 = arg0->m_oid;
+        int a1 = arg0->m_mtnNo;
+        getActorRot(&D_006FE6A0[arg0->m_chrID], rot);
+        func_001F5BDC(a0, a1, -1, 0, 0, 1.0f / 60.0f, rot[1]);
+        arg0->m_timer = 0;
+        arg0->m_step = 1;
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, int *, 0x1C) >= M2C_FIELD(arg0, int *, 0x44)) {
-            M2C_FIELD(arg0, int *, 0x20) = 2;
+        if (arg0->m_timer >= arg0->m_unk44) {
+            arg0->m_step = 2;
         }
         break;
     case 2:
-        if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) == 0) {
-            if (M2C_FIELD(arg0, int *, 0x1C) <= M2C_FIELD(arg0, int *, 0x48)) {
-                if (Xiiiif_func_001F5410(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x34), (int)D_002FF2F0, M2C_FIELD(arg0, float *, 0x40)) != 0 ||
-                    Xiiiif_func_001F5410(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x34), (int)D_002FF2F8, M2C_FIELD(arg0, float *, 0x40)) != 0) {
-                    Xiuiiiiui_func_001FAC60(0xBU, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), M2C_FIELD(arg0, unsigned int *, 0x34), 0);
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) == 0) {
+            if (arg0->m_timer <= arg0->m_unk48) {
+                if (func_001F5410(arg0->m_oid, arg0->m_targetOid, D_002FF2F0, arg0->m_unk40) != 0 ||
+                    func_001F5410(arg0->m_oid, arg0->m_targetOid, D_002FF2F8, arg0->m_unk40) != 0) {
+                    func_001FAC60(0xBU, arg0->m_oid, 0, 0, arg0->m_unk3C, arg0->m_targetOid, 0);
                 }
             }
         } else {
-            M2C_FIELD(arg0, int *, 0x20) = 4;
+            arg0->m_step = 4;
         }
         break;
     case 3:
-        if (M2C_FIELD(arg0, int *, 0x1C) == 0x1E) {
+        if (arg0->m_timer == 0x1E) {
             return 1;
         }
         break;
     case 4:
-        if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
             return 1;
         }
         break;
     case 0x3E7:
         return 1;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_001FF830(int arg0)
+extern "C" int func_001FF830(TskEnemyAct *arg0)
 {
-    switch (M2C_FIELD(arg0, int *, 0x20)) {
+    switch (arg0->m_step) {
     case 0: {
         float rot[3];
-        int a0 = M2C_FIELD(arg0, int *, 0x10);
-        int a1 = M2C_FIELD(arg0, int *, 0x24);
-        ((struct DogActor_1FF664 *)((char *)&D_006FE6A0 + M2C_FIELD(arg0, int *, 0x14) * 0x4D0))->getRot(rot);
-        Xiiiiiif_func_001F5BDC(a0, a1, -1, 0, 0, 1.0f / 60.0f, rot[1]);
-        M2C_FIELD(arg0, int *, 0x1C) = 0;
-        M2C_FIELD(arg0, int *, 0x20) = 1;
+        unsigned int a0 = arg0->m_oid;
+        int a1 = arg0->m_mtnNo;
+        getActorRot(&D_006FE6A0[arg0->m_chrID], rot);
+        func_001F5BDC(a0, a1, -1, 0, 0, 1.0f / 60.0f, rot[1]);
+        arg0->m_timer = 0;
+        arg0->m_step = 1;
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, int *, 0x1C) >= M2C_FIELD(arg0, int *, 0x44)) {
-            M2C_FIELD(arg0, int *, 0x20) = 2;
+        if (arg0->m_timer >= arg0->m_unk44) {
+            arg0->m_step = 2;
         }
         break;
     case 2:
-        if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) == 0) {
-            if (M2C_FIELD(arg0, int *, 0x1C) <= M2C_FIELD(arg0, int *, 0x48)) {
-                if (Xiiiif_func_001F5410(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x34), (int)D_002FF2F0, M2C_FIELD(arg0, float *, 0x40)) != 0 ||
-                    Xiiiif_func_001F5410(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x34), (int)D_002FF2F8, M2C_FIELD(arg0, float *, 0x40)) != 0) {
-                    Xiuiiiiui_func_001FAC60(0xBU, M2C_FIELD(arg0, int *, 0x10), 0, 0, M2C_FIELD(arg0, int *, 0x3C), M2C_FIELD(arg0, unsigned int *, 0x34), 0);
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) == 0) {
+            if (arg0->m_timer <= arg0->m_unk48) {
+                if (func_001F5410(arg0->m_oid, arg0->m_targetOid, D_002FF2F0, arg0->m_unk40) != 0 ||
+                    func_001F5410(arg0->m_oid, arg0->m_targetOid, D_002FF2F8, arg0->m_unk40) != 0) {
+                    func_001FAC60(0xBU, arg0->m_oid, 0, 0, arg0->m_unk3C, arg0->m_targetOid, 0);
                 }
             }
         } else {
-            M2C_FIELD(arg0, int *, 0x20) = 4;
+            arg0->m_step = 4;
         }
         break;
     case 3:
-        if (M2C_FIELD(arg0, int *, 0x1C) == 0x1E) {
+        if (arg0->m_timer == 0x1E) {
             return 1;
         }
         break;
     case 4:
-        if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
             return 1;
         }
         break;
     case 0x3E7:
         return 1;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_001FF9FC(int arg0)
+extern "C" int func_001FF9FC(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x24) = 8;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 8;
+            arg0->m_flags |= 8;
             break;
         case 10:
-            M2C_FIELD(arg0, int *, 0x24) = 7;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 7;
+            arg0->m_flags |= 8;
             break;
         case 20:
         case 10000:
         case 10020:
-            M2C_FIELD(arg0, int *, 0x24) = 0xF;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0xF;
+            arg0->m_flags |= 8;
             break;
         case 30:
         case 10010:
         case 10030:
-            M2C_FIELD(arg0, int *, 0x24) = 0xE;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0xE;
+            arg0->m_flags |= 8;
             break;
         case 40:
         case 10040:
-            M2C_FIELD(arg0, int *, 0x24) = 0x10;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x10;
+            arg0->m_flags |= 8;
             break;
         case 50:
         case 10050:
-            M2C_FIELD(arg0, int *, 0x24) = 0x11;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x11;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_001FFBC0(int arg0)
+extern "C" int func_001FFBC0(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
         case 10:
-            M2C_FIELD(arg0, int *, 0x24) = 0x19;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x19;
+            arg0->m_flags |= 8;
             break;
         case 20:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1C;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1C;
+            arg0->m_flags |= 8;
             break;
         case 30:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1F;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1F;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
@@ -936,190 +864,190 @@ extern "C" int func_001FFCE0(int input)
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FFCE0);
 #endif
 
-extern "C" int func_001FFFC0(int arg0)
+extern "C" int func_001FFFC0(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
-            X_FFFC0_163EE4((int)&D_007B2140, M2C_FIELD(arg0, unsigned int *, 0x10), Xiii_func_0010423C(8, 0x10));
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
+            func_00163EE4(&D_007B2140, arg0->m_oid, func_0010423C(8, 0x10));
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
         case 10:
-            M2C_FIELD(arg0, int *, 0x24) = 0x13;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x13;
+            arg0->m_flags |= 8;
             break;
         case 20:
-            M2C_FIELD(arg0, int *, 0x24) = 0x12;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x12;
+            arg0->m_flags |= 8;
             break;
         case 30:
-            M2C_FIELD(arg0, int *, 0x24) = 0xF;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0xF;
+            arg0->m_flags |= 8;
             break;
         case 10000:
         case 10010:
         case 10020:
         case 10030:
-            M2C_FIELD(arg0, int *, 0x24) = 0x31;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x31;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_0020014C(int arg0)
+extern "C" int func_0020014C(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
         case 10:
-            M2C_FIELD(arg0, int *, 0x24) = 0x13;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x13;
+            arg0->m_flags |= 8;
             break;
         case 20:
         case 10000:
         case 10020:
-            M2C_FIELD(arg0, int *, 0x24) = 0x12;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x12;
+            arg0->m_flags |= 8;
             break;
         case 30:
         case 10010:
         case 10030:
-            M2C_FIELD(arg0, int *, 0x24) = 0x11;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x11;
+            arg0->m_flags |= 8;
             break;
         case 70:
-            M2C_FIELD(arg0, int *, 0x24) = 0x15;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x15;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_002002CC(int arg0)
+extern "C" int func_002002CC(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x24) = 0xE;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0xE;
+            arg0->m_flags |= 8;
             break;
         case 10:
-            M2C_FIELD(arg0, int *, 0x24) = 0xD;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0xD;
+            arg0->m_flags |= 8;
             break;
         case 20:
-            M2C_FIELD(arg0, int *, 0x24) = 0x15;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x15;
+            arg0->m_flags |= 8;
             break;
         case 10000:
         case 10020:
-            M2C_FIELD(arg0, int *, 0x24) = 0x15;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x15;
+            arg0->m_flags |= 8;
             break;
         case 30:
         case 10010:
         case 10030:
-            M2C_FIELD(arg0, int *, 0x24) = 0x16;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x16;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_00200444(int arg0)
+extern "C" int func_00200444(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_6;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_6:
-        switch (M2C_FIELD(arg0, int *, 0x20)) {
+        switch (arg0->m_step) {
         case 0:
         case 10:
-            M2C_FIELD(arg0, int *, 0x24) = 0x19;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x19;
+            arg0->m_flags |= 8;
             break;
         case 20:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1E;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1E;
+            arg0->m_flags |= 8;
             break;
         case 30:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1F;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1F;
+            arg0->m_flags |= 8;
             break;
         case 10000:
         case 10020:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1A;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1A;
+            arg0->m_flags |= 8;
             break;
         case 10010:
         case 10030:
-            M2C_FIELD(arg0, int *, 0x24) = 0x1B;
-            M2C_FIELD(arg0, int *, 0xC) |= 8;
+            arg0->m_mtnNo = 0x1B;
+            arg0->m_flags |= 8;
             break;
         }
-        M2C_FIELD(arg0, int *, 0x20)++;
-        Xiiiiiif_func_001F5BDC(M2C_FIELD(arg0, unsigned int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) &= ~4;
+        arg0->m_step++;
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags &= ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C)++;
+    arg0->m_timer++;
     return 0;
 }
 
-extern "C" int func_002005B8(int arg0)
+extern "C" int func_002005B8(TskEnemyAct *arg0)
 {
-    if (Xiiu_func_001D19A8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x10)) != 0) {
-        if (Xii_func_001FBB04(arg0) != 0) {
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
             return 1;
         }
         goto block_4;
     }
-    if (M2C_FIELD(arg0, int *, 0xC) & 4) {
+    if (arg0->m_flags & 4) {
 block_4:
-        M2C_FIELD(arg0, int *, 0x24) = 0x19;
-        M2C_FIELD(arg0, int *, 0xC) = M2C_FIELD(arg0, int *, 0xC) | 8;
-        Xiiiiiif_func_001F5BDC((int) M2C_FIELD(arg0, unsigned int *, 0x10), 0x19, 1, 0, 0, 1.0f / 60.0f, 32769.0f);
-        M2C_FIELD(arg0, int *, 0xC) = M2C_FIELD(arg0, int *, 0xC) & ~4;
+        arg0->m_mtnNo = 0x19;
+        arg0->m_flags = arg0->m_flags | 8;
+        func_001F5BDC(arg0->m_oid, 0x19, 1, 0, 0, 1.0f / 60.0f, 32769.0f);
+        arg0->m_flags = arg0->m_flags & ~4;
     }
-    M2C_FIELD(arg0, int *, 0x1C) = M2C_FIELD(arg0, int *, 0x1C) + 1;
+    arg0->m_timer = arg0->m_timer + 1;
     return 0;
 }
 
@@ -1130,25 +1058,19 @@ extern "C" void TskEnemyMove__vfunc_05(TskEnemyMove *arg0)
 {
     int h = arg0->m_sndHandle;
     if (h >= 0) {
-        X_func_00180EA8((int)&D_007B2580, h);
+        func_00180EA8(&D_007B2580, h);
     }
 }
 
-
-extern "C" void func_002006B0(TskEnemyMove *arg0)
+TskEnemyMove::TskEnemyMove()
 {
-    *(int **)arg0 = &X_vt_12TskEnemyMove;
-    arg0->m_active = 0;
-    arg0->m_actor = 0;
-    arg0->m_paused = 0;
+    m_active = 0;
+    m_actor = 0;
+    m_paused = 0;
 }
 
-extern "C" void TskEnemyMove__vfunc_06(TskEnemyMove *arg0, int arg1)
+TskEnemyMove::~TskEnemyMove()
 {
-    *(int **)arg0 = &X_vt_12TskEnemyMove;
-    if (arg1 & 1) {
-        return X___builtin_delete(arg0);
-    }
 }
 
 extern "C" void func_00200700(TskEnemyMove *arg0, TskEnemyMoveParam *arg1)
@@ -1163,10 +1085,10 @@ extern "C" void func_00200700(TskEnemyMove *arg0, TskEnemyMoveParam *arg1)
     arg0->m_paused = 0;
     temp_a1 = arg1->m_oid;
     arg0->m_oid = temp_a1;
-    temp_v0 = ctor700_X_func_001D2B8C(&D_007812C0, temp_a1)->m_chrID;
+    temp_v0 = func_001D2B8C(&D_007812C0, temp_a1)->m_chrID;
     arg0->m_moveState = 0;
     arg0->m_chrID = temp_v0;
-    arg0->m_actor = (TskEnemyActor *)((char *)&D_006FE6A0 + (temp_v0 * 0x4D0));
+    arg0->m_actor = &D_006FE6A0[temp_v0];
     temp_v0_2 = arg1->m_donePtr;
     arg0->m_donePtr = temp_v0_2;
     *temp_v0_2 = 0;
@@ -1191,22 +1113,22 @@ extern "C" void func_00200700(TskEnemyMove *arg0, TskEnemyMoveParam *arg1)
     arg0->m_unk70 = arg1->m_unk24;
     arg0->m_pathCount = 0;
     arg0->m_stopAngle = arg1->m_stopAngle;
-    arg0->m_selfRadius = ctor700_Xf_func_001D4AEC(&D_007812C0, arg0->m_oid, 0);
+    arg0->m_selfRadius = func_001D4AEC(&D_007812C0, arg0->m_oid, 0);
     temp_a1_2 = arg0->m_targetOid;
     if (temp_a1_2 != 0) {
-        var_f2 = ctor700_Xf_func_001D4A3C(&D_007812C0, temp_a1_2, 0);
+        var_f2 = func_001D4A3C(&D_007812C0, temp_a1_2, 0);
     } else {
         var_f2 = 0.0f;
     }
     arg0->m_stopDist = var_f2;
     arg0->m_stopDist = var_f2 + (arg0->m_selfRadius + arg1->m_stopMargin);
-    arg0->m_sectaId = ctor700_X_func_00163DB8(&D_007B2140, arg0->m_oid);
+    arg0->m_sectaId = func_00163DB8(&D_007B2140, arg0->m_oid);
     arg0->m_unkA98 = arg1->m_unk44;
     arg0->m_unkAA0 = arg1->m_unk48;
     arg0->m_unkAA8 = arg1->m_unk4C;
     arg0->m_unkAB0 = arg1->m_unk50;
     arg0->m_unkAB4 = arg1->m_unk58;
-    arg0->m_sndTimer = ctor700_X_func_0010423C(0xF, 0x1E);
+    arg0->m_sndTimer = func_0010423C(0xF, 0x1E);
     arg0->m_sndHandle = -1;
     arg0->m_sndType = arg1->m_sndType;
 }
@@ -1214,7 +1136,7 @@ extern "C" void func_00200700(TskEnemyMove *arg0, TskEnemyMoveParam *arg1)
 extern "C" int TskEnemyMove__vfunc_04(TskEnemyMove *arg0)
 {
     struct { float v[4]; } stack;
-    TskEnemyActor *temp_v1;
+    DogActor *temp_v1;
 
     if (arg0->m_paused != 0) {
         return 0;
@@ -1223,14 +1145,14 @@ extern "C" int TskEnemyMove__vfunc_04(TskEnemyMove *arg0)
         return 0;
     }
     temp_v1 = arg0->m_actor;
-    D_006E97D8[0] = temp_v1->m_pos[0];
-    D_006E97D8[1] = temp_v1->m_pos[1];
-    D_006E97D8[2] = temp_v1->m_pos[2];
-    X_v4_16A594(arg0->m_oid, &stack);
-    if (X_v4_200988(arg0, &stack) != 0) {
-        X_v4_200D18(arg0, &stack);
+    D_006E97D8[0] = temp_v1->m_unk40.m_x;
+    D_006E97D8[1] = temp_v1->m_unk40.m_y;
+    D_006E97D8[2] = temp_v1->m_unk40.m_z;
+    func_0016A594(arg0->m_oid, stack.v);
+    if (func_00200988(arg0, stack.v) != 0) {
+        func_00200D18(arg0, stack.v);
     }
-    X_v4_202FE4(arg0, &stack);
+    func_00202FE4(arg0, stack.v);
     return 0;
 }
 
@@ -1248,7 +1170,7 @@ extern "C" int e988_0017D298(int,void *) asm("func_0017D298");
 extern "C" void e988_0010B1B0(void *,int,int,float,int,int) asm("func_0010B1B0__8DogActoriifii");
 extern "C" void e988_002019D0(int) asm("func_002019D0");
 extern "C" unsigned int e988_00201D58(int,float *) asm("func_00201D58");
-extern "C" int func_00200988(int arg0, float *arg1) {
+extern "C" int func_00200988(TskEnemyMove *arg0, float *arg1) {
     struct { int mode; float *start; float *end; void *path; } stack;
     float sp10[4];
     float sp20[4];
@@ -1260,13 +1182,13 @@ extern "C" int func_00200988(int arg0, float *arg1) {
     int temp_s0;
     int offset = 0x8542C;
 
-    temp_v0_2 = e988_00200BC4(arg0);
+    temp_v0_2 = e988_00200BC4((int)arg0);
     switch (temp_v0_2) {
     case 0: return 1;
     case 1:
     case 2:
         stack.mode = 1;
-        e988_0017C340((int)D_006FBD80 + offset, D_006E97D8, sp10, 0, 40.0f, 30.0f);
+        e988_0017C340((int)&D_006FBD80 + offset, D_006E97D8, sp10, 0, 40.0f, 30.0f);
         temp_a1 = M2C_FIELD(arg0, int *, 0x38);
         stack.start = sp10;
         if (temp_a1 != 0) {
@@ -1276,20 +1198,20 @@ extern "C" int func_00200988(int arg0, float *arg1) {
                 M2C_FIELD(arg0, float *, 0x78) = M2C_FIELD(arg0, float *, 0x7C) = M2C_FIELD(arg0, float *, 0x80) = 0.0f;
                 return temp_v0;
             }
-            e988_0020313C(arg0, M2C_FIELD(arg0, int *, 0x38), (float *)(arg0 + 0x78));
+            e988_0020313C((int)arg0, M2C_FIELD(arg0, int *, 0x38), (float *)((char *)arg0 + 0x78));
             goto block_9;
         }
         M2C_FIELD(arg0, float *, 0x78) = (float) M2C_FIELD(arg0, float *, 0x3C);
         M2C_FIELD(arg0, float *, 0x7C) = (float) M2C_FIELD(arg0, float *, 0x40);
         M2C_FIELD(arg0, float *, 0x80) = (float) M2C_FIELD(arg0, float *, 0x44);
 block_9:
-        temp_s0 = (int)D_006FBD80 + offset;
-        e988_0017C340(temp_s0, (float *)(arg0 + 0x78), sp20, 0, 40.0f, 80.0f);
+        temp_s0 = (int)&D_006FBD80 + offset;
+        e988_0017C340(temp_s0, (float *)((char *)arg0 + 0x78), sp20, 0, 40.0f, 80.0f);
         stack.end = sp20;
-        stack.path = (void *)(arg0 + 0x88);
+        stack.path = (void *)((char *)arg0 + 0x88);
         if (e988_0017D298((stack.mode * 0x18) + temp_s0 + 8, &stack) != 0 && M2C_FIELD(arg0, int *, 0x284) > 0) {
-            e988_002019D0(arg0);
-            var_v0 = e988_00201D58(arg0, arg1);
+            e988_002019D0((int)arg0);
+            var_v0 = e988_00201D58((int)arg0, arg1);
         } else {
             M2C_FIELD(arg0, int *, 0x68) = 0;
             e988_0010B1B0(M2C_FIELD(arg0, void **, 0x28), (M2C_FIELD(arg0, int *, 0x70) != 0) ? 0xA : 2, 0, M2C_FIELD(arg0, float *, 0x4C), -1, -1);
@@ -1331,22 +1253,19 @@ extern "C" int func_00200BC4(TskEnemyMove *arg0)
     } else {
         if (arg0->m_unkA98 != 0 && arg0->m_pathCount == 0) {
             if (--arg0->m_unkA9C < 0) {
-                int v = arg0->m_unkA98;
-                arg0->m_unkA9C = Xiii_func_0010423C(v * 80, v * 120) / 100;
+                arg0->m_unkA9C = arg0->set_random(arg0->m_unkA98);
                 r = 4;
             }
         }
         if (arg0->m_unkAB0 != 0) {
             if (--arg0->m_unkAAC < 0) {
-                int v = arg0->m_unkAA8;
-                arg0->m_unkAAC = Xiii_func_0010423C(v * 80, v * 120) / 100;
+                arg0->m_unkAAC = arg0->set_random(arg0->m_unkAA8);
                 r = 3;
             }
         }
         if (arg0->m_unkAA0 != 0) {
             if (--arg0->m_unkAA4 < 0) {
-                int v = arg0->m_unkAA0;
-                arg0->m_unkAA4 = Xiii_func_0010423C(v * 80, v * 120) / 100;
+                arg0->m_unkAA4 = arg0->set_random(arg0->m_unkAA0);
                 r = 2;
             }
         }
@@ -1380,7 +1299,7 @@ extern const double d18_2FF370 asm("D_002FF370");
 extern const double d18_2FF378 asm("D_002FF378");
 static inline void d18_getyaw(void *actor, float *out) { *out = d18_yaw(actor); }
 static inline void d18_getatan(float *out, float x, float z) { *out = d18_atan(x, z); }
-extern "C" void func_00200D18(void *arg0, float *arg1) {
+extern "C" void func_00200D18(TskEnemyMove *arg0, float *arg1) {
     float yaw, facing;
     switch (M2C_FIELD(arg0, unsigned int *, 0x2C)) {
     case 0:
@@ -1684,7 +1603,7 @@ extern "C" void func_002019D0(void *arg0, void *arg1) {
                 float yaw = f19_atan(next[0] - prev[0], next[2] - prev[2]);
                 if (i == 0) count = 0;
                 else {
-                    f19_trace(D_006FBD80 + 0x8542C, (float *)((char *)arg0 + 0x78), hits, 0, 40.0f, 0.0f);
+                    f19_trace((char *)&D_006FBD80 + 0x8542C, (float *)((char *)arg0 + 0x78), hits, 0, 40.0f, 0.0f);
                     if (hits[1]) {
                         float diff = yaw - angle;
                         float wrapped = diff;
@@ -1820,22 +1739,21 @@ block_24:
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_00201D58);
 #endif
 
-extern "C" float Xfi_func_0010A650__8DogActor(void *) asm("func_0010A650__8DogActor");
 extern "C" int func_00201FA4(TskEnemyMove *arg0, float *arg1)
 {
   float v1[4];
   float v2[4];
   float yaw;
   float dist = 70.0f;
-  yaw = Xfi_func_0010A650__8DogActor(arg0->m_actor);
+  yaw = arg0->m_actor->func_0010A650();
   v1[1] = (v2[1] = arg1[1]);
   v1[0] = arg1[0] + (sinf(yaw) * dist);
   v1[2] = arg1[2] + (cosf(yaw) * dist);
   v2[0] = D_006E97D8[0] + (sinf(yaw) * dist);
   v2[2] = D_006E97D8[2] + (cosf(yaw) * dist);
-  if (Xiiiii_func_00202E20(arg0, v1, v2, arg0->m_targetOid) != 0)
+  if (func_00202E20(arg0, v1, v2, arg0->m_targetOid) != 0)
   {
-    Xiiif_func_00202900(arg0, arg1, yaw);
+    func_00202900(arg0, arg1, yaw);
     return 1;
   }
   dist = 30.0f;
@@ -1843,9 +1761,9 @@ extern "C" int func_00201FA4(TskEnemyMove *arg0, float *arg1)
   v1[2] = arg1[2] + (cosf(yaw) * dist);
   v2[0] = D_006E97D8[0] + (sinf(yaw) * dist);
   v2[2] = D_006E97D8[2] + (cosf(yaw) * dist);
-  if (Xiiiii_func_00202E20(arg0, v1, v2, arg0->m_targetOid) != 0)
+  if (func_00202E20(arg0, v1, v2, arg0->m_targetOid) != 0)
   {
-    Xiiif_func_00202900(arg0, arg1, yaw);
+    func_00202900(arg0, arg1, yaw);
  do { } while (0);
     return 1;
   }
@@ -1860,14 +1778,14 @@ extern "C" int func_00202138(TskEnemyMove *arg0, float *arg1)
     int var_v0;
 
     v1[1] = v2[1] = arg1[1];
-    yaw = Xf_func_0010A650__8DogActor(arg0->m_actor);
+    yaw = arg0->m_actor->func_0010A650();
     v1[0] = arg1[0] + sinf(yaw) * arg0->m_walkSpeed;
     v1[2] = arg1[2] + cosf(yaw) * arg0->m_walkSpeed;
     v2[0] = D_006E97D8[0] + sinf(yaw) * arg0->m_walkSpeed;
     v2[2] = D_006E97D8[2] + cosf(yaw) * arg0->m_walkSpeed;
-    var_v0 = Xiiiii_func_00202E20(arg0, v1, v2, arg0->m_targetOid);
+    var_v0 = func_00202E20(arg0, v1, v2, arg0->m_targetOid);
     if (var_v0 != 0) {
-        Xiiif_func_00202900(arg0, arg1, yaw);
+        func_00202900(arg0, arg1, yaw);
         var_v0 = 1;
     }
     return var_v0;
@@ -1984,9 +1902,9 @@ extern "C" int func_00202234(TskEnemyMove *arg0, float *arg1)
     float yaw;
     int mot;
 
-    if (X_2234_1D5A0C(&D_007812C0, arg1, arg0->m_oid, 0, 0, info) != 0) {
-        X_2234_16A594(info[4], pos);
-        yaw = X_2234_atan2f(pos[0] - arg1[0], pos[2] - arg1[2]) - X_2234_10A650(arg0->m_actor);
+    if (func_001D5A0C(&D_007812C0, arg1, arg0->m_oid, 0, 0, info) != 0) {
+        func_0016A594(info[4], pos);
+        yaw = func_0026CB00(pos[0] - arg1[0], pos[2] - arg1[2]) - arg0->m_actor->func_0010A650();
         if (yaw < -3.14159265358979323846) {
             yaw += 2.0 * 3.14159265358979323846;
         }
@@ -1994,7 +1912,7 @@ extern "C" int func_00202234(TskEnemyMove *arg0, float *arg1)
             yaw -= 2.0 * 3.14159265358979323846;
         }
         mot = (yaw > 0.0f) ? 0x10 : 0x11;
-        X_2234_10B1B0(arg0->m_actor, mot, 0, arg0->m_mtnSpeed, -1, -1);
+        arg0->m_actor->func_0010B1B0(mot, 0, arg0->m_mtnSpeed, -1, -1);
         arg0->m_curMtn = mot;
         arg0->m_moveState = 1;
         return 1;
@@ -2037,7 +1955,7 @@ extern "C" int func_00202380(int arg0, float inputAngle) {
   e2380_turn(delta,M2C_FIELD(M2C_FIELD(arg0,void **,0x28),float *,0x3C4));
   void *actor = M2C_FIELD(arg0,void **,0x28);
   int off = 0x8542C;
-  int world = (int)D_006FBD80 + off;
+  int world = (int)&D_006FBD80 + off;
   p[0] = M2C_FIELD(actor,float *,0x40) + delta[0];
   pos[1] = M2C_FIELD(actor,float *,0x44) + delta[1];
   pos[2] = M2C_FIELD(actor,float *,0x48) + delta[2];
@@ -2058,52 +1976,48 @@ extern "C" int func_00202380(int arg0, float inputAngle) {
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_00202380);
 #endif
 
-extern "C" float e2638_yaw(void *) asm("func_0010A650__8DogActor");
-extern "C" int e2638_state(void *) asm("func_0010DB18__8DogActor");
-extern "C" float e2638_time(void *) asm("func_0010DA4C__8DogActor");
-extern "C" void e2638_vec(void *,float,float,float *,float *,float *) asm("func_00109348__8DogActorffR9DogVectorPfP9DogVector");
-extern "C" void e2638_turn(float *,float) asm("vecTurnY__FPff");
-extern "C" void e2638_ground(int,float *,int *,int,float,float) asm("func_0017C340");
-extern "C" int e2638_hit(int,float *,int,int,void *,void *) asm("func_001D5A0C");
-extern "C" void e2638_move(void *,float *,float,float) asm("func_0010A090__8DogActorRC9DogVectorff");
-extern "C" int func_00202638(int arg0) {
- float delta[4], rot[4], pos[4], value;
- int hit[8];
- int ground[4];
- float y;
- float *r = rot;
- float *p = pos;
- void *actor0 = M2C_FIELD(arg0,void **,0x28);
- delta[0] = delta[1] = delta[2] = 0.0f; delta[3] = 1.0f;
- r[0] = rot[1] = rot[2] = 0.0f; rot[3] = 1.0f;
- p[0] = pos[1] = pos[2] = 0.0f; pos[3] = 1.0f;
- y = 0.0f;
- value = y;
- register float yaw PS2_REG("$f23") = e2638_yaw(actor0);
- if (e2638_state(M2C_FIELD(arg0,void **,0x28)) < 0) {
-  float t = e2638_time(M2C_FIELD(arg0,void **,0x28));
-  if (t >= y) {
-   void *actor = M2C_FIELD(arg0,void **,0x28);
-   e2638_vec(actor, 2.0f * t, 2.0f * (t + M2C_FIELD(actor,float *,0x1E8) / 0.016666694f),delta,&value,r);
-   y = rot[1];
-  }
-  delta[3] = 1.0f;
-  e2638_turn(delta,M2C_FIELD(M2C_FIELD(arg0,void **,0x28),float *,0x3C4));
-  void *actor = M2C_FIELD(arg0,void **,0x28);
-  int off = 0x8542C;
-  int world = (int)D_006FBD80 + off;
-  p[0] = M2C_FIELD(actor,float *,0x40) + delta[0];
-  pos[1] = M2C_FIELD(actor,float *,0x44) + delta[1];
-  pos[2] = M2C_FIELD(actor,float *,0x48) + delta[2];
-  e2638_ground(world,D_006E97D8,ground,0,40.0f,0.0f);
-  if (ground[M2C_FIELD(arg0,int *,0x14)] != 0) {
-   e2638_ground(world,p,(int *)(arg0+0x18),0,40.0f,0.0f);
-   if (M2C_FIELD(arg0 + M2C_FIELD(arg0,int *,0x14)*4,int *,0x18) == 0) return 1;
-  }
-  if (e2638_hit((int)&D_007812C0,p,M2C_FIELD(arg0,int *,8),0,0,hit) != 0 && (((unsigned int)hit[4] >> 23) & 31) != 2) return 2;
-  e2638_move(M2C_FIELD(arg0,void **,0x28),delta,y,yaw);
- }
- return 0;
+extern "C" int func_00202638(TskEnemyMove *arg0)
+{
+    DogVector delta;
+    DogVector rot;
+    DogVector pos;
+    float value;
+    int hit[8];
+    SctCell *ground[4];
+    float y;
+    DogVector *p = &pos;
+    DogActor *actor0 = arg0->m_actor;
+    y = 0.0f;
+    value = y;
+    register float yaw PS2_REG("$f23") = actor0->func_0010A650();
+    if (arg0->m_actor->func_0010DB18() < 0) {
+        float t = arg0->m_actor->func_0010DA4C();
+        if (t >= y) {
+            DogActor *actor = arg0->m_actor;
+            actor->func_00109348(2.0f * t, 2.0f * (t + actor->m_motion_now.m_main.m_speed / 0.016666694f), delta, &value, &rot);
+            y = rot.m_y;
+        }
+        delta.m_w = 1.0f;
+        vecTurnY(&delta.m_x, arg0->m_actor->m_base_rot.m_y);
+        DogActor *actor = arg0->m_actor;
+        SctMap *world = D_006FBD80.getSctMap();
+        p->m_x = actor->m_unk40.m_x + delta.m_x;
+        pos.m_y = actor->m_unk40.m_y + delta.m_y;
+        pos.m_z = actor->m_unk40.m_z + delta.m_z;
+        func_0017C340(world, D_006E97D8, ground, 0, 40.0f, 0.0f);
+        if (ground[arg0->m_sectaId] != 0) {
+            func_0017C340(world, &p->m_x, arg0->m_hitTbl, 0, 40.0f, 0.0f);
+            if (arg0->m_hitTbl[arg0->m_sectaId] == 0) {
+                return 1;
+            }
+        }
+        if (func_001D5A0C(&D_007812C0, &p->m_x, arg0->m_oid, 0, 0, hit) != 0 &&
+            (((unsigned int)hit[4] >> 23) & 31) != 2) {
+            return 2;
+        }
+        arg0->m_actor->func_0010A090(delta, y, yaw);
+    }
+    return 0;
 }
 
 extern "C" void func_00202874(TskEnemyMove *arg0, float fparg0)
@@ -2120,7 +2034,7 @@ extern "C" void func_00202874(TskEnemyMove *arg0, float fparg0)
         arg0->m_turnDir = 1;
     }
     if (f5C != temp_s1) {
-        X_2874_DogActor(arg0->m_actor, temp_s1, 1, arg0->m_mtnSpeed, -1, -1);
+        arg0->m_actor->func_0010B1B0(temp_s1, 1, arg0->m_mtnSpeed, -1, -1);
         arg0->m_curMtn = temp_s1;
     }
     arg0->m_moveState = 2;
@@ -2143,7 +2057,7 @@ extern const double f2900_2FF558 asm("D_002FF558");
 extern const double f2900_2FF560 asm("D_002FF560");
 extern const double f2900_2FF568 asm("D_002FF568");
 extern const double f2900_2FF570 asm("D_002FF570");
-extern "C" void func_00202900(void *arg0, float *arg1, float facing) {
+extern "C" void func_00202900(TskEnemyMove *arg0, float *arg1, float facing) {
     float start[4], end[4];
     int motion;
     float angle;
@@ -2219,27 +2133,25 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_00202900);
 
 extern "C" int func_00202E20(TskEnemyMove *arg0, float *arg1, float *arg2, int arg3)
 {
-    int off = 0x8542C;
-
-    X_2E20_17C340(D_006FBD80 + off, arg2, arg0->m_hitTbl, 0, 40.0f, 0.0f);
+    func_0017C340(D_006FBD80.getSctMap(), arg2, arg0->m_hitTbl, 0, 40.0f, 0.0f);
     if (arg0->m_hitTbl[arg0->m_sectaId] == 0) {
         return 1;
     }
-    return X_2E20_1D5A0C(&D_007812C0, arg1, arg0->m_oid, arg3, 0, 0) != 0;
+    return func_001D5A0C(&D_007812C0, arg1, arg0->m_oid, arg3, 0, 0) != 0;
 }
 
 extern "C" void TskEnemyMove__vfunc_02(TskEnemyMove *arg0, int arg1)
 {
-    TskEnemyActor *temp_v0;
+    DogActor *temp_v0;
 
     if (arg0->m_active != 0) {
         temp_v0 = arg0->m_actor;
         if (arg1 != 0) {
             if (temp_v0 != 0) {
-                temp_v0->m_mtnSpeed = 9.999999583953922e-08f;
+                temp_v0->m_motion_now.m_main.m_speed = 9.999999583953922e-08f;
             }
         } else if (temp_v0 != 0) {
-            temp_v0->m_mtnSpeed = arg0->m_mtnSpeed;
+            temp_v0->m_motion_now.m_main.m_speed = arg0->m_mtnSpeed;
         }
     }
 }
@@ -2247,35 +2159,35 @@ extern "C" void TskEnemyMove__vfunc_02(TskEnemyMove *arg0, int arg1)
 extern "C" void func_00202F10(TskEnemyMove *arg0)
 {
     arg0->m_active = 0;
-    X_2F10_180EA8(&D_007B2580, arg0->m_sndHandle);
+    func_00180EA8(&D_007B2580, arg0->m_sndHandle);
     arg0->m_sndHandle = -1;
-    X_2F10_1640AC(&D_007B2140, arg0->m_oid, 0);
+    func_001640AC(&D_007B2140, arg0->m_oid, 0);
 }
 
 extern "C" void func_00202F60(TskEnemyMove *arg0)
 {
-    TskEnemyActor *temp_a0;
+    DogActor *temp_a0;
 
     arg0->m_paused = 1;
-    X_2F60_180EA8(&D_007B2580, arg0->m_sndHandle);
+    func_00180EA8(&D_007B2580, arg0->m_sndHandle);
     if (arg0->m_active == 0) {
         return;
     }
     temp_a0 = arg0->m_actor;
     if (temp_a0 != 0) {
-        temp_a0->m_mtnSpeed = 9.999999583953922e-08f;
+        temp_a0->m_motion_now.m_main.m_speed = 9.999999583953922e-08f;
     }
 }
 
 extern "C" void func_00202FBC(TskEnemyMove *arg0)
 {
-    TskEnemyActor *temp_v0;
+    DogActor *temp_v0;
 
     arg0->m_paused = 0;
     if (arg0->m_active != 0) {
         temp_v0 = arg0->m_actor;
         if (temp_v0 != 0) {
-            temp_v0->m_mtnSpeed = arg0->m_mtnSpeed;
+            temp_v0->m_motion_now.m_main.m_speed = arg0->m_mtnSpeed;
         }
     }
 }
@@ -2283,21 +2195,21 @@ extern "C" void func_00202FBC(TskEnemyMove *arg0)
 extern "C" void func_00202FE4(TskEnemyMove *arg0, float *arg1)
 {
     if (arg0->m_sndHandle >= 0) {
-        int r = X_2FE4_180CA8(&D_007B2580, arg0->m_sndHandle);
+        int r = func_00180CA8(&D_007B2580, arg0->m_sndHandle);
         if (r != -1) {
             return;
         }
         arg0->m_sndHandle = r;
-        X_2FE4_1640AC(&D_007B2140, arg0->m_oid, 0);
+        func_001640AC(&D_007B2140, arg0->m_oid, 0);
     }
     if (--arg0->m_sndTimer > 0) {
         return;
     }
-    if (X_2FE4_169A98(arg1, arg0->m_targetPos, 60.0f) != 0) {
+    if (func_00169A98(arg1, arg0->m_targetPos, 60.0f) != 0) {
         return;
     }
-    arg0->m_sndTimer = X_2FE4_10423C(0x1E, 0x50);
-    if (X_2FE4_1640E8(&D_007B2140) >= 4) {
+    arg0->m_sndTimer = func_0010423C(0x1E, 0x50);
+    if (func_001640E8(&D_007B2140) >= 4) {
         return;
     }
     switch (arg0->m_sndType) {
@@ -2307,16 +2219,16 @@ extern "C" void func_00202FE4(TskEnemyMove *arg0, float *arg1)
     case 3:
     case 4:
     case 5:
-        arg0->m_sndHandle = X_2FE4_16A8A4(arg0->m_oid, 0xC);
+        arg0->m_sndHandle = func_0016A8A4(arg0->m_oid, 0xC);
         break;
     case 6:
-        arg0->m_sndHandle = X_2FE4_16A8A4(arg0->m_oid, D_002FF5C0[X_2FE4_10423C(0, 0xF)]);
+        arg0->m_sndHandle = func_0016A8A4(arg0->m_oid, D_002FF5C0[func_0010423C(0, 0xF)]);
         break;
     case 10:
-        arg0->m_sndHandle = X_2FE4_16A8A4(arg0->m_oid, D_002FF600[X_2FE4_10423C(0, 3)]);
+        arg0->m_sndHandle = func_0016A8A4(arg0->m_oid, D_002FF600[func_0010423C(0, 3)]);
         break;
     }
-    X_2FE4_1640AC(&D_007B2140, arg0->m_oid, 1);
+    func_001640AC(&D_007B2140, arg0->m_oid, 1);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF4F8);
@@ -2438,7 +2350,7 @@ block_22:
     target[1] = M2C_FIELD(arg2, float *, 4);
     target[0] = M2C_FIELD(arg2, float *, 0) + temp_f0_3;
     target[2] = M2C_FIELD(arg2, float *, 8) + (cosf(temp_f0_2) * temp_f21);
-    f313C_trace(D_006FBD80 + 0x8542C, target, hits, 0, 40.0f, 0.0f);
+    f313C_trace((char *)&D_006FBD80 + 0x8542C, target, hits, 0, 40.0f, 0.0f);
     if (hits[M2C_FIELD(arg0, int *, 0x14)] != 0) {
         M2C_FIELD(arg2, float *, 0) = target[0];
         M2C_FIELD(arg2, float *, 8) = target[2];

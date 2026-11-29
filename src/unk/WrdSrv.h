@@ -104,6 +104,17 @@ struct SctLayer {
     SctCell *getCell(int i) { return (m_layer && m_cells) ? &m_cells[i] : 0; }
 }; // size 0x18
 
+struct SctMapHeader {
+    int m_unk00;                // +0x00
+    int m_layerOff[4];          // +0x04
+};
+
+struct SctMap {
+    int m_flags;                // +0x00 (bit 1: owns m_data allocation)
+    SctMapHeader *m_data;       // +0x04
+    SctLayer m_layers[4];       // +0x08 (stride 0x18)
+}; // size 0x68
+
 // =========================================================================
 // WrdSrv: world room graph ("data/wrd" /WRD.BIN)
 // =========================================================================
