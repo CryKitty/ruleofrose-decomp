@@ -619,12 +619,9 @@ extern "C" int func_001880CC(McdMan *arg0)
     return (arg0->m_status == 1) ? var_s2 : 1;
 }
 
-// NON_MATCHING: 1/128 differ, 1 edits
-#ifdef NON_MATCHING
 extern "C" int func_001881C0(McdMan *arg0)
 {
     int done = 0;
-    int status;
     switch (arg0->m_step) {
     case 0:
         arg0->m_step = 3;
@@ -668,27 +665,19 @@ extern "C" int func_001881C0(McdMan *arg0)
                 arg0->m_entSpace = *out;
                 arg0->m_status = 2;
                 arg0->m_step = 5;
-            } else {
-            if (*out == -2) {
-                register int error PS2_REG("$4") = 7;
-                arg0->m_err = error;
+            } else if (*out == -2) {
+                arg0->m_err = 7;
                 if (arg0->m_retry < 8) {
                     arg0->m_step = 3;
                     arg0->m_status = 1;
                     arg0->m_err = 1;
                 } else {
-                    status = arg0->m_status;
-                    goto finish;
+                    arg0->m_err = 7;
                 }
-                break;
-            }
-            if (*out == -5) {
+            } else if (*out == -5) {
                 arg0->m_err = 8;
-                break;
-            }
-            if (*out <= -10) {
+            } else if (*out <= -10) {
                 arg0->m_err = 9;
-            }
             }
             break;
         case -1:
@@ -703,13 +692,8 @@ extern "C" int func_001881C0(McdMan *arg0)
         done = 1;
         break;
     }
-    status = arg0->m_status;
-finish:
-    return status == 1 ? done : 1;
+    return arg0->m_status == 1 ? done : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001881C0);
-#endif
 
 // NON_MATCHING: 1/133 differ, 1 edits
 #ifdef NON_MATCHING
