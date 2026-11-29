@@ -741,7 +741,108 @@ extern "C" void func_0018D7EC(MnuRpk *arg0, int arg1, int arg2, int arg3, int *a
     }
 }
 
+// NON_MATCHING: 251/252 differ, 1 reloc differs (size 0x3F0, game 0x424), 268 edits
+#ifdef NON_MATCHING
+extern "C" void func_0018DAFC(MnuRpk *arg0, MnuSprElem *arg1)
+{
+    int flags = arg1->m_unk14;
+    if (flags == 0) return;
+    if (arg1->m_vis10 == 2 || arg1->m_vis10 == 3) return;
+    int mode = flags & 0xFF;
+    int frames = arg1->m_colorFrames;
+    if ((unsigned int)(mode - 1) < 5) {
+        float rate0 = arg1->m_colorRate[0];
+        float rate1 = arg1->m_colorRate[1];
+        float rate2 = arg1->m_colorRate[2];
+        float rate3 = arg1->m_colorRate[3];
+        float t = (float)frames;
+        switch (mode) {
+        case 2:
+        case 3:
+            arg1->m_rgba[3] = arg1->m_colorFrom.v[3] + (int)(rate3 * t);
+            arg1->m_rgba[0] = arg1->m_colorFrom.v[0] + (int)(rate0 * t);
+            arg1->m_rgba[1] = arg1->m_colorFrom.v[1] + (int)(rate1 * t);
+            arg1->m_rgba[2] = arg1->m_colorFrom.v[2] + (int)(rate2 * t);
+            break;
+        case 1:
+        case 4:
+        case 5:
+            arg1->m_rgba[3] = arg1->m_colorTo.v[3] - (int)(rate3 * t);
+            arg1->m_rgba[0] = arg1->m_colorTo.v[0] - (int)(rate0 * t);
+            arg1->m_rgba[1] = arg1->m_colorTo.v[1] - (int)(rate1 * t);
+            arg1->m_rgba[2] = arg1->m_colorTo.v[2] - (int)(rate2 * t);
+            break;
+        }
+    }
+    if (arg1->m_colorFrames > 0) {
+        arg1->m_colorFrames--;
+    } else if ((unsigned int)(mode - 1) < 5) {
+        switch (flags & 0xFF00) {
+        case 0x100:
+            arg1->m_colorFrames = arg1->m_colorTotal;
+            switch (mode) {
+            case 2:
+                {
+                    float t = (float)arg1->m_colorTotal;
+                    arg1->m_unk14 = 0x101;
+                    arg1->m_rgba[0] = arg1->m_colorTo.v[0] - (int)(arg1->m_colorRate[0] * t);
+                    arg1->m_rgba[3] = arg1->m_colorTo.v[3] - (int)(arg1->m_colorRate[3] * t);
+                    arg1->m_rgba[1] = arg1->m_colorTo.v[1] - (int)(arg1->m_colorRate[1] * t);
+                    arg1->m_rgba[2] = arg1->m_colorTo.v[2] - (int)(arg1->m_colorRate[2] * t);
+                }
+                break;
+            case 1:
+                {
+                    float t = (float)arg1->m_colorTotal;
+                    arg1->m_unk14 = 0x102;
+                    arg1->m_rgba[0] = arg1->m_colorFrom.v[0] + (int)(arg1->m_colorRate[0] * t);
+                    arg1->m_rgba[3] = arg1->m_colorFrom.v[3] + (int)(arg1->m_colorRate[3] * t);
+                    arg1->m_rgba[1] = arg1->m_colorFrom.v[1] + (int)(arg1->m_colorRate[1] * t);
+                    arg1->m_rgba[2] = arg1->m_colorFrom.v[2] + (int)(arg1->m_colorRate[2] * t);
+                }
+                break;
+            }
+            break;
+        case 0:
+            if (mode == 5) {
+                int r = arg1->m_colorFrom.v[0];
+                int frames = arg1->m_colorTotal;
+                int g = arg1->m_colorFrom.v[1];
+                int b = arg1->m_colorFrom.v[2];
+                int a = arg1->m_colorFrom.v[3];
+                float t = (float)frames;
+                float vr = (float)(arg1->m_colorTo.v[0] - r) / t;
+                arg1->m_unk14 = 0x102;
+                arg1->m_colorFrames = frames;
+                float vg = (float)(arg1->m_colorTo.v[1] - g) / t;
+                arg1->m_colorRate[0] = vr;
+                float vb = (float)(arg1->m_colorTo.v[2] - b) / t;
+                arg1->m_colorRate[1] = vg;
+                arg1->m_rgba[0] = r + (int)(vr * t);
+                arg1->m_colorRate[2] = vb;
+                float va = (float)(arg1->m_colorTo.v[3] - a) / t;
+                arg1->m_rgba[1] = g + (int)(vg * t);
+                arg1->m_colorRate[3] = va;
+                arg1->m_rgba[2] = b + (int)(vb * t);
+                arg1->m_rgba[3] = a + (int)(va * t);
+            } else {
+                arg1->m_unk14 = 0;
+            }
+            break;
+        }
+    }
+    if (arg1->m_rgba[0] < 0) arg1->m_rgba[0] = 0;
+    if (arg1->m_rgba[1] < 0) arg1->m_rgba[1] = 0;
+    if (arg1->m_rgba[2] < 0) arg1->m_rgba[2] = 0;
+    if (arg1->m_rgba[3] < 0) arg1->m_rgba[3] = 0;
+    if (arg1->m_rgba[0] >= 0x100) arg1->m_rgba[0] = 255;
+    if (arg1->m_rgba[1] >= 0x100) arg1->m_rgba[1] = 255;
+    if (arg1->m_rgba[2] >= 0x100) arg1->m_rgba[2] = 255;
+    if (arg1->m_rgba[3] >= 0x100) arg1->m_rgba[3] = 255;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018DAFC);
+#endif
 
 extern "C" void func_0018DF20(MnuRpk *arg0, MnuSprElem *arg1)
 {
