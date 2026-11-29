@@ -245,6 +245,8 @@ int TskEnemyMove__vfunc_04(TskEnemyMove *);
 int func_00200988(TskEnemyMove *, float *);
 int func_00200BC4(TskEnemyMove *);
 void func_00200D18(TskEnemyMove *, float *);
+void func_002019D0(TskEnemyMove *);
+unsigned int func_00201D58(TskEnemyMove *, float *);
 int func_00201FA4(TskEnemyMove *, float *);
 int func_00202138(TskEnemyMove *, float *);
 int func_00202234(TskEnemyMove *, float *);
@@ -258,6 +260,7 @@ void func_00202F10(TskEnemyMove *);
 void func_00202F60(TskEnemyMove *);
 void func_00202FBC(TskEnemyMove *);
 void func_00202FE4(TskEnemyMove *, float *);
+void func_0020313C(TskEnemyMove *, unsigned int, float *);
 
 } // extern "C"
 
