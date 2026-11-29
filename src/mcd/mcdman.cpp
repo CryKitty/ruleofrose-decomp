@@ -2153,36 +2153,46 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F78D8);
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F78F8);
 
-// NON_MATCHING: 251/366 differ, 15 relocs differ, 150 edits
-#ifdef NON_MATCHING
 extern const char *D_00299928[];
 extern const char *D_00299938;
+
+static inline void mcd_setPath(McdMan *m, const char *name)
+{
+    if (!name) {
+        m->m_path[0] = 0;
+    } else {
+        strcpy(m->m_path, name);
+    }
+}
+
 extern "C" int func_0018B2BC(McdMan *arg0)
 {
     int done = 0;
-    int r;
-    int next;
-    const char *name;
+
     switch (arg0->m_subStep) {
     case 0:
-        name = "/FEBDUMMY";
-        arg0->m_subStep = 1;
         arg0->m_step = 0;
         arg0->m_status = 1;
-        if (!name) arg0->m_path[0] = 0;
-        else strcpy(arg0->m_path, name);
+        arg0->m_subStep = 1;
+        mcd_setPath(arg0, "/FEBDUMMY");
     case 1:
-        r = func_001892B0(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) { next = 4; goto reset; }
-            if (arg0->m_status == 3) {
-                if (arg0->m_err != 17) done = 1;
-                else {
-                    arg0->m_err = r;
+        if (func_001892B0(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 4;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                if (arg0->m_err != 17) {
+                    done = 1;
+                } else {
                     arg0->m_subStep = 4;
                     arg0->m_step = 0;
-                    arg0->m_status = r;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
                 }
+                break;
             }
         }
         break;
@@ -2192,153 +2202,208 @@ extern "C" int func_0018B2BC(McdMan *arg0)
         arg0->m_status = 1;
         arg0->m_subStep = 10;
         arg0->m_step = 0;
-        name = D_00299928[arg0->m_loopIdx];
-        goto copyName;
+        mcd_setPath(arg0, D_00299928[arg0->m_loopIdx]);
+        arg0->m_openMode = 0x203;
+        break;
     case 10:
-        next = 20;
-        goto openFile;
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 20;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
     case 20:
         arg0->m_subStep = 30;
         arg0->m_bufSize = arg0->m_iconSize[arg0->m_loopIdx];
         arg0->m_buf = arg0->m_iconTop[arg0->m_loopIdx];
         break;
     case 30:
-        r = func_00189F58(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                next = 40;
-                goto reset;
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 40;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
             }
-            goto fail;
         }
         break;
     case 40:
-        next = 50;
-        goto closeFile;
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 50;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
     case 50:
-        ++arg0->m_loopIdx;
-        if (arg0->m_loopIdx > 0) arg0->m_subStep = 60;
-        else arg0->m_subStep = 5;
+        arg0->m_loopIdx++;
+        if (arg0->m_loopIdx > 0) {
+            arg0->m_subStep = 60;
+        } else {
+            arg0->m_subStep = 5;
+        }
         break;
     case 60:
         arg0->m_subStep = 70;
         arg0->m_status = 1;
         arg0->m_step = 0;
         func_0018A17C(arg0);
-        name = "/FEBDUMMY/icon.sys";
-copyName:
-        if (!name) arg0->m_path[0] = 0;
-        else strcpy(arg0->m_path, name);
+        mcd_setPath(arg0, "/FEBDUMMY/icon.sys");
         arg0->m_openMode = 0x203;
         break;
     case 70:
-        r = func_001894D4(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                next = 80;
-                goto reset;
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 80;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
             }
-            goto fail;
         }
         break;
     case 80:
-        arg0->m_buf = &arg0->m_iconSys;
         arg0->m_subStep = 90;
         arg0->m_bufSize = 0x3C4;
+        arg0->m_buf = &arg0->m_iconSys;
         break;
     case 90:
-        r = func_00189F58(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                next = 100;
-                goto reset;
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 100;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
             }
-            goto fail;
         }
         break;
     case 100:
-        r = func_001885D4(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                next = 110;
-                goto reset;
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 110;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
             }
-            goto fail;
         }
         break;
     case 110:
         arg0->m_subStep = 120;
         break;
     case 120:
-        r = func_00187E44(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                next = 130;
-                goto reset;
+        if (func_00187E44(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 130;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
             }
-            goto fail;
         }
         break;
     case 130:
-        if (arg0->m_free < 2) arg0->m_subStep = 161;
-        name = D_00299938;
-        if (!name) arg0->m_path[0] = 0;
-        else strcpy(arg0->m_path, name);
-        arg0->m_subStep = 140;
+        if (arg0->m_free < 2) {
+            arg0->m_subStep = 161;
+        }
+        mcd_setPath(arg0, D_00299938);
         arg0->m_openMode = 0x203;
+        arg0->m_subStep = 140;
         break;
     case 140:
-        next = 150;
-openFile:
-        r = func_001894D4(arg0);
-        goto advance;
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 150;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
+        break;
     case 150:
-        arg0->m_loopIdx = 1;
         arg0->m_subStep = 151;
+        arg0->m_loopIdx = 1;
         break;
     case 151: {
-        arg0->m_subStep = 152;
         int n = arg0->m_free - arg0->m_loopIdx;
-        if (n < 100) arg0->m_chunkKb = n;
-        else arg0->m_chunkKb = 100;
+        arg0->m_subStep = 152;
+        if (n >= 100) {
+            arg0->m_chunkKb = 100;
+        } else {
+            arg0->m_chunkKb = n;
+        }
         arg0->m_buf = &arg0->m_iconSys;
         arg0->m_bufSize = arg0->m_chunkKb << 10;
     }
     case 152:
-        r = func_00189F58(arg0);
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                next = 153;
-                goto reset;
+        if (func_00189F58(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_status = 1;
+                arg0->m_subStep = 153;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
             }
-            goto fail;
         }
         break;
     case 153:
         arg0->m_loopIdx += arg0->m_chunkKb;
-        if (arg0->m_loopIdx < arg0->m_free) arg0->m_subStep = 151;
-        else arg0->m_subStep = 160;
-        break;
-    case 160:
-        next = 161;
-closeFile:
-        r = func_001885D4(arg0);
-advance:
-        if (r == 1) {
-            if (arg0->m_status == 2) {
-                arg0->m_subStep = next;
-                arg0->m_status = r;
-                arg0->m_step = 0;
-            } else if (arg0->m_status == 3) done = 1;
+        if (arg0->m_loopIdx < arg0->m_free) {
+            arg0->m_subStep = 151;
+        } else {
+            arg0->m_subStep = 160;
         }
         break;
-reset:
-        arg0->m_status = r;
-        arg0->m_subStep = next;
-        arg0->m_step = 0;
-        break;
-fail:
-        if (arg0->m_status == 3) done = 1;
+    case 160:
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
+            case 2:
+                arg0->m_subStep = 161;
+                arg0->m_status = 1;
+                arg0->m_step = 0;
+                break;
+            case 3:
+                done = 1;
+                break;
+            }
+        }
         break;
     case 161:
         arg0->m_subStep = 999;
@@ -2350,9 +2415,6 @@ fail:
     }
     return done;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018B2BC);
-#endif
 
 extern "C" int func_0018B874(const McdMan *arg0)
 {
