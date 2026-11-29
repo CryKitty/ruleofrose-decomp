@@ -1868,33 +1868,25 @@ extern "C" void func_0018A17C(McdMan *arg0)
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A17C);
 #endif
 
-// NON_MATCHING: 26/56 differ, 2 relocs differ, 33 edits
-#ifdef NON_MATCHING
 extern const char D_002F7888[];
+
 static inline char *mcd_strcat(char *dst, const char *src)
 {
     return strcpy(dst + strlen(dst), src);
 }
+
 extern "C" void func_0018A3F4(McdMan *arg0, int arg1, char *arg2)
 {
-    struct S14 {
-        char c[14];
-    };
     char buf[3];
-    int d1 = 10;
-    int d2 = 10;
-    buf[0] = (arg1 / d1) + '0';
-    arg2[0] = '\0';
-    *(struct S14 *)arg2 = *(const struct S14 *)D_002F7888;
-    buf[1] = (arg1 % d2) + '0';
+    buf[0] = (arg1 / 10) + '0';
+    buf[1] = (arg1 % 10) + '0';
     buf[2] = '\0';
+    arg2[0] = '\0';
+    memcpy(arg2, D_002F7888, 14);
     mcd_strcat(arg2, D_002F7898);
     mcd_strcat(arg2, buf);
     mcd_strcat(arg2, D_002F78A0);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A3F4);
-#endif
 
 extern "C" void func_0018A4D4(McdMan *arg0)
 {
