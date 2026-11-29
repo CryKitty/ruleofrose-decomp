@@ -1259,7 +1259,49 @@ block_5:
 
 INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_00184874);
 
+// NON_MATCHING: 57/115 differ, 2 relocs differ (size 0x1CC, game 0x1D0), 25 edits
+#ifdef NON_MATCHING
+extern "C" int func_00184874(MsgWin *arg0, signed char arg1);
+extern "C" int func_0013555C(MagScene *, int, const char *);
+extern const char D_002F72B8[];
+extern const char D_002F72C0[];
+extern "C" void func_001848C4(MsgWin *self, const char *str, int *outLen)
+{
+    char buf[3];
+    memset(buf, 0, sizeof(buf));
+    if (func_00184820(self, str[0]) == 1) {
+        buf[0] = str[0];
+        *outLen += 1;
+    } else if (func_00184874(self, str[0]) == 1) {
+        buf[0] = str[0];
+        buf[1] = str[1];
+        *outLen += 2;
+    } else {
+        *outLen += 1;
+        self->m_unk38 += self->m_unk40;
+        return;
+    }
+
+    const char *k0 = D_002F72B8;
+    const char *k1 = D_002F72C0;
+    if (buf[0] == k0[0] && buf[1] == k0[1]) {
+        self->m_unk38 += 3;
+    } else if (buf[0] == k1[0] && buf[1] == k1[1]) {
+        self->m_unk38 += 4;
+    }
+
+    self->m_system->func_001189BC(self->m_no, self->m_unk38, self->m_unk3C, (int)buf, self->m_unk90);
+    int w = func_0013555C(&self->m_system->m_scene, self->m_no, buf);
+    if (buf[0] == k0[0] && buf[1] == k0[1]) {
+        w = 0x11;
+    } else if (buf[0] == k1[0] && buf[1] == k1[1]) {
+        w = 8;
+    }
+    self->m_unk38 += w;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_001848C4);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_00184A94);
 
