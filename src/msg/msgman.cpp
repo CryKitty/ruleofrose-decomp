@@ -1269,7 +1269,49 @@ INCLUDE_RODATA("asm/nonmatchings/msg/msgman", D_002F72B8);
 
 INCLUDE_RODATA("asm/nonmatchings/msg/msgman", D_002F72C0);
 
+// NON_MATCHING: fn MATCHes; needs D_002F7398 .align 3 in config/rodata_align_manual.tsv
+#ifdef NON_MATCHING
+extern "C" int func_001850FC(MsgWin *self, const char *str)
+{
+    int len = 0;
+    int lines = 0;
+    int cont = 1;
+    self->m_str108 = 0;
+
+    do {
+        if (self->m_str108 == 0) {
+            unsigned int cmd = func_00184710(self, (char *)str);
+            if (cmd != 0x29) {
+                str += strlen(func_001847BC(self, cmd));
+                switch (cmd) {
+                case 0:
+                case 2:
+                case 38:
+                case 40:
+                    return lines + 1;
+                case 1:
+                    lines++;
+                default:
+                    len = 0;
+                    if ((self->*self->m_parsers[cmd])(str, &len) != 0) {
+                        cont = 0;
+                    }
+                    str += len;
+                    break;
+                }
+            } else {
+                str = (*str < 0) ? (str + 2) : (str + 1);
+            }
+        } else {
+            self->m_str108 = 0;
+        }
+    } while (cont);
+
+    return lines;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_001850FC);
+#endif
 
 extern "C" void func_00185268(MsgWin *self, int arg1)
 {
