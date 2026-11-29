@@ -865,7 +865,73 @@ extern "C" int func_0018EC58(MnuRpk *arg0, unsigned char *arg1)
     return width;
 }
 
+// NON_MATCHING: 78/125 differ, 5 relocs differ (size 0x1F4, game 0x1FC), 56 edits
+#ifdef NON_MATCHING
+extern "C" void func_001BFF64(FntCanvas *, int);
+extern "C" int func_001C020C(FntCanvas *, int);
+extern "C" int func_001BF024(FntCanvas *, int, int, int);
+extern "C" void func_0018ED44(MnuRpk *arg0, MnuSprElem *arg1, unsigned char *arg2, int arg3, int arg4)
+{
+    FntCanvas *temp_s2;
+    int temp_a1;
+    int temp_fp;
+    int temp_v0;
+    int var_s3;
+    int var_s6;
+    int width;
+    int bearing;
+    char *var_s5;
+    unsigned short code;
+    unsigned char var_a1;
+
+    var_s5 = arg1->m_text;
+    temp_fp = (arg1->m_unkB8 >> 4) + arg1->m_unk144;
+    var_s6 = (arg1->m_unkBC >> 4) + arg1->m_unk148;
+    func_001BEDC0(&arg0->m_canvas[0], arg2, arg3, arg4, 4);
+    func_001BFF64(&arg0->m_canvas[0], 0xF);
+    var_a1 = (unsigned char)*var_s5;
+    var_s3 = temp_fp;
+    if (*var_s5 != 0) {
+        do {
+            code = var_a1;
+            var_s5++;
+            if ((unsigned int)(code - 0x81) < 0x1F || (unsigned int)(code - 0xE0) < 0x1D) {
+                code = (code << 8) | (unsigned char)*var_s5++;
+            }
+            if (code == 0x23 && *var_s5 == 0x30) {
+                var_s5++;
+                var_s3 = temp_fp;
+                var_s6 += arg0->m_canvas[0].m_cellH;
+            } else if (code == 0xA) {
+                var_s3 = temp_fp;
+                var_s6 += arg0->m_canvas[0].m_cellH;
+            } else if (code == 0x20) {
+                var_s3 += arg0->m_canvas[0].m_cellW / 2;
+            } else {
+                temp_s2 = (FntCanvas *)((unsigned int)arg0 + offsetof(MnuRpk, m_canvas));
+                if (code == 0x8140) {
+                    var_s3 += arg0->m_canvas[0].m_cellW;
+                } else if (temp_s2->m_hasMetrics != 0) {
+                    temp_v0 = func_001BFFCC(temp_s2, code);
+                    bearing = func_001C020C(temp_s2, temp_v0);
+                    width = func_001C0254(temp_s2, temp_v0);
+                    var_s3 -= bearing;
+                    temp_a1 = var_s3;
+                    var_s3 += bearing + width + 2;
+                    func_001BF024(temp_s2, temp_a1, var_s6, code);
+                } else {
+                    width = func_001C0254(temp_s2, code);
+                    func_001BF024(temp_s2, var_s3, var_s6, code);
+                    var_s3 += width;
+                }
+            }
+            var_a1 = (unsigned char)*var_s5;
+        } while (*var_s5 != 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018ED44);
+#endif
 
 extern "C" int func_0018EF40(MnuRpk *arg0, int arg1)
 {
