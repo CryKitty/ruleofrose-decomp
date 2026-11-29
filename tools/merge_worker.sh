@@ -41,7 +41,10 @@ PY="$MAIN/tools/.venv/Scripts/python.exe"
 [ -x "$PY" ] || PY="$MAIN/tools/.venv/bin/python"
 [ -d "$WT" ] || { echo "no worktree $WT"; exit 1; }
 cd "$MAIN"
-dirty() { [ -n "$(git status --porcelain --untracked-files=no)" ]; }
+# Only paths that change what the build or the checks see: an edit to notes/,
+# docs/ or a tool the build does not run is no reason to stop every merge.
+dirty() { [ -n "$(git status --porcelain --untracked-files=no -- src include config symbols \
+  tools/configure.py tools/split_files.py tools/match.py tools/rules_check.py tools/host_check.py docker)" ]; }
 # The coordinator may be editing the main checkout (better in a worktree of
 # its own): wait up to an hour for it to commit instead of failing the loop.
 if [ "$CHECK" != "--check" ] && dirty; then
