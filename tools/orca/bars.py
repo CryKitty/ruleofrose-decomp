@@ -900,7 +900,11 @@ def main():
         while True:
             text = render(first)
             first = False
-            sys.stdout.write("\x1b[2J\x1b[H\n" + text + "\n")
+            # \x1b[3J also clears the scrollback: a frame taller than the tab
+            # left old frames above it (a stale clock at the top). The time
+            # at the bottom shows the frame is fresh wherever the view sits.
+            stamp = col(f" actualizado {time.strftime('%H:%M:%S')} (cada {every} s)", "dim")
+            sys.stdout.write("\x1b[3J\x1b[2J\x1b[H\n" + text + "\n" + stamp + "\n")
             sys.stdout.flush()
             time.sleep(every)
     print(render("--reset" in args))
