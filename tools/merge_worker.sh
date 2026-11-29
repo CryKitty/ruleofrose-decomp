@@ -121,18 +121,21 @@ else
     verify "wt/$NAME"; [ "$FAIL" = 0 ] || { echo "not merged"; exit 1; }; exit 0
   fi
 
+  # Undo only the cherry-picks: --keep leaves unrelated uncommitted edits (a
+  # note, a doc) alone; a hard reset is the fallback when they overlap.
+  undo_merge() { git reset -q --keep "$BEFORE" 2>/dev/null || git reset -q --hard "$BEFORE"; }
   BEFORE="$(git rev-parse HEAD)"; P0="$(progress)"
   # shellcheck disable=SC2086
   # --empty=drop: a function another route (twin sweep, permuter) already
   # matched leaves the worker's commit empty
   git cherry-pick --empty=drop $COMMITS >/dev/null || { git cherry-pick --abort; echo "cherry-pick failed; nothing merged"; exit 1; }
   verify HEAD
-  [ "$FAIL" = 0 ] || { git reset -q --hard "$BEFORE"; echo "not merged"; exit 1; }
+  [ "$FAIL" = 0 ] || { undo_merge; echo "not merged"; exit 1; }
   # Still valid C++ for a PC (tools/host_check.py): no file may get worse
   # than its baseline in config/host_check.tsv.
   # shellcheck disable=SC2086
   if ! hc=$("$PY" tools/host_check.py $FILES 2>&1); then
-    git reset -q --hard "$BEFORE"
+    undo_merge
     echo "refusing: the host check (modern g++ and clang++ for a PC) got worse:"; echo "$hc" | grep -v "^host check:" | head -12
     exit 1
   fi
@@ -143,7 +146,7 @@ else
       /^#/ {next} !($1 in o) {print "new row: " $0; next}
       {split(o[$1], v, " "); if ($2+0 > v[1]+0 || $3+0 > v[2]+0) print "raised: " $1 " " o[$1] " -> " $2 " " $3}' - config/rules_check.tsv)"
     if [ -n "$up" ]; then
-      git reset -q --hard "$BEFORE"
+      undo_merge
       echo "refusing: config/rules_check.tsv baselines raised or added:"; echo "$up" | head -12
       exit 1
     fi
@@ -152,7 +155,7 @@ else
   # declarations in matched code than its baseline in config/rules_check.tsv.
   # shellcheck disable=SC2086
   if ! oc=$("$PY" tools/rules_check.py $FILES 2>&1); then
-    git reset -q --hard "$BEFORE"
+    undo_merge
     echo "refusing: new raw offsets or alias declarations in matched code (CLAUDE.md, tools/rules_check.py):"; echo "$oc" | grep WORSE | head -12
     exit 1
   fi
@@ -161,7 +164,7 @@ else
   else
     rm -f build/ok
     if ! tools/dock ninja >build/ninja-merge.log 2>&1 || [ ! -e build/ok ]; then
-      git reset -q --hard "$BEFORE"
+      undo_merge
       echo "full build failed (build/ninja-merge.log); merge undone"; exit 1
     fi
     echo "merged, build/ok; progress $P0 -> $(progress)"
