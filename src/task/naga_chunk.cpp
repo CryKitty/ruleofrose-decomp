@@ -1,4 +1,20 @@
 #include "include_asm.h"
+#include "ror.h"
+#include "sdk/sifdev.h"
+#include "bed/bedmemory.h"
+struct NagaChunkFile {
+    void *m_buf;
+    int m_own;
+    int m_unk08;
+    int m_unk0C;
+};
+extern "C" int func_00279C98(char *, const char *, ...);
+extern "C" int sceLseek(int fd, int offset, int whence);
+extern "C" int sceRead(int fd, void *buf, int nbyte);
+extern "C" void func_001FCBF8(int arg0);
+extern BedMemory D_006E9800;
+extern const char D_002FEFF0[];
+extern const char D_002FF008[8];
 
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 
@@ -190,7 +206,29 @@ extern "C" void func_001FCAAC(int arg0, int arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/task/naga_chunk", func_001FCB14);
+extern "C" int func_001FCB14(NagaChunkFile *arg0, const char *arg1)
+{
+    char buf[64];
+    int fd;
+    int size;
+
+    if (arg0->m_buf != 0) {
+        return 0;
+    }
+    func_00279C98(buf, D_002FF008, arg1);
+    fd = sceOpen(buf, 1);
+    if (fd < 0) {
+        return 0;
+    }
+    size = sceLseek(fd, 0, 2);
+    arg0->m_buf = D_006E9800.alloc(size, D_002FEFF0, 0x10A, 0, 2);
+    sceLseek(fd, 0, 0);
+    sceRead(fd, arg0->m_buf, size);
+    sceClose(fd);
+    arg0->m_own = 1;
+    func_001FCBF8((int)arg0);
+    return 1;
+}
 
 extern "C" void func_001FCBF8(int arg0)
 {
