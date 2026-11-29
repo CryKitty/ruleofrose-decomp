@@ -445,6 +445,51 @@ def original_functions(name):
     return out
 
 
+def block_diff(theirs, ours, game_pc0, ours_pc0, limit=8):
+    """Basic blocks of the game's function against ours, for a function whose
+    size or instructions differ: which block is missing, extra or longer
+    (system review B1: 'size differs' is 117 of 254 near misses, and an
+    instruction-by-instruction diff hides the missing `if` in the noise).
+    A block ends after a branch or jump and its delay slot; blocks compare
+    by their instruction names only (registers and offsets apart)."""
+    def blocks(insns, pc0):
+        out, cur = [], []
+        ends_after = None
+        for i, text in enumerate(insns):
+            cur.append(text)
+            name = text.split()[0] if text.split() else ""
+            if ends_after is not None and i == ends_after:
+                out.append((pc0 + 4 * (i + 1 - len(cur)), cur))
+                cur, ends_after = [], None
+            elif name in ("j", "jr", "jalr") or (name.startswith("b") and name not in ("break",)):
+                ends_after = i + 1             # the delay slot goes with it
+        if cur:
+            out.append((pc0 + 4 * (len(insns) - len(cur)), cur))
+        return out
+
+    g, o = blocks(theirs, game_pc0), blocks(ours, ours_pc0)
+    sig = lambda b: tuple(t.split()[0] for t in b[1] if t.split())
+    sm = difflib.SequenceMatcher(None, [sig(b) for b in g], [sig(b) for b in o], autojunk=False)
+    lines = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        gn = sum(len(b[1]) for b in g[i1:i2])
+        on = sum(len(b[1]) for b in o[j1:j2])
+        where = f"game 0x{g[i1][0]:08X}" if i1 < i2 else (f"before game 0x{g[i1][0]:08X}" if i1 < len(g) else "at the end")
+        first = (g[i1][1][0] if i1 < i2 else o[j1][1][0]).strip()
+        if tag == "delete":
+            lines.append(f"blocks: {where}: {i2 - i1} block(s), {gn} insns of the game missing in ours (starts '{first}')")
+        elif tag == "insert":
+            lines.append(f"blocks: {where}: ours has {j2 - j1} extra block(s), {on} insns (starts '{first}')")
+        else:
+            lines.append(f"blocks: {where}: {i2 - i1} game block(s) {gn} insns vs ours {j2 - j1} block(s) {on} insns"
+                         f" ({on - gn:+d}; starts '{first}')")
+    if len(lines) > limit:
+        lines = lines[:limit] + [f"blocks: ... and {len(lines) - limit} more differing block runs"]
+    return [f"    {ln}" for ln in lines]
+
+
 def disasm(word, pc):
     import rabbitizer
     return rabbitizer.Instruction(word, vram=pc, category=rabbitizer.InstrCategory.R5900).disassemble()
@@ -560,6 +605,9 @@ def compare(name, source=None, extra="", diff=False, sync=True):
                 status += f", {edits} edits"
             ok &= not bad and not rbad and size_ok
             emit(f"  0x{addr:08X} {fname:40} {size:#6x}  {status}")
+            if diff and (bad or not size_ok) and (not size_ok or edits > 4):
+                for line in block_diff(theirs, ours, off + delta, off + delta):
+                    emit(line)
             # Wrong references are worth reading when the code matches;
             # otherwise --diff shows them with everything else.
             if lines and (diff or not bad):

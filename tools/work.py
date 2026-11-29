@@ -187,7 +187,9 @@ def compact(lines):
     instruction function with two differences is ~15 lines, not 300."""
     if FULL or len(lines) <= 1:
         return lines
-    head, rows = lines[:1], lines[1:]
+    # the block summary (match.block_diff) always shows, right under the status
+    blk = [ln for ln in lines[1:] if ln.lstrip().startswith("blocks:")]
+    head, rows = lines[:1] + blk, [ln for ln in lines[1:] if ln not in blk]
     diff = [i for i, ln in enumerate(rows) if ln.lstrip().startswith("*") or "reloc" in ln]
     if not diff:
         return lines
