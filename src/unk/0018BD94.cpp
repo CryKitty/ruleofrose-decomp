@@ -615,7 +615,133 @@ extern "C" void func_0018D08C(MnuRpk *arg0, MnuSprElem *arg1)
     }
 }
 
+// NON_MATCHING: 242/250 differ, 8 relocs differ (size 0x3E8, game 0x458), 106 edits
+#ifdef NON_MATCHING
+extern "C" void func_0018D1E8(MnuRpk *arg0, MnuSprElem *arg1)
+{
+    switch (arg1->m_unk08) {
+    case 5:
+        if (arg1->m_unkF8 <= 0) {
+            int repeat = 0;
+            do {
+                int current = arg1->m_unk108;
+                int next = current + 1;
+                MnuMotionTrack *track = &arg1->m_unk140[arg1->m_unk104];
+                if (current < track->m_count - 1) {
+                    arg1->m_unk108 = next;
+                    arg1->m_unkF8 = track->m_keys[next].m_frames;
+                    if (track->m_keys[next].m_kind == 5) {
+                        arg1->m_acceleration[0] = 0.0f;
+                        repeat = 1;
+                        arg1->m_acceleration[1] = 0.0f;
+                        arg1->m_acceleration[2] = 0.0f;
+                        arg1->m_velocity[0] = 0.0f;
+                        arg1->m_velocity[1] = 0.0f;
+                        arg1->m_velocity[2] = 0.0f;
+                    }
+                } else {
+                    MnuMotionKey *keys = track->m_keys;
+                    switch (keys[next].m_kind) {
+                    case -1:
+                        arg1->m_unk08 = 0;
+                        break;
+                    case -2:
+                        func_0018C738(arg0, arg1, keys[arg1->m_unk114 + 1].m_frames);
+                        arg1->m_unk108 = 0;
+                        arg1->m_unkF8 = arg1->m_unk140[arg1->m_unk104].m_keys->m_frames;
+                        break;
+                    }
+                }
+                // Retail keeps this flag set after a kind-5 control key.
+            } while (repeat != 0);
+            if (arg1->m_unk08 == 0) return;
+            func_0018D08C(arg0, arg1);
+        }
+        {
+            int kind = arg1->m_unk140[arg1->m_unk104].m_keys[arg1->m_unk108].m_kind;
+            if (kind < 4 && kind >= 0) goto integrate;
+            if (arg1->m_unkF8 > 0) arg1->m_unkF8--;
+        }
+        return;
+    case 1:
+integrate:
+        {
+            int half = arg1->m_unkFC / 2;
+            float vx = arg1->m_velocity[0];
+            float vy = arg1->m_velocity[1];
+            float vz = arg1->m_velocity[2];
+            float px = arg1->m_currentPos[0];
+            float py = arg1->m_currentPos[1];
+            float pz = arg1->m_currentPos[2];
+            if (half < arg1->m_unkF8) {
+                vx += arg1->m_acceleration[0];
+                vy += arg1->m_acceleration[1];
+                vz += arg1->m_acceleration[2];
+                arg1->m_velocity[0] = vx;
+                arg1->m_velocity[1] = vy;
+                arg1->m_velocity[2] = vz;
+            } else if (arg1->m_unkF8 < half) {
+                vx -= arg1->m_acceleration[0];
+                vy -= arg1->m_acceleration[1];
+                vz -= arg1->m_acceleration[2];
+                arg1->m_velocity[0] = vx;
+                arg1->m_velocity[1] = vy;
+                arg1->m_velocity[2] = vz;
+            }
+            float x = px + arg1->m_velocity[0];
+            float y = py + arg1->m_velocity[1];
+            float z = pz + arg1->m_velocity[2];
+            arg1->m_currentPos[0] = x;
+            arg1->m_currentPos[1] = y;
+            arg1->m_currentPos[2] = z;
+            arg1->m_basePos[0] = (int)x * 16;
+            arg1->m_basePos[1] = (int)y * 16;
+            arg1->m_basePos[2] = (int)z * 16;
+            if (arg1->m_unkF8 <= 0) {
+                int x = arg1->m_to.x;
+                int y = arg1->m_to.y;
+                int z = arg1->m_to.z;
+                arg1->m_basePos[0] = x;
+                arg1->m_basePos[1] = y;
+                arg1->m_basePos[2] = z;
+                arg1->m_unk08 = 0;
+            } else {
+                arg1->m_unkF8--;
+            }
+        }
+        return;
+    case 2:
+        if (arg1->m_unkF8 > 0) arg1->m_unkF8--;
+        if (arg1->m_unkF8 == 0) arg1->m_unk08 = 0;
+        arg1->m_velocity[0] += arg1->m_acceleration[0];
+        if (arg1->m_velocity[0] > 8.0) arg1->m_velocity[0] = 8.0f;
+        arg1->m_velocity[1] += arg1->m_acceleration[1];
+        if (arg1->m_velocity[1] > 8.0) arg1->m_velocity[1] = 8.0f;
+        arg1->m_velocity[2] += arg1->m_acceleration[2];
+        if (arg1->m_velocity[2] > 8.0) arg1->m_velocity[2] = 8.0f;
+        {
+            float x = arg1->m_currentPos[0] + arg1->m_velocity[0];
+            float y = arg1->m_currentPos[1] + arg1->m_velocity[1];
+            float z = arg1->m_currentPos[2] + arg1->m_velocity[2];
+            arg1->m_currentPos[0] = x;
+            arg1->m_currentPos[1] = y;
+            arg1->m_currentPos[2] = z;
+            arg1->m_basePos[0] = (int)x * 16;
+            arg1->m_basePos[1] = (int)y * 16;
+            arg1->m_basePos[2] = (int)z * 16;
+        }
+        return;
+    case 3:
+        arg1->m_unk08 = 0;
+        return;
+    case 0:
+    default:
+        return;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018D1E8);
+#endif
 
 // NON_MATCHING: 68/97 differ, 1 reloc differs (size 0x184, game 0x188), 11 edits
 #ifdef NON_MATCHING
