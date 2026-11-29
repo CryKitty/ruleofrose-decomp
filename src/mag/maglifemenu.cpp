@@ -1,6 +1,38 @@
 #include "ror.h"
 #include "include_asm.h"
 #include "bed/bedpad.h"
+struct MagPBookMenu {
+    int m_unk00;
+    int m_unk04;
+    void *m_scene;
+    unsigned char m_pad0C[0x100];
+    virtual void vfunc01();
+    virtual void vfunc02(int);
+};
+struct MagLifeMenuPBook {
+    int m_mode;                         // +0x00
+    int m_unk04;                        // +0x04
+    int m_unk08;                        // +0x08
+    int m_unk0C;                        // +0x0C
+    int m_unk10;                        // +0x10
+    void *m_vtable;                     // +0x14
+    int m_unk18;                        // +0x18
+    int m_unk1C;                        // +0x1C
+    void *m_scene20;                    // +0x20
+    int m_hide;                         // +0x24
+    int m_unk28;                        // +0x28
+    int m_unk2C;                        // +0x2C
+    void *m_unk30;                      // +0x30
+    int m_unk34;                        // +0x34
+    int m_unk38;                        // +0x38
+    int m_unk3C;                        // +0x3C
+    MagPBookMenu *m_unk40;              // +0x40
+    unsigned char m_unk44[0xC];         // +0x44..+0x4F
+    unsigned char m_pbook[0x8C0];       // +0x50..+0x90F
+    unsigned char m_diary[0x8BC];       // +0x910..+0x11CB
+};
+extern "C" int func_00196E54(void *, int);
+extern "C" int func_00198B04(void *, int);
 struct MagLifeMenuBoard3D;
 extern "C" const char *func_0012CF3C(MagLifeMenuBoard3D *) ASM_NOTHROW;
 extern "C" int func_00138ED0__8MagSceneP7I3dDrawiPCc(void *, void *, const char *, int);
@@ -300,28 +332,6 @@ extern "C" void MagLifeMenuMcd__vfunc_06(char *self)
 extern void *_vt$16MagLifeMenuPBook[];
 extern "C" void func_00196A9C(void *);
 extern "C" void func_00198720(void *);
-struct MagLifeMenuPBook {
-    int m_mode;                         // +0x00
-    int m_unk04;                        // +0x04
-    int m_unk08;                        // +0x08
-    int m_unk0C;                        // +0x0C
-    int m_unk10;                        // +0x10
-    void *m_vtable;                     // +0x14
-    int m_unk18;                        // +0x18
-    int m_unk1C;                        // +0x1C
-    void *m_scene20;                    // +0x20
-    int m_hide;                         // +0x24
-    int m_unk28;                        // +0x28
-    int m_unk2C;                        // +0x2C
-    void *m_unk30;                      // +0x30
-    int m_unk34;                        // +0x34
-    int m_unk38;                        // +0x38
-    int m_unk3C;                        // +0x3C
-    void *m_unk40;                      // +0x40
-    unsigned char m_unk44[0xC];         // +0x44..+0x4F
-    unsigned char m_pbook[0x8C0];       // +0x50..+0x90F
-    unsigned char m_diary[0x8BC];       // +0x910..+0x11CB
-};
 extern "C" void func_0012D398(MagLifeMenuPBook *self)
 {
     self->m_vtable = _vt$16MagLifeMenuPBook;
@@ -344,7 +354,21 @@ extern "C" void func_0012D398(MagLifeMenuPBook *self)
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", func_0012D398);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", MagLifeMenuPBook__vfunc_09);
+extern "C" void MagLifeMenuPBook__vfunc_09(MagLifeMenuPBook *self, int arg1)
+{
+    MagPBookMenu *pbook = (MagPBookMenu *)self->m_pbook;
+    MagPBookMenu *diary = (MagPBookMenu *)self->m_diary;
+    int type = (int)func_0012CF3C((MagLifeMenuBoard3D *)self);
+    if (func_00196E54(pbook, type) != 0) {
+        self->m_unk40 = pbook;
+    } else if (func_00198B04(diary, type) != 0) {
+        self->m_unk40 = diary;
+    } else {
+        ror_assert(D_002ECE90, 0x298, "0");
+    }
+    self->m_unk40->m_scene = self->m_unk30;
+    self->m_unk40->vfunc02(arg1);
+}
 
 extern "C" void MagLifeMenuPBook__vfunc_12(int arg0)
 {
