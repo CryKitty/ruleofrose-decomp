@@ -1,5 +1,13 @@
 #include "include_asm.h"
 #include "mag/magscene.h"
+extern const char D_002EDFD0[];
+extern const char D_002EE1D0[];
+struct MagSceneSortItem {
+    int m_unk00;
+    int m_key;
+    int m_unk08;
+    int m_unk0C;
+};
 extern const char D_002EE000[];
 extern const char D_002EE0B8[];
 static inline bool isAliveModel2EE(const DogModel *m)
@@ -108,7 +116,20 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscenerender", D_002EE1D0);
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B2AC);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B580);
+extern "C" void func_0013B580(MagScene *scene, MagSceneSortItem *theArray, int theMax)
+{
+    ((theArray) ? (void)0 : ror_assert(D_002EDFD0, 0x738, D_002EE1D0));
+    ((128 >= theMax) ? (void)0 : ror_assert(D_002EDFD0, 0x739, "128 >= theMax"));
+    for (int i = 0; i < theMax - 1; i++) {
+        for (int j = theMax - 1; j > i; j--) {
+            if (theArray[j].m_key < theArray[j - 1].m_key) {
+                u_long128 tmp = *(u_long128 *)&theArray[j];
+                *(u_long128 *)&theArray[j] = *(u_long128 *)&theArray[j - 1];
+                *(u_long128 *)&theArray[j - 1] = tmp;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B650);
 
