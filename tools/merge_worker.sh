@@ -123,6 +123,14 @@ else
 
   # Undo only the cherry-picks: --keep leaves unrelated uncommitted edits (a
   # note, a doc) alone; a hard reset is the fallback when they overlap.
+  # Who made each merged commit, for tools/techniques.py (stats.tsv cannot
+  # tell once worker branches are reset to the merged result).
+  note_merged() {
+    m=$(sed -n "s/^MODEL='\(.*\)'/\1/p" "build/workers/$NAME.env" 2>/dev/null | sed 's/^auto · //')
+    for c in $(git rev-list "$BEFORE..HEAD"); do
+      git notes --ref=worker add -f -m "$NAME ${m:-?}" "$c" 2>/dev/null || true
+    done
+  }
   undo_merge() { git reset -q --keep "$BEFORE" 2>/dev/null || git reset -q --hard "$BEFORE"; }
   BEFORE="$(git rev-parse HEAD)"; P0="$(progress)"
   # shellcheck disable=SC2086
@@ -160,6 +168,7 @@ else
     exit 1
   fi
   if [ -n "$DEFER" ]; then
+    note_merged
     echo "merged range: $BEFORE..$(git rev-parse HEAD)"
     echo "merged (full build in the background); progress $P0 -> $(progress)"
   else
@@ -168,6 +177,7 @@ else
       undo_merge
       echo "full build failed (build/ninja-merge.log); merge undone"; exit 1
     fi
+    note_merged
     echo "merged range: $BEFORE..$(git rev-parse HEAD)"
     echo "merged, build/ok; progress $P0 -> $(progress)"
   fi
