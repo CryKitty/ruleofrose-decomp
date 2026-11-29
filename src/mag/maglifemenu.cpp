@@ -73,7 +73,29 @@ extern "C" void func_001BDFE0(char *theMenu);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifemenu", D_002ECE90);
 
+// NON_MATCHING: 29/42 differ, 2 relocs differ (size 0xA8, game 0xA4), 22 edits
+#ifdef NON_MATCHING
+struct MagMenuNameEntry {
+    int m_type;
+    const char *m_name;
+};
+extern MagMenuNameEntry D_00298318[];
+extern "C" const char *func_0012CF3C(MagLifeMenuBoard3D *self) ASM_NOTHROW
+{
+    int i;
+    for (i = 0; D_00298318[i].m_type != -1; i++) {
+        if (self->m_unk34 == D_00298318[i].m_type) {
+            return D_00298318[i].m_name;
+        }
+    }
+    if (self->m_unk34 == 0) {
+        ror_assert(D_002ECE90, 0x149, "m_type");
+    }
+    return D_00298318[i].m_name;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", func_0012CF3C);
+#endif
 
 extern "C" void MagLifeMenuSelLang__vfunc_09(char *self)
 {
