@@ -2,6 +2,9 @@
 #include "sndman.h"
 #include "game/gamman.h"
 #include "game/gamsnd.h"
+extern "C" int func_00180230(SndMan *, SndSlot *);
+extern "C" int func_00180F44(SndMan *, SndSlot *);
+extern "C" void func_0017FC74(int, int);
 extern "C" void rxSndSeStop(int, int);
 extern "C" void func_0017FAC4(SndMan *, int);
 extern "C" void func_0017FBA4(int, int);
@@ -180,7 +183,33 @@ extern "C" void func_0017F5E8(SndMan *arg0, int arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F6B8);
+extern "C" void func_0017F6B8(SndMan *arg0)
+{
+    int i;
+    for (i = 0; i < 0x30; i++) {
+        SndSlot *p = (SndSlot *)func_0017F584(arg0, i);
+        if (p != 0) {
+            switch (p->m_unk00) {
+            case 2:
+                break;
+            case 4:
+                break;
+            case 1:
+                if (func_00180230(arg0, p) < 0) {
+                    func_0017FAC4(arg0, p->m_unk04);
+                    func_0017FC74((int)arg0, (int)p);
+                }
+                break;
+            case 8:
+                if (func_00180F44(arg0, p) < 0) {
+                    func_0017FAC4(arg0, p->m_unk04);
+                    func_0017FBA4((int)arg0, (int)p);
+                }
+                break;
+            }
+        }
+    }
+}
 
 extern "C" int func_0017F7AC(int arg0, int arg1, int arg2)
 {
@@ -353,9 +382,9 @@ extern "C" int func_0017FBC4(int arg0, int arg1)
     return temp_v0;
 }
 
-extern "C" void func_0017FC74()
+extern "C" void func_0017FC74(int arg0, int arg1)
 {
-    X_func_0017FBA4();
+    X_func_0017FBA4(arg0, arg1);
 }
 
 
