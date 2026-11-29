@@ -36,7 +36,7 @@ C = {"red": "\x1b[31m", "green": "\x1b[32m", "yellow": "\x1b[33m", "dim": "\x1b[
      "cyan": "\x1b[36m", "magenta": "\x1b[35m", "off": "\x1b[0m"}
 LINE = 72                       # width of the section rules
 # Who each worker is, for the owner (the .env name is the worktree's).
-SHOWN = {"fable": "Neon", "gemini": "Hydrogen", "opencode": "OpenCode", "codex": "Codex"}
+SHOWN = {"fable": "Neon", "gemini": "Hydrogen", "carbon": "Carbon", "opencode": "OpenCode", "codex": "Codex"}
 # state -> (icon, colour, text)
 STATES = {"busy": ("●", "green", "trabajando"), "wait": ("◐", "yellow", "esperando"),
           "idle": ("○", "dim", "libre"), "paused": ("○", "dim", "en pausa"),
