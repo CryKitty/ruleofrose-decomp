@@ -6,6 +6,7 @@
 extern "C" void func_00135088(MagScene *, int, int, int, int);
 extern "C" void func_0013511C(MagScene *, int, int, int, int);
 extern "C" void func_00134A00(MagScene *, unsigned int, int, int, int);
+extern "C" int func_0013555C(MagScene *, int, const char *);
 extern "C" void func_00135594(MagScene *, unsigned int);
 extern "C" void func_00134FA0(MagScene *, int, int);
 extern "C" void func_00135014(MagScene *, int, int);
@@ -1262,7 +1263,6 @@ INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_00184874);
 // NON_MATCHING: 57/115 differ, 2 relocs differ (size 0x1CC, game 0x1D0), 25 edits
 #ifdef NON_MATCHING
 extern "C" int func_00184874(MsgWin *arg0, signed char arg1);
-extern "C" int func_0013555C(MagScene *, int, const char *);
 extern const char D_002F72B8[];
 extern const char D_002F72C0[];
 extern "C" void func_001848C4(MsgWin *self, const char *str, int *outLen)
@@ -1305,7 +1305,60 @@ INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_001848C4);
 
 INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_00184A94);
 
+// NON_MATCHING: 5/116 differ, 6 edits
+#ifdef NON_MATCHING
+extern "C" int func_00184F2C(MsgWin *self, const char *str)
+{
+    int len = 0;
+    int width = 0;
+    int cont = 1;
+    self->m_str108 = 0;
+
+    do {
+        if (self->m_str108 == 0) {
+            int cmd = func_00184710(self, (char *)str);
+            if (cmd != 0x29) {
+                str += strlen(func_001847BC(self, cmd));
+                switch (cmd) {
+                case 0:
+                case 1:
+                case 2:
+                case 38:
+                case 40:
+                    return width;
+                default:
+                    len = 0;
+                    if ((self->*self->m_parsers[cmd])(str, &len) != 0) {
+                        cont = 0;
+                    }
+                    str += len;
+                    break;
+                }
+            } else {
+                unsigned char buf[3];
+                if (*str < 0) {
+                    buf[0] = str[0];
+                    buf[1] = str[1];
+                    buf[2] = 0;
+                    str += 2;
+                } else {
+                    buf[0] = str[0];
+                    buf[1] = 0;
+                    str += 1;
+                }
+                width += func_0013555C(&self->m_system->m_scene, self->m_no, (const char *)buf);
+            }
+        } else {
+            width += func_0013555C(&self->m_system->m_scene, self->m_no, self->m_str108);
+            self->m_str108 = 0;
+        }
+    } while (cont);
+
+    return width;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_00184F2C);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/msg/msgman", D_002F72B8);
 
