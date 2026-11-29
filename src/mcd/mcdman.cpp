@@ -1259,8 +1259,6 @@ block_37:
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00189068);
 #endif
 
-// NON_MATCHING: 5/137 differ, 5 edits
-#ifdef NON_MATCHING
 extern "C" int func_001892B0(McdMan *arg0)
 {
     int temp_a0;
@@ -1268,7 +1266,6 @@ extern "C" int func_001892B0(McdMan *arg0)
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int status;
 
     temp_v1 = arg0->m_step;
     var_s3 = 0;
@@ -1302,9 +1299,6 @@ extern "C" int func_001892B0(McdMan *arg0)
         }
         arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:
-        var_s3 = 1;
-        break;
     case 4:
         temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
@@ -1314,19 +1308,17 @@ extern "C" int func_001892B0(McdMan *arg0)
             arg0->m_status = 3;
             temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 == 0) {
-                arg0->m_step = 5;
                 arg0->m_status = 2;
+                arg0->m_step = 5;
             } else {
                 if (temp_v1_2 == -2) {
-                    register int error PS2_REG("$4") = 7;
-                    arg0->m_err = error;
+                    arg0->m_err = 7;
                     if (arg0->m_retry < 8) {
                         arg0->m_step = 3;
                         arg0->m_status = 1;
                         arg0->m_err = 1;
                     } else {
-                        status = arg0->m_status;
-                        goto finish;
+                        arg0->m_err = 7;
                     }
                 } else if (temp_v1_2 == -3) {
                     arg0->m_err = 16;
@@ -1346,14 +1338,12 @@ extern "C" int func_001892B0(McdMan *arg0)
             break;
         }
         break;
+    case 5:
+        var_s3 = 1;
+        break;
     }
-    status = arg0->m_status;
-finish:
-    return status == 1 ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001892B0);
-#endif
 
 extern "C" int func_001894D4(McdMan *arg0)
 {
