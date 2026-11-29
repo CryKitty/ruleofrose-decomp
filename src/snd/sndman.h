@@ -7,7 +7,7 @@
 struct SndMan {
     int m_unk00;
     unsigned char m_unk04[0x20];
-    int m_unk24, m_unk28;
+    unsigned int m_unk24[2];
     unsigned char m_unk2C[0x1AC8];
     int m_unk1AF4, m_unk1AF8;
     unsigned char m_unk1AFC[8];

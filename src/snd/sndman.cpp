@@ -1,5 +1,6 @@
 #include "include_asm.h"
-extern "C" int Xiii_func_0017F584(int, int) asm("func_0017F584");
+#include "sndman.h"
+extern "C" int *func_0017F584(SndMan *, int);
 extern "C" int X4_func_001E4908(int, int, int, int) asm("func_001E4908");
 extern "C" int X4_func_001809D8(int, int, int, int) asm("func_001809D8");
 extern "C" int atoi(const char *);
@@ -240,7 +241,19 @@ extern "C" void func_0017FC74()
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FC90);
+extern "C" int func_0017FC90(SndMan *arg0)
+{
+    int count = 0;
+    for (int i = 0; i < 0x30; i++) {
+        if ((arg0->m_unk24[i >> 5] >> (i & 0x1F)) & 1) {
+            int *p = func_0017F584(arg0, i);
+            if (p != 0 && *p == 1) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
 
 extern "C" int func_0017FD1C(int arg0, int arg1)
 {
