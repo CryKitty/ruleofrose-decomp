@@ -1,6 +1,10 @@
 #include "ror.h"
 #include "include_asm.h"
 #include "bed/bedpad.h"
+struct MagLifeMenuBoard3D;
+extern "C" const char *func_0012CF3C(MagLifeMenuBoard3D *) ASM_NOTHROW;
+extern "C" int func_00138ED0__8MagSceneP7I3dDrawiPCc(void *, void *, const char *, int);
+extern "C" void func_0013C930(void *);
 struct MagLifeMenuBoard3D {
     int m_mode;                         // +0x00
     int m_unk04;                        // +0x04
@@ -395,7 +399,17 @@ extern "C" void MagLifeMenuBoard3D__vfunc_01(MagLifeMenuBoard3D *self, int arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", MagLifeMenuBoard3D__vfunc_09);
+extern "C" void MagLifeMenuBoard3D__vfunc_09(MagLifeMenuBoard3D *self)
+{
+    if (self->m_unk30 == 0) {
+        ror_assert(D_002ECE90, 0x2E4, D_002ECEB8);
+    }
+    self->m_unk50 = func_00138ED0__8MagSceneP7I3dDrawiPCc(self->m_unk30, 0, func_0012CF3C(self), 0);
+    func_0013C930(self->m_unk30);
+    int *p = &self->m_unk40;
+    p[0] = 0;
+    p[1] = -1;
+}
 
 extern "C" void MagLifeMenuBoard3D__vfunc_10(int arg0)
 {
