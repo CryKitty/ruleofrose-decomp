@@ -203,7 +203,10 @@ extern "C" int func_001FCE40(int arg0, int arg1, int arg2, int arg3, int arg4, i
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", func_001FCEF8);
+TskBGLoadArea::TskBGLoadArea(const char *theName, int arg2, int arg3)
+{
+    vfunc_07(theName, arg2, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadArea__vfunc_07);
 
