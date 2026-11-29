@@ -3,6 +3,7 @@
 #include "sdk/sifdev.h"
 #include "bed/bedmemory.h"
 #include "sdk/string.h"
+extern "C" void heapFree__FPv(void *);
 struct NagaChunkEntry {
     int m_id[2];
     int m_offset;
@@ -168,7 +169,36 @@ extern "C" void func_001FC880(int arg0, int arg1)
     (*(int *)(int *)((char *)(arg0) + 0x50C)) = (int) (((*(int *)(int *)((char *)(arg0) + 0x50C)) + temp_a1) & ~temp_a1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/task/naga_chunk", func_001FC89C);
+extern "C" void func_001FC89C(NagaChunkWriter *arg0)
+{
+    int hdrSize;
+    int size;
+    NagaChunkEntry *dst;
+    int i;
+
+    if (arg0->m_buf != 0) {
+        return;
+    }
+    arg0->m_count++;
+    size = ((arg0->m_count * 0x10) + arg0->m_curOffset + 0xF) & ~0xF;
+    arg0->m_bufSize = size;
+    arg0->m_buf = D_006E9800.alloc(size, D_002FEFF0, 0xAA, 0, 2);
+    hdrSize = arg0->m_count * 0x10;
+    dst = (NagaChunkEntry *)arg0->m_buf;
+    for (i = 0; i < arg0->m_count - 1; i++) {
+        dst->m_id[0] = arg0->m_entries[i].m_id[0];
+        dst->m_id[1] = arg0->m_entries[i].m_id[1];
+        dst->m_offset = arg0->m_entries[i].m_offset + hdrSize;
+        dst->m_size = arg0->m_entries[i].m_size;
+        memcpy((char *)arg0->m_buf + dst->m_offset, arg0->m_ptrs[i], dst->m_size);
+        heapFree__FPv(arg0->m_ptrs[i]);
+        dst++;
+    }
+    dst->m_size = 0;
+    dst->m_offset = 0;
+    dst->m_id[1] = 0;
+    dst->m_id[0] = 0;
+}
 
 // NON_MATCHING: 29/36 differ, 5 relocs differ (size 0x90, game 0x88), 15 edits
 #ifdef NON_MATCHING
