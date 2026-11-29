@@ -2,6 +2,7 @@
 #include "sndman.h"
 #include "game/gamman.h"
 #include "game/gamsnd.h"
+extern "C" void rxSndSetMasterVolume(int, int);
 extern "C" int func_00180230(SndMan *, SndSlot *);
 extern "C" int func_00180F44(SndMan *, SndSlot *);
 extern "C" void func_0017FC74(int, int);
@@ -134,7 +135,44 @@ extern "C" void func_0017F308(SndMan *arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F308);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F3B8);
+extern "C" void func_0017F3B8(SndMan *arg0)
+{
+    switch (arg0->m_unk1AF8) {
+    case 0:
+        break;
+    case 1: {
+        int t = arg0->m_unk1AFC;
+        if (t > 0) {
+            arg0->m_unk1AFC = t - 1;
+            arg0->m_unk1B0C = (int)(((float)arg0->m_masterLeft / (float)arg0->m_unk1B00) * (float)t);
+            arg0->m_unk1B10 = (int)(((float)arg0->m_masterRight / (float)arg0->m_unk1B00) * (float)t);
+        } else {
+            arg0->m_unk1B0C = 0;
+            arg0->m_unk1B10 = 0;
+            arg0->m_unk1AF8 = 0;
+        }
+        rxSndSetMasterVolume(arg0->m_unk1B0C, arg0->m_unk1B10);
+        break;
+    }
+    case 2: {
+        int t = arg0->m_unk1AFC;
+        int n = arg0->m_unk1B00;
+        if (t < n) {
+            float fn = (float)n;
+            float ft = (float)t;
+            arg0->m_unk1AFC = t + 1;
+            arg0->m_unk1B0C = (int)(((float)arg0->m_masterLeft / fn) * ft);
+            arg0->m_unk1B10 = (int)(((float)arg0->m_masterRight / fn) * ft);
+        } else {
+            arg0->m_unk1B0C = arg0->m_masterLeft;
+            arg0->m_unk1B10 = arg0->m_masterRight;
+            arg0->m_unk1AF8 = 0;
+        }
+        rxSndSetMasterVolume(arg0->m_unk1B0C, arg0->m_unk1B10);
+        break;
+    }
+    }
+}
 
 extern "C" void func_0017F514(int arg0, int arg1)
 {
