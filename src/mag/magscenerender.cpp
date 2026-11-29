@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "mag/magscene.h"
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern "C" int X_func_0021B490(...) asm("func_0021B490");
 extern "C" int X_func_00223378(...) asm("func_00223378");
@@ -29,7 +30,14 @@ extern "C" void func_00139590(int arg0, int arg1, int arg2)
     X_func_00223398(arg0, X_func_0021B490(temp_v0 + 0x10, 8, 0x30, (arg2 & 1) ? (arg1 + 0x150) : (arg1 + 0x60), 0, 0x50000008));
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013963C);
+extern "C" int func_0013963C(MagScene *scene)
+{
+    int mode = *(int *)&scene->m_sub_mode.m_cur;
+    if (mode == 8) {
+        return 0;
+    }
+    return (mode == 7) ? 0x200 : 0x101;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_00139664);
 
