@@ -1,7 +1,9 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+#include "game/gamman.h"
+#include "mag/magsystem.h"
 extern "C" int func_001D19A8(void *, unsigned int);
-extern int D_007812C0;
+extern MagSystem D_006E9840;
 
 struct PigVtblEntry {
     short m_delta;
@@ -198,7 +200,56 @@ extern "C" int func_0015ACA0(PigMain *self)
 
 // D_002F0D68..D_002F0D88: the end of unk/GotMain's .rodata now (config/splits_manual.tsv)
 
+// NON_MATCHING: 76/89 differ, 9 relocs differ (size 0x164, game 0x160), 8 edits
+#ifdef NON_MATCHING
+#include "game/gamtrg.h"
+extern "C" void func_001DA228(void *, int, float *);
+extern "C" int func_00169BAC(int, int, void *, float, float);
+static inline int PigHasBit0(PigObjStatView *s)
+{
+    int v = s->m_partsFlags & 1;
+    return v != 0;
+}
+
+extern "C" int func_0015AD18(PigMain *self)
+{
+    if (func_0015AC8C() == 0) {
+        return 0;
+    }
+    float dist;
+    int mode;
+    if (!PigHasBit0((PigObjStatView *)self->m_objStat)) {
+        int state = self->m_curState;
+        if (state != 1) {
+            func_001DA228(self->m_objStat, 0x5F, &dist);
+            mode = 1;
+            goto call_trg;
+        }
+    }
+    switch (D_006E9840.func_00118FEC()) {
+    case 2:
+    case 3:
+    case 7:
+        dist = 200.0f;
+        break;
+    case 6:
+        dist = 100.0f;
+        break;
+    case 0:
+    case 12:
+    default:
+        dist = 60.0f;
+        break;
+    }
+    mode = 0;
+call_trg:
+    int r1 = func_00169BAC(mode, D_007812C0.m_pc ? D_007812C0.m_pc->m_oid : 0, self->m_objStat, dist, 3.1415926218032837f);
+    int r2 = func_00169BAC(mode, D_007812C0.m_dog ? D_007812C0.m_dog->m_oid : 0, self->m_objStat, dist, 3.1415926218032837f);
+    return (r1 != 0) | (r2 != 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015AD18);
+#endif
 
 extern "C" int func_0015AE78(PigMain *self)
 {
