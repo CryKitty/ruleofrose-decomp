@@ -772,8 +772,6 @@ extern "C" int func_001883C0(McdMan *arg0)
     return arg0->m_status == 1 ? done : 1;
 }
 
-// NON_MATCHING: 50/121 differ (size 0x1E4, game 0x1EC), 26 edits
-#ifdef NON_MATCHING
 extern "C" int func_001885D4(McdMan *arg0)
 {
     int done = 0;
@@ -816,26 +814,20 @@ extern "C" int func_001885D4(McdMan *arg0)
             if (*out == 0) {
                 arg0->m_status = 2;
                 arg0->m_step = 5;
-                break;
-            }
-            if (*out == -2) {
+            } else if (*out == -2) {
                 arg0->m_err = 7;
                 if (arg0->m_retry < 8) {
                     arg0->m_step = 3;
-                    arg0->m_err = 1;
                     arg0->m_status = 1;
+                    arg0->m_err = 1;
+                } else {
+                    arg0->m_err = 7;
                 }
-                break;
-            }
-            if (*out == -4) {
+            } else if (*out == -4) {
                 arg0->m_err = 11;
-                break;
-            }
-            if (*out == -5) {
+            } else if (*out == -5) {
                 arg0->m_err = 8;
-                break;
-            }
-            if (*out <= -10) {
+            } else if (*out <= -10) {
                 arg0->m_err = 9;
             }
             break;
@@ -853,9 +845,6 @@ extern "C" int func_001885D4(McdMan *arg0)
     }
     return arg0->m_status == 1 ? done : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001885D4);
-#endif
 
 extern "C" int func_001887C0(const McdMan *arg0, int arg1, const char *arg2, char *arg3)
 {
