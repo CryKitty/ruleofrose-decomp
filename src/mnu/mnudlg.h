@@ -13,38 +13,10 @@
 #define MNU_MNUDLG_H
 
 #include "mnu/mnucommon.h"
+#include "mcd/mcdman.h"
 
-struct MnuMcdDirEnt {
-    unsigned char m_pad00[0x10];        // +0x00
-    int m_size;                         // +0x10 (+0x1D0 in MnuMcdCard)
-    unsigned char m_pad14[0x0C];        // +0x14
-    char m_name[0x20];                  // +0x20 (+0x1E0 in MnuMcdCard)
-}; // size 0x40
-
-struct MnuMcdCard {
-    unsigned char m_pad00[0x90];        // +0x000
-    int m_dirCount;                     // +0x090 (+0x150 in MnuMcd)
-    unsigned char m_pad94[0x12C];       // +0x094..0x1BF
-    MnuMcdDirEnt m_dir[36];             // +0x1C0..0xABF
-
-    MnuMcdCard() asm("func_00187724");
-    ~MnuMcdCard() asm("func_00187738");
-
-    inline char *getName(int idx) {
-        char *ret = 0;
-        if (idx < m_dirCount) {
-            ret = m_dir[idx].m_name;
-        }
-        return ret;
-    }
-    inline int getSize(int idx) {
-        int ret = 0;
-        if (idx < m_dirCount) {
-            ret = m_dir[idx].m_size;
-        }
-        return ret;
-    }
-}; // size 0xAC0
+typedef sceMcTblGetDir MnuMcdDirEnt;
+typedef McdMan MnuMcdCard;
 
 struct MnuMcdBase1 {
     int m_open;                         // +0x0000

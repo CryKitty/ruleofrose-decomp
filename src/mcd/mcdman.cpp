@@ -1,139 +1,30 @@
 #include "include_asm.h"
+#include "mcd/mcdman.h"
+#include "msg/msgman.h"
 #include "utl/filereader.h"
 #include "bed/bedmemory.h"
 #include "bed/bedpfh.h"
-extern "C" int F894_open(...) asm("sceMcOpen");
-extern "C" int F899_rename(...) asm("sceMcRename");
-extern "C" const char *F899_strrchr(const char *, int) asm("strrchr");
-extern "C" char *F899_strcpy(char *, const char *) asm("strcpy");
-extern "C" int F89F_write(...) asm("sceMcWrite");
-extern "C" int F897_read(...) asm("sceMcRead");
-extern "C" int X7C4C_func_00187E44(int) asm("func_00187E44");
-extern "C" int X7C4C_func_001880CC(int) asm("func_001880CC");
-extern "C" int X7C4C_func_001881C0(int) asm("func_001881C0");
-extern "C" int X7C4C_func_001883C0(int) asm("func_001883C0");
-extern "C" int X7C4C_func_001885D4(int) asm("func_001885D4");
-extern "C" int X7C4C_func_0018894C(int) asm("func_0018894C");
-extern "C" int X7C4C_func_00188BFC(int) asm("func_00188BFC");
-extern "C" int X7C4C_func_00188CD4(int) asm("func_00188CD4");
-extern "C" int X7C4C_func_00188EC0(int) asm("func_00188EC0");
-extern "C" int X7C4C_func_00189068(int) asm("func_00189068");
-extern "C" int X7C4C_func_001892B0(int) asm("func_001892B0");
-extern "C" int X7C4C_func_001894D4(int) asm("func_001894D4");
-extern "C" int X7C4C_func_00189718(int) asm("func_00189718");
-extern "C" int X7C4C_func_0018993C(int) asm("func_0018993C");
-extern "C" int X7C4C_func_00189B7C(int) asm("func_00189B7C");
-extern "C" int X7C4C_func_00189D94(int) asm("func_00189D94");
-extern "C" int X7C4C_func_00189F58(int) asm("func_00189F58");
-extern "C" int X7C4C_func_0018A50C(int) asm("func_0018A50C");
-extern "C" int X7C4C_func_0018AD0C(int) asm("func_0018AD0C");
-extern "C" int X7C4C_func_0018ADE0(int) asm("func_0018ADE0");
-extern "C" int X7C4C_func_0018B12C(int) asm("func_0018B12C");
-extern "C" int X7C4C_func_0018B2BC(int) asm("func_0018B2BC");
-extern "C" int Xii_func_001885D4(int) asm("func_001885D4");
-extern "C" int Xii_func_001894D4(int) asm("func_001894D4");
-extern "C" int Xii_func_00189718(int) asm("func_00189718");
-extern "C" char *X_strchr_ci(const char *, int) asm("strchr");
-extern "C" char *X_strcpy_cc(char *, const char *) asm("strcpy");
-extern "C" const char *X_strrchr_ci(const char *, int) asm("strrchr");
+#include "sdk/string.h"
+
 extern const char *D_002998D0[];
 extern BedMemory D_006E9800;
 extern const char *D_0029993C;
 extern const char D_002F7728[];
-extern "C" void Xv_heapFree(void *) asm("heapFree__FPv");
-extern "C" int Xc_func_001BE768(const char *) asm("func_001BE768");
-extern "C" int Xii_func_00189068(int) asm("func_00189068");
-extern "C" const char *Xcc_strstr(const char *, const char *) asm("strstr");
-extern "C" int X_matchName(const struct McdMgr *, const char *, const char *) asm("func_0018B918");
-extern "C" int Xi_strcmp(const char *, const char *) asm("strcmp");
-struct McdDirEntry {
-    int size;
-    char pad[0xC];
-    char name[0x30];
-};
-struct McdMgr {
-    char pad0[0x90];
-    int m_num;
-    char pad1[0x13C];
-    McdDirEntry m_dir[16];
-    const char *getName(int i) const {
-        return (i < m_num) ? m_dir[i].name : 0;
-    }
-    int getSize(int i) const {
-        return (i < m_num) ? m_dir[i].size : 0;
-    }
-};
-struct McdSlot {
-    int f0;
-    int f4;
-    char pad[0x18];
-    int f20;
-    char pad2[0x398];
-};
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
-extern "C" void Xv_func_001879C4(void *) asm("func_001879C4");
-extern "C" int Xii_heapFree__FPv(int) asm("heapFree__FPv");
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-// Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_00185268(...) asm("func_00185268");
-extern "C" int X_func_001853CC(...) asm("func_001853CC");
-extern "C" int X_func_00185594(...) asm("func_00185594");
-extern "C" int X_func_001856F4(...) asm("func_001856F4");
-extern "C" int X_func_00187788(...) asm("func_00187788");
-extern "C" int X_func_001879E0(...) asm("func_001879E0");
-extern "C" int X_func_00187C30(...) asm("func_00187C30");
-extern "C" int X_func_00187E44(...) asm("func_00187E44");
-extern "C" int X_func_001880CC(...) asm("func_001880CC");
-extern "C" int X_func_001881C0(...) asm("func_001881C0");
-extern "C" int X_func_001883C0(...) asm("func_001883C0");
-extern "C" int X_func_001885D4(...) asm("func_001885D4");
-extern "C" int X_func_001887C0(...) asm("func_001887C0");
-extern "C" int X_func_0018894C(...) asm("func_0018894C");
-extern "C" int X_func_00188BFC(...) asm("func_00188BFC");
-extern "C" int X_func_00188CD4(...) asm("func_00188CD4");
-extern "C" int X_func_00188EC0(...) asm("func_00188EC0");
-extern "C" int X_func_00189068(...) asm("func_00189068");
-extern "C" int X_func_001892B0(...) asm("func_001892B0");
-extern "C" int X_func_001894D4(...) asm("func_001894D4");
-extern "C" int X_func_00189718(...) asm("func_00189718");
-extern "C" int X_func_0018993C(...) asm("func_0018993C");
-extern "C" int X_func_00189B7C(...) asm("func_00189B7C");
-extern "C" int X_func_00189D94(...) asm("func_00189D94");
-extern "C" int X_func_00189F58(...) asm("func_00189F58");
-extern "C" int X_func_0018A50C(...) asm("func_0018A50C");
-extern "C" int X_func_0018AD0C(...) asm("func_0018AD0C");
-extern "C" int X_func_0018ADE0(...) asm("func_0018ADE0");
-extern "C" int X_func_0018B12C(...) asm("func_0018B12C");
-extern "C" int X_func_0018B2BC(...) asm("func_0018B2BC");
-extern "C" int X_func_0018B918(...) asm("func_0018B918");
-extern "C" int X_heapFree__FPv(...) asm("heapFree__FPv");
-extern "C" int X_sceMcChdir(...) asm("sceMcChdir");
-extern "C" int X_sceMcClose(...) asm("sceMcClose");
-extern "C" int X_sceMcDelete(...) asm("sceMcDelete");
-extern "C" int X_sceMcFlush(...) asm("sceMcFlush");
-extern "C" int X_sceMcFormat(...) asm("sceMcFormat");
-extern "C" int X_sceMcGetDir(...) asm("sceMcGetDir");
-extern "C" int X_sceMcGetEntSpace(...) asm("sceMcGetEntSpace");
-extern "C" int X_sceMcGetInfo(...) asm("sceMcGetInfo");
-extern "C" int X_sceMcGetSlotMax(...) asm("sceMcGetSlotMax");
-extern "C" int X_sceMcMkdir(...) asm("sceMcMkdir");
-extern "C" int X_sceMcOpen(...) asm("sceMcOpen");
-extern "C" int X_sceMcRead(...) asm("sceMcRead");
-extern "C" int X_sceMcRename(...) asm("sceMcRename");
-extern "C" int X_sceMcSeek(...) asm("sceMcSeek");
-extern "C" int X_sceMcSync(...) asm("sceMcSync");
-extern "C" int X_sceMcUnformat(...) asm("sceMcUnformat");
-extern "C" int X_sceMcWrite(...) asm("sceMcWrite");
-extern "C" int X_strchr(...) asm("strchr");
-extern "C" int X_strcmp(...) asm("strcmp");
-extern "C" int X_strcpy(...) asm("strcpy");
-extern "C" int X_strrchr(...) asm("strrchr");
-extern "C" int X_strstr(...) asm("strstr");
 extern const char D_002F7898[];
 extern const char D_002F78A0[];
 extern const char D_002F78C8[];
 
-extern "C" int func_001875C0(struct McdSlot *arg0, int arg1)
+void heapFree(void *);
+
+extern "C" {
+void func_00185268(MsgWin *, int);
+void func_001853CC(MsgWin *, int);
+void func_00185594(MsgWin *, int);
+void func_001856F4(MsgWin *, int);
+int func_001BE768(const char *);
+}
+
+extern "C" int func_001875C0(MsgWin *arg0, int arg1)
 {
     int i;
 
@@ -141,9 +32,9 @@ extern "C" int func_001875C0(struct McdSlot *arg0, int arg1)
         return 0;
     }
     for (i = 0; i < 2; i++) {
-        if (arg1 == arg0[i].f0) {
-            int res = (arg0[i].f4 == 0);
-            if (arg0[i].f20 == 1) {
+        if (arg1 == arg0[i].m_no) {
+            int res = (arg0[i].m_unk04 == 0);
+            if (arg0[i].m_unk20 == 1) {
                 res |= 2;
             }
             return res;
@@ -152,82 +43,76 @@ extern "C" int func_001875C0(struct McdSlot *arg0, int arg1)
     return 0;
 }
 
-extern "C" void func_0018761C(int arg0, int arg1)
+extern "C" void func_0018761C(MsgWin *arg0, int arg1)
 {
     int var_s1;
-    int var_s0;
+    MsgWin *var_s0;
 
     if (arg1 >= 0) {
         var_s0 = arg0;
         var_s1 = 1;
         do {
-            if (arg1 == (*(int *)(int *)((char *)(var_s0) + 0x0))) {
-                X_func_00185268(var_s0, 0);
-                X_func_001853CC(var_s0, 0);
-                X_func_00185594(var_s0, 0);
-                X_func_001856F4(var_s0, 0);
-                (*(int *)(int *)((char *)(var_s0) + 0x0)) = -1;
-                (*(int *)(int *)((char *)(var_s0) + 0x4)) = 1;
+            if (arg1 == var_s0->m_no) {
+                func_00185268(var_s0, 0);
+                func_001853CC(var_s0, 0);
+                func_00185594(var_s0, 0);
+                func_001856F4(var_s0, 0);
+                var_s0->m_no = -1;
+                var_s0->m_unk04 = 1;
             }
             var_s1 -= 1;
-            var_s0 += 0x3BC;
+            var_s0++;
         } while (var_s1 >= 0);
     }
 }
 
-
-extern "C" void func_001876B0(int arg0, int arg1)
+extern "C" void func_001876B0(MsgWin *arg0, int arg1)
 {
     int var_v1;
-    int var_a0;
+    MsgWin *var_a0;
 
     var_a0 = arg0;
     if (arg1 >= 0) {
         var_v1 = 1;
         do {
             var_v1 -= 1;
-            if (arg1 == (*(int *)(int *)((char *)(var_a0) + 0x0))) {
-                (*(int *)(int *)((char *)(var_a0) + 0x20)) = (int) ((*(int *)(int *)((char *)(var_a0) + 0x20)) != 1);
+            if (arg1 == var_a0->m_no) {
+                var_a0->m_unk20 = (int)(var_a0->m_unk20 != 1);
             }
-            var_a0 += 0x3BC;
+            var_a0++;
         } while (var_v1 >= 0);
     }
 }
 
-
-extern "C" void func_001876E8(int arg0, int arg1, int arg2)
+extern "C" void func_001876E8(MsgWin *arg0, int arg1, int arg2)
 {
     int var_v1;
-    int var_a0;
+    MsgWin *var_a0;
 
     var_a0 = arg0;
     if (arg1 >= 0) {
         var_v1 = 1;
         do {
             var_v1 -= 1;
-            if (arg1 == M2C_FIELD(var_a0, int *, 0)) {
-                M2C_FIELD(var_a0, int *, 0xBC) = arg2;
-                M2C_FIELD(var_a0, int *, 0xB8) = arg2;
-                M2C_FIELD(var_a0, int *, 0xB4) = 1;
-                M2C_FIELD(var_a0, int *, 0xAC) = 1;
+            if (arg1 == var_a0->m_no) {
+                var_a0->m_unkBC = arg2;
+                var_a0->m_unkB8 = arg2;
+                var_a0->m_unkB4 = 1;
+                var_a0->m_unkAC = 1;
             }
-            var_a0 += 0x3BC;
+            var_a0++;
         } while (var_v1 >= 0);
     }
 }
 
-extern "C" int func_00187724()
+McdMan::McdMan()
 {
-    return X_func_00187788();
+    func_00187788(this);
 }
 
-
-extern "C" void func_00187738(int arg0, int arg1)
+McdMan::~McdMan()
 {
-    Xv_func_001879C4((void *)arg0);
-    if (arg1 & 1) {
-        return Xv___builtin_delete((void *)arg0);
-    }
+    func_001879C4(this);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F73F0);
@@ -278,109 +163,108 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F75A0);
 
 // NON_MATCHING: 138/143 differ, 21 relocs differ, 45 edits
 #ifdef NON_MATCHING
-extern "C" void func_00187788(int arg0)
+extern "C" void func_00187788(McdMan *arg0)
 {
-    M2C_FIELD(arg0, int *, 0) = 1;
-    M2C_FIELD(arg0, int *, 4) = 2;
-    M2C_FIELD(arg0, int *, 8) = 3;
-    M2C_FIELD(arg0, int *, 0xC) = 4;
-    M2C_FIELD(arg0, int *, 0x10) = 5;
-    M2C_FIELD(arg0, int *, 0x14) = 6;
-    M2C_FIELD(arg0, int *, 0x18) = 7;
-    M2C_FIELD(arg0, int *, 0x1C) = 8;
-    M2C_FIELD(arg0, int *, 0x20) = 9;
-    M2C_FIELD(arg0, int *, 0x24) = 0xA;
-    M2C_FIELD(arg0, int *, 0x28) = 0xB;
-    M2C_FIELD(arg0, int *, 0x2C) = 0xC;
-    M2C_FIELD(arg0, int *, 0x30) = 0xD;
-    M2C_FIELD(arg0, int *, 0x34) = 0xE;
-    M2C_FIELD(arg0, int *, 0x38) = 0xF;
-    M2C_FIELD(arg0, int *, 0x3C) = 0x10;
-    M2C_FIELD(arg0, int *, 0x40) = 0x11;
-    M2C_FIELD(arg0, int *, 0x44) = 0x12;
-    M2C_FIELD(arg0, int *, 0x48) = 0x13;
-    M2C_FIELD(arg0, int *, 0x4C) = 0x14;
-    M2C_FIELD(arg0, int *, 0x50) = 0x15;
-    M2C_FIELD(arg0, int *, 0x54) = 0x16;
-    M2C_FIELD(arg0, int *, 0x58) = 1;
-    M2C_FIELD(arg0, int *, 0x5C) = 0;
-    M2C_FIELD(arg0, int *, 0x64) = 0;
-    M2C_FIELD(arg0, int *, 0xC8) = 1;
-    M2C_FIELD(arg0, int *, 0x70) = 0;
-    M2C_FIELD(arg0, int *, 0x74) = 0;
-    M2C_FIELD(arg0, int *, 0x7C) = 0;
-    M2C_FIELD(arg0, int *, 0x84) = 0;
-    M2C_FIELD(arg0, int *, 0x88) = 0;
-    M2C_FIELD(arg0, int *, 0x98) = 0;
-    M2C_FIELD(arg0, signed char *, 0x114) = 0;
-    M2C_FIELD(arg0, signed char *, 0x154) = 0;
-    M2C_FIELD(arg0, int *, 0x684) = (int) "ERR_NoErr\0\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x688) = (int) "ERR_CmdErr\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x68C) = (int) "ERR_Capacity\0\0\0";
-    M2C_FIELD(arg0, int *, 0x690) = (int) "ERR_NoInit\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x694) = (int) "ERR_NotPathName";
-    M2C_FIELD(arg0, int *, 0x698) = (int) "ERR_Semapho\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x69C) = (int) "ERR_NoFormat\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6A0) = (int) "ERR_DeniedPermit\0\0\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6A4) = (int) "ERR_NoMemoryCard\0\0\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6A8) = (int) "ERR_NoFunction\0";
-    M2C_FIELD(arg0, int *, 0x6AC) = (int) "ERR_NotFd\0\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6B0) = (int) "ERR_NotFileName";
-    M2C_FIELD(arg0, int *, 0x6B4) = (int) "ERR_NotOpen\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6B8) = (int) "ERR_NotMemCardAccess\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6BC) = (int) "ERR_NotEmpty\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6C0) = (int) "ERR_FullDevice\0";
-    M2C_FIELD(arg0, int *, 0x6C4) = (int) "ERR_ExistEntry\0";
-    M2C_FIELD(arg0, int *, 0x6C8) = (int) "ERR_UpLimitHandle\0\0\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6CC) = (int) "ERR_NotRead\0\0\0\0";
-    M2C_FIELD(arg0, int *, 0x6D0) = (int) "ERR_FailReplace";
-    M2C_FIELD(arg0, int *, 0x6D4) = (int) "ERR_ChangedCard";
-    M2C_FIELD(arg0, int *, 0x6D8) = 0;
-    M2C_FIELD(arg0, int *, 0x6DC) = 0;
-    M2C_FIELD(arg0, int *, 0x6E0) = 0;
+    arg0->m_cmdTbl[0] = 1;
+    arg0->m_cmdTbl[1] = 2;
+    arg0->m_cmdTbl[2] = 3;
+    arg0->m_cmdTbl[3] = 4;
+    arg0->m_cmdTbl[4] = 5;
+    arg0->m_cmdTbl[5] = 6;
+    arg0->m_cmdTbl[6] = 7;
+    arg0->m_cmdTbl[7] = 8;
+    arg0->m_cmdTbl[8] = 9;
+    arg0->m_cmdTbl[9] = 10;
+    arg0->m_cmdTbl[10] = 11;
+    arg0->m_cmdTbl[11] = 12;
+    arg0->m_cmdTbl[12] = 13;
+    arg0->m_cmdTbl[13] = 14;
+    arg0->m_cmdTbl[14] = 15;
+    arg0->m_cmdTbl[15] = 16;
+    arg0->m_cmdTbl[16] = 17;
+    arg0->m_cmdTbl[17] = 18;
+    arg0->m_cmdTbl[18] = 19;
+    arg0->m_cmdTbl[19] = 20;
+    arg0->m_cmdTbl[20] = 21;
+    arg0->m_cmdTbl[21] = 22;
+    arg0->m_err = 1;
+    arg0->m_cmd = 0;
+    arg0->m_status = 0;
+    arg0->m_syncMode = 1;
+    arg0->m_port = 0;
+    arg0->m_slot = 0;
+    arg0->m_type = 0;
+    arg0->m_free = 0;
+    arg0->m_format = 0;
+    arg0->m_dirMode = 0;
+    arg0->m_path[0] = 0;
+    arg0->m_path2[0] = 0;
+    arg0->m_errStr[1] = "ERR_NoErr\0\0\0\0\0\0";
+    arg0->m_errStr[2] = "ERR_CmdErr\0\0\0\0\0";
+    arg0->m_errStr[3] = "ERR_Capacity\0\0\0";
+    arg0->m_errStr[4] = "ERR_NoInit\0\0\0\0\0";
+    arg0->m_errStr[5] = "ERR_NotPathName";
+    arg0->m_errStr[6] = "ERR_Semapho\0\0\0\0";
+    arg0->m_errStr[7] = "ERR_NoFormat\0\0\0";
+    arg0->m_errStr[8] = "ERR_DeniedPermit\0\0\0\0\0\0\0";
+    arg0->m_errStr[9] = "ERR_NoMemoryCard\0\0\0\0\0\0\0";
+    arg0->m_errStr[10] = "ERR_NoFunction\0";
+    arg0->m_errStr[11] = "ERR_NotFd\0\0\0\0\0\0";
+    arg0->m_errStr[12] = "ERR_NotFileName";
+    arg0->m_errStr[13] = "ERR_NotOpen\0\0\0\0";
+    arg0->m_errStr[14] = "ERR_NotMemCardAccess\0\0\0";
+    arg0->m_errStr[15] = "ERR_NotEmpty\0\0\0";
+    arg0->m_errStr[16] = "ERR_FullDevice\0";
+    arg0->m_errStr[17] = "ERR_ExistEntry\0";
+    arg0->m_errStr[18] = "ERR_UpLimitHandle\0\0\0\0\0\0";
+    arg0->m_errStr[19] = "ERR_NotRead\0\0\0\0";
+    arg0->m_errStr[20] = "ERR_FailReplace";
+    arg0->m_errStr[21] = "ERR_ChangedCard";
+    arg0->m_iconSize[0] = 0;
+    arg0->m_iconTop[0] = 0;
+    arg0->m_pfhBuf = 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00187788);
 #endif
 
-extern "C" void func_001879C4()
+extern "C" void func_001879C4(McdMan *arg0)
 {
-    X_func_00187C30();
+    func_00187C30(arg0);
 }
 
-
-extern "C" int func_001879E0(int arg0)
+extern "C" int func_001879E0(McdMan *arg0)
 {
-    int temp_v0;
+    void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, int *, 0x6E0);
+    temp_v0 = arg0->m_pfhBuf;
     if (temp_v0 != 0) {
-        Xii_heapFree__FPv(temp_v0);
-        M2C_FIELD(arg0, int *, 0x6E0) = 0;
-        M2C_FIELD(arg0, int *, 0x6E4) = 0;
-        M2C_FIELD(arg0, int *, 0x6DC) = 0;
-        M2C_FIELD(arg0, int *, 0x6D8) = 0;
+        heapFree(temp_v0);
+        arg0->m_pfhBuf = 0;
+        arg0->m_pfhSize = 0;
+        arg0->m_iconTop[0] = 0;
+        arg0->m_iconSize[0] = 0;
     }
     return 0;
 }
 
-extern "C" int func_00187A28(int arg0)
+extern "C" int func_00187A28(McdMan *arg0)
 {
     FileReader reader;
-    void *buf = M2C_FIELD(arg0, void **, 0x6E0);
+    void *buf = arg0->m_pfhBuf;
 
     if (buf != 0) {
-        Xv_heapFree(buf);
-        M2C_FIELD(arg0, int *, 0x6E0) = 0;
-        M2C_FIELD(arg0, int *, 0x6E4) = 0;
+        heapFree(buf);
+        arg0->m_pfhBuf = 0;
+        arg0->m_pfhSize = 0;
     }
-    M2C_FIELD(arg0, int *, 0x6E4) = Xc_func_001BE768(D_0029993C);
+    arg0->m_pfhSize = func_001BE768(D_0029993C);
     int attr = 2;
-    M2C_FIELD(arg0, void **, 0x6E0) = D_006E9800.alloc(M2C_FIELD(arg0, int *, 0x6E4), D_002F7728, 0x119, 0, attr);
+    arg0->m_pfhBuf = D_006E9800.alloc(arg0->m_pfhSize, D_002F7728, 0x119, 0, attr);
     FileReadReq req;
     const char *name = D_0029993C;
-    int rsize = M2C_FIELD(arg0, int *, 0x6E4);
-    void *rbuf = M2C_FIELD(arg0, void **, 0x6E0);
+    int rsize = arg0->m_pfhSize;
+    void *rbuf = arg0->m_pfhBuf;
     req.m_name = name;
     req.m_size = rsize;
     req.m_buf = rbuf;
@@ -394,185 +278,180 @@ extern "C" int func_00187A28(int arg0)
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7728);
 
-extern "C" int func_00187B10(int arg0, int arg1)
+extern "C" int func_00187B10(McdMan *arg0, int arg1)
 {
     BedPfh pfh;
-    if (M2C_FIELD(arg0, void **, 0x6E0) == 0) {
+    if (arg0->m_pfhBuf == 0) {
         func_00187A28(arg0);
     }
-    pfh.setTop(M2C_FIELD(arg0, void **, 0x6E0));
+    pfh.setTop(arg0->m_pfhBuf);
     int idx = pfh.getIndex(D_002998D0[arg1]);
     if (idx >= 0) {
-        int off = (arg1 * 4) + 0x6D0;
-        char *p1 = (char *)arg0 + 0xC;
-        *(void **)(p1 + off) = pfh.getFileTop(idx);
-        char *p2 = (char *)arg0 + 8;
-        *(int *)(p2 + off) = pfh.getFileSize(idx);
+        arg0->m_iconTop[arg1] = pfh.getFileTop(idx);
+        arg0->m_iconSize[arg1] = pfh.getFileSize(idx);
     }
     return 0;
 }
 
-extern "C" void func_00187C30()
+extern "C" void func_00187C30(McdMan *arg0)
 {
-    X_func_001879E0();
+    func_001879E0(arg0);
 }
 
-
-extern "C" void func_00187C4C(int arg0)
+extern "C" void func_00187C4C(McdMan *arg0)
 {
-    switch (M2C_FIELD(arg0, int *, 0x5C)) {
+    switch (arg0->m_cmd) {
     case 0:
         break;
     case 1:
-        if (X7C4C_func_00187E44(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00187E44(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 2:
-        if (X7C4C_func_001880CC(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_001880CC(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 3:
-        if (X7C4C_func_001881C0(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_001881C0(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 4:
-        if (X7C4C_func_001883C0(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_001883C0(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 5:
-        if (X7C4C_func_001885D4(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_001885D4(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 6:
-        if (X7C4C_func_0018894C(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018894C(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 7:
-        if (X7C4C_func_00188BFC(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00188BFC(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 8:
-        if (X7C4C_func_00188CD4(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00188CD4(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 9:
-        if (X7C4C_func_00188EC0(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00188EC0(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 10:
-        if (X7C4C_func_00189068(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00189068(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 11:
-        if (X7C4C_func_001892B0(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_001892B0(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 12:
-        if (X7C4C_func_001894D4(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_001894D4(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 13:
-        if (X7C4C_func_00189718(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00189718(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 14:
-        if (X7C4C_func_0018993C(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018993C(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 15:
-        if (X7C4C_func_00189B7C(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00189B7C(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 16:
-        if (X7C4C_func_00189D94(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00189D94(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 17:
-        if (X7C4C_func_00189F58(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_00189F58(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 18:
-        if (X7C4C_func_0018A50C(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018A50C(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 19:
-        if (X7C4C_func_0018AD0C(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018AD0C(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 20:
-        if (X7C4C_func_0018ADE0(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018ADE0(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 21:
-        if (X7C4C_func_0018B12C(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018B12C(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     case 22:
-        if (X7C4C_func_0018B2BC(arg0) == 1) {
-            M2C_FIELD(arg0, int *, 0x5C) = 0;
-            M2C_FIELD(arg0, int *, 0x60) = 0;
+        if (func_0018B2BC(arg0) == 1) {
+            arg0->m_cmd = 0;
+            arg0->m_step = 0;
         }
         break;
     }
 }
 
-extern "C" int func_00187E00(int arg0)
+extern "C" int func_00187E00(McdMan *arg0)
 {
-    return (*(int *)(int *)((char *)(arg0) + 0x64));
+    return arg0->m_status;
 }
 
-
-extern "C" int func_00187E08(int *arg0, int arg1)
+extern "C" int func_00187E08(McdMan *arg0, int arg1)
 {
-    int *p = &arg0[arg1];
+    int *p = &arg0->m_cmdTbl[arg1];
     int var_a1 = 1;
 
-    if (M2C_FIELD(arg0, int *, 0x5C) == 0) {
-        M2C_FIELD(arg0, int *, 0x5C) = *p;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x68) = 0;
+    if (arg0->m_cmd == 0) {
+        arg0->m_cmd = *p;
+        arg0->m_status = 1;
+        arg0->m_subStep = 0;
     } else {
         var_a1 = 6;
     }
@@ -582,245 +461,240 @@ extern "C" int func_00187E08(int *arg0, int arg1)
 extern "C" void func_00187E3C(void) {
 }
 
-extern "C" int func_00187E44(int arg0)
+extern "C" int func_00187E44(McdMan *arg0)
 {
     int temp_a0;
     int temp_a2;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
-    int var_a0;
     int var_s3;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
-    switch (temp_v1) {                              
-    case 0:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
-    case 3:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcGetInfo(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x7C, arg0 + 0x84, arg0 + 0x88);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+    switch (temp_v1) {
+    case 0:
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
+    case 3:
+        arg0->m_step = 5;
+        temp_a0 = sceMcGetInfo(arg0->m_port, arg0->m_slot, &arg0->m_type, &arg0->m_free, &arg0->m_format);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
-        case -210: M2C_FIELD(arg0, int *, 0x58) = 5; break;
-        case -200: M2C_FIELD(arg0, int *, 0x58) = 2; break;
-        case -100: M2C_FIELD(arg0, int *, 0x58) = 4; break;
-        default: M2C_FIELD(arg0, int *, 0x58) = 2; break;
+        case -210: arg0->m_err = 5; break;
+        case -200: arg0->m_err = 2; break;
+        case -100: arg0->m_err = 4; break;
+        default: arg0->m_err = 2; break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:                                         
+    case 5:
         var_s3 = 1;
         break;
-    case 4:                                         
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
-        switch (temp_v0) {                          
-        case 0:                                     
+    case 4:
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
+        switch (temp_v0) {
+        case 0:
             break;
-        case 1:                                     
-            temp_a2 = M2C_FIELD(arg0, int *, 0xD0);
+        case 1:
+            temp_a2 = arg0->m_syncResult;
             switch (temp_a2) {
             case 0:
-                if (M2C_FIELD(arg0, int *, 0x88) == 0) {
-                    if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
+                if (arg0->m_format == 0) {
+                    if (arg0->m_retry < 8) {
+                        arg0->m_step = 3;
                     } else {
-                        M2C_FIELD(arg0, int *, 0x64) = 2;
-                        M2C_FIELD(arg0, int *, 0x60) = 5;
-                        M2C_FIELD(arg0, int *, 0x58) = 7;
-                        M2C_FIELD(arg0, int *, 0x90) = 0;
+                        arg0->m_status = 2;
+                        arg0->m_step = 5;
+                        arg0->m_err = 7;
+                        arg0->m_dirCount = 0;
                     }
                 } else {
-                    M2C_FIELD(arg0, int *, 0x64) = 2;
-                    M2C_FIELD(arg0, int *, 0x60) = 5;
-                    M2C_FIELD(arg0, int *, 0x58) = temp_v0;
+                    arg0->m_status = 2;
+                    arg0->m_step = 5;
+                    arg0->m_err = temp_v0;
                 }
                 break;
             case -1:
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                        M2C_FIELD(arg0, int *, 0x60) = 5;
-                        M2C_FIELD(arg0, int *, 0x58) = 21;
-                        M2C_FIELD(arg0, int *, 0x90) = 0;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_err = 21;
+                arg0->m_dirCount = 0;
                 break;
             case -2:
-                if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                    M2C_FIELD(arg0, int *, 0x60) = 3;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
                 } else {
-                    M2C_FIELD(arg0, int *, 0x64) = 2;
-                        M2C_FIELD(arg0, int *, 0x60) = 5;
-                        M2C_FIELD(arg0, int *, 0x58) = 7;
-                        M2C_FIELD(arg0, int *, 0x90) = 0;
+                    arg0->m_status = 2;
+                    arg0->m_step = 5;
+                    arg0->m_err = 7;
+                    arg0->m_dirCount = 0;
                 }
                 break;
             case -5:
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                        M2C_FIELD(arg0, int *, 0x60) = 5;
-                        M2C_FIELD(arg0, int *, 0x58) = 8;
-                        M2C_FIELD(arg0, int *, 0x90) = 0;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_err = 8;
+                arg0->m_dirCount = 0;
                 break;
             default:
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                        M2C_FIELD(arg0, int *, 0x60) = 5;
-                        M2C_FIELD(arg0, int *, 0x58) = 14;
-                        M2C_FIELD(arg0, int *, 0x90) = 0;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_err = 14;
+                arg0->m_dirCount = 0;
                 break;
             }
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0x7C);
-            switch (temp_v1_2) {                    
+            temp_v1_2 = arg0->m_type;
+            switch (temp_v1_2) {
             case 0:
-            case 2:                                 
+            case 2:
                 break;
             case 1:
-                M2C_FIELD(arg0, int *, 0x58) = 0xE;
+                arg0->m_err = 0xE;
                 break;
-            case 3:                                 
-                M2C_FIELD(arg0, int *, 0x58) = 0xE;
+            case 3:
+                arg0->m_err = 0xE;
                 break;
             }
             break;
-        case -1:                                    
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x90) = 0;
+        case -1:
+            arg0->m_status = 3;
+            arg0->m_step = 5;
+            arg0->m_err = 0xA;
+            arg0->m_dirCount = 0;
             break;
         }
         break;
     }
     int one = 1;
-    return M2C_FIELD(arg0, int *, 0x64) == one ? var_s3 : one;
+    return arg0->m_status == one ? var_s3 : one;
 }
 
-extern "C" int func_001880CC(int arg0)
+extern "C" int func_001880CC(McdMan *arg0)
 {
     int temp_a0;
     int temp_v1;
     int var_s2;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s2 = 0;
-    switch (temp_v1) {                              
-    case 0:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
-    case 3:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcGetSlotMax(M2C_FIELD(arg0, int *, 0x70));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+    switch (temp_v1) {
+    case 0:
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
+    case 3:
+        arg0->m_step = 5;
+        temp_a0 = sceMcGetSlotMax(arg0->m_port);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         if (temp_a0 >= 0) {
-            M2C_FIELD(arg0, int *, 0x58) = 1;
-            M2C_FIELD(arg0, int *, 0x64) = 2;
-            M2C_FIELD(arg0, int *, 0x78) = temp_a0;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_err = 1;
+            arg0->m_status = 2;
+            arg0->m_slotMax = temp_a0;
+            arg0->m_step = 5;
         } else {
             if (temp_a0 == -100) {
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0x58) = 4;
+                arg0->m_step = 5;
+                arg0->m_err = 4;
             } else if (temp_a0 == -200) {
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0x58) = 6;
+                arg0->m_step = 5;
+                arg0->m_err = 6;
             } else {
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0x58) = 2;
+                arg0->m_step = 5;
+                arg0->m_err = 2;
             }
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:                                         
+    case 5:
         var_s2 = 1;
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s2 : 1;
+    return (arg0->m_status == 1) ? var_s2 : 1;
 }
 
 // NON_MATCHING: 1/128 differ, 1 edits
 #ifdef NON_MATCHING
-extern "C" int F881_space(...) asm("sceMcGetEntSpace");
-extern "C" int F881_sync(int, int *, int *) asm("sceMcSync");
-extern "C" int func_001881C0(int arg0)
+extern "C" int func_001881C0(McdMan *arg0)
 {
     int done = 0;
     int status;
-    switch (M2C_FIELD(arg0, int *, 0x60)) {
+    switch (arg0->m_step) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3: {
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        int result = F881_space(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x114);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = result;
+        arg0->m_step = 5;
+        int result = sceMcGetEntSpace(arg0->m_port, arg0->m_slot, arg0->m_path);
+        arg0->m_status = 3;
+        arg0->m_mcRet = result;
         switch (result) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) += 1;
+        arg0->m_retry += 1;
         break;
     }
     case 4: {
-        int *out = (int *)(arg0 + 0xD0);
-        int sync = F881_sync(M2C_FIELD(arg0, int *, 0xC8), (int *)(arg0 + 0xCC), out);
+        int *out = &arg0->m_syncResult;
+        int sync = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, out);
         switch (sync) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
+            arg0->m_status = 3;
             if (*out >= 0) {
-                M2C_FIELD(arg0, int *, 0x8C) = *out;
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
+                arg0->m_entSpace = *out;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
             } else {
             if (*out == -2) {
                 register int error PS2_REG("$4") = 7;
-                M2C_FIELD(arg0, int *, 0x58) = error;
-                if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                    M2C_FIELD(arg0, int *, 0x60) = 3;
-                    M2C_FIELD(arg0, int *, 0x64) = 1;
-                    M2C_FIELD(arg0, int *, 0x58) = 1;
+                arg0->m_err = error;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
                 } else {
-                    status = M2C_FIELD(arg0, int *, 0x64);
+                    status = arg0->m_status;
                     goto finish;
                 }
                 break;
             }
             if (*out == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 8;
+                arg0->m_err = 8;
                 break;
             }
             if (*out <= -10) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+                arg0->m_err = 9;
             }
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 10;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 10;
+            arg0->m_step = 5;
             break;
         }
         break;
@@ -829,7 +703,7 @@ extern "C" int func_001881C0(int arg0)
         done = 1;
         break;
     }
-    status = M2C_FIELD(arg0, int *, 0x64);
+    status = arg0->m_status;
 finish:
     return status == 1 ? done : 1;
 }
@@ -839,85 +713,83 @@ INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001881C0);
 
 // NON_MATCHING: 1/133 differ, 1 edits
 #ifdef NON_MATCHING
-extern "C" int F883_chdir(...) asm("sceMcChdir");
-extern "C" int F883_sync(int, int *, int *) asm("sceMcSync");
-extern "C" int func_001883C0(int arg0)
+extern "C" int func_001883C0(McdMan *arg0)
 {
     int done = 0;
     int status;
-    switch (M2C_FIELD(arg0, int *, 0x60)) {
+    switch (arg0->m_step) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3: {
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        int result = F883_chdir(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x114, arg0 + 0x154);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = result;
+        arg0->m_step = 5;
+        int result = sceMcChdir(arg0->m_port, arg0->m_slot, arg0->m_path, arg0->m_path2);
+        arg0->m_status = 3;
+        arg0->m_mcRet = result;
         switch (result) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) += 1;
+        arg0->m_retry += 1;
         break;
     }
     case 4: {
-        int *out = (int *)(arg0 + 0xD0);
-        int sync = F883_sync(M2C_FIELD(arg0, int *, 0xC8), (int *)(arg0 + 0xCC), out);
+        int *out = &arg0->m_syncResult;
+        int sync = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, out);
         switch (sync) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
+            arg0->m_status = 3;
             if (*out == 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
                 break;
             }
             if (*out == -2) {
                 register int error PS2_REG("$4") = 7;
-                M2C_FIELD(arg0, int *, 0x58) = error;
-                if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                    M2C_FIELD(arg0, int *, 0x60) = 3;
-                    M2C_FIELD(arg0, int *, 0x64) = 1;
-                    M2C_FIELD(arg0, int *, 0x58) = 1;
+                arg0->m_err = error;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
                 } else {
-                    status = M2C_FIELD(arg0, int *, 0x64);
+                    status = arg0->m_status;
                     goto finish;
                 }
                 break;
             }
             if (*out == -4) {
-                M2C_FIELD(arg0, int *, 0x58) = 5;
+                arg0->m_err = 5;
                 break;
             }
             if (*out == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 8;
+                arg0->m_err = 8;
                 break;
             }
             if (*out <= -10) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+                arg0->m_err = 9;
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 10;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 10;
+            arg0->m_step = 5;
             break;
         }
         break;
@@ -926,7 +798,7 @@ extern "C" int func_001883C0(int arg0)
         done = 1;
         break;
     }
-    status = M2C_FIELD(arg0, int *, 0x64);
+    status = arg0->m_status;
 finish:
     return status == 1 ? done : 1;
 }
@@ -936,76 +808,75 @@ INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001883C0);
 
 // NON_MATCHING: 50/121 differ (size 0x1E4, game 0x1EC), 26 edits
 #ifdef NON_MATCHING
-extern "C" int F885_sync(int, int *, int *) asm("sceMcSync");
-extern "C" int func_001885D4(int arg0)
+extern "C" int func_001885D4(McdMan *arg0)
 {
     int done = 0;
-    switch (M2C_FIELD(arg0, int *, 0x60)) {
+    switch (arg0->m_step) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3: {
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        int result = X_sceMcClose(M2C_FIELD(arg0, int *, 0x94));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = result;
+        arg0->m_step = 5;
+        int result = sceMcClose(arg0->m_fd);
+        arg0->m_status = 3;
+        arg0->m_mcRet = result;
         switch (result) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) += 1;
+        arg0->m_retry += 1;
         break;
     }
     case 4: {
-        int *out = (int *)(arg0 + 0xD0);
-        int sync = F885_sync(M2C_FIELD(arg0, int *, 0xC8), (int *)(arg0 + 0xCC), out);
+        int *out = &arg0->m_syncResult;
+        int sync = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, out);
         switch (sync) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
+            arg0->m_status = 3;
             if (*out == 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
                 break;
             }
             if (*out == -2) {
-                M2C_FIELD(arg0, int *, 0x58) = 7;
-                if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                    M2C_FIELD(arg0, int *, 0x60) = 3;
-                    M2C_FIELD(arg0, int *, 0x58) = 1;
-                    M2C_FIELD(arg0, int *, 0x64) = 1;
+                arg0->m_err = 7;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
+                    arg0->m_err = 1;
+                    arg0->m_status = 1;
                 }
                 break;
             }
             if (*out == -4) {
-                M2C_FIELD(arg0, int *, 0x58) = 11;
+                arg0->m_err = 11;
                 break;
             }
             if (*out == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 8;
+                arg0->m_err = 8;
                 break;
             }
             if (*out <= -10) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+                arg0->m_err = 9;
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 10;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 10;
+            arg0->m_step = 5;
             break;
         }
         break;
@@ -1014,38 +885,38 @@ extern "C" int func_001885D4(int arg0)
         done = 1;
         break;
     }
-    return M2C_FIELD(arg0, int *, 0x64) == 1 ? done : 1;
+    return arg0->m_status == 1 ? done : 1;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001885D4);
 #endif
 
-extern "C" int func_001887C0(const McdMgr *arg0, int arg1, const char *arg2, char *arg3)
+extern "C" int func_001887C0(const McdMan *arg0, int arg1, const char *arg2, char *arg3)
 {
     char buf[64];
-    if (arg1 >= arg0->m_num) {
+    if (arg1 >= arg0->m_dirCount) {
         return -1;
     }
-    const char *slash = X_strrchr_ci(arg2, '/');
+    const char *slash = strrchr(arg2, '/');
     if (slash != 0) {
-        X_strcpy_cc(buf, slash + 1);
+        strcpy(buf, slash + 1);
     } else {
-        X_strcpy_cc(buf, arg2);
+        strcpy(buf, arg2);
     }
-    char *star = X_strchr_ci(buf, '*');
+    char *star = strchr(buf, '*');
     if (star == 0) {
         return -1;
     }
     *star = '\0';
-    for (int i = arg1; i < arg0->m_num; i++) {
-        if (Xcc_strstr(arg0->getName(i), buf) != 0) {
+    for (int i = arg1; i < arg0->m_dirCount; i++) {
+        if (strstr(arg0->getName(i), buf) != 0) {
             arg1 = i;
             if (slash != 0) {
-                X_strcpy_cc(buf, arg2);
-                X_strcpy_cc((char *)X_strrchr_ci(buf, '/') + 1, arg0->getName(arg1));
-                X_strcpy_cc(arg3, buf);
+                strcpy(buf, arg2);
+                strcpy(strrchr(buf, '/') + 1, arg0->getName(arg1));
+                strcpy(arg3, buf);
             } else {
-                X_strcpy_cc(arg3, arg0->getName(arg1));
+                strcpy(arg3, arg0->getName(arg1));
             }
             break;
         }
@@ -1055,8 +926,7 @@ extern "C" int func_001887C0(const McdMgr *arg0, int arg1, const char *arg2, cha
 
 // NON_MATCHING: 80/171 differ (size 0x2AC, game 0x2B0), 27 edits
 #ifdef NON_MATCHING
-extern "C" int F889_sync(int, int *, int *) asm("sceMcSync");
-extern "C" int func_0018894C(int arg0)
+extern "C" int func_0018894C(McdMan *arg0)
 {
     int temp_a0_2;
     int temp_a1;
@@ -1064,228 +934,221 @@ extern "C" int func_0018894C(int arg0)
     int temp_v0;
     register int temp_v0_2 PS2_REG("$4");
     int var_s2;
-    int var_v0;
-    int temp_a0;
-    int temp_a2;
     unsigned int temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, unsigned int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s2 = 0;
-    switch (temp_v1) {                              
-    case 0:                                         
-        M2C_FIELD(arg0, unsigned int *, 0x60) = 1U;
-        M2C_FIELD(arg0, int *, 0xB8) = -1;
-        if ((X_strchr(arg0 + 0x114, 0x2A) != 0) && (M2C_FIELD(arg0, int *, 0x90) > 0)) {
-            M2C_FIELD(arg0, int *, 0xB8) = 0;
+    switch (temp_v1) {
+    case 0:
+        arg0->m_step = 1;
+        arg0->m_delIdx = -1;
+        if ((strchr(arg0->m_path, '*') != 0) && (arg0->m_dirCount > 0)) {
+            arg0->m_delIdx = 0;
         }
-        
-    case 1:                                         
-        temp_a1 = M2C_FIELD(arg0, int *, 0xB8);
-        temp_a2 = arg0 + 0x114;
-        temp_a0 = arg0 + 0xD4;
+    case 1:
+        temp_a1 = arg0->m_delIdx;
         if (temp_a1 == -1) {
-            X_strcpy(temp_a0, temp_a2, temp_a2);
+            strcpy(arg0->m_workName, arg0->m_path);
             goto block_9;
         }
-        temp_v0 = X_func_001887C0(arg0, temp_a1, temp_a2, temp_a0);
-        M2C_FIELD(arg0, int *, 0xB8) = temp_v0;
+        temp_v0 = func_001887C0(arg0, temp_a1, arg0->m_path, arg0->m_workName);
+        arg0->m_delIdx = temp_v0;
         if (temp_v0 < 0) {
-            M2C_FIELD(arg0, int *, 0x64) = 2;
-            M2C_FIELD(arg0, unsigned int *, 0x60) = 5U;
-            M2C_FIELD(arg0, int *, 0xD0) = 0;
+            arg0->m_status = 2;
+            arg0->m_step = 5;
+            arg0->m_syncResult = 0;
         } else {
 block_9:
-            M2C_FIELD(arg0, int *, 0xBC) = 0;
-            M2C_FIELD(arg0, unsigned int *, 0x60) = 3U;
-        case 3:                                     
-            M2C_FIELD(arg0, unsigned int *, 0x60) = 5U;
-            temp_a0_2 = X_sceMcDelete(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0xD4);
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x6C) = temp_a0_2;
-        switch (temp_a0_2) {
-        case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
-            break;
-        case -210: M2C_FIELD(arg0, int *, 0x58) = 5; break;
-        case -200: M2C_FIELD(arg0, int *, 0x58) = 2; break;
-        case -100: M2C_FIELD(arg0, int *, 0x58) = 4; break;
-        default: M2C_FIELD(arg0, int *, 0x58) = 2; break;
-        }
-            M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+            arg0->m_retry = 0;
+            arg0->m_step = 3;
+        case 3:
+            arg0->m_step = 5;
+            temp_a0_2 = sceMcDelete(arg0->m_port, arg0->m_slot, arg0->m_workName);
+            arg0->m_status = 3;
+            arg0->m_mcRet = temp_a0_2;
+            switch (temp_a0_2) {
+            case 0:
+                arg0->m_step = 4;
+                arg0->m_status = 1;
+                arg0->m_err = 1;
+                break;
+            case -210: arg0->m_err = 5; break;
+            case -200: arg0->m_err = 2; break;
+            case -100: arg0->m_err = 4; break;
+            default: arg0->m_err = 2; break;
+            }
+            arg0->m_retry = arg0->m_retry + 1;
         }
         break;
-    case 4:                                         
-        temp_v0_2 = F889_sync(M2C_FIELD(arg0, int *, 0xC8), (int *)(arg0 + 0xCC), (int *)(arg0 + 0xD0));
-        switch (temp_v0_2) {                        
-        case 0:                                     
+    case 4:
+        temp_v0_2 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
+        switch (temp_v0_2) {
+        case 0:
             break;
-        case 1:                                     
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_a2_2 = M2C_FIELD(arg0, int *, 0xD0);
+        case 1:
+            arg0->m_status = 3;
+            temp_a2_2 = arg0->m_syncResult;
             if (temp_a2_2 == 0) {
-                M2C_FIELD(arg0, unsigned int *, 0x60) = 5U;
-                if (M2C_FIELD(arg0, int *, 0xB8) != -1) {
-                    M2C_FIELD(arg0, int *, 0x64) = temp_v0_2;
+                arg0->m_step = 5;
+                if (arg0->m_delIdx != -1) {
+                    arg0->m_status = temp_v0_2;
                 } else {
-                    M2C_FIELD(arg0, int *, 0x64) = 2;
+                    arg0->m_status = 2;
                 }
                 break;
             }
             if (temp_a2_2 == -2) {
-                M2C_FIELD(arg0, int *, 0x58) = 7;
-                if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                    M2C_FIELD(arg0, unsigned int *, 0x60) = 3U;
-                    M2C_FIELD(arg0, int *, 0x58) = temp_v0_2;
-                    M2C_FIELD(arg0, int *, 0x64) = temp_v0_2;
+                arg0->m_err = 7;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
+                    arg0->m_err = temp_v0_2;
+                    arg0->m_status = temp_v0_2;
                 }
                 break;
             }
             if (temp_a2_2 == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 8;
+                arg0->m_err = 8;
                 break;
             }
             if (temp_a2_2 == -4) {
-                M2C_FIELD(arg0, int *, 0x58) = 12;
+                arg0->m_err = 12;
                 break;
             }
             if (temp_a2_2 < -9) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+                arg0->m_err = 9;
             }
             break;
-        case -1:                                    
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, unsigned int *, 0x60) = 5U;
+        case -1:
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
-    case 5:                                         
-        if (M2C_FIELD(arg0, int *, 0xB8) == -1) {
+    case 5:
+        if (arg0->m_delIdx == -1) {
             var_s2 = 1;
         } else {
-            M2C_FIELD(arg0, unsigned int *, 0x60) = 1U;
+            arg0->m_step = 1;
         }
         break;
     }
     int one = 1;
-    return M2C_FIELD(arg0, int *, 0x64) == one ? var_s2 : one;
+    return arg0->m_status == one ? var_s2 : one;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018894C);
 #endif
 
-extern "C" int func_00188BFC(int arg0)
+extern "C" int func_00188BFC(McdMan *arg0)
 {
     int temp_a0;
     int temp_v1;
     int var_s2;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s2 = 0;
-    switch (temp_v1) {                              
+    switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcDelete(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x114);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcDelete(arg0->m_port, arg0->m_slot, arg0->m_path);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         if (temp_a0 == 1) {
-            M2C_FIELD(arg0, int *, 0x58) = temp_a0;
-            M2C_FIELD(arg0, int *, 0x64) = 2;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_err = temp_a0;
+            arg0->m_status = 2;
+            arg0->m_step = 5;
         } else {
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 5:
         var_s2 = 1;
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s2 : 1;
+    return (arg0->m_status == 1) ? var_s2 : 1;
 }
 
 // NON_MATCHING: 1/123 differ, 1 edits
 #ifdef NON_MATCHING
-extern "C" int F8CD_sync(int, int *, int *) asm("sceMcSync");
-extern "C" int func_00188CD4(int arg0)
+extern "C" int func_00188CD4(McdMan *arg0)
 {
     int done = 0;
     int status;
-    switch (M2C_FIELD(arg0, int *, 0x60)) {
+    switch (arg0->m_step) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3: {
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        int result = X_sceMcFlush(M2C_FIELD(arg0, int *, 0x94));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = result;
+        arg0->m_step = 5;
+        int result = sceMcFlush(arg0->m_fd);
+        arg0->m_status = 3;
+        arg0->m_mcRet = result;
         switch (result) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) += 1;
+        arg0->m_retry += 1;
         break;
     }
     case 4: {
-        int *out = (int *)(arg0 + 0xD0);
-        int sync = F8CD_sync(M2C_FIELD(arg0, int *, 0xC8), (int *)(arg0 + 0xCC), out);
+        int *out = &arg0->m_syncResult;
+        int sync = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, out);
         switch (sync) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
+            arg0->m_status = 3;
             if (*out == 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
+                arg0->m_status = 2;
+                arg0->m_step = 5;
                 break;
             }
             if (*out == -2) {
                 register int error PS2_REG("$4") = 7;
-                M2C_FIELD(arg0, int *, 0x58) = error;
-                if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                    M2C_FIELD(arg0, int *, 0x60) = 3;
-                    M2C_FIELD(arg0, int *, 0x64) = 1;
-                    M2C_FIELD(arg0, int *, 0x58) = 1;
+                arg0->m_err = error;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
                 } else {
-                    status = M2C_FIELD(arg0, int *, 0x64);
+                    status = arg0->m_status;
                     goto finish;
                 }
                 break;
             }
             if (*out == -4) {
-                M2C_FIELD(arg0, int *, 0x58) = 13;
+                arg0->m_err = 13;
                 break;
             }
             if (*out == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 14;
+                arg0->m_err = 14;
                 break;
             }
             if (*out <= -10) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+                arg0->m_err = 9;
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 10;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 10;
+            arg0->m_step = 5;
             break;
         }
         break;
@@ -1294,7 +1157,7 @@ extern "C" int func_00188CD4(int arg0)
         done = 1;
         break;
     }
-    status = M2C_FIELD(arg0, int *, 0x64);
+    status = arg0->m_status;
 finish:
     return status == 1 ? done : 1;
 }
@@ -1304,66 +1167,66 @@ INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00188CD4);
 
 // NON_MATCHING: 3/106 differ, 2 edits
 #ifdef NON_MATCHING
-extern "C" int func_00188EC0(int arg0)
+extern "C" int func_00188EC0(McdMan *arg0)
 {
     int temp_a0;
     int var_s3;
 
     var_s3 = 0;
-    switch (M2C_FIELD(arg0, int *, 0x60)) {
+    switch (arg0->m_step) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcFormat(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcFormat(arg0->m_port, arg0->m_slot);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = M2C_FIELD(arg0, int *, 0xBC) + 1;
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 5:
         var_s3 = 1;
         break;
     case 4:
-        switch (X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0)) {
+        switch (sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult)) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            if (M2C_FIELD(arg0, int *, 0xD0) == 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-            } else if (M2C_FIELD(arg0, int *, 0xD0) == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 0xE;
-            } else if (M2C_FIELD(arg0, int *, 0xD0) <= -10) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+            arg0->m_status = 3;
+            if (arg0->m_syncResult == 0) {
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+            } else if (arg0->m_syncResult == -5) {
+                arg0->m_err = 0xE;
+            } else if (arg0->m_syncResult <= -10) {
+                arg0->m_err = 9;
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
-            M2C_FIELD(arg0, int *, 0x64) = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
+            arg0->m_status = 3;
             break;
         }
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00188EC0);
@@ -1371,95 +1234,94 @@ INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00188EC0);
 
 // NON_MATCHING: 48/144 differ (size 0x240, game 0x248), 15 edits
 #ifdef NON_MATCHING
-extern "C" int func_00189068(int arg0)
+extern "C" int func_00189068(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
-    switch (temp_v1) {                              
-    case 0:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0x90) = 0;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
-    case 3:                                         
-        M2C_FIELD(arg0, int *, 0x90) = 0;
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcGetDir(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x114, M2C_FIELD(arg0, int *, 0x98), 0x13, arg0 + 0x1C0);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+    switch (temp_v1) {
+    case 0:
+        arg0->m_step = 3;
+        arg0->m_dirCount = 0;
+        arg0->m_retry = 0;
+    case 3:
+        arg0->m_dirCount = 0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcGetDir(arg0->m_port, arg0->m_slot, arg0->m_path, arg0->m_dirMode, 0x13, arg0->m_dir);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
-        case -210: M2C_FIELD(arg0, int *, 0x58) = 5; break;
-        case -200: M2C_FIELD(arg0, int *, 0x58) = 2; break;
-        case -100: M2C_FIELD(arg0, int *, 0x58) = 4; break;
-        default: M2C_FIELD(arg0, int *, 0x58) = 2; break;
+        case -210: arg0->m_err = 5; break;
+        case -200: arg0->m_err = 2; break;
+        case -100: arg0->m_err = 4; break;
+        default: arg0->m_err = 2; break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:                                         
+    case 5:
         var_s3 = 1;
         break;
-    case 4:                                         
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
-        switch (temp_v0) {                          
-        case 0:                                     
+    case 4:
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
+        switch (temp_v0) {
+        case 0:
             break;
-        case 1:                                     
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+        case 1:
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 != 0) {
                 if (temp_v1_2 > 0) {
-                    M2C_FIELD(arg0, int *, 0x64) = 2;
-                    M2C_FIELD(arg0, int *, 0x60) = 5;
-                    M2C_FIELD(arg0, int *, 0x90) = (int) M2C_FIELD(arg0, int *, 0xD0);
+                    arg0->m_status = 2;
+                    arg0->m_step = 5;
+                    arg0->m_dirCount = arg0->m_syncResult;
                 } else {
                     if (temp_v1_2 == -2) {
-                        M2C_FIELD(arg0, int *, 0x58) = 7;
-                        if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                            M2C_FIELD(arg0, int *, 0x60) = 3;
-                            M2C_FIELD(arg0, int *, 0x64) = temp_v0;
-                            M2C_FIELD(arg0, int *, 0x58) = temp_v0;
+                        arg0->m_err = 7;
+                        if (arg0->m_retry < 8) {
+                            arg0->m_step = 3;
+                            arg0->m_status = temp_v0;
+                            arg0->m_err = temp_v0;
                         }
                         break;
                     }
                     if (temp_v1_2 == -4) {
 block_37:
-                        M2C_FIELD(arg0, int *, 0x58) = 5;
+                        arg0->m_err = 5;
                         break;
                     }
                     if (temp_v1_2 == -5) {
-                        M2C_FIELD(arg0, int *, 0x58) = 8;
+                        arg0->m_err = 8;
                         break;
                     } else if (temp_v1_2 == -6) {
-                        M2C_FIELD(arg0, int *, 0x58) = 15;
+                        arg0->m_err = 15;
                     } else if (temp_v1_2 < -9) {
-                        M2C_FIELD(arg0, int *, 0x58) = 9;
+                        arg0->m_err = 9;
                     }
                 }
             } else {
                 goto block_37;
             }
             break;
-        case -1:                                    
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+        case -1:
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
     int one = 1;
-    return M2C_FIELD(arg0, int *, 0x64) == one ? var_s3 : one;
+    return arg0->m_status == one ? var_s3 : one;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00189068);
@@ -1467,95 +1329,93 @@ INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00189068);
 
 // NON_MATCHING: 5/137 differ, 5 edits
 #ifdef NON_MATCHING
-extern "C" int F892_mkdir(...) asm("sceMcMkdir");
-extern "C" int func_001892B0(int arg0)
+extern "C" int func_001892B0(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
     int status;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = F892_mkdir(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x114);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcMkdir(arg0->m_port, arg0->m_slot, arg0->m_path);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 5:
         var_s3 = 1;
         break;
     case 4:
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 == 0) {
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0x64) = 2;
+                arg0->m_step = 5;
+                arg0->m_status = 2;
             } else {
                 if (temp_v1_2 == -2) {
                     register int error PS2_REG("$4") = 7;
-                    M2C_FIELD(arg0, int *, 0x58) = error;
-                    if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
-                        M2C_FIELD(arg0, int *, 0x64) = 1;
-                        M2C_FIELD(arg0, int *, 0x58) = 1;
+                    arg0->m_err = error;
+                    if (arg0->m_retry < 8) {
+                        arg0->m_step = 3;
+                        arg0->m_status = 1;
+                        arg0->m_err = 1;
                     } else {
-                        status = M2C_FIELD(arg0, int *, 0x64);
+                        status = arg0->m_status;
                         goto finish;
                     }
                 } else if (temp_v1_2 == -3) {
-                    M2C_FIELD(arg0, int *, 0x58) = 16;
+                    arg0->m_err = 16;
                 } else if (temp_v1_2 == -4) {
-                    M2C_FIELD(arg0, int *, 0x58) = 17;
+                    arg0->m_err = 17;
                 } else if (temp_v1_2 == -5) {
-                    M2C_FIELD(arg0, int *, 0x58) = 8;
+                    arg0->m_err = 8;
                 } else if (temp_v1_2 <= -10) {
-                    M2C_FIELD(arg0, int *, 0x58) = 9;
+                    arg0->m_err = 9;
                 }
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
-    status = M2C_FIELD(arg0, int *, 0x64);
+    status = arg0->m_status;
 finish:
     return status == 1 ? var_s3 : 1;
 }
@@ -1563,372 +1423,368 @@ finish:
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_001892B0);
 #endif
 
-extern "C" int func_001894D4(int arg0)
+extern "C" int func_001894D4(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = F894_open(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), arg0 + 0x114, M2C_FIELD(arg0, int *, 0x9C));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcOpen(arg0->m_port, arg0->m_slot, arg0->m_path, arg0->m_openMode);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 5:
         var_s3 = 1;
         break;
     case 4:
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 >= 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0x94) = (int) M2C_FIELD(arg0, int *, 0xD0);
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_fd = arg0->m_syncResult;
             } else {
                 if (temp_v1_2 == -2) {
-                    register int retry PS2_REG("$2") = M2C_FIELD(arg0, int *, 0xBC);
-                    M2C_FIELD(arg0, int *, 0x58) = 7;
+                    register int retry PS2_REG("$2") = arg0->m_retry;
+                    arg0->m_err = 7;
                     if (retry < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
-                        M2C_FIELD(arg0, int *, 0x64) = 1;
-                        M2C_FIELD(arg0, int *, 0x58) = 1;
+                        arg0->m_step = 3;
+                        arg0->m_status = 1;
+                        arg0->m_err = 1;
                     } else {
                         __asm__("" ::: "memory");
                     }
                 } else if (temp_v1_2 == -3) {
-                    M2C_FIELD(arg0, int *, 0x58) = 16;
+                    arg0->m_err = 16;
                 } else if (temp_v1_2 == -4) {
-                    M2C_FIELD(arg0, int *, 0x58) = 5;
+                    arg0->m_err = 5;
                 } else if (temp_v1_2 == -5) {
-                    M2C_FIELD(arg0, int *, 0x58) = 8;
+                    arg0->m_err = 8;
                 } else if (temp_v1_2 == -7) {
-                    M2C_FIELD(arg0, int *, 0x58) = 18;
+                    arg0->m_err = 18;
                 } else if (temp_v1_2 <= -10) {
-                    M2C_FIELD(arg0, int *, 0x58) = 9;
+                    arg0->m_err = 9;
                 }
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
-extern "C" int func_00189718(int arg0)
+extern "C" int func_00189718(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = F897_read(M2C_FIELD(arg0, int *, 0x94), M2C_FIELD(arg0, int *, 0xB4), M2C_FIELD(arg0, int *, 0xB0));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcRead(arg0->m_fd, arg0->m_buf, arg0->m_bufSize);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 5:
         var_s3 = 1;
         break;
     case 4:
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 >= 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0xA0) = (int) M2C_FIELD(arg0, int *, 0xD0);
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_ioSize = arg0->m_syncResult;
             } else {
                 if (temp_v1_2 == -2) {
-                    register int retry PS2_REG("$2") = M2C_FIELD(arg0, int *, 0xBC);
-                    M2C_FIELD(arg0, int *, 0x58) = 7;
+                    register int retry PS2_REG("$2") = arg0->m_retry;
+                    arg0->m_err = 7;
                     if (retry < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
-                        M2C_FIELD(arg0, int *, 0x64) = 1;
-                        M2C_FIELD(arg0, int *, 0x58) = 1;
+                        arg0->m_step = 3;
+                        arg0->m_status = 1;
+                        arg0->m_err = 1;
                     } else {
                         __asm__("" ::: "memory");
                     }
                 } else if (temp_v1_2 == -3) {
-                    M2C_FIELD(arg0, int *, 0x58) = 19;
+                    arg0->m_err = 19;
                 } else if (temp_v1_2 == -4) {
-                    M2C_FIELD(arg0, int *, 0x58) = 13;
+                    arg0->m_err = 13;
                 } else if (temp_v1_2 == -5) {
-                    M2C_FIELD(arg0, int *, 0x58) = 8;
+                    arg0->m_err = 8;
                 } else if (temp_v1_2 == -7) {
-                    M2C_FIELD(arg0, int *, 0x58) = 18;
+                    arg0->m_err = 18;
                 } else if (temp_v1_2 <= -10) {
-                    M2C_FIELD(arg0, int *, 0x58) = 9;
+                    arg0->m_err = 9;
                 }
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
-extern "C" int func_0018993C(int arg0)
+extern "C" int func_0018993C(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3: {
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        const char *name = (const char *)(arg0 + 0x154);
-        const char *oldName = (const char *)(arg0 + 0x114);
-        const char *part = F899_strrchr(name, '/');
+        arg0->m_step = 5;
+        const char *name = arg0->m_path2;
+        const char *oldName = arg0->m_path;
+        const char *part = strrchr(name, '/');
         if (part) {
-            F899_strcpy((char *)(arg0 + 0xD4), part + 1);
+            strcpy(arg0->m_workName, part + 1);
         } else {
-            F899_strcpy((char *)(arg0 + 0xD4), name);
+            strcpy(arg0->m_workName, name);
         }
-        temp_a0 = F899_rename(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74), oldName, arg0 + 0xD4);
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        temp_a0 = sceMcRename(arg0->m_port, arg0->m_slot, oldName, arg0->m_workName);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     }
     case 5:
         var_s3 = 1;
         break;
     case 4:
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 == 0) {
                 register int ready PS2_REG("$2") = 2;
                 register int finished PS2_REG("$3") = 5;
-                M2C_FIELD(arg0, int *, 0x64) = ready;
+                arg0->m_status = ready;
                 __asm__("" : : "r"(ready), "r"(finished) : "memory");
-                M2C_FIELD(arg0, int *, 0x60) = finished;
+                arg0->m_step = finished;
             } else {
                 if (temp_v1_2 == -2) {
-                    register int retry PS2_REG("$2") = M2C_FIELD(arg0, int *, 0xBC);
+                    register int retry PS2_REG("$2") = arg0->m_retry;
                     register int error PS2_REG("$4") = 7;
-                    M2C_FIELD(arg0, int *, 0x58) = error;
+                    arg0->m_err = error;
                     if (retry < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
-                        M2C_FIELD(arg0, int *, 0x64) = 1;
-                        M2C_FIELD(arg0, int *, 0x58) = 1;
+                        arg0->m_step = 3;
+                        arg0->m_status = 1;
+                        arg0->m_err = 1;
                     } else {
                         __asm__("" ::: "memory");
                     }
                 } else if (temp_v1_2 == -4) {
-                    M2C_FIELD(arg0, int *, 0x58) = 12;
+                    arg0->m_err = 12;
                 } else if (temp_v1_2 == -5) {
-                    M2C_FIELD(arg0, int *, 0x58) = 14;
+                    arg0->m_err = 14;
                 } else if (temp_v1_2 <= -10) {
-                    M2C_FIELD(arg0, int *, 0x58) = 9;
+                    arg0->m_err = 9;
                 }
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
 // NON_MATCHING: 1/134 differ, 1 edits
 #ifdef NON_MATCHING
-extern "C" int func_00189B7C(int arg0)
+extern "C" int func_00189B7C(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
     int status;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
-    switch (temp_v1) {                              
-    case 0:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
-    case 3:                                         
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcSeek(M2C_FIELD(arg0, int *, 0x94), M2C_FIELD(arg0, int *, 0xA8), M2C_FIELD(arg0, int *, 0xAC));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+    switch (temp_v1) {
+    case 0:
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
+    case 3:
+        arg0->m_step = 5;
+        temp_a0 = sceMcSeek(arg0->m_fd, arg0->m_seekOffset, arg0->m_seekOrigin);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:                                         
+    case 5:
         var_s3 = 1;
         break;
-    case 4:                                         
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
-        switch (temp_v0) {                          
-        case 0:                                     
+    case 4:
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
+        switch (temp_v0) {
+        case 0:
             break;
-        case 1:                                     
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+        case 1:
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 >= 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0xA4) = (int) M2C_FIELD(arg0, int *, 0xD0);
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_seekPos = arg0->m_syncResult;
             } else {
                 if (temp_v1_2 == -2) {
-                    M2C_FIELD(arg0, int *, 0x58) = 7;
-                    if (M2C_FIELD(arg0, int *, 0xBC) < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
-                        M2C_FIELD(arg0, int *, 0x64) = 1;
-                        M2C_FIELD(arg0, int *, 0x58) = 1;
+                    arg0->m_err = 7;
+                    if (arg0->m_retry < 8) {
+                        arg0->m_step = 3;
+                        arg0->m_status = 1;
+                        arg0->m_err = 1;
                     } else {
-                        status = M2C_FIELD(arg0, int *, 0x64);
+                        status = arg0->m_status;
                         goto finish;
                     }
                 } else if (temp_v1_2 == -4) {
-                    M2C_FIELD(arg0, int *, 0x58) = 13;
+                    arg0->m_err = 13;
                 } else if (temp_v1_2 == -5) {
-                    M2C_FIELD(arg0, int *, 0x58) = 14;
+                    arg0->m_err = 14;
                 } else if (temp_v1_2 <= -10) {
-                    M2C_FIELD(arg0, int *, 0x58) = 9;
+                    arg0->m_err = 9;
                 }
             }
             break;
-        case -1:                                    
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+        case -1:
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
-    status = M2C_FIELD(arg0, int *, 0x64);
+    status = arg0->m_status;
 finish:
     return status == 1 ? var_s3 : 1;
 }
@@ -1936,61 +1792,61 @@ finish:
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00189B7C);
 #endif
 
-extern "C" int func_00189D94(int arg0)
+extern "C" int func_00189D94(McdMan *arg0)
 {
     int temp_a0;
     int var_s3;
 
     var_s3 = 0;
-    switch (M2C_FIELD(arg0, int *, 0x60)) {
+    switch (arg0->m_step) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = X_sceMcUnformat(M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, int *, 0x74));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcUnformat(arg0->m_port, arg0->m_slot);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         case -210:
-            M2C_FIELD(arg0, int *, 0x58) = 5;
+            arg0->m_err = 5;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = M2C_FIELD(arg0, int *, 0xBC) + 1;
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 4:
-        switch (X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0)) {
+        switch (sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult)) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            if (M2C_FIELD(arg0, int *, 0xD0) == 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-            } else if (M2C_FIELD(arg0, int *, 0xD0) == -5) {
-                M2C_FIELD(arg0, int *, 0x58) = 0xE;
-            } else if (M2C_FIELD(arg0, int *, 0xD0) <= -10) {
-                M2C_FIELD(arg0, int *, 0x58) = 9;
+            arg0->m_status = 3;
+            if (arg0->m_syncResult == 0) {
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+            } else if (arg0->m_syncResult == -5) {
+                arg0->m_err = 0xE;
+            } else if (arg0->m_syncResult <= -10) {
+                arg0->m_err = 9;
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
@@ -1998,95 +1854,94 @@ extern "C" int func_00189D94(int arg0)
         var_s3 = 1;
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
-extern "C" int func_00189F58(int arg0)
+extern "C" int func_00189F58(McdMan *arg0)
 {
     int temp_a0;
     int temp_v0;
     int temp_v1;
     int temp_v1_2;
     int var_s3;
-    int var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x60);
+    temp_v1 = arg0->m_step;
     var_s3 = 0;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 3;
-        M2C_FIELD(arg0, int *, 0xBC) = 0;
+        arg0->m_step = 3;
+        arg0->m_retry = 0;
     case 3:
-        M2C_FIELD(arg0, int *, 0x60) = 5;
-        temp_a0 = F89F_write(M2C_FIELD(arg0, int *, 0x94), M2C_FIELD(arg0, int *, 0xB4), M2C_FIELD(arg0, int *, 0xB0));
-        M2C_FIELD(arg0, int *, 0x64) = 3;
-        M2C_FIELD(arg0, int *, 0x6C) = temp_a0;
+        arg0->m_step = 5;
+        temp_a0 = sceMcWrite(arg0->m_fd, arg0->m_buf, arg0->m_bufSize);
+        arg0->m_status = 3;
+        arg0->m_mcRet = temp_a0;
         switch (temp_a0) {
         case 0:
-            M2C_FIELD(arg0, int *, 0x60) = 4;
-            M2C_FIELD(arg0, int *, 0x64) = 1;
-            M2C_FIELD(arg0, int *, 0x58) = 1;
+            arg0->m_step = 4;
+            arg0->m_status = 1;
+            arg0->m_err = 1;
             break;
         case -100:
-            M2C_FIELD(arg0, int *, 0x58) = 4;
+            arg0->m_err = 4;
             break;
         case -200:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         default:
-            M2C_FIELD(arg0, int *, 0x58) = 2;
+            arg0->m_err = 2;
             break;
         }
-        M2C_FIELD(arg0, int *, 0xBC) = (int) (M2C_FIELD(arg0, int *, 0xBC) + 1);
+        arg0->m_retry = arg0->m_retry + 1;
         break;
     case 5:
         var_s3 = 1;
         break;
     case 4:
-        temp_v0 = X_sceMcSync(M2C_FIELD(arg0, int *, 0xC8), arg0 + 0xCC, arg0 + 0xD0);
+        temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            temp_v1_2 = M2C_FIELD(arg0, int *, 0xD0);
+            arg0->m_status = 3;
+            temp_v1_2 = arg0->m_syncResult;
             if (temp_v1_2 >= 0) {
-                M2C_FIELD(arg0, int *, 0x64) = 2;
-                M2C_FIELD(arg0, int *, 0x60) = 5;
-                M2C_FIELD(arg0, int *, 0xA0) = (int) M2C_FIELD(arg0, int *, 0xD0);
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_ioSize = arg0->m_syncResult;
             } else {
                 if (temp_v1_2 == -2) {
-                    register int retry PS2_REG("$2") = M2C_FIELD(arg0, int *, 0xBC);
-                    M2C_FIELD(arg0, int *, 0x58) = 7;
+                    register int retry PS2_REG("$2") = arg0->m_retry;
+                    arg0->m_err = 7;
                     if (retry < 8) {
-                        M2C_FIELD(arg0, int *, 0x60) = 3;
-                        M2C_FIELD(arg0, int *, 0x64) = 1;
-                        M2C_FIELD(arg0, int *, 0x58) = 1;
+                        arg0->m_step = 3;
+                        arg0->m_status = 1;
+                        arg0->m_err = 1;
                     } else {
                         __asm__("" ::: "memory");
                     }
                 } else if (temp_v1_2 == -3) {
-                    M2C_FIELD(arg0, int *, 0x58) = 19;
+                    arg0->m_err = 19;
                 } else if (temp_v1_2 == -4) {
-                    M2C_FIELD(arg0, int *, 0x58) = 13;
+                    arg0->m_err = 13;
                 } else if (temp_v1_2 == -5) {
-                    M2C_FIELD(arg0, int *, 0x58) = 8;
+                    arg0->m_err = 8;
                 } else if (temp_v1_2 == -8) {
-                    M2C_FIELD(arg0, int *, 0x58) = 20;
+                    arg0->m_err = 20;
                 } else if (temp_v1_2 <= -10) {
-                    M2C_FIELD(arg0, int *, 0x58) = 9;
+                    arg0->m_err = 9;
                 }
             }
             break;
         case -1:
-            M2C_FIELD(arg0, int *, 0x64) = 3;
-            M2C_FIELD(arg0, int *, 0x58) = 0xA;
-            M2C_FIELD(arg0, int *, 0x60) = 5;
+            arg0->m_status = 3;
+            arg0->m_err = 0xA;
+            arg0->m_step = 5;
             break;
         }
         break;
     }
-    return (M2C_FIELD(arg0, int *, 0x64) == 1) ? var_s3 : 1;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7800);
@@ -2095,39 +1950,32 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7830);
 
 // NON_MATCHING: 147/158 differ, 3 relocs differ, 112 edits
 #ifdef NON_MATCHING
-union MCD_A17_colors { int v[16]; long long q[8]; };
-struct MCD_A17_vec { long long v[6]; };
-extern MCD_A17_vec D_002F7800, D_002F7830;
-extern long long D_00299940[2];
+extern float D_002F7800[3][4];
+extern float D_002F7830[3][4];
+extern float D_00299940[4];
 extern const char D_002F7868[];
-extern const char D_002F7450[];
-extern "C" void *memset(void *, int, unsigned int);
-extern "C" char *strcpy(char *, const char *);
-extern "C" void func_0018A17C(char *arg0)
+extern "C" void func_0018A17C(McdMan *arg0)
 {
-    MCD_A17_colors colors;
-    MCD_A17_vec v1, v2;
-    memset(&colors, 0, 0x40);
-    colors.v[0] = colors.v[5] = colors.v[10] = 0x80;
-    colors.v[12] = colors.v[13] = colors.v[14] = 0x80;
-    v1 = D_002F7800;
-    v2 = D_002F7830;
-    memset(arg0 + 0x6E8, 0, 0x3C4);
-    strcpy(arg0 + 0x6E8, "PS2D");
-    *(long long *)(arg0 + 0x7A8) = *(const long long *)(D_002F7868);
-    *(long long *)(arg0 + 0x7B0) = *(const long long *)(D_002F7868 + 8);
-    *(long long *)(arg0 + 0x7B8) = *(const long long *)(D_002F7868 + 16);
-    arg0[0x7C0] = D_002F7868[24];
-    *(short *)(arg0 + 0x6EE) = 0x20;
-    *(int *)(arg0 + 0x6F4) = 0x60;
-    *(MCD_A17_colors *)(arg0 + 0x6F8) = colors;
-    *(MCD_A17_vec *)(arg0 + 0x738) = v1;
-    *(MCD_A17_vec *)(arg0 + 0x768) = v2;
-    *(long long *)(arg0 + 0x798) = D_00299940[0];
-    *(long long *)(arg0 + 0x7A0) = D_00299940[1];
-    strcpy(arg0 + 0x7EC, "slime1.ico");
-    strcpy(arg0 + 0x82C, "slime1.ico");
-    strcpy(arg0 + 0x86C, "slime1.ico");
+    int colors[4][4];
+    float lightDir[3][4];
+    float lightCol[3][4];
+    memset(colors, 0, sizeof(colors));
+    colors[0][0] = colors[1][1] = colors[2][2] = 0x80;
+    colors[3][0] = colors[3][1] = colors[3][2] = 0x80;
+    memcpy(lightDir, D_002F7800, sizeof(lightDir));
+    memcpy(lightCol, D_002F7830, sizeof(lightCol));
+    memset(&arg0->m_iconSys, 0, sizeof(sceMcIconSys));
+    strcpy((char *)arg0->m_iconSys.Head, "PS2D");
+    memcpy(arg0->m_iconSys.TitleName, D_002F7868, 25);
+    arg0->m_iconSys.OffsLF = 0x20;
+    arg0->m_iconSys.TransRate = 0x60;
+    memcpy(arg0->m_iconSys.BgColor, colors, sizeof(colors));
+    memcpy(arg0->m_iconSys.LightDir, lightDir, sizeof(lightDir));
+    memcpy(arg0->m_iconSys.LightColor, lightCol, sizeof(lightCol));
+    memcpy(arg0->m_iconSys.Ambient, D_00299940, sizeof(arg0->m_iconSys.Ambient));
+    strcpy((char *)arg0->m_iconSys.FnameView, "slime1.ico");
+    strcpy((char *)arg0->m_iconSys.FnameCopy, "slime1.ico");
+    strcpy((char *)arg0->m_iconSys.FnameDel, "slime1.ico");
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A17C);
@@ -2135,16 +1983,12 @@ INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A17C);
 
 // NON_MATCHING: 26/56 differ, 2 relocs differ, 33 edits
 #ifdef NON_MATCHING
-extern "C" int X_strlen(const char *) asm("strlen");
-extern "C" char *Xcc_strcpy(char *, const char *) asm("strcpy");
 extern const char D_002F7888[];
-extern const char D_002F7898[];
-extern const char D_002F78A0[];
 static inline char *mcd_strcat(char *dst, const char *src)
 {
-    return Xcc_strcpy(dst + X_strlen(dst), src);
+    return strcpy(dst + strlen(dst), src);
 }
-extern "C" void func_0018A3F4(int arg0, int arg1, char *arg2)
+extern "C" void func_0018A3F4(McdMan *arg0, int arg1, char *arg2)
 {
     struct S14 {
         char c[14];
@@ -2165,17 +2009,16 @@ extern "C" void func_0018A3F4(int arg0, int arg1, char *arg2)
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A3F4);
 #endif
 
-extern "C" void func_0018A4D4(int arg0)
+extern "C" void func_0018A4D4(McdMan *arg0)
 {
-    int temp_v0;
+    void *temp_v0;
 
-    temp_v0 = (*(int *)(int *)((char *)(arg0) + 0x80));
+    temp_v0 = arg0->m_tmpBuf;
     if (temp_v0 != 0) {
-        X_heapFree__FPv(temp_v0);
-        (*(int *)(int *)((char *)(arg0) + 0x80)) = 0;
+        heapFree(temp_v0);
+        arg0->m_tmpBuf = 0;
     }
 }
-
 
 INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F7868);
 
@@ -2187,22 +2030,22 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F78A0);
 
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018A50C);
 
-extern "C" int func_0018AD0C(int arg0)
+extern "C" int func_0018AD0C(McdMan *arg0)
 {
     int ret = 0;
 
-    switch (M2C_FIELD(arg0, int *, 0x68)) {
+    switch (arg0->m_subStep) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x68) = 1;
+        arg0->m_step = 0;
+        arg0->m_status = 1;
+        arg0->m_subStep = 1;
     case 1:
-        if (Xii_func_00189068(arg0) == 1) {
-            switch (M2C_FIELD(arg0, int *, 0x64)) {
+        if (func_00189068(arg0) == 1) {
+            switch (arg0->m_status) {
             case 2:
-                M2C_FIELD(arg0, int *, 0x64) = 1;
-                M2C_FIELD(arg0, int *, 0x68) = 0x6E;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
+                arg0->m_status = 1;
+                arg0->m_subStep = 0x6E;
+                arg0->m_step = 0;
                 break;
             case 3:
                 ret = 1;
@@ -2211,7 +2054,7 @@ extern "C" int func_0018AD0C(int arg0)
         }
         break;
     case 0x6E:
-        M2C_FIELD(arg0, int *, 0x64) = 2;
+        arg0->m_status = 2;
         ret = 1;
         break;
     }
@@ -2220,123 +2063,123 @@ extern "C" int func_0018AD0C(int arg0)
 
 // NON_MATCHING: 143/212 differ, 6 relocs differ (size 0x350, game 0x34C), 57 edits
 #ifdef NON_MATCHING
-extern "C" int func_0018ADE0(int arg0)
+extern "C" int func_0018ADE0(McdMan *arg0)
 {
     int done = 0;
     int r;
-    switch (M2C_FIELD(arg0, int *, 0x68)) {
+    switch (arg0->m_subStep) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0xC0) = 0;
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        M2C_FIELD(arg0, int *, 0x194) = 0;
-        if (M2C_FIELD(arg0, signed char *, 0x154)) {
-            int p = X_strstr(arg0 + 0x154, (int)D_002F7898);
-            M2C_FIELD(arg0, int *, 0x194) = p;
+        arg0->m_status = 1;
+        arg0->m_openRetry = 0;
+        arg0->m_step = 0;
+        arg0->m_dtPtr = 0;
+        if (arg0->m_path2[0]) {
+            char *p = strstr(arg0->m_path2, D_002F7898);
+            arg0->m_dtPtr = p;
             if (p) {
-                M2C_FIELD(arg0, int *, 0x194) = p + 5;
-                M2C_FIELD(p, char *, 5) = '1';
+                arg0->m_dtPtr = p + 5;
+                p[5] = '1';
             }
         }
-        if (!M2C_FIELD(arg0, char *, 0x114)) M2C_FIELD(arg0, int *, 0x68) = 60;
-        else M2C_FIELD(arg0, int *, 0x68) = 10;
+        if (!arg0->m_path[0]) arg0->m_subStep = 60;
+        else arg0->m_subStep = 10;
         break;
     case 10:
-        r = X_func_0018993C(arg0);
+        r = func_0018993C(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
-                M2C_FIELD(arg0, int *, 0x68) = 60;
-                M2C_FIELD(arg0, int *, 0x64) = r;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
-            } else if (M2C_FIELD(arg0, int *, 0x64) == 3) {
-                if (M2C_FIELD(arg0, int *, 0x58) == 12) {
-                    M2C_FIELD(arg0, int *, 0x64) = r;
-                    M2C_FIELD(arg0, int *, 0x68) = 60;
-                    M2C_FIELD(arg0, int *, 0x60) = 0;
+            if (arg0->m_status == 2) {
+                arg0->m_subStep = 60;
+                arg0->m_status = r;
+                arg0->m_step = 0;
+            } else if (arg0->m_status == 3) {
+                if (arg0->m_err == 12) {
+                    arg0->m_status = r;
+                    arg0->m_subStep = 60;
+                    arg0->m_step = 0;
                 } else done = 1;
             }
         }
         break;
     case 60: {
-        int name = arg0 + 0x154;
-        M2C_FIELD(arg0, int *, 0x68) = 70;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        if (!name) M2C_FIELD(arg0, char *, 0x114) = 0;
-        else X_strcpy(arg0 + 0x114, name);
-        M2C_FIELD(arg0, int *, 0x9C) = 3;
+        const char *name = arg0->m_path2;
+        arg0->m_subStep = 70;
+        arg0->m_status = 1;
+        arg0->m_step = 0;
+        if (!name) arg0->m_path[0] = 0;
+        else strcpy(arg0->m_path, name);
+        arg0->m_openMode = 3;
         break;
     }
     case 70:
-        r = X_func_001894D4(arg0);
+        r = func_001894D4(arg0);
         if (r == 1) {
-            switch (M2C_FIELD(arg0, int *, 0x64)) {
+            switch (arg0->m_status) {
             case 2:
-                M2C_FIELD(arg0, int *, 0x68) = 80;
-                M2C_FIELD(arg0, int *, 0x64) = r;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
+                arg0->m_subStep = 80;
+                arg0->m_status = r;
+                arg0->m_step = 0;
                 break;
             case 3:
                 done = 1;
-                if (M2C_FIELD(arg0, int *, 0x58) == 5 && M2C_FIELD(arg0, int *, 0xC0) == 0) {
-                    M2C_FIELD(arg0, int *, 0x60) = 0;
-                    M2C_FIELD(arg0, int *, 0x9C) = 0x203;
-                    M2C_FIELD(arg0, int *, 0x64) = 1;
+                if (arg0->m_err == 5 && arg0->m_openRetry == 0) {
+                    arg0->m_step = 0;
+                    arg0->m_openMode = 0x203;
+                    arg0->m_status = 1;
                     done = 0;
                 }
-                M2C_FIELD(arg0, int *, 0xC0)++;
+                arg0->m_openRetry++;
                 break;
             }
         }
         break;
     case 80:
-        M2C_FIELD(arg0, int *, 0x68) = 90;
+        arg0->m_subStep = 90;
     case 90:
-        r = X_func_00189F58(arg0);
+        r = func_00189F58(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
-                M2C_FIELD(arg0, int *, 0x64) = r;
-                M2C_FIELD(arg0, int *, 0x68) = 100;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
-            } else if (M2C_FIELD(arg0, int *, 0x64) == 3) done = 1;
+            if (arg0->m_status == 2) {
+                arg0->m_status = r;
+                arg0->m_subStep = 100;
+                arg0->m_step = 0;
+            } else if (arg0->m_status == 3) done = 1;
         }
         break;
     case 100:
-        r = X_func_001885D4(arg0);
+        r = func_001885D4(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
-                M2C_FIELD(arg0, int *, 0x64) = r;
-                M2C_FIELD(arg0, int *, 0x68) = 101;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
-            } else if (M2C_FIELD(arg0, int *, 0x64) == 3) done = 1;
+            if (arg0->m_status == 2) {
+                arg0->m_status = r;
+                arg0->m_subStep = 101;
+                arg0->m_step = 0;
+            } else if (arg0->m_status == 3) done = 1;
         }
         break;
     case 101:
-        if (M2C_FIELD(arg0, int *, 0x194)) {
-            M2C_FIELD(arg0, int *, 0x68) = 102;
-            X_strcpy(arg0 + 0x114, arg0 + 0x154);
-            *(char *)M2C_FIELD(arg0, int *, 0x194) = '0';
-        } else M2C_FIELD(arg0, int *, 0x68) = 110;
+        if (arg0->m_dtPtr) {
+            arg0->m_subStep = 102;
+            strcpy(arg0->m_path, arg0->m_path2);
+            *arg0->m_dtPtr = '0';
+        } else arg0->m_subStep = 110;
         break;
     case 102:
-        r = X_func_0018993C(arg0);
+        r = func_0018993C(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
-                M2C_FIELD(arg0, int *, 0x64) = r;
-                M2C_FIELD(arg0, int *, 0x68) = 110;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
-            } else if (M2C_FIELD(arg0, int *, 0x64) == 3) {
-                if (M2C_FIELD(arg0, int *, 0x58) == 12) {
-                    M2C_FIELD(arg0, int *, 0x64) = r;
-                    M2C_FIELD(arg0, int *, 0x68) = 110;
-                    M2C_FIELD(arg0, int *, 0x60) = 0;
+            if (arg0->m_status == 2) {
+                arg0->m_status = r;
+                arg0->m_subStep = 110;
+                arg0->m_step = 0;
+            } else if (arg0->m_status == 3) {
+                if (arg0->m_err == 12) {
+                    arg0->m_status = r;
+                    arg0->m_subStep = 110;
+                    arg0->m_step = 0;
                 } else done = 1;
             }
         }
         break;
     case 110:
         done = 1;
-        M2C_FIELD(arg0, int *, 0x64) = 2;
+        arg0->m_status = 2;
         break;
     }
     return done;
@@ -2345,28 +2188,28 @@ extern "C" int func_0018ADE0(int arg0)
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018ADE0);
 #endif
 
-extern "C" int func_0018B12C(int arg0)
+extern "C" int func_0018B12C(McdMan *arg0)
 {
     int ret = 0;
 
-    switch (M2C_FIELD(arg0, int *, 0x68)) {
+    switch (arg0->m_subStep) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x68) = 0x3C;
+        arg0->m_step = 0;
+        arg0->m_status = 1;
+        arg0->m_subStep = 0x3C;
     case 0x3C:
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x68) = 0x46;
-        M2C_FIELD(arg0, int *, 0x9C) = 1;
+        arg0->m_step = 0;
+        arg0->m_status = 1;
+        arg0->m_subStep = 0x46;
+        arg0->m_openMode = 1;
         break;
     case 0x46:
-        if (Xii_func_001894D4(arg0) == 1) {
-            switch (M2C_FIELD(arg0, int *, 0x64)) {
+        if (func_001894D4(arg0) == 1) {
+            switch (arg0->m_status) {
             case 2:
-                M2C_FIELD(arg0, int *, 0x64) = 1;
-                M2C_FIELD(arg0, int *, 0x68) = 0x50;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
+                arg0->m_status = 1;
+                arg0->m_subStep = 0x50;
+                arg0->m_step = 0;
                 break;
             case 3:
                 ret = 1;
@@ -2375,14 +2218,14 @@ extern "C" int func_0018B12C(int arg0)
         }
         break;
     case 0x50:
-        M2C_FIELD(arg0, int *, 0x68) = 0x5A;
+        arg0->m_subStep = 0x5A;
     case 0x5A:
-        if (Xii_func_00189718(arg0) == 1) {
-            switch (M2C_FIELD(arg0, int *, 0x64)) {
+        if (func_00189718(arg0) == 1) {
+            switch (arg0->m_status) {
             case 2:
-                M2C_FIELD(arg0, int *, 0x64) = 1;
-                M2C_FIELD(arg0, int *, 0x68) = 0x64;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
+                arg0->m_status = 1;
+                arg0->m_subStep = 0x64;
+                arg0->m_step = 0;
                 break;
             case 3:
                 ret = 1;
@@ -2391,12 +2234,12 @@ extern "C" int func_0018B12C(int arg0)
         }
         break;
     case 0x64:
-        if (Xii_func_001885D4(arg0) == 1) {
-            switch (M2C_FIELD(arg0, int *, 0x64)) {
+        if (func_001885D4(arg0) == 1) {
+            switch (arg0->m_status) {
             case 2:
-                M2C_FIELD(arg0, int *, 0x64) = 1;
-                M2C_FIELD(arg0, int *, 0x68) = 0x6E;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
+                arg0->m_status = 1;
+                arg0->m_subStep = 0x6E;
+                arg0->m_step = 0;
                 break;
             case 3:
                 ret = 1;
@@ -2405,7 +2248,7 @@ extern "C" int func_0018B12C(int arg0)
         }
         break;
     case 0x6E:
-        M2C_FIELD(arg0, int *, 0x64) = 2;
+        arg0->m_status = 2;
         ret = 1;
         break;
     }
@@ -2420,61 +2263,57 @@ INCLUDE_RODATA("asm/nonmatchings/mcd/mcdman", D_002F78F8);
 
 // NON_MATCHING: 251/366 differ, 15 relocs differ, 150 edits
 #ifdef NON_MATCHING
-extern "C" int X_func_0018A17C(...) asm("func_0018A17C");
-extern int D_00299928;
-extern int D_00299938;
-extern "C" void F_B2_icon(int) asm("func_0018A17C");
-extern "C" int func_0018B2BC(int arg0)
+extern const char *D_00299928[];
+extern const char *D_00299938;
+extern "C" int func_0018B2BC(McdMan *arg0)
 {
     int done = 0;
     int r;
     int next;
-    int name;
-    switch (M2C_FIELD(arg0, int *, 0x68)) {
+    const char *name;
+    switch (arg0->m_subStep) {
     case 0:
-        name = (int)"/FEBDUMMY";
-        M2C_FIELD(arg0, int *, 0x68) = 1;
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        if (!name) M2C_FIELD(arg0, char *, 0x114) = 0;
-        else X_strcpy(arg0 + 0x114, name);
+        name = "/FEBDUMMY";
+        arg0->m_subStep = 1;
+        arg0->m_step = 0;
+        arg0->m_status = 1;
+        if (!name) arg0->m_path[0] = 0;
+        else strcpy(arg0->m_path, name);
     case 1:
-        r = X_func_001892B0(arg0);
+        r = func_001892B0(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) { next = 4; goto reset; }
-            if (M2C_FIELD(arg0, int *, 0x64) == 3) {
-                if (M2C_FIELD(arg0, int *, 0x58) != 17) done = 1;
+            if (arg0->m_status == 2) { next = 4; goto reset; }
+            if (arg0->m_status == 3) {
+                if (arg0->m_err != 17) done = 1;
                 else {
-                    M2C_FIELD(arg0, int *, 0x58) = r;
-                    M2C_FIELD(arg0, int *, 0x68) = 4;
-                    M2C_FIELD(arg0, int *, 0x60) = 0;
-                    M2C_FIELD(arg0, int *, 0x64) = r;
+                    arg0->m_err = r;
+                    arg0->m_subStep = 4;
+                    arg0->m_step = 0;
+                    arg0->m_status = r;
                 }
             }
         }
         break;
     case 4:
-        M2C_FIELD(arg0, int *, 0xC4) = 0;
+        arg0->m_loopIdx = 0;
     case 5:
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x68) = 10;
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        name = ((int *)&D_00299928)[M2C_FIELD(arg0, int *, 0xC4)];
+        arg0->m_status = 1;
+        arg0->m_subStep = 10;
+        arg0->m_step = 0;
+        name = D_00299928[arg0->m_loopIdx];
         goto copyName;
     case 10:
         next = 20;
         goto openFile;
-    case 20: {
-        M2C_FIELD(arg0, int *, 0x68) = 30;
-        int p = arg0 + (M2C_FIELD(arg0, int *, 0xC4) * 4 + 0x6D0);
-        M2C_FIELD(arg0, int *, 0xB0) = M2C_FIELD(p, int *, 8);
-        M2C_FIELD(arg0, int *, 0xB4) = M2C_FIELD(p, int *, 12);
+    case 20:
+        arg0->m_subStep = 30;
+        arg0->m_bufSize = arg0->m_iconSize[arg0->m_loopIdx];
+        arg0->m_buf = arg0->m_iconTop[arg0->m_loopIdx];
         break;
-    }
     case 30:
-        r = X_func_00189F58(arg0);
+        r = func_00189F58(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
+            if (arg0->m_status == 2) {
                 next = 40;
                 goto reset;
             }
@@ -2485,25 +2324,25 @@ extern "C" int func_0018B2BC(int arg0)
         next = 50;
         goto closeFile;
     case 50:
-        ++M2C_FIELD(arg0, int *, 0xC4);
-        if (M2C_FIELD(arg0, int *, 0xC4) > 0) M2C_FIELD(arg0, int *, 0x68) = 60;
-        else M2C_FIELD(arg0, int *, 0x68) = 5;
+        ++arg0->m_loopIdx;
+        if (arg0->m_loopIdx > 0) arg0->m_subStep = 60;
+        else arg0->m_subStep = 5;
         break;
     case 60:
-        M2C_FIELD(arg0, int *, 0x68) = 70;
-        M2C_FIELD(arg0, int *, 0x64) = 1;
-        M2C_FIELD(arg0, int *, 0x60) = 0;
-        F_B2_icon(arg0);
-        name = (int)"/FEBDUMMY/icon.sys";
+        arg0->m_subStep = 70;
+        arg0->m_status = 1;
+        arg0->m_step = 0;
+        func_0018A17C(arg0);
+        name = "/FEBDUMMY/icon.sys";
 copyName:
-        if (!name) M2C_FIELD(arg0, char *, 0x114) = 0;
-        else X_strcpy(arg0 + 0x114, name);
-        M2C_FIELD(arg0, int *, 0x9C) = 0x203;
+        if (!name) arg0->m_path[0] = 0;
+        else strcpy(arg0->m_path, name);
+        arg0->m_openMode = 0x203;
         break;
     case 70:
-        r = X_func_001894D4(arg0);
+        r = func_001894D4(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
+            if (arg0->m_status == 2) {
                 next = 80;
                 goto reset;
             }
@@ -2511,14 +2350,14 @@ copyName:
         }
         break;
     case 80:
-        M2C_FIELD(arg0, int *, 0xB4) = arg0 + 0x6E8;
-        M2C_FIELD(arg0, int *, 0x68) = 90;
-        M2C_FIELD(arg0, int *, 0xB0) = 0x3C4;
+        arg0->m_buf = &arg0->m_iconSys;
+        arg0->m_subStep = 90;
+        arg0->m_bufSize = 0x3C4;
         break;
     case 90:
-        r = X_func_00189F58(arg0);
+        r = func_00189F58(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
+            if (arg0->m_status == 2) {
                 next = 100;
                 goto reset;
             }
@@ -2526,9 +2365,9 @@ copyName:
         }
         break;
     case 100:
-        r = X_func_001885D4(arg0);
+        r = func_001885D4(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
+            if (arg0->m_status == 2) {
                 next = 110;
                 goto reset;
             }
@@ -2536,12 +2375,12 @@ copyName:
         }
         break;
     case 110:
-        M2C_FIELD(arg0, int *, 0x68) = 120;
+        arg0->m_subStep = 120;
         break;
     case 120:
-        r = X_func_00187E44(arg0);
+        r = func_00187E44(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
+            if (arg0->m_status == 2) {
                 next = 130;
                 goto reset;
             }
@@ -2549,34 +2388,34 @@ copyName:
         }
         break;
     case 130:
-        if (M2C_FIELD(arg0, int *, 0x84) < 2) M2C_FIELD(arg0, int *, 0x68) = 161;
+        if (arg0->m_free < 2) arg0->m_subStep = 161;
         name = D_00299938;
-        if (!name) M2C_FIELD(arg0, char *, 0x114) = 0;
-        else X_strcpy(arg0 + 0x114, name);
-        M2C_FIELD(arg0, int *, 0x68) = 140;
-        M2C_FIELD(arg0, int *, 0x9C) = 0x203;
+        if (!name) arg0->m_path[0] = 0;
+        else strcpy(arg0->m_path, name);
+        arg0->m_subStep = 140;
+        arg0->m_openMode = 0x203;
         break;
     case 140:
         next = 150;
 openFile:
-        r = X_func_001894D4(arg0);
+        r = func_001894D4(arg0);
         goto advance;
     case 150:
-        M2C_FIELD(arg0, int *, 0xC4) = 1;
-        M2C_FIELD(arg0, int *, 0x68) = 151;
+        arg0->m_loopIdx = 1;
+        arg0->m_subStep = 151;
         break;
     case 151: {
-        M2C_FIELD(arg0, int *, 0x68) = 152;
-        int n = M2C_FIELD(arg0, int *, 0x84) - M2C_FIELD(arg0, int *, 0xC4);
-        if (n < 100) M2C_FIELD(arg0, int *, 0xAAC) = n;
-        else M2C_FIELD(arg0, int *, 0xAAC) = 100;
-        M2C_FIELD(arg0, int *, 0xB4) = arg0 + 0x6E8;
-        M2C_FIELD(arg0, int *, 0xB0) = M2C_FIELD(arg0, int *, 0xAAC) << 10;
+        arg0->m_subStep = 152;
+        int n = arg0->m_free - arg0->m_loopIdx;
+        if (n < 100) arg0->m_chunkKb = n;
+        else arg0->m_chunkKb = 100;
+        arg0->m_buf = &arg0->m_iconSys;
+        arg0->m_bufSize = arg0->m_chunkKb << 10;
     }
     case 152:
-        r = X_func_00189F58(arg0);
+        r = func_00189F58(arg0);
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
+            if (arg0->m_status == 2) {
                 next = 153;
                 goto reset;
             }
@@ -2584,37 +2423,37 @@ openFile:
         }
         break;
     case 153:
-        M2C_FIELD(arg0, int *, 0xC4) += M2C_FIELD(arg0, int *, 0xAAC);
-        if (M2C_FIELD(arg0, int *, 0xC4) < M2C_FIELD(arg0, int *, 0x84)) M2C_FIELD(arg0, int *, 0x68) = 151;
-        else M2C_FIELD(arg0, int *, 0x68) = 160;
+        arg0->m_loopIdx += arg0->m_chunkKb;
+        if (arg0->m_loopIdx < arg0->m_free) arg0->m_subStep = 151;
+        else arg0->m_subStep = 160;
         break;
     case 160:
         next = 161;
 closeFile:
-        r = X_func_001885D4(arg0);
+        r = func_001885D4(arg0);
 advance:
         if (r == 1) {
-            if (M2C_FIELD(arg0, int *, 0x64) == 2) {
-                M2C_FIELD(arg0, int *, 0x68) = next;
-                M2C_FIELD(arg0, int *, 0x64) = r;
-                M2C_FIELD(arg0, int *, 0x60) = 0;
-            } else if (M2C_FIELD(arg0, int *, 0x64) == 3) done = 1;
+            if (arg0->m_status == 2) {
+                arg0->m_subStep = next;
+                arg0->m_status = r;
+                arg0->m_step = 0;
+            } else if (arg0->m_status == 3) done = 1;
         }
         break;
 reset:
-        M2C_FIELD(arg0, int *, 0x64) = r;
-        M2C_FIELD(arg0, int *, 0x68) = next;
-        M2C_FIELD(arg0, int *, 0x60) = 0;
+        arg0->m_status = r;
+        arg0->m_subStep = next;
+        arg0->m_step = 0;
         break;
 fail:
-        if (M2C_FIELD(arg0, int *, 0x64) == 3) done = 1;
+        if (arg0->m_status == 3) done = 1;
         break;
     case 161:
-        M2C_FIELD(arg0, int *, 0x68) = 999;
+        arg0->m_subStep = 999;
         break;
     case 999:
         done = 1;
-        M2C_FIELD(arg0, int *, 0x64) = 2;
+        arg0->m_status = 2;
         break;
     }
     return done;
@@ -2623,17 +2462,17 @@ fail:
 INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_0018B2BC);
 #endif
 
-extern "C" int func_0018B874(const McdMgr *arg0)
+extern "C" int func_0018B874(const McdMan *arg0)
 {
-    for (int i = 0; i < arg0->m_num; i++) {
-        if (Xi_strcmp(arg0->getName(i), D_002F78C8) == 0 && arg0->getSize(i) == 0x3C4) {
+    for (int i = 0; i < arg0->m_dirCount; i++) {
+        if (strcmp(arg0->getName(i), D_002F78C8) == 0 && arg0->getSize(i) == 0x3C4) {
             return 1;
         }
     }
     return 0;
 }
 
-extern "C" int func_0018B918(int arg0, const char *s1, const char *s2)
+extern "C" int func_0018B918(const McdMan *arg0, const char *s1, const char *s2)
 {
     int i = 0;
 
@@ -2656,20 +2495,20 @@ fail:
     return -1;
 }
 
-extern "C" int func_0018B9B8(const McdMgr *arg0, const char *arg1)
+extern "C" int func_0018B9B8(const McdMan *arg0, const char *arg1)
 {
-    for (int i = 0; i < arg0->m_num; i++) {
-        if (X_matchName(arg0, arg0->getName(i), arg1) == 0) {
-            return Xcc_strstr(arg0->getName(i), D_002F78A0) == 0;
+    for (int i = 0; i < arg0->m_dirCount; i++) {
+        if (func_0018B918(arg0, arg0->getName(i), arg1) == 0) {
+            return strstr(arg0->getName(i), D_002F78A0) == 0;
         }
     }
     return 0;
 }
 
-extern "C" int func_0018BA68(const McdMgr *arg0, const char *arg1, int arg2)
+extern "C" int func_0018BA68(const McdMan *arg0, const char *arg1, int arg2)
 {
-    for (int i = 0; i < arg0->m_num; i++) {
-        if (X_matchName(arg0, arg0->getName(i), arg1) == 0) {
+    for (int i = 0; i < arg0->m_dirCount; i++) {
+        if (func_0018B918(arg0, arg0->getName(i), arg1) == 0) {
             return (arg0->getSize(i) == arg2) ? 1 : 2;
         }
     }

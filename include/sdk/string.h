@@ -11,6 +11,8 @@ void *memcpy(void *dst, const void *src, size_t n);
 int strcmp(const char *s1, const char *s2);
 char *strcpy(char *dst, const char *src);
 size_t strlen(const char *s);
+char *strchr(const char *s, int c);
+char *strrchr(const char *s, int c);
 char *strstr(const char *s, const char *find);
 
 }
