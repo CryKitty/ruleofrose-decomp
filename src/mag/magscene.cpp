@@ -7,6 +7,9 @@
 #include "utl/utltm2.h"
 #include "bed/bedmemory.h"
 #include "sdk/math.h"
+extern "C" int Xii_func_00137330(int) asm("func_00137330");
+extern "C" int Xiii_func_00104E64(int, int) asm("func_00104E64");
+extern "C" int Xiiiiii_func_001BEDC0(int, int, int, int, int) asm("func_001BEDC0");
 extern "C" float func_002337E0(const float *, const float *, const float *, float *);
 void vecNormalize(float *v);
 extern "C" void func_00130258(MagLifeWindow *w, int a, int b, const char *str, int d);
@@ -222,8 +225,6 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED500);
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00131840__8MagScene);
 
-// NON_MATCHING: function matches (0x168/0x168), blocked on .rodata (D_002ED538 needs .align 3 in config/rodata_align_manual.tsv)
-#ifdef NON_MATCHING
 extern "C" void func_00137330(MagScene *);
 extern "C" Tm2Picture *func_00104E64(Tm2Header *h, int theN);
 extern "C" int func_001BEDC0(MagWindowPage *arg0, void *arg1, int arg2, int arg3, int arg4);
@@ -247,9 +248,6 @@ void MagScene::func_00131A28()
     m_unk854E0 = this;
     m_unk854E8 = this;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00131A28__8MagScene);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00131B90__8MagSceneP7I3dDraw);
 
