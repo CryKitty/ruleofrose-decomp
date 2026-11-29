@@ -780,6 +780,20 @@ def triage_bar():
     return [head, f"   {bar(100 * i / n, 24)} {i}/{n} archivos  {col(m.group(3).rstrip(':'), 'cyan')}"]
 
 
+def tick_bar():
+    """tools/orca/tick.py --loop (log build/workers/tick.log): wakes workers
+    up after a quota reset; its last action."""
+    path = os.path.join(ST, "tick.log")
+    try:
+        last = open(path, encoding="utf-8", errors="replace").read().rstrip().splitlines()[-1]
+    except (OSError, IndexError):
+        return []
+    running = alive("tick.py", path, 15)
+    return [col("Despertador", "bold") + col(" (tick.py: reanuda workers tras su cuota) ", "dim")
+            + (col("vigilando", "green") if running else col("parado", "yellow")),
+            col(f"   última acción: {last}", "dim")]
+
+
 def recent(name, hours):
     """Whether build/workers/<name> changed in the last hours."""
     try:
@@ -840,7 +854,7 @@ def render(reset=False):
     for log_name, fn in (("qwen.log", qwen), ("qwen-names.log", qwen_names),
                          ("cpp-perm.log", cpp_perm), ("mnudiary-perm.log", mnudiary_perm), ("perm-official.log", perm_official), ("perm-loop.log", permuter),
                          ("auto-run.log", auto_m2c), ("twin-sweep.log", twin_sweeps),
-                         ("flag-sweep.log", flag_sweep), ("regalloc-triage.log", triage_bar)):
+                         ("flag-sweep.log", flag_sweep), ("regalloc-triage.log", triage_bar), ("tick.log", tick_bar)):
         if not recent(log_name, STALE_HOURS):
             continue
         part = fn()
