@@ -1171,7 +1171,7 @@ extern "C" void func_0019A650(MnuStock *arg0, int arg1)
         arg0->m_cursor[1] = 0;
         arg0->m_cursor[3] = 0;
         Xiii_func_0018BCC0((int)&arg0->m_rpk, 0x8A);
-        arg0->m_rpk.m_param = arg1;
+        arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
         Xii_func_0019A780((int)arg0);
         arg0->m_active = var_s2;
         arg0->m_flg2B = var_s2;
@@ -1214,7 +1214,7 @@ extern "C" void func_0019A754(MnuStock *arg0, int arg1)
     MnuRpk *rpk = &arg0->m_rpk;
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
-        rpk->setRenderCtx(arg1);
+        rpk->setRenderCtx((void *)arg1);
         X_func_0018BD94(rpk);
     }
 }

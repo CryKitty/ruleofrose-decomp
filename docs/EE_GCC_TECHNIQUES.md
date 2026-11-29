@@ -89,6 +89,10 @@ techniques that keep paying off get promoted into this list.
   `D_002EFC98[][4][3]`) instead of flat index arithmetic, and a pointer
   local to the owning object (`EffMgr *m = ...`), flip the `addu` operands
   (five matches on 2026-11-24: GrgMain, emy_main, magscenecamera, Eff0).
+- An indexed byte address can retain the game's integer-add order when an
+  array expression commutes it: use the named member, `sizeof(Element)` for
+  the stride, and `offsetof(Owner, member)` for an embedded table. No numeric
+  field displacement belongs in the function (MnuRpk's font slot, 2026-11-29).
 
 ## Control flow, switch, loops
 
@@ -216,6 +220,12 @@ Inline asm with instructions, `.word`, `volatile` added only to pin an
 access, and raw address casts where the game used a symbol (`&D_...`).
 
 ## Our compiler is the stock decompme ee-gcc2.96 (2026-11-23)
+
+Use `operator delete(p)` for C++ deallocation. A manual
+`extern "C" void __builtin_delete(void *);` can corrupt the C++ declaration
+the compiler's garbage collector marks: large files crash in `lang_mark_tree`
+although a small probe compiles. `operator delete` emits the same call without
+the conflicting declaration (unk/0018BD94, 2026-11-29).
 
 docker/Dockerfile downloads `ee-gcc2.96.tar.xz` from decompme/compilers
 (cc1 "2.96-ee-001003-1"). decomp-compat-kit (LinuxJessi; Xenosaga, `-O2`)

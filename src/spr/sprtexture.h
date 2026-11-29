@@ -11,6 +11,7 @@
 
 #include "ror.h"
 #include "mnu/mnucommon.h"
+#include "spr/sprloader.h"
 #include "bed/bedpfh.h"
 #define MAGLIFE_EXTERNAL_RTTI
 #include "mag/maglife.h"
@@ -21,33 +22,6 @@ class BedPfh;
 class DogTexInfo;
 class FileReader;
 
-struct SprTexture {
-    MnuRpkEntry *m_entries;             // +0x000
-    const char *m_packName;             // +0x004
-    void *m_data;                       // +0x008
-    int m_unk0C;                       // +0x00C
-    char m_filename[0x100];             // +0x010
-    void *m_unk110;                      // +0x110
-    unsigned int m_unk114;              // +0x114
-    int m_unk118;                      // +0x118
-    int m_state;                       // +0x11C
-    int m_readState;                   // +0x120
-    int m_unk124;                      // +0x124
-    int m_count;                       // +0x128
-    int m_texIds[60];                  // +0x12C
-    int m_indices[60];                 // +0x21C
-    tag_I3dTexInfo_s *m_unk30C[60];                  // +0x30C
-    FileReader *m_reader;              // +0x3FC
-    int m_unk400;                      // +0x400
-    int m_unk404[2];                   // +0x404
-    int m_readResult;                  // +0x40C
-    int m_unk410;                      // +0x410
-    DogTexInfo *m_texInfo;             // +0x414
-    void *m_unk418;                    // +0x418
-    BedPfh m_pack;                     // +0x41C
-    BedPfh *m_pfh;                     // +0x430
-    int m_loadMode;                    // +0x434
-};
 
 struct RtcmHeader {
     unsigned char m_magic[8];          // +0x00
@@ -57,7 +31,6 @@ struct RtcmHeader {
     unsigned char m_unk12[0x0E];       // +0x12
 };
 
-STATIC_ASSERT(sizeof(SprTexture) == 0x438, SprTexture_size);
 STATIC_ASSERT(sizeof(RtcmHeader) == 0x20, RtcmHeader_size);
 
 // These scene objects use MagLife's slots 1..8. The overriding symbols and

@@ -3,14 +3,7 @@
 #include "mag/maglife.h"
 #include "mag/maglifewindow.h"
 #include "bed/bedpad.h"
-struct Arg223558 {
-    float unk00;
-    void *unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-};
+#include "mw/i3dpacket.h"
 struct NoiseDrawParam {
     int unk00;
     int unk04;

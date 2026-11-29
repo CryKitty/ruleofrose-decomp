@@ -7,6 +7,7 @@
 #define DOG_DOGTEXINFO_H
 
 #include "ror.h"
+#include "mw/i3dpicture.h"
 
 struct tag_I3dTexInfo_s;
 struct tag_I3rRoot_s;
@@ -15,7 +16,7 @@ class DogModel;
 
 // One texture's data (names ours).
 struct DogTexData {                 // 0x198
-    unsigned char m_picture[0x130]; // +0x000: i3d's picture
+    I3dPicture m_picture;          // +0x000: i3d's picture
     unsigned char m_clut[0x38];     // +0x130: i3d's palette
     void *m_data;                   // +0x168: the TM2 image
     short m_own;                    // +0x16C: m_data is a copy to free

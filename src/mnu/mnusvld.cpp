@@ -306,7 +306,7 @@ extern "C" void func_001A5AF4(MnuSvld *arg0, int arg1)
     MnuRpk *rpk = &arg0->m_rpk;
     X_func_0018BCC0(rpk, 0x49);
     rpk->setUnk8E8(1);
-    arg0->m_rpk.m_param = arg1;
+    arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     func_001A5D04(arg0);
     func_001A5C80(arg0);
     rpk->setUnk8E8(1);
@@ -350,9 +350,9 @@ INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F91F8);
 
 extern "C" void func_001A5C80(MnuSvld *arg0)
 {
-    X_func_0018F744(arg0->m_rpk.m_loader, &D_002A4530, "data/mnurpk/mnusvld.rpk");
+    X_func_0018F744(&arg0->m_rpk.m_loader, &D_002A4530, "data/mnurpk/mnusvld.rpk");
     do {
-    } while (X_func_0018FEBC(arg0->m_rpk.m_loader) == 0);
+    } while (X_func_0018FEBC(&arg0->m_rpk.m_loader) == 0);
 }
 
 extern "C" int func_001A5CC4()
@@ -365,7 +365,7 @@ extern "C" void func_001A5CD8(MnuSvld *arg0, int arg1)
     MnuRpk *rpk = &arg0->m_rpk;
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
-        rpk->setRenderCtx(arg1);
+        rpk->setRenderCtx((void *)arg1);
         X_func_0018BD94(rpk);
     }
 }

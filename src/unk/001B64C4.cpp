@@ -492,11 +492,11 @@ extern "C" int func_001BA3A0(MnuItemView *arg0, const BedPad *arg1) {
     temp_v1 = arg0->m_subState;
     switch (temp_v1) {
     case 0:
-        temp_s5 = &arg0->m_rpk2.m_loader[0];
+        temp_s5 = (unsigned char *)&arg0->m_rpk2.m_loader;
         ba3_func_001AEE8C(arg0);
         ba3_func_0018BCC0(&arg0->m_rpk2, 3);
         temp_v1_2 = &arg0->m_rpk0;
-        arg0->m_rpk2.m_param = arg0->m_unk23E0;
+        arg0->m_rpk2.m_loader.m_texInfo = (DogTexInfo *)arg0->m_unk23E0;
         temp_v1_2->m_sprTbl[0x6F].m_vis10 = 4;
         temp_v1_2->m_sprTbl[0x70].m_vis10 = 4;
         temp_v1_2->m_sprTbl[0x71].m_vis10 = 4;
@@ -517,7 +517,7 @@ extern "C" int func_001BA3A0(MnuItemView *arg0, const BedPad *arg1) {
         break;
     case 1:
         temp_s2 = &arg0->m_rpk2;
-        if (ba3_func_0018FEBC(&arg0->m_rpk2.m_loader[0]) != 0) {
+        if (ba3_func_0018FEBC(&arg0->m_rpk2.m_loader) != 0) {
             ba3_func_00131184((int) ((int)&D_006E9840 + 0x12540), 0xA, 7, 0);
             ba3_func_001C5094((int) (int)&D_007812C0, 2, 1, 3);
             ba3_func_001C5168((int) (int)&D_007812C0, 2, 0x100, 0x180);
@@ -652,10 +652,10 @@ extern "C" int func_001BB12C(MnuItemView *arg0, int arg1)
             temp_s2->m_unk5C = 0x7FF8;
             temp_s0 = &arg0->m_rpk0;
             b12_func_001A09B8(temp_s2, arg0->m_selLines, var_a3 | 0x40000, var_a3);
-            temp_s0->m_sprTbl[0x73].m_pos[0] = 0;
-            temp_s0->m_sprTbl[0x73].m_pos[1] = 0;
-            temp_s0->m_sprTbl[0x73].m_pos[2] = 0;
-            temp_s0->m_sprTbl[0x73].m_pos[3] = 0;
+            temp_s0->m_sprTbl[0x73].m_offsetPos[2] = 0;
+            temp_s0->m_sprTbl[0x73].m_currentPos[0] = 0.0f;
+            temp_s0->m_sprTbl[0x73].m_currentPos[1] = 0.0f;
+            temp_s0->m_sprTbl[0x73].m_currentPos[2] = 0.0f;
             b12_func_0018F1F4(temp_s0, 0x73, 1, 0xA, 0, -1, (int)&D_00299950, (int)&D_00299970);
             b12_func_0018F1F4(temp_s0, 0x74, 1, 0xA, 0, -1, (int)&D_002B6D70, (int)&D_002B6D90);
             b12_func_0018F1F4(temp_s0, 0x75, 1, 0xA, 1, -1, (int)&D_002B6D70, (int)&D_002B6D90);

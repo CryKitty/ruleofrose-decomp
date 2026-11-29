@@ -570,7 +570,7 @@ extern "C" int func_00190B60(S2dCineSco *arg0)
 extern "C" int func_00190B70(S2dCineSco *arg0, DogTexInfo *arg1)
 {
     func_0018BCC0(&arg0->m_rpk, 3);
-    ((SprTexture *)arg0->m_rpk.m_loader)->m_texInfo = arg1;
+    ((SprTexture *)&arg0->m_rpk.m_loader)->m_texInfo = arg1;
     func_00190C44(arg0);
     arg0->m_open = 1;
     return 1;
@@ -602,7 +602,7 @@ void S2dCineSco::render(tag_I3dRenderStage_s *arg1)
 {
     if (arg1) {
         MnuRpk *rpk = &this->m_rpk;
-        rpk->m_renderCtx = (int)arg1;
+        rpk->m_renderCtx[0] = arg1;
         func_0018BD94(rpk);
     }
 }
@@ -778,7 +778,7 @@ void S2dBg::render(tag_I3dRenderStage_s *arg1)
 {
     if (arg1) {
         MnuRpk *rpk = &this->m_rpk;
-        rpk->m_renderCtx = (int)arg1;
+        rpk->m_renderCtx[0] = arg1;
         func_0018BD94(rpk);
     }
 }
@@ -921,7 +921,7 @@ extern "C" int func_001912A0(S2dBg *arg0)
     {
         func_0018BCC0(&arg0->m_rpk, 7);
         DogTexInfo *val = arg0->m_texInfo;
-        SprTexture *sub = (SprTexture *)arg0->m_rpk.m_loader;
+        SprTexture *sub = (SprTexture *)&arg0->m_rpk.m_loader;
         sub->m_texInfo = val;
         func_0018F808(sub, D_00299C60, "data/mnurpk/s2dgen.rpk", 1);
         arg0->m_loadState = 4U;
@@ -929,7 +929,7 @@ extern "C" int func_001912A0(S2dBg *arg0)
     }
     case 4:
         temp_s1 = &arg0->m_rpk;
-        if (func_0018FEBC((SprTexture *)arg0->m_rpk.m_loader) != 0) {
+        if (func_0018FEBC((SprTexture *)&arg0->m_rpk.m_loader) != 0) {
             temp_s1->m_tbl = &D_00299D20;
             func_0018C190(temp_s1, &D_00299FE0);
             temp_s1->m_unk04 = 1;
@@ -994,7 +994,7 @@ S2dMes::~S2dMes()
 extern "C" int func_00191588(S2dMes *arg0, DogTexInfo *arg1)
 {
     func_0018BCC0(&arg0->m_rpk, 0x10);
-    ((SprTexture *)arg0->m_rpk.m_loader)->m_texInfo = arg1;
+    ((SprTexture *)&arg0->m_rpk.m_loader)->m_texInfo = arg1;
     arg0->m_rpk.m_unk00 = 1;
     func_001916C4(arg0);
     func_00191640(arg0);
@@ -1037,7 +1037,7 @@ extern "C" void func_00191640(S2dMes *arg0)
 {
     SprTexture *temp_s0;
 
-    temp_s0 = (SprTexture *)arg0->m_rpk.m_loader;
+    temp_s0 = (SprTexture *)&arg0->m_rpk.m_loader;
     func_0018F744(temp_s0, D_0029A340, "data/mnurpk/s2dman.rpk");
     do {
 
@@ -1054,7 +1054,7 @@ void S2dMes::render(tag_I3dRenderStage_s *arg1)
 {
     if (arg1) {
         MnuRpk *rpk = &this->m_rpk;
-        rpk->m_renderCtx = (int)arg1;
+        rpk->m_renderCtx[0] = arg1;
         func_0018BD94(rpk);
     }
 }

@@ -421,7 +421,7 @@ int DogTexInfo::func_00116B5C(void *theSrc, const char *theName)
         m_num_tex = place + 1;
         ASSERT(m_num_tex <= m_max_tex);
     }
-    void *pic = m_tex_data[place].m_picture;
+    void *pic = &m_tex_data[place].m_picture;
     int result = func_00219E58(pic);
 
 
@@ -518,7 +518,7 @@ int DogTexInfo::loadTM2(const char *theTexName, void *theTM2, int theFlags, int 
     m_tex_data[place].m_own = own;
     m_tex_data[place].m_ref = 1;
     utlStrCopy(m_tex_data[place].m_name, sizeof(m_tex_data[place].m_name), theTexName);
-    void *pic = m_tex_data[place].m_picture;
+    void *pic = &m_tex_data[place].m_picture;
     int result = func_00219E58(pic);
 
 

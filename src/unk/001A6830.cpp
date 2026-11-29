@@ -348,7 +348,7 @@ extern "C" void func_001A91F4(MnuTitle *arg0, int arg1)
 {
     (*(int *)&D_006FE04C) = 0;
     Xiii_func_0018BCC0((int)&arg0->m_rpk, 0xF);
-    arg0->m_rpk.m_param = arg1;
+    arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     arg0->m_param = arg1;
     arg0->m_sys = _9MagSystem$m_current_system;
     Xii_func_001A97F4((int)arg0);
@@ -445,7 +445,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/001A6830", func_001A972C);
 
 extern "C" void func_001A97B0(MnuTitle *arg0)
 {
-    unsigned char *loader = arg0->m_rpk.m_loader;
+    unsigned char *loader = (unsigned char *)&arg0->m_rpk.m_loader;
 
     Xiiii_func_0018F744((int)loader, (int)&D_002A7798, (int) "data/mnurpk/mnutitle.rpk");
     do {
@@ -692,7 +692,7 @@ ObjAB4E0::~ObjAB4E0()
 extern "C" void func_001AB598(MnuOpt *arg0, int arg1)
 {
     X_func_0018BCC0(&arg0->m_rpk, 0x41);
-    arg0->m_rpk.m_param = arg1;
+    arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     X_func_001AB6AC(arg0);
     arg0->m_active = 1;
 }
@@ -735,7 +735,7 @@ extern "C" void func_001AB680(MnuOpt *arg0, int arg1)
 
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
-        rpk->m_renderCtx = arg1;
+        rpk->m_renderCtx[0] = (void *)arg1;
         X_func_0018BD94(rpk);
     }
 }
@@ -878,7 +878,7 @@ extern "C" int func_001AD7D4(int arg0)
 extern "C" void func_001AD824(MnuBoard *arg0, int arg1)
 {
     X_func_0018BCC0(&arg0->m_rpk, 3);
-    arg0->m_rpk.m_param = arg1;
+    arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     X_func_001AD90C(arg0);
     arg0->m_active = 1;
 }
@@ -917,7 +917,7 @@ extern "C" void func_001AD8E0(MnuBoard *arg0, int arg1)
 
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
-        rpk->m_renderCtx = arg1;
+        rpk->m_renderCtx[0] = (void *)arg1;
         X_func_0018BD94(rpk);
     }
 }
@@ -1734,7 +1734,7 @@ extern "C" void func_001AE4AC(MnuNow *arg0, int arg1)
 extern "C" void func_001AE520(MnuNow *arg0, int arg1)
 {
     X_func_0018BCC0(&arg0->m_rpk, 2);
-    arg0->m_rpk.m_param = arg1;
+    arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     X_func_001AE640(arg0);
     X_func_001AE5BC(arg0);
     arg0->m_active = 1;
@@ -1767,7 +1767,7 @@ INCLUDE_RODATA("asm/nonmatchings/unk/001A6830", D_002FACB8);
 
 extern "C" void func_001AE5BC(MnuNow *arg0)
 {
-    unsigned char *loader = arg0->m_rpk.m_loader;
+    unsigned char *loader = (unsigned char *)&arg0->m_rpk.m_loader;
 
     Xiiii_func_0018F744((int)loader, (int)&D_002AC788, (int) "data/mnurpk/mnunow.rpk");
     do {
@@ -1787,7 +1787,7 @@ extern "C" void func_001AE614(MnuNow *arg0, int arg1)
 
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
-        rpk->m_renderCtx = arg1;
+        rpk->m_renderCtx[0] = (void *)arg1;
         X_func_0018BD94(rpk);
     }
 }
@@ -1987,7 +1987,7 @@ extern "C" void func_001AEACC(MnuItem *arg0, int arg1)
         arg0->m_unk249C = 0;
         X_func_0018BCC0(rpk, 0x78);
         rpk->m_unk8E8 = 1;
-        arg0->m_rpk[0].m_param = arg1;
+        arg0->m_rpk[0].m_loader.m_texInfo = (DogTexInfo *)arg1;
         font = "fnt16US.bin";
         func_001AED5C(arg0);
         X_func_001AEC50(arg0);
@@ -2054,7 +2054,7 @@ extern "C" void func_001AEC50(MnuItem *arg0)
             break;
         }
     }
-    p = arg0->m_rpk[0].m_loader;
+    p = &arg0->m_rpk[0].m_loader;
     Xvp_func_0018F744(p, X_D_002ACA20, "data/mnurpk/mnuitem.rpk");
     while (Xvp_func_0018FEBC(p) == 0) {
     }
@@ -2065,13 +2065,13 @@ extern "C" void func_001AED08(MnuItem *arg0, int arg1)
     MnuRpk *rpk2 = &arg0->m_rpk[2];
 
     if (arg1 != 0) {
-        rpk2->m_renderCtx = arg1;
+        rpk2->m_renderCtx[0] = (void *)arg1;
         X_func_0018BD94(rpk2);
         MnuRpk *rpk1 = &arg0->m_rpk[1];
-        rpk1->m_renderCtx = arg1;
+        rpk1->m_renderCtx[0] = (void *)arg1;
         X_func_0018BD94(rpk1);
         MnuRpk *rpk0 = &arg0->m_rpk[0];
-        rpk0->m_renderCtx = arg1;
+        rpk0->m_renderCtx[0] = (void *)arg1;
         X_func_0018BD94(rpk0);
     }
 }
@@ -2127,21 +2127,21 @@ extern "C" int func_001AEE50(MnuItem *arg0)
 extern "C" void func_001AEE8C(MnuItem *arg0)
 {
     for (int i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        X_func_0018FBB0(arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
+        X_func_0018FBB0(&arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
     }
 }
 
 extern "C" void func_001AEF14(MnuItem *arg0)
 {
     for (int i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        X_func_0018F9CC(arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
+        X_func_0018F9CC(&arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
     }
 }
 
 extern "C" void func_001AEF9C(MnuItem *arg0)
 {
     for (int i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        X_func_0018FAB4(arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
+        X_func_0018FAB4(&arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
     }
 }
 

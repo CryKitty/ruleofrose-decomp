@@ -9,6 +9,47 @@
 #define MNU_MNUCOMMON_H
 
 #include "msg/msgman.h"
+#include "spr/sprloader.h"
+#include "utl/fntcanvas.h"
+
+struct MnuFixedVec3 { int x, y, z; };
+
+// Sprite keys have a packed ID/flags word followed by six fixed-point values.
+struct MnuSpriteKey {
+    union {
+        unsigned int m_flags;
+        unsigned short m_id;
+    };
+    int m_values[6];
+}; // size 0x1C
+
+struct MnuMotionKey {
+    int m_kind;
+    int m_frames;
+    float m_from[3];
+    float m_to[3];
+}; // size 0x20
+
+struct MnuSpriteTrack {
+    int m_id;
+    int m_count;
+    MnuSpriteKey *m_keys;
+}; // size 0x0C
+
+struct MnuMotionTrack {
+    int m_id;
+    int m_count;
+    MnuMotionKey *m_keys;
+}; // size 0x0C
+
+struct MnuRpkInitEnt {
+    int m_id, m_iconId, m_unk08, m_unk0C, m_unk10;
+    int m_vis0C, m_frame, m_vis10, m_unk20;
+    MnuFixedVec3 m_position;
+    MnuSpriteTrack *m_tracks;
+}; // size 0x34
+
+struct MnuTextBox { int m_x, m_y, m_w, m_h; };
 
 struct MnuRpkEntry {
     int m_id;                           // +0x00
@@ -27,15 +68,47 @@ struct MnuSprElem {
     int m_vis10;                        // +0x010
     int m_unk14;                        // +0x014
     int m_rgba[4];                      // +0x018..0x027
-    unsigned char m_pad28[0x50];        // +0x028..0x077
-    int m_pos[4];                       // +0x078..0x087
-    unsigned char m_pad88[0x48];        // +0x088..0x0CF
+    int m_unk28[12];                    // +0x028..0x057
+    int m_unk58;                        // +0x058
+    int m_unk5C;                        // +0x05C
+    int m_unk60;                        // +0x060
+    int m_basePos[3];                   // +0x064
+    int m_offsetPos[3];                 // +0x070
+    float m_currentPos[3];              // +0x07C
+    float m_velocity[3];                // +0x088
+    float m_acceleration[3];            // +0x094
+    MnuFixedVec3 m_from;                // +0x0A0
+    MnuFixedVec3 m_to;                  // +0x0AC
+    int m_unkB8;                        // +0x0B8
+    int m_unkBC;                        // +0x0BC
+    int m_unkC0;                        // +0x0C0
+    int m_unkC4;                        // +0x0C4
+    int m_unkC8;                        // +0x0C8
+    int m_unkCC;                        // +0x0CC
     int m_unkD0;                        // +0x0D0
     int m_unkD4;                        // +0x0D4
     int m_iconId;                       // +0x0D8
-    unsigned char m_padDC[0x24];
+    int m_unkDC[6];                     // +0x0DC..0x0F3
+    int m_unkF4;                        // +0x0F4
+    int m_unkF8;                        // +0x0F8
+    int m_unkFC;                        // +0x0FC
     int m_unk100;                       // +0x100
-    unsigned char m_pad104[0x40];        // +0x0DC..0x143
+    int m_unk104;                       // +0x104
+    int m_unk108;                       // +0x108
+    int m_unk10C;                       // +0x10C
+    int m_unk110;                       // +0x110
+    int m_unk114;                       // +0x114
+    int m_unk118;                       // +0x118
+    int m_unk11C;                       // +0x11C
+    int m_unk120;                       // +0x120
+    int m_unk124;                       // +0x124
+    int m_unk128;                       // +0x128
+    int m_unk12C;                       // +0x12C
+    int m_unk130;                       // +0x130
+    int m_unk134;                       // +0x134
+    MnuSpriteTrack *m_unk138;           // +0x138
+    int m_unk13C;                       // +0x13C
+    MnuMotionTrack *m_unk140;           // +0x140
     int m_unk144;                       // +0x144
     int m_unk148;                       // +0x148
     char *m_text;                       // +0x14C
@@ -45,14 +118,22 @@ struct MnuSprElem {
 struct MnuRpk {
     int m_unk00;                        // +0x000
     int m_unk04;                        // +0x004
-    unsigned char m_loader[0x414];      // +0x008 (passed to func_0018F744 / func_0018FEBC)
-    int m_param;                        // +0x41C
-    unsigned char m_pad420[0x8C];       // +0x420..0x4AB
+    SprTexture m_loader;                // +0x008..+0x43F
+    FntCanvas m_canvas[1];              // +0x440..+0x4AB
     MnuSprElem *m_sprTbl;               // +0x4AC
     void *m_tbl;                        // +0x4B0
-    unsigned char m_pad4B4[0x1C];       // +0x4B4..0x4CF
-    int m_renderCtx;                    // +0x4D0
-    unsigned char m_pad4D4[0x414];      // +0x4D4..0x8E7
+    int m_sprCount;                     // +0x4B4
+    int m_unk4B8;                       // +0x4B8
+    int m_unk4BC;                       // +0x4BC
+    int m_unk4C0;                       // +0x4C0
+    int m_unk4C4;                       // +0x4C4
+    int m_unk4C8;                       // +0x4C8
+    int m_unk4CC;                       // +0x4CC
+    void *m_renderCtx[2];               // +0x4D0..+0x4D7
+    void *m_packet;                     // +0x4D8
+    void *m_packetByCtx[2];             // +0x4DC..+0x4E3
+    FntDataHdr *m_font;                 // +0x4E4 (constructor initializes one font)
+    unsigned char m_pad4E8[0x400];      // +0x4E8..+0x8E7
     int m_unk8E8;                       // +0x8E8
 
     MnuRpk() asm("func_0018BB8C");
@@ -61,7 +142,7 @@ struct MnuRpk {
     inline void setUnk04(int v) { m_unk04 = v; }
     inline void setUnk8E8(int v) { m_unk8E8 = v; }
     inline void setTbl(void *p) { m_tbl = p; }
-    inline void setRenderCtx(int v) { m_renderCtx = v; }
+    inline void setRenderCtx(void *v) { m_renderCtx[0] = v; }
     inline void setSpr08(int idx, int v) { m_sprTbl[idx].m_unk08 = v; }
     inline void setSprVis0C(int idx, int v) { m_sprTbl[idx].m_vis0C = v; }
     inline void setSprVis10(int idx, int v) { m_sprTbl[idx].m_vis10 = v; }
@@ -101,6 +182,9 @@ struct MnuSub104 : public MnuSub104Base {
 
 typedef char MnuRpkEntry_size_check[sizeof(MnuRpkEntry) == 0x18 ? 1 : -1];
 typedef char MnuSprElem_size_check[sizeof(MnuSprElem) == 0x154 ? 1 : -1];
+typedef char MnuSpriteKey_size_check[sizeof(MnuSpriteKey) == 0x1C ? 1 : -1];
+typedef char MnuMotionKey_size_check[sizeof(MnuMotionKey) == 0x20 ? 1 : -1];
+typedef char MnuRpkInitEnt_size_check[sizeof(MnuRpkInitEnt) == 0x34 ? 1 : -1];
 typedef char MnuRpk_size_check[sizeof(MnuRpk) == 0x8EC ? 1 : -1];
 typedef char MnuMsgWin_size_check[sizeof(MnuMsgWin) == 0x3BC ? 1 : -1];
 typedef char MnuSub104_size_check[sizeof(MnuSub104) == 0x104 ? 1 : -1];
