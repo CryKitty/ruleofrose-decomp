@@ -1164,8 +1164,6 @@ extern "C" int func_00188EC0(McdMan *arg0)
     return (arg0->m_status == 1) ? var_s3 : 1;
 }
 
-// NON_MATCHING: 48/144 differ (size 0x240, game 0x248), 15 edits
-#ifdef NON_MATCHING
 extern "C" int func_00189068(McdMan *arg0)
 {
     int temp_a0;
@@ -1200,9 +1198,6 @@ extern "C" int func_00189068(McdMan *arg0)
         }
         arg0->m_retry = arg0->m_retry + 1;
         break;
-    case 5:
-        var_s3 = 1;
-        break;
     case 4:
         temp_v0 = sceMcSync(arg0->m_syncMode, &arg0->m_syncCmd, &arg0->m_syncResult);
         switch (temp_v0) {
@@ -1211,37 +1206,29 @@ extern "C" int func_00189068(McdMan *arg0)
         case 1:
             arg0->m_status = 3;
             temp_v1_2 = arg0->m_syncResult;
-            if (temp_v1_2 != 0) {
-                if (temp_v1_2 > 0) {
-                    arg0->m_status = 2;
-                    arg0->m_step = 5;
-                    arg0->m_dirCount = arg0->m_syncResult;
+            if (temp_v1_2 == 0) {
+                arg0->m_err = 5;
+            } else if (temp_v1_2 > 0) {
+                arg0->m_status = 2;
+                arg0->m_step = 5;
+                arg0->m_dirCount = arg0->m_syncResult;
+            } else if (temp_v1_2 == -2) {
+                arg0->m_err = 7;
+                if (arg0->m_retry < 8) {
+                    arg0->m_step = 3;
+                    arg0->m_status = 1;
+                    arg0->m_err = 1;
                 } else {
-                    if (temp_v1_2 == -2) {
-                        arg0->m_err = 7;
-                        if (arg0->m_retry < 8) {
-                            arg0->m_step = 3;
-                            arg0->m_status = temp_v0;
-                            arg0->m_err = temp_v0;
-                        }
-                        break;
-                    }
-                    if (temp_v1_2 == -4) {
-block_37:
-                        arg0->m_err = 5;
-                        break;
-                    }
-                    if (temp_v1_2 == -5) {
-                        arg0->m_err = 8;
-                        break;
-                    } else if (temp_v1_2 == -6) {
-                        arg0->m_err = 15;
-                    } else if (temp_v1_2 < -9) {
-                        arg0->m_err = 9;
-                    }
+                    arg0->m_err = 7;
                 }
-            } else {
-                goto block_37;
+            } else if (temp_v1_2 == -4) {
+                arg0->m_err = 5;
+            } else if (temp_v1_2 == -5) {
+                arg0->m_err = 8;
+            } else if (temp_v1_2 == -6) {
+                arg0->m_err = 15;
+            } else if (temp_v1_2 <= -10) {
+                arg0->m_err = 9;
             }
             break;
         case -1:
@@ -1251,13 +1238,12 @@ block_37:
             break;
         }
         break;
+    case 5:
+        var_s3 = 1;
+        break;
     }
-    int one = 1;
-    return arg0->m_status == one ? var_s3 : one;
+    return (arg0->m_status == 1) ? var_s3 : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mcd/mcdman", func_00189068);
-#endif
 
 extern "C" int func_001892B0(McdMan *arg0)
 {
