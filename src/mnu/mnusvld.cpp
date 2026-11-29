@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "mnu/mnusvld.h"
+#include <sdk/string.h>
+extern "C" void func_0018C4D8(MnuRpk *, int, int);
+extern "C" void func_001A1C08(MnuMcd *, const char *, int, void *, int, void *);
+extern "C" void func_001A7498(MnuSvld *, int, unsigned int);
+extern "C" int func_001A1658(MnuMcd *, int);
 extern "C" int Xiiii_func_0018C6C4(int, int, int) asm("func_0018C6C4");
 extern "C" int Xii_func_0018741C(int) asm("func_0018741C");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -1289,7 +1294,68 @@ block_15:
 INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A891C);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A8B7C);
+extern "C" int func_001A8B7C(MnuSvld *arg0)
+{
+    int ret = 0;
+    switch (arg0->m_subStep) {
+    case 0: {
+        char buf[64];
+        func_0018C4D8(&arg0->m_rpk, 0x45, 0);
+        arg0->m_rpk.setSprVis0C(0x45, 1);
+        arg0->m_rpk.setSprVis10(0x45, 1);
+        arg0->m_subStep = 1;
+        func_001A68E0(arg0, arg0->m_cursor[1], buf);
+        memset(arg0->m_saveBuf, 0, 0x3000);
+        func_001A1C08(&arg0->m_mcd, buf, 0x3000, arg0->m_saveBuf, 0x3000, arg0->m_saveBuf);
+        func_001A7498(arg0, 0xC, 3U);
+        func_001A5DA0(arg0, 0);
+        /* fallthrough */
+    }
+    case 1:
+        if (func_001A1658(&arg0->m_mcd, 6) == 1) {
+            arg0->m_subStep = 2;
+        }
+        break;
+    case 2: {
+        unsigned int res = 0;
+        if (arg0->m_mcd.m_step == 4) {
+            res = arg0->m_mcd.m_result;
+        }
+        arg0->m_mcdRes = res;
+        switch (res) {
+        case 0:
+            break;
+        case 1:
+            arg0->m_doneFlag = 1;
+            func_001A67D8(arg0);
+            arg0->m_result = 1;
+            /* fallthrough */
+        case 2:
+            arg0->m_subStep = 0x11;
+            break;
+        case 3:
+        case 4:
+            arg0->m_subStep = 0;
+            ret = 1;
+            break;
+        }
+        break;
+    }
+    case 0x11:
+        if (arg0->m_result != 1) {
+            func_001A5DA0(arg0, 1);
+        }
+        func_0018C4D8(&arg0->m_rpk, 0x45, 0);
+        ret = 0x3E7;
+        arg0->m_rpk.setSprVis0C(0x45, 0);
+        arg0->m_rpk.setSprVis10(0x45, 0);
+        arg0->m_subStep = 0;
+        break;
+    default:
+        break;
+    }
+    return ret;
+}
 
 // NON_MATCHING: 62/79 differ, 1 reloc differs (size 0x13C, game 0x140), 11 edits
 #ifdef NON_MATCHING
