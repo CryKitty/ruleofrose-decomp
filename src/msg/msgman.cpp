@@ -2177,7 +2177,25 @@ extern "C" int func_00186DC4(MsgWin *self, const char *theStr, int *theLen)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/msg/msgman", func_00186DF4);
+extern "C" int func_00186DF4(MsgWin *self, const char *arg1, int *arg2, int arg3)
+{
+    int v = 3;
+    int y = arg3 * 20 + 0x11C;
+    *arg2 = func_00184578(self, arg1, &v);
+    self->m_unkC4 = 0;
+    func_00185268(self, 0);
+    self->m_unkD0 = 0;
+    S2dMes *s2d = messageSprites(&D_006FBD80);
+    func_00191BA8(s2d, 2, 0, 0);
+    func_00191C64(s2d, 2, 0xEC * 0x10, y * 0x10);
+    int n = v;
+    func_00191F98(s2d, 2);
+    func_00191ED0(s2d, 2);
+    func_00191D20(s2d, 2, 1);
+    func_00191D74(s2d, 2, 1);
+    func_00191DC8(s2d, 2, (n <= 0) ? 0 : (n - 1));
+    return 0;
+}
 
 extern "C" int func_00186EF4(MsgWin *self)
 {
