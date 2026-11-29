@@ -29,10 +29,11 @@ content filter blocked every reply about it; give it to another model.
 
 `extern "C" ... X_func_NNNNNNNN(...) asm("func_NNNNNNNN");` lets a file call
 a function whose prototype elsewhere in the file (or a header) has another
-signature, or whose real signature is unknown. The convention is
-project-wide (68 files). Replace an alias with the real declaration once
-the callee is decompiled and its signature is known; the bytes do not
-change.
+signature, or whose real signature is unknown. They are debt, not a
+convention: CLAUDE.md asks for one declaration per symbol under its own name,
+and `tools/rules_check.py` counts them per file (`config/rules_check.tsv`;
+a merge may never raise a file's count). Replace an alias with the real
+declaration once the callee's signature is known; the bytes do not change.
 
 ## Missing `return` on purpose
 

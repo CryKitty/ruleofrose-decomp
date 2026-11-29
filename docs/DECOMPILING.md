@@ -746,16 +746,26 @@ on Windows); the tools find the repo from their own path. `match.py` gives
 every linked worktree its own compile server (`ror-match-<dir>`), so
 `--server start` in one worktree never compiles another's files.
 
-Ownership: a worker edits one `src/<file>.cpp` (or proposes a new header).
-`config/`, `symbols/`, shared headers, `notes/` and `docs/` change only in
-the main checkout; a worker writes the lines it needs (for example for
-`config/symbol_addrs_manual.txt`) in its report.
+Ownership: a worker edits its `src/<file>.cpp` and the headers it needs
+(`src/**/*.h`, `include/**/*.h`); it may lower its file's baseline in
+`config/rules_check.tsv` (`rules_check.py --update`) and add what it learnt
+to `docs/*.md`. Other `config/` files, `symbols/` and `notes/` change only in
+the main checkout: a worker writes the lines it needs (for example for
+`config/symbol_addrs_manual.txt` or a `.align` in
+`config/rodata_align_manual.tsv`, as a `Blocker: align:` line) in its report.
 
 Taking a worker's commits: `tools/merge_worker.sh <name>` (`--check` to
 only verify) re-runs `match.py` on every file they touch inside the
-worker's worktree, refuses commits outside `src/*.cpp`, cherry-picks them,
-requires `build/ok` (undoing the merge otherwise) and resets the worker's
-branch to the result. `tools/backlog.py` lists what is left by size, per
+worker's worktree, refuses commits outside `src/**/*.cpp|h`,
+`include/**/*.h`, `docs/**/*.md` and `config/rules_check.tsv` (whose
+baselines may only go down), also checks every file that includes a changed
+header (through other headers too), `rules_check.py` and `host_check.py`,
+cherry-picks them, requires `build/ok` (undoing the merge otherwise; with
+`--defer` the build runs after the worker got its next batch and a failure
+writes `build/workers/BUILD_FAILED`, which stops every loop), notes the
+worker and model on each commit (`git notes --ref=worker`) and resets the
+worker's branch to the result. A commit made by hand in the main checkout
+gets the same checks with `tools/verify_head.sh <range>`. `tools/backlog.py` lists what is left by size, per
 file, for the next batch; the briefs themselves are in `WORKER_BRIEF.md`.
 
 Orca on Windows splits a multi-line `agent launch --prompt` into separate
