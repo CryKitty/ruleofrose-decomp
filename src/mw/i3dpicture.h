@@ -4,7 +4,7 @@
 
 struct I3dPicture {
     unsigned char m_pad00[0x50];
-    int m_unk50;
+    void *m_pixels;                 // +0x50: the picture's pixel data (asserted non-null in MagScene::func_00131A28)
     unsigned char m_pad54[0xDC];
 }; // size 0x130
 

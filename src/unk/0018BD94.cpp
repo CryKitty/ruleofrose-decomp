@@ -1010,7 +1010,7 @@ extern "C" int func_0018DFDC(MnuRpk *arg0, int arg1)
     p += arg1;
     r = func_0018F734(&arg0->m_loader, p->m_unk10C);
     if (r == 0) return 0;
-    return ((I3dPicture *)r->pPicture)->m_unk50;
+    return (int)((I3dPicture *)r->pPicture)->m_pixels;
 }
 
 extern "C" int func_0018E028(MnuRpk *arg0, int arg1, int arg2, int arg3, int arg4)

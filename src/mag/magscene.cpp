@@ -3,6 +3,7 @@
 #include "mag/magscene.h"
 #include "mag/maglifewindow.h"
 #include "dog/dogtexinfo.h"
+#include "mw/i3dpicture.h"
 #include "utl/utltm2.h"
 #include "bed/bedmemory.h"
 #include "sdk/math.h"
@@ -223,10 +224,6 @@ INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00131840__8MagScene);
 
 // NON_MATCHING: function matches (0x168/0x168), blocked on .rodata (D_002ED538 needs .align 3 in config/rodata_align_manual.tsv)
 #ifdef NON_MATCHING
-struct I3dPicture {
-    unsigned char m_unk00[0x50];
-    void *m_pixels;
-};
 extern "C" void func_00137330(MagScene *);
 extern "C" Tm2Picture *func_00104E64(Tm2Header *h, int theN);
 extern "C" int func_001BEDC0(MagWindowPage *arg0, void *arg1, int arg2, int arg3, int arg4);
