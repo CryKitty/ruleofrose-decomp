@@ -48,6 +48,8 @@ extern "C" void X_func_002155F4(const char *, int, const char *) asm("func_00215
 extern "C" void X_heapFree__FPv(void *) asm("heapFree__FPv");
 extern "C" void *X_memset(void *, int, int) asm("memset");
 extern "C" int X_func_00279C98(char *, const char *, ...) asm("func_00279C98");
+extern "C" int func_00279C98(char *, const char *, ...);
+extern "C" int func_001A1C8C(MnuMcd *);
 extern "C" int Xvp_snprintf(void *, int, const char *, ...) asm("snprintf");
 extern "C" char *Xvp_strcpy(char *, const char *) asm("strcpy");
 extern "C" unsigned int Xvp_strlen(const char *) asm("strlen");
@@ -535,7 +537,54 @@ extern "C" void func_001A68E0(MnuSvld *arg0, int arg1, char *arg2)
     );
 }
 
+// NON_MATCHING: 4/84 differ, 4 edits
+#ifdef NON_MATCHING
+struct SvldGameFlags {
+    int m_unk00;
+    int m_unk04[7];
+    int m_unk20;
+};
+extern "C" void func_001C6CCC(void *, int, void *);
+extern "C" void func_001A6968(MnuSvld *arg0, int arg1, char *arg2)
+{
+    int secs = 0;
+    int chapter = 0;
+    func_001C6CCC(&D_007812C0, 4, &chapter);
+    int clearFlg = 1;
+    func_001C6CCC(&D_007812C0, 3, &secs);
+    int hrs = secs / 60;
+    int mins = secs % 60;
+    int ok = (secs < 5999);
+    chapter = (chapter - 1 < 0) ? 0 : chapter - 1;
+    mins = (mins < 0) ? 0 : mins;
+    hrs = (hrs >= 100) ? 99 : hrs;
+    if (chapter >= 13) {
+        chapter = 12;
+    }
+    if (!ok) {
+        hrs = 99;
+        mins = 59;
+    } else {
+        hrs = (hrs < 0) ? 0 : hrs;
+        mins = (mins >= 60) ? 59 : mins;
+    }
+    SvldGameFlags *flags = *(SvldGameFlags **)&D_007B2060;
+    if (flags->m_unk20 & 0x1000) {
+        chapter = 0;
+        hrs = 0;
+        mins = 0;
+    } else {
+        if (flags->m_unk00 < 0) {
+            clearFlg = 1;
+        } else {
+            clearFlg = 0;
+        }
+    }
+    func_00279C98(arg2, D_002F9248, D_002F9268, D_002F9278, arg1, 0, clearFlg, chapter, hrs, mins);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A6968);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F9248);
 
@@ -545,8 +594,6 @@ INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F9278);
 
 // NON_MATCHING: 15/80 differ, 3 relocs differ, 11 edits
 #ifdef NON_MATCHING
-extern "C" int func_00279C98(char *, const char *, ...);
-extern "C" int func_001A1C8C(MnuMcd *);
 extern "C" void func_001A6AB8(MnuSvld *arg0, int arg1, char *arg2)
 {
     int zero = '0';
