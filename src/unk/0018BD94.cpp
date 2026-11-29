@@ -617,7 +617,69 @@ extern "C" void func_0018D08C(MnuRpk *arg0, MnuSprElem *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018D1E8);
 
+// NON_MATCHING: 68/97 differ, 1 reloc differs (size 0x184, game 0x188), 11 edits
+#ifdef NON_MATCHING
+extern "C" void func_0018D640(MnuRpk *arg0, MnuSprElem *arg1)
+{
+    int temp_a2;
+    int temp_v0;
+    int temp_v1;
+    int var_v0;
+    unsigned int temp_a2_2;
+    MnuSpriteTrack *temp_a3;
+    MnuSpriteKey *temp_v1_2;
+    MnuSpriteTrack *temp_v1_3;
+
+    temp_v0 = arg1->m_vis0C;
+    if (temp_v0 != 0) {
+        int *mode = &arg1->m_vis0C;
+        if ((temp_v0 ^ 2) != 0) {
+            arg1->m_unkF4--;
+        }
+        if (arg1->m_unkF4 <= 0) {
+            temp_v1 = arg1->m_unk114;
+            temp_a2 = temp_v1 + 1;
+            temp_a3 = &arg1->m_unk138[arg1->m_unk110];
+            if (temp_v1 < temp_a3->m_count - 1) {
+                arg1->m_unk114 = temp_a2;
+                MnuSpriteKey *frame = temp_a3->m_keys;
+                frame += temp_a2;
+                arg1->m_unkF4 = frame->m_id;
+                frame = temp_a3->m_keys;
+                frame += temp_a2;
+                var_v0 = frame->m_flags & 0xFF0000;
+            } else {
+                arg1->m_unk118 = 0;
+                temp_v1_2 = (MnuSpriteKey *)(temp_a2 * sizeof(MnuSpriteKey) + (unsigned int)temp_a3->m_keys);
+                temp_a2_2 = temp_v1_2->m_flags & 0xFF000000;
+                switch (temp_a2_2) {
+                case 0x01000000:
+                    *mode = 0;
+                    return;
+                case 0x03000000:
+                    arg1->m_unk114 = 0;
+                    arg1->m_unkF4 = temp_a3->m_keys->m_id;
+                    var_v0 = temp_a3->m_keys->m_flags & 0xFF0000;
+                    break;
+                case 0x04000000:
+                    func_0018C54C(arg0, arg1, temp_v1_2->m_values[1]);
+                    arg1->m_unk114 = 0;
+                    temp_v1_3 = &arg1->m_unk138[arg1->m_unk110];
+                    arg1->m_unkF4 = temp_v1_3->m_keys->m_id;
+                    var_v0 = temp_v1_3->m_keys->m_flags & 0xFF0000;
+                    break;
+                case 0x02000000:
+                default:
+                    return;
+                }
+            }
+            arg1->m_unk118 = var_v0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/0018BD94", func_0018D640);
+#endif
 
 extern "C" int func_0018D7C8(MnuRpk *arg0, int arg1)
 {
