@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "mag/maglifepc.h"
 void vecTurnY(float *, float);
+extern "C" int func_0011D7C0(MagLifePC *, const char *, int, const char *, int, float);
+extern "C" void func_0011EE00(MagLifePC *, DogVector *, float, float);
+void vecTurnY(float *, float);
 extern const char D_002EA9C0[];
 extern const char D_002EAA58[];
 
@@ -139,7 +142,30 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifepcmove", D_002EAA58);
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmove", func_0011F4A8);
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmove", func_0011F884);
+extern "C" void func_0011F884(MagLifePC *arg0, const char *theMotion, float theRotY, float theDt)
+{
+    if (!((theRotY >= -DOG_PI) && (theRotY < DOG_PI))) {
+        ror_assert(D_002EA9C0, 0x48C, "(theRotY >= -DOG_PI) && (theRotY < DOG_PI)");
+    }
+    if (func_0011D7C0(arg0, theMotion, 0x45, 0, 5, theDt * 0.01666669361293316f) >= 0) {
+        func_0011DF7C(arg0);
+    }
+    DogVector move;
+    float rot = 0.0f;
+    float turn = rot;
+    DogVector abs;
+    if (arg0->m_actor->func_0010DB18() < 0) {
+        float t = arg0->m_actor->func_0010DA4C();
+        if (t >= 0.0f) {
+            arg0->m_actor->func_00109348(t * 2.0f, (t + theDt) * 2.0f, move, &turn, &abs);
+            rot = abs.m_y;
+        }
+    }
+    move.m_y = 0.0f;
+    move.m_w = 1.0f;
+    vecTurnY(&move.m_x, theRotY);
+    func_0011EE00(arg0, &move, rot, turn);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmove", func_0011F9F8);
 
