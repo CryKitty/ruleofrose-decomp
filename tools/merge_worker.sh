@@ -7,7 +7,7 @@
 #
 # 1. Lists the worker's commits not yet in the current branch (by patch, so
 #    commits already cherry-picked are skipped) and refuses any that touch
-#    something other than src/**.cpp, src/**.h, include/**.h or config/rules_check.tsv
+#    something other than src/**.cpp, src/**.h, include/**.h, docs/**.md or config/rules_check.tsv
 #    (whose baselines may only go down; a header change also
 #    checks every .cpp that includes it).
 #    Commits that add inline assembly statements with instructions in them
@@ -77,7 +77,7 @@ COMMITS="$(git cherry "$BRANCH" "wt/$NAME" | sed -n 's/^+ //p')"
 if [ -z "$COMMITS" ]; then
   echo "wt/$NAME: nothing new"
 else
-  BAD="$(for c in $COMMITS; do git show --name-only --format= "$c"; done | sort -u | grep -vE '^src/.*\.(cpp|h)$|^include/.*\.h$|^config/rules_check\.tsv$' || true)"
+  BAD="$(for c in $COMMITS; do git show --name-only --format= "$c"; done | sort -u | grep -vE '^src/.*\.(cpp|h)$|^include/.*\.h$|^docs/.*\.md$|^config/rules_check\.tsv$' || true)"
   [ -z "$BAD" ] || { echo "refusing: commits touch files outside src/*.cpp, src/*.h and include/*.h:"; echo "$BAD"; exit 1; }
   ASM="$(for c in $COMMITS; do git show --format= "$c"; done | grep -E '^\+([^"]*[;{])?[[:space:]]*(__asm__|asm)([[:space:]]+(volatile|goto)|__volatile__)*[[:space:]]*\([[:space:]]*"[^"]' || true)"
   [ -z "$ASM" ] || { echo "refusing: commits add inline assembly:"; echo "$ASM" | head -5; exit 1; }
