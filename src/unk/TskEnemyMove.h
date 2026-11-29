@@ -249,6 +249,7 @@ int TskEnemyMove__vfunc_04(TskEnemyMove *);
 int func_00200988(TskEnemyMove *, float *);
 int func_00200BC4(TskEnemyMove *);
 void func_00200D18(TskEnemyMove *, float *);
+int func_00201164(TskEnemyMove *, float *);
 void func_00201524(TskEnemyMove *, float *);
 void func_002019D0(TskEnemyMove *);
 unsigned int func_00201D58(TskEnemyMove *, float *);
