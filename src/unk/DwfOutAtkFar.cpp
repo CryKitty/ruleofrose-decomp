@@ -1,5 +1,20 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+struct EmyMainVtbl3 {
+    unsigned char m_pad[0x200];
+    virtual void v1();
+    virtual void v2();
+    virtual unsigned int getType();
+};
+struct DwfOutStared : public EmyOut {
+    short m_unk38;
+    unsigned short m_unk3A;
+    int m_unk3C;
+    int m_unk40;
+    int m_unk44;
+};
+extern "C" void func_00167230(EmyOut *, int, float);
+extern const unsigned short D_002F1068[];
 
 struct DwfOutAtkFar : public EmyOut {
     int m_unk38;                        // +0x38
@@ -88,7 +103,30 @@ extern "C" void func_00160998(DwfOutAtkFar *self, int *outState)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", DwfOutStared__vfunc_02);
+extern "C" void DwfOutStared__vfunc_02(DwfOutStared *self)
+{
+    switch (((EmyMainVtbl3 *)self->m_owner)->getType()) {
+    case 0:
+        self->m_unk3C = 0;
+        self->m_unk40 = 0x56;
+        break;
+    case 1:
+        self->m_unk3C = 1;
+        self->m_unk40 = 0x4F;
+        break;
+    case 2:
+        self->m_unk3C = 2;
+        self->m_unk40 = 0x53;
+        break;
+    }
+    func_00167230(self, 1, 0.39269907027482986f);
+    self->m_unk04 = 0;
+    self->m_unk38 = 0;
+    self->m_unk44 = 0;
+    int idx = X_func_0010423C(0, 2);
+    self->m_unk30 = 0;
+    self->m_unk3A = D_002F1068[idx];
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", DwfOutStared__vfunc_03);
 
