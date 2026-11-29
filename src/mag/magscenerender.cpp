@@ -1,5 +1,22 @@
 #include "include_asm.h"
 #include "mag/magscene.h"
+extern const char D_002EE000[];
+extern const char D_002EE0B8[];
+static inline bool isAliveModel2EE(const DogModel *m)
+{
+    if (m->m_i3r_root) {
+        ((I3D_OK == I3rRoot__CheckIdString(m->m_i3r_root)) ? (void)0 : ror_assert(D_002EE000, 248, D_002EE0B8));
+    }
+    return m->m_i3r_root != 0;
+}
+struct MagSceneLayerEntry {
+    DogModel m_model[3];
+    unsigned char m_pad4E0[0x40];
+};
+struct MagSceneLayerView {
+    unsigned char m_pad00[0x29550];
+    MagSceneLayerEntry m_layers[4];
+};
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern "C" int X_func_0021B490(...) asm("func_0021B490");
 extern "C" int X_func_00223378(...) asm("func_00223378");
@@ -71,7 +88,15 @@ INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013AB30);
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013AD24);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B20C);
+extern "C" void func_0013B20C(MagScene *scene, void *arg1)
+{
+    MagSceneLayerEntry *p = ((MagSceneLayerView *)scene)->m_layers;
+    for (int i = 0; i < 4; i++, p++) {
+        if (isAliveModel2EE(&p->m_model[0])) {
+            p->m_model[0].DogModel::vfunc12(arg1, 0, 0);
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenerender", D_002EE190);
 
