@@ -24,7 +24,42 @@ INCLUDE_ASM("asm/nonmatchings/spr/sprman", func_0018BB28);
 #endif
 
 
+// NON_MATCHING: 16/35 differ, 1 reloc differs, 9 edits
+#ifdef NON_MATCHING
+#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
+extern "C" int Xii_func_0018F5B0(int) asm("func_0018F5B0");
+extern "C" int Xii_func_001BEB70(int) asm("func_001BEB70");
+extern "C" void func_0018BB8C(int arg0)
+{
+    int var_s2;
+    int var_a0;
+    int var_s1;
+
+    var_s2 = 0;
+    var_s1 = arg0 + 0x440;
+    Xii_func_0018F5B0(arg0 + 8);
+    var_a0 = var_s1;
+    do {
+        var_s1 += 0x6C;
+        Xii_func_001BEB70(var_a0);
+        var_s2 -= 1;
+        var_a0 = var_s1;
+    } while (var_s2 != -1);
+    M2C_FIELD(arg0, int *, 0x8E8) = 0;
+    M2C_FIELD(arg0, int *, 0x4C4) = 0x80;
+    M2C_FIELD(arg0, int *, 0) = 0;
+    M2C_FIELD(arg0, int *, 0x4AC) = 0;
+    M2C_FIELD(arg0, int *, 0x4B0) = 0;
+    M2C_FIELD(arg0, int *, 4) = 0;
+    M2C_FIELD(arg0, int *, 0x4E4) = 0;
+    M2C_FIELD(arg0, int *, 0x4C8) = 0;
+    M2C_FIELD(arg0, int *, 0x4CC) = 0;
+    M2C_FIELD(arg0, int *, 0x4DC) = 0;
+    M2C_FIELD(arg0, int *, 0x4E0) = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/spr/sprman", func_0018BB8C);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/spr/sprman", func_0018BC18);
 
