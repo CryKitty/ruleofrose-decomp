@@ -3,6 +3,17 @@
 #include "game/gamtrg.h"
 #include "game/gamman.h"
 #include "bed/bedpad.h"
+extern "C" void func_001311BC(void *, int, int, int);
+extern "C" int func_00131550(void *);
+extern "C" int func_0017F8FC(void *, int);
+extern "C" int startSequence__9MagSystemi(void *, int);
+struct MnuSysScene {
+    unsigned char m_pad00[0x12540];
+    unsigned char m_scene[4];
+    inline void fadeOut(int a, int b, int c) { func_001311BC(m_scene, a, b, c); }
+};
+static inline unsigned int padTriggerU(const BedPad *p) { return p->m_trigger; }
+static inline int isSceneFadeEnd(void *scene) { return func_00131550(scene) >= 5; }
 class GamSndMan;
 struct MnuSelectLanguage {
     int m_open;
@@ -535,7 +546,51 @@ extern "C" void func_001BE0CC(int arg0)
     (*(int *)(int *)((char *)(temp_s0) + 0x4)) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mnu/mnuSelectLanguage", func_001BE110);
+extern "C" int func_001BE110(MnuSelectLanguage *self, BedPad *pad)
+{
+    int *cur;
+    int ret = 0;
+
+    switch (self->m_mode) {
+    case 0:
+        self->m_mode = 1;
+    case 1:
+        if (pad->m_dpadRepeat & BEDPAD_UP) {
+            cur = &self->m_unk107C;
+            if (*cur > 0) {
+                (*cur)--;
+            }
+            func_0017F8FC(&D_007B2580, 1);
+            func_00135594((void *)self->m_unk1078, self->m_unk1084);
+        } else if (pad->m_dpadRepeat & BEDPAD_DOWN) {
+            if (self->m_unk107C < 4) {
+                self->m_unk107C++;
+            }
+            func_0017F8FC(&D_007B2580, 1);
+            func_00135594((void *)self->m_unk1078, self->m_unk1084);
+        }
+        if ((padTriggerU(pad) >> BEDPAD_BIT_CROSS) & 1) {
+            startSequence__9MagSystemi(&D_006E9840, self->m_unk107C);
+            func_0017F8FC(&D_007B2580, 4);
+            self->m_mode = 2;
+        }
+        func_001BDDBC((int)self);
+        break;
+    case 2:
+        ((MnuSysScene *)&D_006E9840)->fadeOut(7, 7, 0);
+        func_00135594((void *)self->m_unk1078, self->m_unk1084);
+        self->m_mode = 3;
+        break;
+    case 3:
+        if (isSceneFadeEnd(D_006FBD80) == 1) {
+            self->m_rpk.setSprVis10(1, 0);
+            self->m_mode = 0;
+            ret = 1;
+        }
+        break;
+    }
+    return ret;
+}
 
 extern "C" int func_001BE414(int);
 
