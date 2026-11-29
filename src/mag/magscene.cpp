@@ -7,9 +7,6 @@
 #include "utl/utltm2.h"
 #include "bed/bedmemory.h"
 #include "sdk/math.h"
-extern "C" int Xii_func_00137330(int) asm("func_00137330");
-extern "C" int Xiii_func_00104E64(int, int) asm("func_00104E64");
-extern "C" int Xiiiiii_func_001BEDC0(int, int, int, int, int) asm("func_001BEDC0");
 extern "C" float func_002337E0(const float *, const float *, const float *, float *);
 void vecNormalize(float *v);
 extern "C" void func_00130258(MagLifeWindow *w, int a, int b, const char *str, int d);
