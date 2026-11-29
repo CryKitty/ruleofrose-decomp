@@ -62,6 +62,8 @@ extern int D_002A4530;
 extern int D_002A45C0;
 extern int D_002A64E0;
 extern int _9MagSystem$m_current_system;
+extern const char D_002F9118[];
+extern const char D_002F9120[];
 extern const char D_002F91E8[];
 extern const char D_002F91F8[];
 extern const char D_002F9248[];
@@ -152,8 +154,6 @@ extern "C" int Xii_strlen(int) asm("strlen");
 extern "C" int X5070_strcpy(int, int) asm("strcpy");
 extern "C" int Xiii_strstr(int, int) asm("strstr");
 extern "C" int Xiiii_strncpy(int, int, int) asm("strncpy");
-extern const char D_002F9118[];
-extern const char D_002F9120[];
 extern "C" char *S5070_find(const char *, const char *) asm("strstr");
 extern "C" unsigned int S5070_len(const char *) asm("strlen");
 extern "C" char *S5070_copy(char *, const char *) asm("strcpy");
@@ -242,7 +242,71 @@ extern "C" void func_001A5070(int arg0, char *arg1, char *arg2, int arg3, int ar
 INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A5070);
 #endif
 
+// NON_MATCHING: 75/117 differ, 3 relocs differ (size 0x1D4, game 0x1D8), 34 edits
+#ifdef NON_MATCHING
+extern "C" int func_00184128(void *, MagMsgReq *);
+extern "C" char *strncpy(char *, const char *, unsigned int);
+static inline void splitLines(char **slots, char *p, int *count)
+{
+    int n = 0;
+    while (*p != 0) {
+        char *a = strstr(p, D_002F9118);
+        char *b = strstr(p, D_002F9120);
+        if (a == 0) {
+            if (b == 0) {
+                if (strlen(p) != 0) {
+                    strcpy(slots[n], p);
+                    n++;
+                }
+            } else {
+                int length = b - p;
+                strncpy(slots[n], p, length);
+                slots[n][length] = 0;
+                n++;
+            }
+            break;
+        } else {
+            int length = a - p;
+            if (b == 0) {
+                strncpy(slots[n], p, length);
+                p = a + 2;
+                slots[n][length] = 0;
+                n++;
+            } else if (length < b - p) {
+                strncpy(slots[n], p, length);
+                p = a + 2;
+                slots[n][length] = 0;
+                n++;
+            } else {
+                length = b - p;
+                strncpy(slots[n], p, length);
+                slots[n][length] = 0;
+                n++;
+                break;
+            }
+        }
+    }
+    *count = n;
+}
+
+extern "C" void func_001A5368(MnuDlg *arg0, MagMsgReq *arg1, char *arg2, int arg3, int arg4, int arg5, int arg6)
+{
+    if (arg0->m_open != 0 && arg0->m_active != 1) {
+        arg0->m_arg3 = arg3;
+        arg0->m_arg4 = arg4;
+        arg0->m_arg5 = arg5;
+        arg0->m_arg6 = arg6;
+        arg0->m_result = -1;
+        arg0->m_active = 1;
+        func_00184128(arg0->m_msgWin, arg1);
+        arg0->m_max[0] = 1;
+        strcpy(arg0->m_titleLines[0], arg1->m_buf);
+        splitLines(arg0->m_bodyLines, arg2, &arg0->m_max[1]);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A5368);
+#endif
 
 extern "C" int func_001A5540(MnuDlg *arg0)
 {
