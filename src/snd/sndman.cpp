@@ -207,7 +207,33 @@ extern "C" int func_0017F8FC(SndMan *arg0, int arg1)
     return func_00180BE4(arg0, p->m_unk20, p->m_unk22, p->m_unk24);
 }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F9AC);
+extern "C" int func_0017F9AC(SndMan *arg0, int arg1)
+{
+    int i;
+
+    switch (arg1) {
+    case 0:
+        for (i = 0; i < 2; i++) {
+            if (((arg0->m_unk24[0] >> i) & 1) == 0) {
+                return i;
+            }
+        }
+        return -1;
+    case 1:
+        for (i = 2; i < 0x20; i++) {
+            if (((arg0->m_unk24[0] >> i) & 1) == 0) {
+                return i;
+            }
+        }
+    default:
+        for (i = 0; i < 0x10; i++) {
+            if (((arg0->m_unk24[1] >> i) & 1) == 0) {
+                return i + 0x20;
+            }
+        }
+        return -1;
+    }
+}
 
 extern "C" int func_0017FA5C(int arg0, int arg1, int arg2)
 {
