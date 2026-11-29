@@ -218,7 +218,11 @@ fi
 
 # New twins: a merged function may be the twin of pending ones, which
 # tools/orca/twin_sweep.sh fills with no model (in the background; not
-# after its own merges).
-if [ -n "$COMMITS" ] && [ "$NAME" != twin ] && [ -d "$(dirname "$MAIN")/ror-wt-twin" ]; then
+# after its own merges). At most once an hour: 3 twins in 166 sweeps did not
+# pay for a sweep, and its merge, after every merge (system review B1 #7).
+TS=build/workers/twin-sweep.last
+if [ -n "$COMMITS" ] && [ "$NAME" != twin ] && [ -d "$(dirname "$MAIN")/ror-wt-twin" ] &&
+   { [ ! -e "$TS" ] || [ $(( $(date +%s) - $(cat "$TS" 2>/dev/null || echo 0) )) -ge 3600 ]; }; then
+  date +%s > "$TS"
   nohup sh tools/orca/twin_sweep.sh </dev/null >/dev/null 2>&1 &
 fi
