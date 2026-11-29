@@ -1,5 +1,32 @@
 #include "ror.h"
 #include "include_asm.h"
+struct MagLifeMenuBoard3D {
+    int m_mode;                         // +0x00
+    int m_unk04;                        // +0x04
+    int m_unk08;                        // +0x08
+    int m_unk0C;                        // +0x0C
+    int m_unk10;                        // +0x10
+    void *m_vtable;                     // +0x14
+    int m_unk18;                        // +0x18
+    int m_unk1C;                        // +0x1C
+    void *m_scene20;                    // +0x20
+    int m_hide;                         // +0x24
+    int m_unk28;                        // +0x28
+    int m_unk2C;                        // +0x2C
+    void *m_unk30;                      // +0x30
+    int m_unk34;                        // +0x34
+    int m_unk38;                        // +0x38
+    int m_unk3C;                        // +0x3C
+    int m_unk40;                        // +0x40
+    int m_unk44;                        // +0x44
+    int m_unk48;                        // +0x48
+    int m_unk4C;                        // +0x4C
+    int m_unk50;                        // +0x50
+};
+extern "C" void __builtin_delete(void *);
+extern "C" void MagLifeMenuBoard3D__vfunc_10(int);
+extern void *_vt$18MagLifeMenuBoard3D[];
+extern void *_vt$8MagLife0[];
 struct m2c_v10C_28_i { char pad[268]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual int call(); };
 struct m2c_v10C_30_i { char pad[268]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual int call(); };
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -285,7 +312,15 @@ extern "C" void MagLifeMenuNow__vfunc_06(char *self)
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", func_0012D58C);
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", MagLifeMenuBoard3D__vfunc_01);
+extern "C" void MagLifeMenuBoard3D__vfunc_01(MagLifeMenuBoard3D *self, int arg1)
+{
+    self->m_vtable = _vt$18MagLifeMenuBoard3D;
+    MagLifeMenuBoard3D__vfunc_10((int)self);
+    self->m_vtable = _vt$8MagLife0;
+    if (arg1 & 1) {
+        return __builtin_delete(self);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenu", MagLifeMenuBoard3D__vfunc_09);
 
