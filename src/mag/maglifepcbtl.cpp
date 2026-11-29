@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mag/maglifepc.h"
+#include "mag/maglifebwn.h"
 
 struct PcTarget {
     DogVector m_pos;
@@ -51,7 +52,61 @@ extern const char D_002ECAD8[];
 extern const char D_002ECAF8[];
 extern const char D_002ECB18[];
 
+// NON_MATCHING: 4/111 differ, 6 edits
+#ifdef NON_MATCHING
+extern "C" int func_0012B300(MagLifeBwnCtrl *);
+extern "C" int func_0012B19C(MagLifeBwnCtrl *);
+extern "C" float vecDistYaw__FPCfPfT0(const float *, float *, const float *);
+static inline void normAngle_12B870(float *a)
+{
+    if (*a < -DOG_PI) {
+        *a += DOG_PI2;
+    } else if (*a >= DOG_PI) {
+        *a -= DOG_PI2;
+    }
+}
+extern "C" int func_0012B870(MagLifeBwnCtrl *arg0, int arg1)
+{
+    if (arg0->m_bwn == 0) {
+        return -3;
+    }
+    if (arg0->m_unk00 == 3) {
+        return -2;
+    }
+    unsigned int mode = arg1 - 1;
+    if (arg1 == 0) {
+        if (func_0012B300(arg0) != 0) {
+            return 0;
+        }
+        if (func_0012B19C(arg0) != 0) {
+            return 0;
+        }
+        goto ret1;
+    }
+    if (mode < 2) {
+        DogVector v0;
+        arg0->m_unk74->func_00119F88(&v0);
+        DogVector v1;
+        arg0->m_bwn->func_00119F88(&v1);
+        float yaw;
+        float dist = vecDistYaw__FPCfPfT0(&v1.m_x, &yaw, &v0.m_x) - 100.0f;
+        if (dist < -1.0f || dist > 1.0f) {
+            return 0;
+        }
+        float diff = yaw - arg0->m_unk74->func_00119FB0();
+        normAngle_12B870(&diff);
+        if (diff < -3.110177f || diff > 3.110177f) {
+            return 1;
+        }
+        return 0;
+    }
+    return -1;
+ret1:
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcbtl", func_0012B870);
+#endif
 
 extern "C" void func_0012BA2C(int arg0)
 {
@@ -73,7 +128,6 @@ extern "C" int func_0012BA54(MagLifePC *arg0)
 
 // NON_MATCHING: 7/104 differ, 7 edits
 #ifdef NON_MATCHING
-#include "mag/maglifebwn.h"
 typedef unsigned int size_t_12ba80;
 inline void *operator new(size_t_12ba80, void *p) { return p; }
 extern void *_vt$22MagLifeBwnCtrlModeNull[];
