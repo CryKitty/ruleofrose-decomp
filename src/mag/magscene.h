@@ -117,7 +117,9 @@ public:
     unsigned char m_unk29540[0x350];
     DogModel m_unk29890;            // +0x29890..+0x29A2F
     int m_unk29A30;                 // +0x29A30
-    unsigned char m_unk29A34[0xF9C];
+    unsigned char m_unk29A34[0xF90];
+    int m_unk2A9C4;                 // +0x2A9C4
+    unsigned char m_unk2A9C8[0x8];
     int m_shadow[4];                // +0x2A9D0
     int m_shadow_direct_on;         // +0x2A9E0
     void *m_shadow_direct;          // +0x2A9E4

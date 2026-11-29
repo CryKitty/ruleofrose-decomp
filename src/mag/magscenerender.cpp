@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "mag/magscene.h"
+extern "C" void func_00139664(MagScene *, void *, DogActor *, void *);
+extern "C" int func_0021F7E0(void *, float);
 extern const char D_002EDFD0[];
 extern const char D_002EE1D0[];
 struct MagSceneSortItem {
@@ -86,7 +88,17 @@ INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_00139B4C);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenerender", D_002EE0B8);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013A464);
+extern "C" void func_0013A464(MagScene *scene, void *arg1, int arg2, int arg3)
+{
+    if (scene->m_unk2A9C4 >= 0) {
+        if (isAliveModel2EE(scene->getActor(scene->m_unk2A9C4))) {
+            func_00139664(scene, arg1, scene->getActor(scene->m_unk2A9C4), 0);
+            int renderstage = func_0021F7E0(arg1, 1000.0f);
+            ((0 != renderstage) ? (void)0 : ror_assert(D_002EDFD0, 0x4BB, "__null != renderstage"));
+            func_00139590(renderstage, arg2, arg3);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013A57C);
 
