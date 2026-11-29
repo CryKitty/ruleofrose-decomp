@@ -2,6 +2,9 @@
 #include "sndman.h"
 #include "game/gamman.h"
 #include "game/gamsnd.h"
+extern "C" void rxSndSeStop(int, int);
+extern "C" void func_0017FAC4(SndMan *, int);
+extern "C" void func_0017FBA4(int, int);
 int sndConvertId(int);
 extern "C" int func_001E435C(GamSndMan *, int);
 extern "C" int func_00180BE4(void *, int, int, int);
@@ -151,7 +154,31 @@ extern "C" void func_0017F530(int arg0)
 
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F584);
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F5E8);
+extern "C" void func_0017F5E8(SndMan *arg0, int arg1)
+{
+    int i;
+    for (i = 0; i < 0x30; i++) {
+        SndSlot *p = (SndSlot *)func_0017F584(arg0, i);
+        if (p != 0) {
+            switch (arg1 & p->m_unk00) {
+            case 1:
+                p->m_unk10 = 7;
+                break;
+            case 8: {
+                int v = p->m_unk14;
+                p->m_unk10 = 7;
+                if (v >= 0) {
+                    rxSndSeStop(v, 1);
+                }
+                p->m_unk14 = -1;
+                func_0017FAC4(arg0, p->m_unk04);
+                func_0017FBA4((int)arg0, (int)p);
+                break;
+            }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F6B8);
 

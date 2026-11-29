@@ -16,4 +16,14 @@ struct SndMan {
     unsigned char m_unk1B14[0x2C];
 };
 STATIC_ASSERT(sizeof(SndMan) == 0x1B40, SndMan_size);
+struct SndSlot {
+    int m_unk00;
+    int m_unk04;
+    int m_unk08;
+    int m_unk0C;
+    int m_unk10;
+    int m_unk14;
+    unsigned char m_unk18[0x6C];
+};
+STATIC_ASSERT(sizeof(SndSlot) == 0x84, SndSlot_size);
 #endif
