@@ -1,10 +1,15 @@
 #include "include_asm.h"
 #include "sndman.h"
+#include "game/gamman.h"
+#include "game/gamsnd.h"
+int sndConvertId(int);
+extern "C" int func_001E435C(GamSndMan *, int);
+extern "C" int func_00180BE4(void *, int, int, int);
 extern "C" int *func_0017F584(SndMan *, int);
 extern "C" int X4_func_001E4908(int, int, int, int) asm("func_001E4908");
 extern "C" int X4_func_001809D8(int, int, int, int) asm("func_001809D8");
 extern "C" int atoi(const char *);
-extern int D_007812C0;
+static inline GamSndMan *getSnd(GamMan *g) { return (GamSndMan *)g->m_snd; }
 
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern "C" int Xii_func_0017FB5C(int) asm("func_0017FB5C");
@@ -187,7 +192,20 @@ extern "C" int func_0017F8E4(int arg0)
     return Xiii_func_00180A90((int) arg0, M2C_FIELD(arg0, int *, 0x1AF4));
 }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F8FC);
+extern "C" int func_0017F8FC(SndMan *arg0, int arg1)
+{
+    SND_PARAM *p;
+    int id = sndConvertId(arg1);
+    GamSndMan *snd = getSnd(&D_007812C0);
+    if (func_001E435C(snd, id) == 0) {
+        return -1;
+    }
+    func_001E4908(snd, id, &p, 1);
+    if (func_001E4908(snd, id, &p, 1) == 0) {
+        return -1;
+    }
+    return func_00180BE4(arg0, p->m_unk20, p->m_unk22, p->m_unk24);
+}
 
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F9AC);
 
