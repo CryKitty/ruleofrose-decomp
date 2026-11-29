@@ -9,7 +9,8 @@ through tools/match.py --diff and looks at each attempt's differing lines:
 - order:  the same multiset of instructions, in another order (scheduling);
 - other:  different instructions or sizes.
 
-    tools/.venv/Scripts/python.exe tools/regalloc_triage.py            # all files
+    tools/.venv/Scripts/python.exe tools/regalloc_triage.py            # all files (cached: only changed ones recompile)
+    tools/.venv/Scripts/python.exe tools/regalloc_triage.py --full     # recompile everything
     tools/.venv/Scripts/python.exe tools/regalloc_triage.py unk/MnuPBook
 
 Writes build/regalloc_triage.tsv (file, function, kind, differing lines,
@@ -142,19 +143,56 @@ def parse(name, report_lines, only=None):
     return out
 
 
+CACHE = ROOT / "build/triage/cache.json"
+
+
+def cache_key(name):
+    """The file's text and the headers it includes (directly): what decides
+    how its attempts compile. Unchanged key: the rows from last time."""
+    import hashlib
+    text = (ROOT / "src" / f"{name}.cpp").read_bytes()
+    h = hashlib.sha1(text)
+    for inc in sorted(set(re.findall(rb'^#include "([^"]+\.h)"', text, re.M))):
+        for base in (ROOT / "src", ROOT / "include"):
+            p = base / inc.decode()
+            if p.exists():
+                h.update(p.read_bytes())
+                break
+    return h.hexdigest()
+
+
 def main():
-    names = sys.argv[1:] or sorted(
+    """All files with attempts, from the cache where a file and its headers
+    are unchanged (--full recompiles everything); naming files only
+    re-triages those and still writes the whole table."""
+    import json
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    full = "--full" in sys.argv
+    every = sorted(
         str(p.relative_to(ROOT / "src").with_suffix("")).replace("\\", "/")
         for p in (ROOT / "src").rglob("*.cpp") if "#ifdef NON_MATCHING" in p.read_text(errors="replace"))
+    try:
+        cache = {} if full else json.loads(CACHE.read_text())
+    except (OSError, ValueError):
+        cache = {}
+    names = every
     LOG.parent.mkdir(parents=True, exist_ok=True)
     allrows = []
     with open(LOG, "w") as log:
         for k, name in enumerate(names, 1):
-            got = triage(name)
+            key = cache_key(name)
+            hit = cache.get(name)
+            if hit and hit["key"] == key and (not args or name not in args):
+                got = [tuple(r) for r in hit["rows"]]
+            else:
+                got = triage(name)
+                cache[name] = {"key": key, "rows": got}
             allrows += got
             c = Counter(r[2] for r in got)
             log.write(f"[{k}/{len(names)}] {name}: " + ", ".join(f"{v} {kd}" for kd, v in sorted(c.items())) + "\n")
             log.flush()
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps({n: v for n, v in cache.items() if n in every}))
     # columns: the first five as before (scripts read them), the detail last
     OUT.write_text("file\tfunction\tkind\tstatus\tsize\tdetail\n"
                    + "".join(f"{n}\t{fn}\t{kind}\t{st}\t{size}\t{d}\n" for n, fn, kind, st, size, d in allrows))
