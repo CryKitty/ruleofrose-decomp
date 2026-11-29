@@ -2,6 +2,20 @@
 #include "ror.h"
 #include "sdk/sifdev.h"
 #include "bed/bedmemory.h"
+#include "sdk/string.h"
+struct NagaChunkEntry {
+    int m_id[2];
+    int m_offset;
+    int m_size;
+};
+struct NagaChunkWriter {
+    NagaChunkEntry m_entries[64];
+    int m_count;
+    void *m_ptrs[64];
+    void *m_buf;
+    int m_bufSize;
+    int m_curOffset;
+};
 struct NagaChunkFile {
     void *m_buf;
     int m_own;
@@ -51,7 +65,17 @@ extern "C" void func_001FC490(int arg0, int arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/task/naga_chunk", func_001FC4F0);
+extern "C" void func_001FC4F0(NagaChunkWriter *arg0, const int *arg1, const void *arg2, int arg3)
+{
+    arg0->m_entries[arg0->m_count].m_id[0] = arg1[0];
+    arg0->m_entries[arg0->m_count].m_id[1] = arg1[1];
+    arg0->m_entries[arg0->m_count].m_offset = arg0->m_curOffset;
+    arg0->m_entries[arg0->m_count].m_size = arg3;
+    arg0->m_ptrs[arg0->m_count] = D_006E9800.alloc(arg3, D_002FEFF0, 0x4A, 0, 2);
+    memcpy(arg0->m_ptrs[arg0->m_count], arg2, arg3);
+    arg0->m_count++;
+    arg0->m_curOffset += arg3;
+}
 
 extern "C" void func_001FC5E4()
 {
