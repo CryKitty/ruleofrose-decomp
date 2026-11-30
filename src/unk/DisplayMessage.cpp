@@ -47,7 +47,44 @@ extern int D_002D8F70;
 extern "C" void func_001F59AC(void) {
 }
 
+// NON_MATCHING: 123/139 differ, 16 relocs differ (size 0x22C, game 0x228), 39 edits
+#ifdef NON_MATCHING
+extern "C" void *func_001F59B4(int arg0, int arg1, int arg2, int arg3, const char *arg4, float fparg0, float fparg1)
+{
+    if (((arg0 >> 0x1C) & 3) == 1) {
+        ACHRstat *obj = (ACHRstat *)Xiiu_func_001D2B8C((int)&D_007812C0, (unsigned int)arg0);
+        int *p = &obj->m_mtnTaskID;
+        int idx = obj->m_chrID;
+        if (arg4 != 0) {
+            arg1 = ((DogActor *)&D_006FE6A0)[idx].func_0010AA9C(arg4);
+        }
+        if (Xiii_func_001E7D7C((int)&D_007A3D80, *p) != 0) {
+            if (fparg1 >= 32769.0f) {
+                fparg1 = ((DogActor *)&D_006FE6A0)[idx].func_0010A650();
+                float rot[4];
+                rot[0] = 0.0f;
+                rot[1] = fparg1;
+                rot[2] = 0.0f;
+                rot[3] = 0.0f;
+                ((MagSystem *)&D_006E9840)->setActorRot(idx, rot);
+            }
+            X_func_001E7724((int)&D_007A3D80, *p);
+            *p = -1;
+        }
+        obj->m_unk13C = arg1;
+        void *ret = (void *)Xii___builtin_new(0xC0);
+        func_001E7F28(ret, idx, arg1, arg2, arg3, arg0, fparg0, fparg1);
+        X_func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, (int)ret, 0, p, 0x11);
+        return ret;
+    }
+    void *ret = (void *)Xii___builtin_new(0xC0);
+    func_001E7F28(ret, -1, arg1, arg2, arg3, arg0, fparg0, 32769.0f);
+    X_func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, (int)ret, 0, 0, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F59B4);
+#endif
 
 // NON_MATCHING: 4/109 differ, 4 edits
 #ifdef NON_MATCHING
