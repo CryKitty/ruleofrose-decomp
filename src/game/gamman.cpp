@@ -6,6 +6,10 @@
 #include "unk/Eff0.h"
 #include "dog/dogcamera.h"
 #include "dog/dogactor.h"
+#include "bed/bedmemory.h"
+#include "bed/bedpfh.h"
+#include "utl/filereader.h"
+#include "sdk/string.h"
 struct GamSysWork4440 {
     int m_unk00[0x144 / 4];
     int m_unk144;
@@ -36,6 +40,10 @@ extern "C" void func_0014457C(int);
 extern "C" int func_00135E20(void *, const float *, const float *);
 extern "C" int func_001D932C(void *, int, void *);
 extern "C" void func_001D5BC8(GamMan *, int, unsigned int);
+extern "C" void func_00218470(const char *, ...);
+extern "C" void func_001CA38C(GamMan *, unsigned short, char *, int);
+extern BedMemory D_006E9800;
+extern const char D_002FB3C8[];
 struct GamColliQuad {
     float m_pt[4][2];
     float m_y;
@@ -549,13 +557,6 @@ static inline void *gamSub22220() {
 }
 
 extern "C" int func_001BE414(int);
-
-class FileReader {
-public:
-    int unk0;
-    int unk4;
-    ~FileReader();
-};
 
 extern "C" void func_001C0D44(int arg0)
 {
@@ -1194,6 +1195,10 @@ extern "C" void func_001C5F70(GamMan *arg0, int)
 #ifdef NON_MATCHING
 #include "dog/dogcamera.h"
 #include "dog/dogactor.h"
+#include "bed/bedmemory.h"
+#include "bed/bedpfh.h"
+#include "utl/filereader.h"
+#include "sdk/string.h"
 extern "C" void func_00118960__9MagSystemPi(void *, int *);
 extern "C" float func_0013D4D0(void *);
 extern "C" void func_001C5FFC(GamMan *arg0)
@@ -2535,7 +2540,67 @@ extern "C" void func_001CA0CC(void) {
 extern "C" void func_001CA0D4(void) {
 }
 
+// NON_MATCHING: 159/173 differ, 20 relocs differ (size 0x2B4, game 0x2B0), 26 edits
+#ifdef NON_MATCHING
+extern "C" void func_001CA0DC(GamMan *arg0, const char *arg1, int arg2, int arg3)
+{
+    GamElem1D240 elem;
+    GamList<GamElem1D240>::iterator it;
+    GamList<GamElem1D240>::iterator last;
+    func_00218470("loadMap name in. %d \n", arg2);
+
+    GamList<GamElem1D240> *list = &arg0->m_unk1D240;
+    it = list->begin();
+    last = list->end();
+    if (it != last) {
+        do {
+            if ((*it).m_unk04[0] == arg2) {
+                func_001C9E20(arg0, arg3);
+                return;
+            }
+            ++it;
+        } while (it != last);
+    }
+
+    func_001CB01C(arg0, 2);
+
+    char name[0x40];
+    char work[0x1840];
+    void *p;
+    int idx;
+    {
+        FileReader reader;
+        FileReadReq req;
+        req.m_unk08 = 1;
+        req.m_name = "data/bg/mapunit.bin";
+        req.m_buf = (void *)(((int)work / 64 + 1) * 64);
+        req.m_size = 0x1800;
+        reader.func_001BE524(&req, 0);
+        BedPfh pfh(req.m_buf);
+        strncpy(name, arg1, 0x40);
+        *strstr(name, ".") = 0;
+        idx = pfh.getIndex(name);
+        int size = pfh.getFileSize(idx);
+        if (size <= 0) {
+            return;
+        }
+        int bytes = (size + 2047) / 2048 * 2048;
+        p = D_006E9800.alloc(bytes, D_002FB3C8, 0x19CB, 0, 0x102);
+        req.m_offset = pfh.getFileOffset(idx);
+        req.m_unk14 = 0;
+        req.m_buf = p;
+        req.m_size = bytes;
+        req.m_unk20 = 1;
+        reader.func_001BE524(&req, 0);
+    }
+    func_001CA38C(arg0, (unsigned short)idx, (char *)p, arg3);
+    arg0->m_unk225E8 = (int)p;
+    arg0->m_unk1D300 = elem.m_unk04[1];
+    func_001C9E20(arg0, arg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CA0DC);
+#endif
 
 // NON_MATCHING: 120/131 differ, 11 relocs differ, 97 edits
 #ifdef NON_MATCHING
