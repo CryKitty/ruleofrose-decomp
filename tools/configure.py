@@ -514,6 +514,57 @@ def write_ninja():
         n.build(f"build/{BASENAME}.built.rom", "rom", elf)
         n.build("build/ok", "check", f"build/{BASENAME}.built.rom")
         n.default("build/ok")
+        write_objdiff(n, src)
+
+
+def objdiff_category(name):
+    return "sdk" if name.startswith("sdk/") else "middleware" if name.startswith(("mw/", "rx/")) else "game"
+
+
+def write_objdiff(n, src):
+    """objdiff.json and the `objdiff` ninja target, for tools/objdiff_report.sh
+    (decomp.dev's progress report; the layout follows Mikompilation/Himuro's
+    configure.py, MIT). Per file of config/splits.tsv: the target object is
+    its whole-file asm (asm/<file>.s) assembled; the base object, for a file
+    with src/<file>.cpp, is that file compiled with -DPERMUTER, which empties
+    INCLUDE_ASM and INCLUDE_RODATA (include/include_asm.h): a function still
+    in asm (or kept as a NON_MATCHING attempt) is then missing from the base
+    object instead of counting as matched because its bytes are the game's."""
+    have_src = {str(p.relative_to(ROOT / "src").with_suffix("")).replace("\\", "/"): p for p in src}
+    units, outs = [], []
+    for *_, name, _conf in load_splits():
+        whole = ROOT / "asm" / f"{name}.s"
+        if not whole.exists():
+            continue
+        target = f"build/objdiff/target/{name}.o"
+        n.build(target, "as", f"asm/{name}.s".replace("$", "$$"))
+        outs.append(target)
+        unit = {"name": name, "target_path": target}
+        if name in have_src:
+            base = f"build/objdiff/base/{name}.o"
+            srcrel = str(have_src[name].relative_to(ROOT / "src")).replace("\\", "/")
+            n.build(base, "cc", f"src/{srcrel}",
+                    variables={"compile": compile_cmd(name, srcrel, f"../{base}", "-DPERMUTER")},
+                    implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
+                             [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
+            outs.append(base)
+            unit["base_path"] = base
+        unit["metadata"] = {"progress_categories": [objdiff_category(name)]}
+        units.append(unit)
+    n.build("objdiff", "phony", outs)
+    doc = {
+        "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+        "custom_make": "ninja",
+        "custom_args": [],
+        "build_target": False,
+        "build_base": False,
+        "watch_patterns": ["*.cpp", "*.h", "*.s"],
+        "units": units,
+        "progress_categories": [{"id": "game", "name": "Game code"},
+                                {"id": "middleware", "name": "Middleware (i3d, RX)"},
+                                {"id": "sdk", "name": "Sony SDK"}],
+    }
+    (ROOT / "objdiff.json").write_text(json.dumps(doc, indent=2) + "\n")
 
 
 def main():

@@ -1,0 +1,21 @@
+# Upload the objdiff progress report for decomp.dev.
+# report.json is generated locally (sh tools/objdiff_report.sh) and committed,
+# because building needs the game's ELF, which is never in the repository.
+# Same approach as Mikompilation/Himuro (MIT).
+name: Upload objdiff progress report
+
+on:
+  push:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SLUS_214.48_report
+          path: ./report.json
