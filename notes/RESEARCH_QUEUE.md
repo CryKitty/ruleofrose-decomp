@@ -73,7 +73,7 @@ judgement and go to Sonnet.
   (build/workers/fable-tasks.tsv) and files a worker owns
   (build/workers/codex-owns.txt). Output
   notes/research/R27-readability-debt.md: a per-file plan, top 15 first.
-- [ ] R29 What rule-of-rose-recomp knows (2026-11-24; [web]).
+- [x] R29 What rule-of-rose-recomp knows (2026-11-24; [web]).
   https://github.com/ptfpinho23/rule-of-rose-recomp (MIT, Pedro Pinho):
   a static recompiler of the PAL release (SLES-542.18) to x86-64, with a
   hand-written PS2 runtime (recomp/rt/: kernel HLE, GS/VIF/VU1/IPU, IOP
@@ -94,6 +94,12 @@ judgement and go to Sonnet.
   micro-program upload 0x21F0D8 (both in mw/i3d), guard-band floats
   0x3035D4. USA vs PAL: same program, every address 0x1F28-0x1F40 lower;
   VU1 program and the ten IOP modules byte-identical; 30 vs 25 pictures/s.
+  Done 2026-11-29 (Sonnet): notes/research/R29-recomp.md. ~45 PAL addresses
+  mapped to ours by masked bytes (scheduler 0x24C5A0 -> 0x24A678 in
+  rx/rxthsys; bed/bedpad at the same address in both); the RXSNDDRV protocol
+  (RPC server 0xD000, command table, packet layouts for 128/131/160/163)
+  agrees with our asm; ~90 proposed names for unnamed rx/ functions and
+  struct layouts, to be checked one by one before applying.
 - [ ] R30 Check RozuRecomp's SDK/libgcc name leads (2026-11-24; [flash]).
   RozuRecomp (github.com/RibhuNoodleBoodle/RozuRecomp, GPL, PS2Recomp on
   our NTSC SLUS_214.48) names ~29 functions we leave unnamed; the list is
