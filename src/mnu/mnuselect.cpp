@@ -130,4 +130,11 @@ extern "C" int func_001A0860(MnuSub104 *self)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mnu/mnuselect", func_001A08D4);
+extern "C" void func_001A08D4(MnuSub104 *self)
+{
+    if (self->m_lines[0] == 0) {
+        for (int i = 0; i < 32; i++) {
+            self->m_lines[i] = alloc__9BedMemoryiPCciii(D_006E9800, 0x20, "mnu/mnuselect.cpp", 0xB5, 0, 2);
+        }
+    }
+}
