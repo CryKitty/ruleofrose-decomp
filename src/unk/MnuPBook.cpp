@@ -2,6 +2,9 @@
 #include "unk/mnuBase.h"
 #include "bed/bedpfh.h"
 #include "bed/bedpad.h"
+extern "C" void func_00192E94(MnuBase *, float, float);
+extern "C" void func_0019381C(MnuBase *);
+extern "C" int func_00279C98(char *, const char *, ...);
 extern "C" void func_00192BA4(MnuPBook *, int, int, int, int, int);
 extern "C" int func_001D83D0(void *, int, int, int);
 extern "C" void func_00196EA4(MnuPBook *);
@@ -1877,7 +1880,36 @@ extern "C" void func_00196EFC(MnuPBook *arg0)
 INCLUDE_ASM("asm/nonmatchings/unk/MnuPBook", func_00196EFC);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/unk/MnuPBook", func_0019722C);
+extern char D_002F80D0[];
+extern char D_002F80E0[];
+extern "C" void func_0019722C(MnuPBook *self)
+{
+    char buf[0x20];
+    int split = (self->m_curPage >= 0) ? (self->m_curPage / 2) : -1;
+    int i;
+    MnuBookPage *p;
+
+    func_00192E94(self, 512.0f, 0.785398080945015f);
+    func_0019381C(self);
+    for (i = 0; i <= split; i++) {
+        self->m_animSlots[i * 2 + 1].m_len *= 2;
+    }
+    for (; i < self->m_pageNum; i++) {
+        self->m_animSlots[i * 2].m_len *= 2;
+    }
+    for (i = 0, p = self->m_pages; i < self->m_pageNum; i++, p++) {
+        p->m_frame = self->m_animSlots[p->m_animIdx].m_len;
+        func_00193FEC(self, i, p->m_animIdx);
+    }
+    for (i = 0; i <= split; i++) {
+        func_00279C98(buf, D_002F80E0, self->m_info->m_prefix, i);
+        func_0019397C(self, buf, 2, i * 2);
+    }
+    for (; i < self->m_pageNum; i++) {
+        func_00279C98(buf, D_002F80D0, self->m_info->m_prefix, i);
+        func_0019397C(self, buf, 2, i * 2 + 1);
+    }
+}
 
 extern "C" void func_001973FC(MnuPBook *arg0)
 {
