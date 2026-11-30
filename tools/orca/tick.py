@@ -188,8 +188,11 @@ def tick(dry):
         last = float(env.get("NUDGED") or 0)
         if time.time() - last < NUDGE_EVERY:
             continue
-        if status not in ("quota", "busy"):
-            continue                       # idle after a report: the coordinator reads it
+        if status != "quota":
+            # only a worker that waited out a usage limit is nudged; one that
+            # is idle otherwise has reported (or is between two steps: the
+            # busy marker blinks), and the coordinator reads it
+            continue
         tid, title = now_task[0], now_task[2]
         note = now_task[3] if len(now_task) > 3 else ""
         brief = re.search(r"brief ([\w.\-]+)", note)

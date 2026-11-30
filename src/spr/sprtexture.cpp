@@ -397,7 +397,7 @@ extern "C" int func_001905B0(SprTexture *self, const char *name, void *arg2, uns
 
 // NON_MATCHING: 86/153 differ, 14 relocs differ (size 0x264, game 0x26C), 38 edits
 #ifdef NON_MATCHING
-#include "unk/001BE2CC.h"
+#include "utl/filereader.h"
 extern "C" int func_001BE338(FileReader *, const char *);
 extern "C" int func_001BE36C(FileReader *, int, void *, unsigned int);
 extern "C" int func_001BE3C4(FileReader *, int);
