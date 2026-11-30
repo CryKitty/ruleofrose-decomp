@@ -1,6 +1,7 @@
 #include "ror.h"
 #include "include_asm.h"
 #include "mag/magscene.h"
+#include "game/gamflags.h"
 #include "game/gamman.h"
 #include "msg/msgman.h"
 void vecNormalize(float *);
@@ -14,10 +15,6 @@ struct MagGameState {
     int m_unk16C;
     int m_unk170;
 };
-struct MagGameFlags {
-    int m_unk00;
-    int m_flags;
-};
 struct MagGameGlobals {
     unsigned char m_unk0000[0xDC1C];
     MagGameState *m_state;          // +0xDC1C
@@ -26,7 +23,6 @@ struct MagGameGlobals {
 
 extern MagGameGlobals D_007A4440;
 extern MagGameState *D_007B205C;
-extern MagGameFlags *D_007B2060;
 extern "C" void func_001C5E1C(void *theGame);
 extern "C" void func_001C5F70(void *theGame, int theA);
 extern "C" int func_001C97C8(void *theGame);

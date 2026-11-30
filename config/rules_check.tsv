@@ -33,8 +33,7 @@ mnu/mnudlg	4	17
 mnu/mnuselect	0	1
 mnu/mnusvld	2	43
 sequence/sequence	0	5
-snd/rxmpeg	81	109
-snd/sndman	14	30
+snd/sndman	14	27
 system/sysnowloading	52	100
 task/naga_chunk	39	11
 task/tsk_bg_load	9	5

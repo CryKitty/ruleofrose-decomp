@@ -1,0 +1,64 @@
+#ifndef SND_RXMPEG_H
+#define SND_RXMPEG_H
+
+#include "ror.h"
+
+struct RxMpegPlayer {
+    int m_unk00;
+    int m_unk04;
+    int m_unk08;
+    int m_unk0C;
+    int m_unk10;
+    int m_unk14;
+    int m_unk18;
+    int m_unk1C;
+    int m_volume;
+    int m_unk24;
+    int m_unk28;
+    int m_width;
+    int m_height;
+    int m_unk34;
+    int m_unk38;
+    int m_unk3C;
+    int m_unk40;
+    unsigned char m_unk44[0x80];
+    int m_unkC4;
+};
+
+struct MsgQueue;
+
+struct RxMpegAudioStream {
+    int m_unk00;
+    int m_unk04;
+    int m_unk08;
+    int m_unk0C;
+    int m_unk10;
+    MsgQueue *m_unk14;
+    int m_unk18[8];
+    unsigned char m_unk38[8];
+};
+STATIC_ASSERT(sizeof(RxMpegAudioStream) == 0x40, RxMpegAudioStream_size);
+
+struct RxMpegPacket {
+    int m_unk00;
+    int m_unk04;
+    const char *m_data;
+    int m_size;
+};
+
+struct SndMpegCue {
+    int m_unk18;
+    int m_unk1C;
+    int m_unk20;
+    int m_leftVolume;
+    int m_rightVolume;
+    int m_reverb;
+    float m_pitch;
+};
+
+struct SndMan;
+struct SndSlot;
+extern "C" int func_00180BE4(SndMan *, int, int, int);
+extern "C" int func_00180F44(SndMan *, SndSlot *);
+
+#endif

@@ -4,22 +4,18 @@
 #include "game/gamsnd.h"
 extern "C" void rxSndSetMasterVolume(int, int);
 extern "C" int func_00180230(SndMan *, SndSlot *);
-extern "C" int func_00180F44(SndMan *, SndSlot *);
 extern "C" void func_0017FC74(int, int);
 extern "C" void rxSndSeStop(int, int);
 extern "C" void func_0017FAC4(SndMan *, int);
 extern "C" void func_0017FBA4(int, int);
 int sndConvertId(int);
 extern "C" int func_001E435C(GamSndMan *, int);
-extern "C" int func_00180BE4(void *, int, int, int);
-extern "C" int *func_0017F584(SndMan *, int);
 extern "C" int X4_func_001E4908(int, int, int, int) asm("func_001E4908");
 extern "C" int X4_func_001809D8(int, int, int, int) asm("func_001809D8");
 extern "C" int atoi(const char *);
 static inline GamSndMan *getSnd(GamMan *g) { return (GamSndMan *)g->m_snd; }
 
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int Xii_func_0017FB5C(int) asm("func_0017FB5C");
 extern "C" int Xiii_func_0017FB00(int, int) asm("func_0017FB00");
 extern "C" int Xiii_func_0017FBA4(int, int) asm("func_0017FBA4");
 extern "C" int Xiii_func_00180A90(int, int) asm("func_00180A90");
@@ -28,11 +24,9 @@ extern "C" int Xiiii_memset(int, int, int) asm("memset");
 extern "C" int X_func_0017F3B8(...) asm("func_0017F3B8");
 extern "C" int X_func_0017F514(...) asm("func_0017F514");
 extern "C" int X_func_0017F530(...) asm("func_0017F530");
-extern "C" int X_func_0017F584(...) asm("func_0017F584");
 extern "C" int X_func_0017F6B8(...) asm("func_0017F6B8");
 extern "C" int X_func_0017FAC4(...) asm("func_0017FAC4");
 extern "C" int X_func_0017FB00(...) asm("func_0017FB00");
-extern "C" int X_func_0017FB5C(...) asm("func_0017FB5C");
 extern "C" int X_func_0017FBA4(...) asm("func_0017FBA4");
 extern "C" int X_func_0017FC74(...) asm("func_0017FC74");
 extern "C" int X_func_0017FD58(...) asm("func_0017FD58");
@@ -199,7 +193,7 @@ extern "C" void func_0017F5E8(SndMan *arg0, int arg1)
 {
     int i;
     for (i = 0; i < 0x30; i++) {
-        SndSlot *p = (SndSlot *)func_0017F584(arg0, i);
+        SndSlot *p = func_0017F584(arg0, i);
         if (p != 0) {
             switch (arg1 & p->m_unk00) {
             case 1:
@@ -225,7 +219,7 @@ extern "C" void func_0017F6B8(SndMan *arg0)
 {
     int i;
     for (i = 0; i < 0x30; i++) {
-        SndSlot *p = (SndSlot *)func_0017F584(arg0, i);
+        SndSlot *p = func_0017F584(arg0, i);
         if (p != 0) {
             switch (p->m_unk00) {
             case 2:
@@ -365,7 +359,7 @@ extern "C" void func_0017FB00(int arg0, int arg1)
     *(char *)(arg1 + 0x44) = 0;
 }
 
-extern "C" int func_0017FB5C(int arg0)
+extern "C" SndSlot *func_0017FB5C(SndMan *arg0)
 {
     int i;
     int off;
@@ -373,13 +367,13 @@ extern "C" int func_0017FB5C(int arg0)
     int addr;
 
     i = 0;
-    p = arg0 + 0x234;
+    p = (int)arg0 + 0x234;
     off = 0;
     do {
-        addr = off + arg0;
+        addr = off + (int)arg0;
         off += 0x84;
         if (M2C_FIELD(addr, int *, 0x238) == -1) {
-            return p;
+            return (SndSlot *)p;
         }
         p += 0x84;
         i += 1;
@@ -400,7 +394,7 @@ extern "C" int func_0017FBC4(int arg0, int arg1)
     int temp_v0;
     int temp_v0_2;
 
-    temp_v0 = Xii_func_0017FB5C((int) arg0);
+    temp_v0 = (int)func_0017FB5C((SndMan *)arg0);
     if (temp_v0 != 0) {
         Xiii_func_0017FB00((int) arg0, temp_v0);
         if (arg1 == 0) {
@@ -431,8 +425,8 @@ extern "C" int func_0017FC90(SndMan *arg0)
     int count = 0;
     for (int i = 0; i < 0x30; i++) {
         if ((arg0->m_unk24[i >> 5] >> (i & 0x1F)) & 1) {
-            int *p = func_0017F584(arg0, i);
-            if (p != 0 && *p == 1) {
+            SndSlot *p = func_0017F584(arg0, i);
+            if (p != 0 && p->m_unk00 == 1) {
                 count++;
             }
         }
@@ -454,7 +448,7 @@ INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FD58);
 
 extern "C" int func_0017FF58(int arg0, int arg1, int arg2, int arg3, int arg4, float fparg0)
 {
-    int p = X_func_0017F584();
+    int p = (int)func_0017F584((SndMan *)arg0, arg1);
     if (p == 0) {
         return -1;
     }
@@ -484,7 +478,7 @@ extern "C" int func_0017FF58(int arg0, int arg1, int arg2, int arg3, int arg4, f
 
 extern "C" int func_0018000C(int arg0, int arg1, int arg2)
 {
-    int *p = (int *)X_func_0017F584(arg0, arg1);
+    int *p = (int *)func_0017F584((SndMan *)arg0, arg1);
     if (p == 0) {
         return -1;
     }
@@ -507,7 +501,7 @@ INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_00180078);
 
 extern "C" int func_001800D0(int arg0, int arg1)
 {
-    int *p = (int *)X_func_0017F584(arg0, arg1);
+    int *p = (int *)func_0017F584((SndMan *)arg0, arg1);
     if (p == 0) {
         return -1;
     }
