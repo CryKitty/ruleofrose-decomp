@@ -54,6 +54,14 @@ RUN curl -fsSL "$DL/ps2_compilers.tar.xz" | tar xJ \
     done \
  && rm -rf /tmp/dl/*
 
+# EE-GCC 3.2 (SCE, 2003-2004): SCE Japan's i3d library (mw/i3d,
+# 0x218500..0x237D00) is built with it at -O2 (it uses $t7/$t6 first and
+# 8-aligns every function, which no 2.9x build does; checked 2026-11-30).
+RUN set -e; mkdir -p /compilers/ps2/ee-gcc3.2-040921 \
+ && curl -fsSL "$DL/ee-gcc3.2-040921.tar.xz" | tar xJ -C /compilers/ps2/ee-gcc3.2-040921 \
+ && mkdir -p /compilers/ps2/ee-gcc3.2-030926 \
+ && curl -fsSL "$DL/ee-gcc3.2-030926.tar.gz" | tar xz -C /compilers/ps2/ee-gcc3.2-030926
+
 RUN chmod -R a+rX /compilers && find /compilers -type f \( -path "*/bin/*" -o -name "*.exe" -o -path "*/gcc-lib/*" \) -exec chmod +x {} +
 
 COPY ee-cc /usr/local/bin/ee-cc
