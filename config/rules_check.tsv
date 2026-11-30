@@ -7,7 +7,7 @@ game/gamstat	37	18
 game/gamtrg	4	32
 mag/maglife	17	2
 mag/maglifebwn	0	4
-mag/maglifebwnctrl	0	12
+mag/maglifebwnctrl	0	11
 mag/maglifebwnmode	0	13
 mag/maglifemenu	9	3
 mag/maglifemenusp	0	3
@@ -38,7 +38,7 @@ snd/sndman	14	31
 system/sysnowloading	52	101
 task/naga_chunk	39	11
 task/tsk_bg_load	9	5
-task/tsk_scene	8	11
+task/tsk_scene	8	6
 unk/0010F3A4	2	0
 unk/00166AD0	2	56
 unk/001693A4	13	28
@@ -48,7 +48,7 @@ unk/001BE2CC	1	113
 unk/001D1BEC	16	39
 unk/001D3B44	5	39
 unk/002039A4	26	20
-unk/002043DC	0	20
+unk/002043DC	0	9
 unk/0020ED9C	16	34
 unk/002155F4	0	5
 unk/BdlMain	7	30
@@ -83,7 +83,7 @@ unk/SctLayer	0	21
 unk/SeManager	9	13
 unk/TskAttack	0	8
 unk/TskCamera	0	3
-unk/TskDamage	0	9
+unk/TskDamage	0	8
 unk/TskEnemyTurn	0	15
 unk/TskMsgMan	35	169
 unk/TskMtnMove	0	4
