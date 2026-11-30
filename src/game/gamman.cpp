@@ -325,6 +325,8 @@ struct DstEntry1F84 {
 extern "C" int func_001D2AAC(int, unsigned int);
 extern "C" int func_001D2ADC(int, unsigned int);
 extern "C" int func_001D2B10(int, unsigned int);
+extern "C" int func_001D046C(int, unsigned int);
+extern "C" int func_001E0D70(void *, unsigned int);
 extern "C" int func_001D890C(int, int);
 extern "C" int Xiii_func_001DB71C(int, int) asm("func_001DB71C");
 extern "C" int func_001D89C4(int, int);
@@ -1316,7 +1318,83 @@ extern "C" void func_001C6F08(char *arg0, int arg1, void *arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C6FE0);
+extern "C" int func_001C6FE0(GamMan *arg0, int arg1, int arg2, int arg3)
+{
+    unsigned int ret = 0;
+    int stat = (arg3 != -1) ? arg3 : arg0->getCurStat();
+    if ((unsigned int)arg2 < 0x10U) {
+        switch (arg2) {
+        case 0:
+        case 1:
+        case 3:
+            {
+                unsigned int val = ((stat & 3) << 30) | ((arg0->m_unk21F7C & 0x7F) << 16);
+                val |= ((arg2 & 0x1F) << 23);
+                val |= 0x10000000;
+                ret = val | arg0->m_unk225F4[1];
+                while (func_001D046C((int)arg0, ret) != 0) {
+                    ret--;
+                }
+                arg0->m_unk225F4[1] = (ret & 0x2FF) - 1;
+            }
+            break;
+        case 2:
+            {
+                unsigned int val = ((stat & 3) << 30) | ((arg0->m_unk21F7C & 0x7F) << 16);
+                val |= ((arg2 & 0x1F) << 23);
+                val |= 0x10000000;
+                ret = val | arg0->m_unk225F4[0];
+                while (func_001D046C((int)arg0, ret) != 0) {
+                    ret--;
+                }
+                arg0->m_unk225F4[0] = (ret & 0x2FF) - 1;
+            }
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            {
+                unsigned int hi = ((stat & 3) << 30) | ((arg0->m_unk21F7C & 0x7F) << 16);
+                unsigned int lo = ((arg2 & 0x1F) << 23) | ((arg1 & 3) << 28);
+                hi |= lo;
+                ret = hi | arg0->m_unk225F4[2];
+                while (func_001D046C((int)arg0, ret) != 0) {
+                    ret--;
+                }
+                arg0->m_unk225F4[2] = (ret & 0x2FF) - 1;
+            }
+            break;
+        case 13:
+            {
+                unsigned int val = ((stat & 3) << 30) | ((arg2 & 0x1F) << 23);
+                val |= ((arg0->m_unk21F7C & 0x7F) << 16);
+                ret = val | arg0->m_unk225F4[3];
+                while (func_001E0D70(arg0->m_trg, ret) != 0) {
+                    ret--;
+                }
+                arg0->m_unk225F4[3] = (ret & 0x2FF) - 1;
+            }
+            break;
+        case 10:
+        case 11:
+        case 12:
+        case 14:
+        case 15:
+            {
+                int id = arg0->m_unk225F4[3];
+                unsigned int val = ((stat & 3) << 30) | ((arg2 & 0x1F) << 23);
+                arg0->m_unk225F4[3] = id - 1;
+                val |= ((arg0->m_unk21F7C & 0x7F) << 16);
+                ret = val | id;
+            }
+            break;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C7210);
 
