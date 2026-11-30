@@ -178,6 +178,24 @@ Tested at `-Os` against this repo's `NON_MATCHING` functions (sources: gt4-decom
   `__attribute__((const))` must follow `asm("...")`, and GCC will drop calls to
   `const` functions whose return value is unused.
 
+## Ideas from GT4 and Xenosaga still to check at `-Os` (external research, 2026-11-29)
+
+Matches their authors report at `-O2`; not yet tried here. Sources:
+gt4-decomp `knowledge/ee-gcc-2.96.md` and `knowledge/gcc296-codegen-map.md`,
+decomp-compat-kit `docs/MATCHING-PLAYBOOK.md`.
+
+- Register priority through an inline helper's parameter: passing a constant
+  through a `static inline` helper (`set2(2, mask, t)` calling
+  `set(mask, 2, t)`) changes the pseudo and its priority (GT4
+  `func_0055C398`: 8 differences to MATCH; a sibling did not improve).
+- `&global` handed to an inline helper (`put(&g_value, n)` with
+  `*dst = read(n)` inside) computes the address before the `jal` and keeps it
+  for the store after it; `g_value = read(n)` does not (GT4 `func_00563CC8`).
+- Only the `%hi` reused: some originals keep `lui $sN, %hi(D)` across calls
+  and add `%lo` later in each arm. Compare the HI16 and LO16 relocations
+  apart; a named pointer local (`T *p = &D;`) and the inline-helper form are
+  the two shapes to try.
+
 ## Ideas from gt4-decomp: no effect seen at `-Os`
 
 - **C++ class members having alias set 0 vs `int *` / `M2C_FIELD`** (map 379-394):
