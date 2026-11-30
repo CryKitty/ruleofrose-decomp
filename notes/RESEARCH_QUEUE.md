@@ -125,6 +125,25 @@ judgement and go to Sonnet.
   evidence per boundary, in the format of config/splits_manual.tsv; also
   which of our still-unnamed SDK functions sit inside a known object.
   Output notes/research/R31-sdk-split.md; nothing applied.
+- [ ] R32 The sequence (event script) format and VM, for tools/seqdis.py
+  (2026-11-30, owner: "adelante con 4"). The game runs its rooms, events
+  and chapters from compiled scripts; the interpreter is in
+  sequence/sequence (0x20D624, many `return 0` stubs: natives?) and
+  unk/0020ED9C (0x20ED9C.., ~300 functions, D_007B2060 globals; its
+  .ctors entry is func_002155D4 -> func_002155A8). Find: where scripts
+  live on the disc (the owner's ISO: E:/Rule of Rose decomp - discos/Rule
+  of Rose (USA)/Rule of Rose.iso; tools/disc_scan.py lists files; packs
+  are .rpk), how the game loads one (file names the code builds, e.g.
+  "W001"/"A168"/"G000"-style ids if any), the image layout (header,
+  function table, string table), the bytecode: the dispatch loop (a jump
+  table over opcodes: tools/ctxcard.py <func> shows jtbl_ refs), each
+  opcode's operand sizes and meaning, and the native call numbers with
+  the function each one calls. Evidence per opcode (the case address).
+  Output notes/research/R32-sequence-vm.md with a table of opcodes and
+  natives, and the pack layout; no tool, nothing applied. Hint: RosePan's
+  README says its seqdis.py "disassembles a sequence script image from its
+  pack: functions, natives by number, strings at their load" (idea only;
+  its code has no licence).
 - [x] R28 Which near misses Smoke can close (2026-11-23). Smoke
   (tools/cpp_perm.py + tools/cpp_perm_queue.py, log
   build/workers/cpp-perm.log, runs in build/cpp_perm/) has 3 matches in
