@@ -209,20 +209,15 @@ TskBGLoadArea::TskBGLoadArea(const char *theName, int arg2, int arg3)
     vfunc_07(theName, arg2, arg3);
 }
 
-// NON_MATCHING: 7/39 differ, 8 edits
-#ifdef NON_MATCHING
 extern "C" void func_0021838C(char *, const char *, int);
 void TskBGLoadArea::vfunc_07(const char *theName, int arg2, int arg3)
 {
     func_0021838C(m_fileName, theName, 0x100);
-    m_unk984 = arg2;
     m_step = 0;
+    m_unk984 = arg2;
     func_001FCE40((int)this, (int)m_fileName, (int)&m_buf[0x40 - ((int)m_buf % 0x40)], 0x800, 0, 1);
     m_step = 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadArea__vfunc_07);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/task/tsk_bg_load", TskBGLoadArea__vfunc_04);
 
