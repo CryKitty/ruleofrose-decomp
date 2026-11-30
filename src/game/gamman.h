@@ -86,6 +86,18 @@ struct GamMsgRect {
     int m_unk1C;
 };
 
+// m_unk22470's element, 0x30 bytes (func_001C5FFC, func_001C621C).
+struct GamElem22470 {
+    int m_unk00;                // +0x00
+    int m_unk04;                // +0x04
+    int m_unk08;                // +0x08
+    float m_unk0C[3];           // +0x0C
+    float m_unk18[3];           // +0x18
+    float m_unk24;              // +0x24
+    float m_unk28;              // +0x28
+    int m_unk2C;                // +0x2C
+};
+
 // m_unk22540's element: 0x20 bytes copied with ld/sd (aligned to 8).
 struct GamElem22540 {
     float m_val;                // +0x00
@@ -238,7 +250,8 @@ public:
     unsigned int m_unk22368;                        // +0x22368
     char m_unk2236C[4][0x40];                       // +0x2236C: four strings: func_001C143C clears the first byte of each
     int m_unk2246C;                                 // +0x2246C
-    unsigned char m_pad22470[0xC0];
+    GamElem22470 m_unk22470[3];                     // +0x22470..+0x224FF
+    unsigned char m_pad22500[0x30];
     int m_unk22530;                                 // +0x22530
     unsigned char m_pad22534[0xC];
     GamElem22540 m_unk22540[3];                     // +0x22540: func_001C6470 copies one in from D_006FBD80+0x2AAE0; m_val -1.0f means unused

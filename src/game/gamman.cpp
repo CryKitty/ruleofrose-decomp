@@ -1104,7 +1104,44 @@ extern "C" void func_001C5F70(GamMan *arg0)
     (*(int *)&arg0->m_sysFlg2) |= 8;
 }
 
+// NON_MATCHING: 114/135 differ, 1 reloc differs (size 0x21C, game 0x220), 15 edits
+#ifdef NON_MATCHING
+#include "dog/dogcamera.h"
+extern "C" void func_00118960__9MagSystemPi(void *, int *);
+extern "C" float func_0013D4D0(void *);
+extern "C" void func_001C5FFC(GamMan *arg0)
+{
+    if (arg0->m_unk22530 >= 3) {
+        return;
+    }
+
+    int sp[2];
+    func_00118960__9MagSystemPi(&D_006E9840, sp);
+    sp[0] &= 0xF;
+    if ((unsigned int)sp[0] < 6U) {
+        arg0->m_unk22470[arg0->m_unk22530].m_unk00 = sp[0];
+        arg0->m_unk22470[arg0->m_unk22530].m_unk04 = sp[1];
+        arg0->m_unk22470[arg0->m_unk22530].m_unk08 = arg0->m_unk21F78;
+        if ((unsigned int)(sp[0] - 3) < 3U) {
+            float *fov2 = &arg0->m_unk22470[arg0->m_unk22530].m_unk28;
+            *fov2 = func_0013D4D0((char *)&D_006E9840 + 0x12540);
+        }
+        DogCamera *cam = (DogCamera *)((char *)&D_006E9840 + 0x3D0B0);
+        float *pos = arg0->m_unk22470[arg0->m_unk22530].m_unk0C;
+        pos[0] = cam->m_unk40.m_x;
+        pos[1] = cam->m_unk40.m_y;
+        pos[2] = cam->m_unk40.m_z;
+        float *rot = arg0->m_unk22470[arg0->m_unk22530].m_unk18;
+        rot[0] = cam->m_unk50.m_x;
+        rot[1] = cam->m_unk50.m_y;
+        rot[2] = cam->m_unk50.m_z;
+        arg0->m_unk22470[arg0->m_unk22530].m_unk24 = cam->m_fov;
+        arg0->m_unk22530++;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C5FFC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C621C);
 
