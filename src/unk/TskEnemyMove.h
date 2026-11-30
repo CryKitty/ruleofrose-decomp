@@ -242,6 +242,7 @@ int func_001FF664(TskEnemyAct *);
 int func_001FF830(TskEnemyAct *);
 int func_001FF9FC(TskEnemyAct *);
 int func_001FFBC0(TskEnemyAct *);
+int func_001FFCE0(TskEnemyAct *);
 int func_001FFFC0(TskEnemyAct *);
 int func_0020014C(TskEnemyAct *);
 int func_002002CC(TskEnemyAct *);
