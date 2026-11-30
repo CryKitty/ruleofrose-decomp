@@ -11,9 +11,26 @@ extern "C" int func_0021A8E0(tag_I3rRoot_s *);
 extern "C" int func_00226C58(void *, void *, float (*)[4]);
 extern "C" void func_0013AB30(MagScene *, int, int, void *, int, int, int);
 extern "C" void func_0013B870(MagScene *, DogActor *, void *);
+extern "C" void *func_0021B550(void *, int, unsigned long long);
+extern "C" unsigned long long func_0021C940(int, int, int);
+extern "C" unsigned long long func_0021C8C8(int, int, int, int, float);
+extern "C" void *func_0021C140(void *, unsigned long long, unsigned long long, unsigned long long);
+extern "C" void *func_00223378(void *);
+extern "C" void func_00223398(void *, void *);
+extern "C" void func_0013B20C(MagScene *, void *);
 extern const char D_002EDFD0[];
+extern const char D_002EDFE8[];
 extern const char D_002EE020[];
 extern const char D_002EE1D0[];
+struct MagSceneQuad298C78 {
+    float m_w;
+    float m_h;
+    float m_x0;
+    float m_y0;
+    float m_x1;
+    float m_y1;
+};
+extern MagSceneQuad298C78 D_00298C78;
 struct MagSceneSortItem {
     DogActor *m_unk00;
     int m_key;
@@ -78,7 +95,40 @@ extern "C" int func_0013963C(MagScene *scene)
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_00139664);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_00139920);
+extern "C" void func_00139920(MagScene *scene, void *arg1, int arg2, const float *arg3, const float *arg4)
+{
+    int renderStage = func_0021F7E0(arg1, 1000.0f);
+    ((renderStage != 0) ? (void)0 : ror_assert(D_002EDFD0, 0x127, D_002EDFE8));
+    void *pkt = func_00223378((void *)renderStage);
+    pkt = func_0021B550(pkt, 0x4C, 0x200ULL);
+    pkt = func_0021B550(pkt, 0x4E, 0x3A000200ULL);
+    pkt = func_0021B550(pkt, 0x18, 0ULL);
+    pkt = func_0021B550(pkt, 0x47, 0x30000ULL);
+    pkt = func_0021B550(pkt, 0x42, 0ULL);
+    unsigned long long p0 = func_0021C940(0, 0, 0);
+    unsigned long long p1 = func_0021C940(0, 0, 0);
+    unsigned long long p2 = func_0021C8C8(0, 0, 0, 0x80, 1.0f);
+    func_00223398((void *)renderStage, func_0021B550(func_0021C140(pkt, p0, p1, p2), 0x47, 0x70000ULL));
+    func_00223240(renderStage, arg2);
+    float mat[4][4];
+    func_00237340(mat);
+    func_00237848(mat, mat, arg4[2]);
+    func_00237818(mat, mat, arg4[0]);
+    func_00237830(mat, mat, arg4[1]);
+    func_00237640(mat, mat, arg3);
+    func_00237678(mat, mat);
+    MagSceneQuad298C78 *q = &D_00298C78;
+    float w = q->m_w;
+    float half = 0.5f;
+    float a = w * half;
+    float b = w * -half;
+    q->m_y1 = a;
+    q->m_y0 = a;
+    q->m_x1 = b;
+    q->m_x0 = b;
+    func_00223260(renderStage, func_00226C58(arg1, q, mat));
+    func_0013B20C(scene, (void *)renderStage);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenerender", D_002EDFB0);
 
