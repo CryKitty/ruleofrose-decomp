@@ -2,6 +2,9 @@
 #include "unk/mnuBase.h"
 #include "bed/bedpfh.h"
 #include "bed/bedpad.h"
+extern "C" void func_00192BA4(MnuPBook *, int, int, int, int, int);
+extern "C" int func_001D83D0(void *, int, int, int);
+extern "C" void func_00196EA4(MnuPBook *);
 
 // still used by func_00193A1C and func_00194148 (their typed versions do not match yet)
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -1665,9 +1668,44 @@ extern "C" void MnuPBook__vfunc_01(char *arg0, int arg1)
     }
 }
 
+struct PBookSaveData {
+    int m_pad00[0x11];
+    int m_unk44;
+    int m_pad48[0x53];
+    int m_page;
+};
+struct PBookSysWork {
+    unsigned char m_pad[0xDC1C];
+    PBookSaveData *m_save1;
+    unsigned int *m_save2;
+};
+extern PBookSysWork D_007A4440;
+
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F8048);
 
-INCLUDE_ASM("asm/nonmatchings/unk/MnuPBook", MnuPBook__vfunc_02);
+extern "C" void MnuPBook__vfunc_02(MnuPBook *self, int arg1)
+{
+    func_00192BA4(self, arg1, 0x40, 0x20, 0x40, 0x22);
+    self->m_unk118 = func_001D83D0(&D_007812C0, 1, self->m_unk114, 0);
+    self->m_unk11C = ((int *)D_007A4440.m_save1)[func_001D83D0(&D_007812C0, 1, self->m_unk114, 4)];
+    unsigned int bit = func_001D83D0(&D_007812C0, 1, self->m_unk114, 6);
+    if (D_007A4440.m_save2[bit >> 5] & (1 << (bit & 0x1F))) {
+        self->m_flags |= 0x40000;
+    }
+    int page = ((int *)D_007A4440.m_save1)[func_001D83D0(&D_007812C0, 1, self->m_unk114, 7)];
+    int cur = page - 1;
+    self->m_curPage = cur;
+    if ((cur & 1) == 0) {
+        self->m_curPage = page - 2;
+    }
+    self->m_unk8B8 = 0;
+    self->m_unk124 = 0;
+    self->m_state = 0;
+    self->m_textBuf = func_00194588(0x200);
+    __builtin_memcpy(self->m_rpkPath, "data/mnurpk/mnupbook/mnupbook.rpk", 34);
+    self->vfunc10();
+    func_00196EA4(self);
+}
 
 extern "C" void MnuPBook__vfunc_03(MnuPBook *arg0)
 {
@@ -1906,17 +1944,6 @@ INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F80E0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F80F0);
 
-struct PBookSaveData {
-    int m_pad00[0x11];
-    int m_unk44;
-    int m_pad48[0x53];
-    int m_page;
-};
-struct PBookSysWork {
-    unsigned char m_pad[0xDC1C];
-    PBookSaveData *m_save1;
-    unsigned int *m_save2;
-};
 extern "C" int PBookStateFormat(...) asm("func_00279C98");
 extern "C" int Xii_func_00131550(int) asm("func_00131550");
 extern "C" int Xii_func_00192F3C(MnuPBook *) asm("func_00192F3C");
@@ -1930,7 +1957,6 @@ extern "C" int Xiii_func_00197A74(MnuPBook *, int) asm("func_00197A74");
 extern "C" int Xiiiii_func_00131184(int, int, int, int) asm("func_00131184");
 extern "C" int Xiiiii_func_001311BC(int, int, int, int) asm("func_001311BC");
 extern "C" int Xiiiii_func_001D83D0(int, int, int, int) asm("func_001D83D0");
-extern PBookSysWork D_007A4440;
 static inline bool PBookStateReady(int object) { return Xii_func_00131550(object) >= 5; }
 extern int D_007812C0, D_007B2580;
 static inline PBookSaveData *PBookStateObject1(PBookSysWork *game) { return game->m_save1; }
