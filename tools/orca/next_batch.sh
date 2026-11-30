@@ -77,7 +77,7 @@ done
 ST=build/workers; mkdir -p "$ST"; ENV="$ST/$NAME.env"; SKIP="$ST/skipped.txt"; touch "$SKIP"
 STATS="$ST/stats.tsv"
 HANDLE=""; BUSY=""; FILE=""; AVOID=""; BATCH=""; STATUS=""; RETRY=""; MODEL=""; SENT=""; LOOPARGS=""
-ENDED=""; RESUME=""
+ENDED=""; RESUME=""; WINDOW=""
 ZERO=0; FZERO=0; DROPPED=""; SINCE_NEW=0; AGENT=""; PRIMARY=""; RESERVE=""; ON_RESERVE=""
 # shellcheck disable=SC1090
 [ -f "$ENV" ] && . "./$ENV"
@@ -110,7 +110,7 @@ done
 save() {
   { echo "HANDLE='$HANDLE'"; echo "BUSY='$BUSY'"; echo "FILE='$FILE'"; echo "AVOID='$AVOID'"
     echo "BATCH='$BATCH'"; echo "STATUS='$STATUS'"; echo "RETRY='$RETRY'"; echo "MODEL='$MODEL'"
-    echo "SENT='$SENT'"; echo "ENDED='$ENDED'"; echo "RESUME='$RESUME'"
+    echo "SENT='$SENT'"; echo "ENDED='$ENDED'"; echo "RESUME='$RESUME'"; echo "WINDOW='$WINDOW'"
     echo "LOOPARGS='$LOOPARGS'"; echo "ZERO='$ZERO'"; echo "SINCE_NEW='$SINCE_NEW'"
     echo "FZERO='$FZERO'"; echo "DROPPED='$DROPPED'"
     echo "AGENT='$AGENT'"; echo "PRIMARY='$PRIMARY'"; echo "RESERVE='$RESERVE'"; echo "ON_RESERVE='$ON_RESERVE'"; } > "$ENV"
@@ -233,6 +233,17 @@ others=$(for e in "$ST"/*.env; do
 funcs=""
 R=${RETRY:+--retry $NAME}
 # shellcheck disable=SC2086
+# Near the end of a quota window (its usual length from quota.tsv, the
+# minutes from the reset to the next cut), a big batch would be cut: send at
+# most 3 functions then (system review B3 #18).
+if [ -n "$WINDOW" ] && [ -f "$ST/quota.tsv" ]; then
+  usual=$(awk -F'\t' -v w="$NAME" '$2 == w && $6 > 0 {print $6}' "$ST/quota.tsv" | sort -n |
+          awk '{a[NR] = $1} END {if (NR >= 2) print a[int((NR + 1) / 2)]}')
+  if [ -n "$usual" ] && [ $(( ($(date +%s) - WINDOW) / 60 )) -ge $(( usual - 25 )) ] && [ "$NAMES" -gt 3 ]; then
+    echo "$NAME: near the end of its usual ${usual}-min quota window: a batch of 3"
+    NAMES=3
+  fi
+fi
 [ -n "$FILE" ] && funcs=$("$PY" tools/backlog.py $R --file "$FILE" --min "$MIN" --max "$MAX" --names "$NAMES" --budget "$BUDGET")
 if [ -z "$funcs" ]; then
   [ -z "$NEWFILE" ] || { echo "$NEWFILE has no functions of up to $MAX instructions left"; exit 1; }
@@ -363,10 +374,11 @@ if [ $code -eq 3 ]; then
     # For the bars and tick.sh: when it comes back, and how long the cut
     # batch had run (build/workers/quota.tsv).
     RESUME=$(date -d "@$(( $(date +%s) + secs ))" '+%H:%M' 2>/dev/null); save
-    [ -e "$ST/quota.tsv" ] || printf 'time\tworker\tmodel\tbatch_minutes\treset_seconds\n' > "$ST/quota.tsv"
-    printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %H:%M')" "$NAME" "$MODEL" "$(( ($(date +%s) - ${SENT:-$(date +%s)}) / 60 ))" "$secs" >> "$ST/quota.tsv"
+    [ -e "$ST/quota.tsv" ] || printf 'time\tworker\tmodel\tbatch_minutes\treset_seconds\twindow_minutes\n' > "$ST/quota.tsv"
+    win=""; [ -z "$WINDOW" ] || win=$(( ($(date +%s) - WINDOW) / 60 ))
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %H:%M')" "$NAME" "$MODEL" "$(( ($(date +%s) - ${SENT:-$(date +%s)}) / 60 ))" "$secs" "$win" >> "$ST/quota.tsv"
     sleep "$secs"
-    RESUME=""; save
+    RESUME=""; WINDOW=$(date +%s); save
   fi
   again="--new"
 elif [ $code -ne 0 ]; then
