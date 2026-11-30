@@ -842,7 +842,7 @@ unsigned int func_0022A7A0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022A7B8(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A7D0);
+I3rItemEntry *func_0022A7D0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022A7E0(I3rItem *theItem)
 {
@@ -854,13 +854,13 @@ unsigned int func_0022A800(I3rItem *theItem) { return I3D_U24(theItem->m_data[1]
 
 I3rItemEntry *func_0022A818(I3rItem *theItem, int theN) { return &theItem->m_data[1].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A830);
+I3rItemEntry *func_0022A830(I3rItem *theItem) { return theItem->m_data[1].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A840);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A860);
+I3rItemData *func_0022A860(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A870);
+int func_0022A870(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
 void func_0022A880(void) {
 }
@@ -868,17 +868,17 @@ void func_0022A880(void) {
 void func_0022A888(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A890);
+I3rItemData *func_0022A890(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A898);
+int func_0022A898(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8A8);
+I3rItemData *func_0022A8A8(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8B8);
+int func_0022A8B8(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8C8);
+I3rItemData *func_0022A8C8(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8D8);
+int func_0022A8D8(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
 void func_0022A8E8(void) {
 }
@@ -886,31 +886,31 @@ void func_0022A8E8(void) {
 void func_0022A8F0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8F8);
+I3rItemData *func_0022A8F8(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A900);
+int func_0022A900(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A910);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A938);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A960);
+I3rItemData *func_0022A960(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A968);
+int func_0022A968(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A978);
+I3rItemData *func_0022A978(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A988);
+int func_0022A988(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A998);
+I3rItemData *func_0022A998(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9A8);
+int func_0022A9A8(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
 unsigned int func_0022A9B8(I3rItem *theItem) { return I3D_U24(theItem->m_data[3].m_unk4); }
 
 I3rItemEntry *func_0022A9D0(I3rItem *theItem, int theN) { return &theItem->m_data[3].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9E8);
+I3rItemEntry *func_0022A9E8(I3rItem *theItem) { return theItem->m_data[3].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9F8);
 
@@ -922,7 +922,7 @@ unsigned int func_0022AA48(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022AA60(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA78);
+I3rItemEntry *func_0022AA78(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022AA88(I3rItem *theItem)
 {
@@ -940,7 +940,7 @@ unsigned int func_0022AAB8(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022AAD0(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AAE8);
+I3rItemEntry *func_0022AAE8(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022AAF8(I3rItem *theItem)
 {
@@ -950,13 +950,13 @@ I3rItemEntry *func_0022AAF8(I3rItem *theItem)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AB18);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABC0);
+I3rItemData *func_0022ABC0(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABC8);
+int func_0022ABC8(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABD8);
+I3rItemData *func_0022ABD8(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABE8);
+int func_0022ABE8(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022ABF8(void) {
 }
@@ -964,9 +964,9 @@ void func_0022ABF8(void) {
 void func_0022AC00(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC08);
+I3rItemData *func_0022AC08(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC10);
+int func_0022AC10(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 unsigned int func_0022AC20(I3rItem *theItem) { return I3D_U24(theItem->m_data[1].m_unk4); }
 
@@ -980,7 +980,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC88);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ACC8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ACF0);
+I3rItemEntry *func_0022ACF0(I3rItem *theItem) { return theItem->m_data[1].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AD00);
 
@@ -998,7 +998,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF20);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF58);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF80);
+I3rItemEntry *func_0022AF80(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022AF90(I3rItem *theItem)
 {
@@ -1006,9 +1006,9 @@ I3rItemEntry *func_0022AF90(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AFB0);
+I3rItemData *func_0022AFB0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AFC0);
+int func_0022AFC0(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 unsigned int func_0022AFD0(I3rItem *theItem) { return I3D_U24(theItem->m_data[2].m_unk4); }
 
@@ -1022,7 +1022,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B038);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B078);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B0A0);
+I3rItemEntry *func_0022B0A0(I3rItem *theItem) { return theItem->m_data[2].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B0B0);
 
@@ -1030,25 +1030,25 @@ unsigned int func_0022B0D0(I3rItem *theItem) { return I3D_U24(theItem->m_data[3]
 
 I3rItemEntry *func_0022B0E8(I3rItem *theItem, int theN) { return &theItem->m_data[3].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B100);
+I3rItemEntry *func_0022B100(I3rItem *theItem) { return theItem->m_data[3].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B110);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B130);
+I3rItemData *func_0022B130(I3rItem *theItem) { return &theItem->m_data[4]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B140);
+int func_0022B140(I3rItem *theItem) { return theItem->m_data[4].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B150);
+I3rItemData *func_0022B150(I3rItem *theItem) { return &theItem->m_data[5]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B160);
+int func_0022B160(I3rItem *theItem) { return theItem->m_data[5].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B170);
+I3rItemData *func_0022B170(I3rItem *theItem) { return &theItem->m_data[6]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B180);
+int func_0022B180(I3rItem *theItem) { return theItem->m_data[6].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B190);
+I3rItemData *func_0022B190(I3rItem *theItem) { return &theItem->m_data[7]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B1A0);
+int func_0022B1A0(I3rItem *theItem) { return theItem->m_data[7].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B1B0);
 
@@ -1195,21 +1195,21 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C6F8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C730);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C768);
+I3rItemData *func_0022C768(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C770);
+int func_0022C770(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C780);
+I3rItemData *func_0022C780(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C790);
+int func_0022C790(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7A0);
+I3rItemData *func_0022C7A0(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7B0);
+int func_0022C7B0(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7C0);
+I3rItemData *func_0022C7C0(I3rItem *theItem) { return &theItem->m_data[3]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7D0);
+int func_0022C7D0(I3rItem *theItem) { return theItem->m_data[3].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7E0);
 
@@ -1227,7 +1227,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C870);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C8A8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C8D0);
+I3rItemEntry *func_0022C8D0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022C8E0(I3rItem *theItem)
 {
@@ -1247,7 +1247,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C968);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C9A8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C9D0);
+I3rItemEntry *func_0022C9D0(I3rItem *theItem) { return theItem->m_data[1].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C9E0);
 
@@ -1261,7 +1261,7 @@ unsigned int func_0022CA10(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022CA28(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA40);
+I3rItemEntry *func_0022CA40(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022CA50(I3rItem *theItem)
 {
@@ -1279,7 +1279,7 @@ unsigned int func_0022CA80(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022CA98(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CAB0);
+I3rItemEntry *func_0022CAB0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022CAC0(I3rItem *theItem)
 {
@@ -1299,7 +1299,7 @@ unsigned int func_0022CB40(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022CB58(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB70);
+I3rItemEntry *func_0022CB70(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022CB80(I3rItem *theItem)
 {
@@ -1319,7 +1319,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC08);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC48);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC70);
+I3rItemEntry *func_0022CC70(I3rItem *theItem) { return theItem->m_data[1].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC80);
 
@@ -1335,13 +1335,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD08);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD48);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD70);
+I3rItemEntry *func_0022CD70(I3rItem *theItem) { return theItem->m_data[2].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD80);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDA0);
+I3rItemData *func_0022CDA0(I3rItem *theItem) { return &theItem->m_data[3]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDB0);
+int func_0022CDB0(I3rItem *theItem) { return theItem->m_data[3].m_unk0 != 0; }
 
 unsigned int func_0022CDC0(I3rItem *theItem) { return I3D_U24(theItem->m_data[4].m_unk4); }
 
@@ -1355,7 +1355,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE28);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE68);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE90);
+I3rItemEntry *func_0022CE90(I3rItem *theItem) { return theItem->m_data[4].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CEA0);
 
@@ -1363,7 +1363,7 @@ unsigned int func_0022CEC0(I3rItem *theItem) { return I3D_U24(theItem->m_data[5]
 
 I3rItemEntry *func_0022CED8(I3rItem *theItem, int theN) { return &theItem->m_data[5].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CEF0);
+I3rItemEntry *func_0022CEF0(I3rItem *theItem) { return theItem->m_data[5].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF00);
 
@@ -1375,7 +1375,7 @@ unsigned int func_0022CF50(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022CF68(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF80);
+I3rItemEntry *func_0022CF80(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022CF90(I3rItem *theItem)
 {
@@ -1383,9 +1383,9 @@ I3rItemEntry *func_0022CF90(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFB0);
+I3rItemData *func_0022CFB0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFC0);
+int func_0022CFC0(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022CFD0(void) {
 }
@@ -1393,17 +1393,17 @@ void func_0022CFD0(void) {
 void func_0022CFD8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFE0);
+I3rItemData *func_0022CFE0(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFE8);
+int func_0022CFE8(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFF8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D030);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D068);
+I3rItemData *func_0022D068(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D070);
+int func_0022D070(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D080);
 
@@ -1415,13 +1415,13 @@ void func_0022D0B0(void) {
 void func_0022D0B8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0C0);
+I3rItemData *func_0022D0C0(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0C8);
+int func_0022D0C8(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0D8);
+I3rItemData *func_0022D0D8(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0E8);
+int func_0022D0E8(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022D0F8(void) {
 }
@@ -1429,9 +1429,9 @@ void func_0022D0F8(void) {
 void func_0022D100(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D108);
+I3rItemData *func_0022D108(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D110);
+int func_0022D110(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D120);
 
@@ -1441,7 +1441,7 @@ unsigned int func_0022D150(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D168(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D180);
+I3rItemEntry *func_0022D180(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D190(I3rItem *theItem)
 {
@@ -1459,7 +1459,7 @@ unsigned int func_0022D1C0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D1D8(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D1F0);
+I3rItemEntry *func_0022D1F0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D200(I3rItem *theItem)
 {
@@ -1485,7 +1485,7 @@ unsigned int func_0022D328(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D340(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D358);
+I3rItemEntry *func_0022D358(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D368(I3rItem *theItem)
 {
@@ -1499,15 +1499,15 @@ void func_0022D388(void) {
 void func_0022D390(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D398);
+I3rItemData *func_0022D398(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3A0);
+int func_0022D3A0(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 unsigned int func_0022D3B0(I3rItem *theItem) { return I3D_U24(theItem->m_data[1].m_unk4); }
 
 I3rItemEntry *func_0022D3C8(I3rItem *theItem, int theN) { return &theItem->m_data[1].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3E0);
+I3rItemEntry *func_0022D3E0(I3rItem *theItem) { return theItem->m_data[1].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3F0);
 
@@ -1541,7 +1541,7 @@ unsigned int func_0022D4A0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D4B8(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D4D0);
+I3rItemEntry *func_0022D4D0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D4E0(I3rItem *theItem)
 {
@@ -1549,9 +1549,9 @@ I3rItemEntry *func_0022D4E0(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D500);
+I3rItemData *func_0022D500(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D510);
+int func_0022D510(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D520);
 
@@ -1565,7 +1565,7 @@ unsigned int func_0022D580(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D598(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5B0);
+I3rItemEntry *func_0022D5B0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D5C0(I3rItem *theItem)
 {
@@ -1573,9 +1573,9 @@ I3rItemEntry *func_0022D5C0(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5E0);
+I3rItemData *func_0022D5E0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5F0);
+int func_0022D5F0(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022D600(void) {
 }
@@ -1593,7 +1593,7 @@ unsigned int func_0022D620(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D638(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D650);
+I3rItemEntry *func_0022D650(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D660(I3rItem *theItem)
 {
@@ -1601,9 +1601,9 @@ I3rItemEntry *func_0022D660(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D680);
+I3rItemData *func_0022D680(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D690);
+int func_0022D690(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022D6A0(void) {
 }
@@ -1615,25 +1615,25 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D6B0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D710);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D770);
+I3rItemData *func_0022D770(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D778);
+int func_0022D778(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D788);
+I3rItemData *func_0022D788(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D798);
+int func_0022D798(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7A8);
+I3rItemData *func_0022D7A8(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7B8);
+int func_0022D7B8(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7C8);
+I3rItemData *func_0022D7C8(I3rItem *theItem) { return &theItem->m_data[3]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7D8);
+int func_0022D7D8(I3rItem *theItem) { return theItem->m_data[3].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7E8);
+I3rItemData *func_0022D7E8(I3rItem *theItem) { return &theItem->m_data[4]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7F8);
+int func_0022D7F8(I3rItem *theItem) { return theItem->m_data[4].m_unk0 != 0; }
 
 void func_0022D808(void) {
 }
@@ -1651,7 +1651,7 @@ unsigned int func_0022D828(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D840(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D858);
+I3rItemEntry *func_0022D858(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D868(I3rItem *theItem)
 {
@@ -1677,13 +1677,13 @@ void func_0022D8A8(void) {
 void func_0022D8B0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8B8);
+I3rItemData *func_0022D8B8(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8C0);
+int func_0022D8C0(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8D0);
+I3rItemData *func_0022D8D0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8E0);
+int func_0022D8E0(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022D8F0(void) {
 }
@@ -1691,17 +1691,17 @@ void func_0022D8F0(void) {
 void func_0022D8F8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D900);
+I3rItemData *func_0022D900(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D908);
+int func_0022D908(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D918);
+I3rItemData *func_0022D918(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D928);
+int func_0022D928(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D938);
+I3rItemData *func_0022D938(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D948);
+int func_0022D948(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
 void func_0022D958(void) {
 }
@@ -1709,9 +1709,9 @@ void func_0022D958(void) {
 void func_0022D960(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D968);
+I3rItemData *func_0022D968(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D970);
+int func_0022D970(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 void func_0022D980(void) {
 }
@@ -1723,7 +1723,7 @@ unsigned int func_0022D990(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022D9A8(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D9C0);
+I3rItemEntry *func_0022D9C0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022D9D0(I3rItem *theItem)
 {
@@ -1731,9 +1731,9 @@ I3rItemEntry *func_0022D9D0(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D9F0);
+I3rItemData *func_0022D9F0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA00);
+int func_0022DA00(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022DA10(void) {
 }
@@ -1745,7 +1745,7 @@ unsigned int func_0022DA20(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022DA38(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA50);
+I3rItemEntry *func_0022DA50(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022DA60(I3rItem *theItem)
 {
@@ -1759,9 +1759,9 @@ void func_0022DA80(void) {
 void func_0022DA88(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA90);
+I3rItemData *func_0022DA90(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA98);
+int func_0022DA98(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 void func_0022DAA8(void) {
 }
@@ -1769,9 +1769,9 @@ void func_0022DAA8(void) {
 void func_0022DAB0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DAB8);
+I3rItemData *func_0022DAB8(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DAC0);
+int func_0022DAC0(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 void func_0022DAD0(void) {
 }
@@ -1791,9 +1791,9 @@ void func_0022DAF0(void) {
 void func_0022DAF8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB00);
+I3rItemData *func_0022DB00(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB08);
+int func_0022DB08(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 void func_0022DB18(void) {
 }
@@ -1813,17 +1813,17 @@ void func_0022DB38(void) {
 void func_0022DB40(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB48);
+I3rItemData *func_0022DB48(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB50);
+int func_0022DB50(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB60);
+I3rItemData *func_0022DB60(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB70);
+int func_0022DB70(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB80);
+I3rItemData *func_0022DB80(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB90);
+int func_0022DB90(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
 void func_0022DBA0(void) {
 }
@@ -1831,9 +1831,9 @@ void func_0022DBA0(void) {
 void func_0022DBA8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBB0);
+I3rItemData *func_0022DBB0(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBB8);
+int func_0022DBB8(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 void func_0022DBC8(void) {
 }
@@ -1841,13 +1841,13 @@ void func_0022DBC8(void) {
 void func_0022DBD0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBD8);
+I3rItemData *func_0022DBD8(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBE0);
+int func_0022DBE0(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBF0);
+I3rItemData *func_0022DBF0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC00);
+int func_0022DC00(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022DC10(void) {
 }
@@ -1855,13 +1855,13 @@ void func_0022DC10(void) {
 void func_0022DC18(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC20);
+I3rItemData *func_0022DC20(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC28);
+int func_0022DC28(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC38);
+I3rItemData *func_0022DC38(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC48);
+int func_0022DC48(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022DC58(void) {
 }
@@ -1869,85 +1869,85 @@ void func_0022DC58(void) {
 void func_0022DC60(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC68);
+I3rItemData *func_0022DC68(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC70);
+int func_0022DC70(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC80);
+I3rItemData *func_0022DC80(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC90);
+int func_0022DC90(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCA0);
+I3rItemData *func_0022DCA0(I3rItem *theItem) { return &theItem->m_data[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCB0);
+int func_0022DCB0(I3rItem *theItem) { return theItem->m_data[2].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCC0);
+I3rItemData *func_0022DCC0(I3rItem *theItem) { return &theItem->m_data[3]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCD0);
+int func_0022DCD0(I3rItem *theItem) { return theItem->m_data[3].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCE0);
+I3rItemData *func_0022DCE0(I3rItem *theItem) { return &theItem->m_data[4]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCF0);
+int func_0022DCF0(I3rItem *theItem) { return theItem->m_data[4].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD00);
+I3rItemData *func_0022DD00(I3rItem *theItem) { return &theItem->m_data[5]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD10);
+int func_0022DD10(I3rItem *theItem) { return theItem->m_data[5].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD20);
+I3rItemData *func_0022DD20(I3rItem *theItem) { return &theItem->m_data[6]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD30);
+int func_0022DD30(I3rItem *theItem) { return theItem->m_data[6].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD40);
+I3rItemData *func_0022DD40(I3rItem *theItem) { return &theItem->m_data[7]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD50);
+int func_0022DD50(I3rItem *theItem) { return theItem->m_data[7].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD60);
+I3rItemData *func_0022DD60(I3rItem *theItem) { return &theItem->m_data[8]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD70);
+int func_0022DD70(I3rItem *theItem) { return theItem->m_data[8].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD80);
+I3rItemData *func_0022DD80(I3rItem *theItem) { return &theItem->m_data[9]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD90);
+int func_0022DD90(I3rItem *theItem) { return theItem->m_data[9].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDA0);
+I3rItemData *func_0022DDA0(I3rItem *theItem) { return &theItem->m_data[10]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDB0);
+int func_0022DDB0(I3rItem *theItem) { return theItem->m_data[10].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDC0);
+I3rItemData *func_0022DDC0(I3rItem *theItem) { return &theItem->m_data[11]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDD0);
+int func_0022DDD0(I3rItem *theItem) { return theItem->m_data[11].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDE0);
+I3rItemData *func_0022DDE0(I3rItem *theItem) { return &theItem->m_data[12]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDF0);
+int func_0022DDF0(I3rItem *theItem) { return theItem->m_data[12].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE00);
+I3rItemData *func_0022DE00(I3rItem *theItem) { return &theItem->m_data[13]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE10);
+int func_0022DE10(I3rItem *theItem) { return theItem->m_data[13].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE20);
+I3rItemData *func_0022DE20(I3rItem *theItem) { return &theItem->m_data[14]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE30);
+int func_0022DE30(I3rItem *theItem) { return theItem->m_data[14].m_unk0 != 0; }
 
 unsigned int func_0022DE40(I3rItem *theItem) { return I3D_U24(theItem->m_data[15].m_unk4); }
 
 I3rItemEntry *func_0022DE58(I3rItem *theItem, int theN) { return &theItem->m_data[15].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE70);
+I3rItemEntry *func_0022DE70(I3rItem *theItem) { return theItem->m_data[15].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE80);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEA0);
+I3rItemData *func_0022DEA0(I3rItem *theItem) { return &theItem->m_data[16]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEB0);
+int func_0022DEB0(I3rItem *theItem) { return theItem->m_data[16].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEC0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DF38);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFB0);
+I3rItemData *func_0022DFB0(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFB8);
+int func_0022DFB8(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 void func_0022DFC8(void) {
 }
@@ -1955,9 +1955,9 @@ void func_0022DFC8(void) {
 void func_0022DFD0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFD8);
+I3rItemData *func_0022DFD8(I3rItem *theItem) { return theItem->m_data; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFE0);
+int func_0022DFE0(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
 unsigned int func_0022DFF0(I3rItem *theItem) { return I3D_U24(theItem->m_data[1].m_unk4); }
 
@@ -1971,7 +1971,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E058);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E098);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E0C0);
+I3rItemEntry *func_0022E0C0(I3rItem *theItem) { return theItem->m_data[1].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E0D0);
 
@@ -1997,7 +1997,7 @@ unsigned int func_0022E120(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022E138(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E150);
+I3rItemEntry *func_0022E150(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022E160(I3rItem *theItem)
 {
@@ -2013,7 +2013,7 @@ unsigned int func_0022E240(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022E258(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E270);
+I3rItemEntry *func_0022E270(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022E280(I3rItem *theItem)
 {
@@ -2037,7 +2037,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E330);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E368);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E390);
+I3rItemEntry *func_0022E390(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022E3A0(I3rItem *theItem)
 {
@@ -2045,9 +2045,9 @@ I3rItemEntry *func_0022E3A0(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3C0);
+I3rItemData *func_0022E3C0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3D0);
+int func_0022E3D0(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022E3E0(void) {
 }
@@ -2059,7 +2059,7 @@ unsigned int func_0022E3F0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022E408(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E420);
+I3rItemEntry *func_0022E420(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022E430(I3rItem *theItem)
 {
@@ -2067,9 +2067,9 @@ I3rItemEntry *func_0022E430(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E450);
+I3rItemData *func_0022E450(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E460);
+int func_0022E460(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022E470(void) {
 }
@@ -2081,7 +2081,7 @@ unsigned int func_0022E480(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022E498(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4B0);
+I3rItemEntry *func_0022E4B0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022E4C0(I3rItem *theItem)
 {
@@ -2089,9 +2089,9 @@ I3rItemEntry *func_0022E4C0(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4E0);
+I3rItemData *func_0022E4E0(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4F0);
+int func_0022E4F0(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 void func_0022E500(void) {
 }
@@ -2111,7 +2111,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E570);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E5A8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E5D0);
+I3rItemEntry *func_0022E5D0(I3rItem *theItem) { return theItem->m_data[0].m_entries; }
 
 I3rItemEntry *func_0022E5E0(I3rItem *theItem)
 {
@@ -2119,9 +2119,9 @@ I3rItemEntry *func_0022E5E0(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E600);
+I3rItemData *func_0022E600(I3rItem *theItem) { return &theItem->m_data[1]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E610);
+int func_0022E610(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
 unsigned int func_0022E620(I3rItem *theItem) { return I3D_U24(theItem->m_data[2].m_unk4); }
 
@@ -2135,7 +2135,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E688);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E6C8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E6F0);
+I3rItemEntry *func_0022E6F0(I3rItem *theItem) { return theItem->m_data[2].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E700);
 
@@ -2151,13 +2151,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E788);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E7C8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E7F0);
+I3rItemEntry *func_0022E7F0(I3rItem *theItem) { return theItem->m_data[3].m_entries; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E800);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E820);
+I3rItemData *func_0022E820(I3rItem *theItem) { return &theItem->m_data[4]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E830);
+int func_0022E830(I3rItem *theItem) { return theItem->m_data[4].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E840);
 
