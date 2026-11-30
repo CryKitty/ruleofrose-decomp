@@ -752,6 +752,7 @@ TskEnemyTurn__vfunc_03 = 0x00203494; // type:func // provenance=vtable-slot
 TskEnemyTurn__vfunc_06 = 0x002034D8; // type:func // provenance=vtable-slot
 TskEnemyTurn__vfunc_04 = 0x002035D8; // type:func // provenance=vtable-slot
 TskEnemyTurn__vfunc_02 = 0x0020395C; // type:func // provenance=vtable-slot
+release__11PS2Renderer = 0x002049D4; // type:func size:0x2C // provenance=donor-drivereu
 EventTestTask__vfunc_06 = 0x002168BC; // type:func // provenance=vtable-slot
 EventTestTask__vfunc_03 = 0x002168F0; // type:func // provenance=vtable-slot
 EventTestTask__vfunc_04 = 0x002168F8; // type:func // provenance=vtable-slot
@@ -926,6 +927,7 @@ rxFileOpenStr = 0x002437A8; // type:func size:0x30 // provenance=donor-popolo
 rxFileClose = 0x002437F8; // type:func size:0x5C // provenance=donor-popolo
 rxFileCloseAsync = 0x00243858; // type:func size:0x5C // provenance=donor-popolo
 rxFileGetStatus = 0x002438B8; // type:func size:0x7C // provenance=donor-popolo
+rxFileRead = 0x00243938; // type:func size:0x1BC // provenance=donor-uo
 rxFileWrite = 0x00243AF8; // type:func size:0x144 // provenance=donor-popolo
 rxFileSeek = 0x00243C40; // type:func size:0x98 // provenance=donor-popolo
 rxFileSync = 0x00243CD8; // type:func size:0xCC // provenance=donor-popolo
@@ -1024,6 +1026,9 @@ rxThGetCurrentIndex = 0x0024AAE0; // type:func size:0x5C // provenance=donor-pop
 rxThVSyncFunc = 0x0024AF68; // type:func size:0x34 // provenance=donor-popolo
 rxThVSync = 0x0024AFA0; // type:func size:0x44 // provenance=donor-popolo
 rxThDrawSyncFunc = 0x0024B0E0; // type:func size:0x24 // provenance=donor-arc2002
+rxThDrawSync = 0x0024B108; // type:func size:0x50 // provenance=donor-uo
+rxThDmaSyncFunc = 0x0024B158; // type:func size:0x30 // provenance=donor-uo
+rxThDmaSync = 0x0024B188; // type:func size:0x70 // provenance=donor-uo
 SyncVCallback = 0x0024B1F8; // type:func size:0x80 // provenance=donor-popolo
 rxGsVSyncInit = 0x0024B278; // type:func size:0x88 // provenance=donor-popolo
 rxGsVSyncTerm = 0x0024B300; // type:func size:0x5C // provenance=donor-popolo
@@ -1031,7 +1036,6 @@ GpuGsSyncV = 0x0024B398; // type:func size:0x4C // provenance=donor-popolo
 rxGsVSync = 0x0024B3F8; // type:func size:0x94 // provenance=donor-popolo
 sceCdCallback = 0x0024B490; // type:func size:0x68 // provenance=sce-sdb
 _sceCd_cd_callback = 0x0024B4F8; // type:func size:0xA0 // provenance=donor-popolo
-_sceCd_cbLoop = 0x0024B598; // type:func size:0xD0 // provenance=donor-suikot
 sceCdInitEeCB = 0x0024B668; // type:func size:0x9C // provenance=donor-suikot
 _sceCd_cd_read_intr = 0x0024B708; // type:func size:0xB8 // provenance=sce-sdb
 cmd_sem_init = 0x0024B7C0; // type:func size:0xE4 // provenance=sce-sdb
@@ -1554,7 +1558,7 @@ SetTimerHandler = 0x00268E98; // type:func size:0x7C // provenance=sce-sdb
 TimerBusClock2USec = 0x00268F18; // type:func size:0xA8 // provenance=donor-suikot
 TimerUSec2BusClock = 0x00268FC0; // type:func size:0x70 // provenance=donor-suikot
 TimerBusClock2Freq = 0x00269030; // type:func size:0x54 // provenance=donor-suikot
-TimerFreq2BusClock = 0x00269088; // type:func size:0x34 // provenance=donor-suikot-layout
+TimerFreq2BusClock = 0x00269088; // type:func size:0x34 // provenance=donor-uo
 _InitAlarm = 0x002690C0; // type:func size:0x4C // provenance=donor-suikot-layout
 AlarmHandler = 0x00269110; // type:func size:0x5C // provenance=donor-suikot
 SetTimerAlarm = 0x00269170; // type:func size:0x12C // provenance=sce-sdb
@@ -1590,8 +1594,12 @@ sceDbcInit = 0x00269FE0; // type:func size:0x2A0 // provenance=sce-sdb
 sceDbcEnd = 0x0026A280; // type:func size:0x48 // provenance=sce-sdb
 sceDbcGetIopDmabuff = 0x0026A2C8; // type:func size:0x60 // provenance=sce-sdb
 sceDbcSetWorkAddr = 0x0026A328; // type:func size:0x6C // provenance=sce-sdb
+sceDbcCreateSocket = 0x0026A398; // type:func size:0x130 // provenance=donor-drivereu
+sceDbcDeleteSocket = 0x0026A4C8; // type:func size:0xBC // provenance=donor-drivereu
+sceDbcGetDepNumber = 0x0026A588; // type:func size:0x16C // provenance=donor-drivereu
 sceDbcGetConnection = 0x0026A6F8; // type:func size:0xF4 // provenance=sce-sdb
 sceDbcSendData2 = 0x0026AD80; // type:func size:0x1B0 // provenance=sce-sdb
+sceDbcReceiveData = 0x0026B088; // type:func size:0x124 // provenance=donor-drivereu
 scePad2Init = 0x0026B1D8; // type:func size:0x40 // provenance=sce-sdb
 scePad2End = 0x0026B218; // type:func size:0x68 // provenance=sce-sdb
 scePad2CreateSocket = 0x0026B280; // type:func size:0x108 // provenance=sce-sdb
@@ -1603,6 +1611,7 @@ scePad2GetButtonInfo = 0x0026B6C8; // type:func size:0xE0 // provenance=sce-sdb
 scePad2InitDmaDBuff = 0x0026B7A8; // type:func size:0x78 // provenance=sce-sdb
 scePad2LinkDriver = 0x0026B820; // type:func size:0x54 // provenance=sce-sdb
 scePad2GetSide = 0x0026B878; // type:func size:0x64 // provenance=sce-sdb
+scePad2GetSide2 = 0x0026B8E0; // type:func size:0x64 // provenance=donor-drivereu
 scePad2CheckDma = 0x0026B948; // type:func size:0x5C // provenance=sce-sdb
 scePad2SetButtonOrder = 0x0026B9A8; // type:func size:0xB0 // provenance=sce-sdb
 scePadReqIntToStr = 0x0026BA58; // type:func size:0x34 // provenance=donor-popolo
@@ -1852,10 +1861,9 @@ _strtod_r = 0x0027AA08; // type:func size:0xF14 // provenance=sce-sdb
 strtod = 0x0027B920; // type:func size:0x24 // provenance=donor-suikot-layout
 strtodf = 0x0027B948; // type:func size:0x28 // provenance=sce-sdb
 _strtol_r = 0x0027B970; // type:func size:0x238 // provenance=sce-sdb
-strtol = 0x0027BBA8; // type:func size:0x2C // provenance=donor-suikot-layout
+strtol = 0x0027BBA8; // type:func size:0x2C // provenance=donor-uo
 __sprint = 0x0027BBD8; // type:func size:0x48 // provenance=sce-sdb
 __sbprintf = 0x0027BC20; // type:func size:0xB4 // provenance=sce-sdb
-vfiprintf = 0x0027BCD8; // type:func size:0x74 // provenance=donor-suikot
 _vfprintf_r = 0x0027BD50; // type:func size:0x1670 // provenance=sce-sdb
 cvt = 0x0027D3C0; // type:func size:0x1C0 // provenance=sce-sdb
 exponent = 0x0027D580; // type:func size:0xDC // provenance=sce-sdb

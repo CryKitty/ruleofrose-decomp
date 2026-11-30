@@ -748,6 +748,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 002034d8	method	TskEnemyTurn	vfunc_06	0	vtable-slot			
 002035d8	method	TskEnemyTurn	vfunc_04	0	vtable-slot			
 0020395c	method	TskEnemyTurn	vfunc_02	0	vtable-slot			
+002049d4	function		release__11PS2Renderer	2c	donor-drivereu	release__11PS2Renderer		
 002168bc	method	EventTestTask	vfunc_06	0	vtable-slot			
 002168f0	method	EventTestTask	vfunc_03	0	vtable-slot			
 002168f8	method	EventTestTask	vfunc_04	0	vtable-slot			
@@ -922,6 +923,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 002437f8	function		rxFileClose	5c	donor-popolo	rxFileClose		
 00243858	function		rxFileCloseAsync	5c	donor-popolo	rxFileCloseAsync		
 002438b8	function		rxFileGetStatus	7c	donor-popolo	rxFileGetStatus		
+00243938	function		rxFileRead	1bc	donor-uo	rxFileRead		
 00243af8	function		rxFileWrite	144	donor-popolo	rxFileWrite		
 00243c40	function		rxFileSeek	98	donor-popolo	rxFileSeek		
 00243cd8	function		rxFileSync	cc	donor-popolo	rxFileSync		
@@ -1020,6 +1022,9 @@ addr	kind	class	name	size	source	mangled	signature	params
 0024af68	function		rxThVSyncFunc	34	donor-popolo	rxThVSyncFunc		
 0024afa0	function		rxThVSync	44	donor-popolo	rxThVSync		
 0024b0e0	function		rxThDrawSyncFunc	24	donor-arc2002	rxThDrawSyncFunc		
+0024b108	function		rxThDrawSync	50	donor-uo	rxThDrawSync		
+0024b158	function		rxThDmaSyncFunc	30	donor-uo	rxThDmaSyncFunc		
+0024b188	function		rxThDmaSync	70	donor-uo	rxThDmaSync		
 0024b1f8	function		SyncVCallback	80	donor-popolo	SyncVCallback		
 0024b278	function		rxGsVSyncInit	88	donor-popolo	rxGsVSyncInit		
 0024b300	function		rxGsVSyncTerm	5c	donor-popolo	rxGsVSyncTerm		
@@ -1027,7 +1032,6 @@ addr	kind	class	name	size	source	mangled	signature	params
 0024b3f8	function		rxGsVSync	94	donor-popolo	rxGsVSync		
 0024b490	function		sceCdCallback	68	sce-sdb	sceCdCallback		
 0024b4f8	function		_sceCd_cd_callback	a0	donor-popolo	_sceCd_cd_callback		
-0024b598	function		_sceCd_cbLoop	d0	donor-suikot	_sceCd_cbLoop		
 0024b668	function		sceCdInitEeCB	9c	donor-suikot	sceCdInitEeCB		
 0024b708	function		_sceCd_cd_read_intr	b8	sce-sdb	_sceCd_cd_read_intr		
 0024b7c0	function		cmd_sem_init	e4	sce-sdb	cmd_sem_init		
@@ -1550,7 +1554,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 00268f18	function		TimerBusClock2USec	a8	donor-suikot	TimerBusClock2USec		
 00268fc0	function		TimerUSec2BusClock	70	donor-suikot	TimerUSec2BusClock		
 00269030	function		TimerBusClock2Freq	54	donor-suikot	TimerBusClock2Freq		
-00269088	function		TimerFreq2BusClock	34	donor-suikot-layout	TimerFreq2BusClock		
+00269088	function		TimerFreq2BusClock	34	donor-uo	TimerFreq2BusClock		
 002690c0	function		_InitAlarm	4c	donor-suikot-layout	_InitAlarm		
 00269110	function		AlarmHandler	5c	donor-suikot	AlarmHandler		
 00269170	function		SetTimerAlarm	12c	sce-sdb	SetTimerAlarm		
@@ -1586,8 +1590,12 @@ addr	kind	class	name	size	source	mangled	signature	params
 0026a280	function		sceDbcEnd	48	sce-sdb	sceDbcEnd		
 0026a2c8	function		sceDbcGetIopDmabuff	60	sce-sdb	sceDbcGetIopDmabuff		
 0026a328	function		sceDbcSetWorkAddr	6c	sce-sdb	sceDbcSetWorkAddr		
+0026a398	function		sceDbcCreateSocket	130	donor-drivereu	sceDbcCreateSocket		
+0026a4c8	function		sceDbcDeleteSocket	bc	donor-drivereu	sceDbcDeleteSocket		
+0026a588	function		sceDbcGetDepNumber	16c	donor-drivereu	sceDbcGetDepNumber		
 0026a6f8	function		sceDbcGetConnection	f4	sce-sdb	sceDbcGetConnection		
 0026ad80	function		sceDbcSendData2	1b0	sce-sdb	sceDbcSendData2		
+0026b088	function		sceDbcReceiveData	124	donor-drivereu	sceDbcReceiveData		
 0026b1d8	function		scePad2Init	40	sce-sdb	scePad2Init		
 0026b218	function		scePad2End	68	sce-sdb	scePad2End		
 0026b280	function		scePad2CreateSocket	108	sce-sdb	scePad2CreateSocket		
@@ -1599,6 +1607,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 0026b7a8	function		scePad2InitDmaDBuff	78	sce-sdb	scePad2InitDmaDBuff		
 0026b820	function		scePad2LinkDriver	54	sce-sdb	scePad2LinkDriver		
 0026b878	function		scePad2GetSide	64	sce-sdb	scePad2GetSide		
+0026b8e0	function		scePad2GetSide2	64	donor-drivereu	scePad2GetSide2		
 0026b948	function		scePad2CheckDma	5c	sce-sdb	scePad2CheckDma		
 0026b9a8	function		scePad2SetButtonOrder	b0	sce-sdb	scePad2SetButtonOrder		
 0026ba58	function		scePadReqIntToStr	34	donor-popolo	scePadReqIntToStr		
@@ -1848,10 +1857,9 @@ addr	kind	class	name	size	source	mangled	signature	params
 0027b920	function		strtod	24	donor-suikot-layout	strtod		
 0027b948	function		strtodf	28	sce-sdb	strtodf		
 0027b970	function		_strtol_r	238	sce-sdb	_strtol_r		
-0027bba8	function		strtol	2c	donor-suikot-layout	strtol		
+0027bba8	function		strtol	2c	donor-uo	strtol		
 0027bbd8	function		__sprint	48	sce-sdb	__sprint		
 0027bc20	function		__sbprintf	b4	sce-sdb	__sbprintf		
-0027bcd8	function		vfiprintf	74	donor-suikot	vfiprintf		
 0027bd50	function		_vfprintf_r	1670	sce-sdb	_vfprintf_r		
 0027d3c0	function		cvt	1c0	sce-sdb	cvt		
 0027d580	function		exponent	dc	sce-sdb	exponent		

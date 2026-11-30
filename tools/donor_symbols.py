@@ -55,6 +55,21 @@ DONORS = [
     # disc/suikot_sym/) names the 2005 SDK and GCC runtime.
     ("suikot", "disc/suikot_sym/MAIN.ALL",
      "06b6a953943a5f537ffd62614d9a92f37b13bcb78be3484631cd7dd549c53dc7", ".text", None),
+    # Uo: 7-tsu no Mizu to Densetsu no Nushi (SCPS-15069, SCEJ / Sega WOW,
+    # 2004-01-27 build from debugging.games; owner's copy in disc/uo_sym/):
+    # .symtab + .relmain like PoPoLoCrois (own code Metrowerks, libraries GCC).
+    ("uo", "disc/uo_sym/SCPS_150.69",
+     "1d06d87b58dbd2b6aed5105d55058ef14735b33e44bcef7b26e387d771cf309b", "main", ".relmain"),
+    # Driver: Parallel Lines (Reflections, GCC, .symtab + .mdebug): Europe
+    # 2006-02-06 and USA (the 2004-11-03 and 2006-01-06 archives hold the same
+    # ELF). Chicken Little (Avalanche, SLUS-21088, 2005-08-19, .symtab +
+    # .mdebug + MAP). From debugging.games, owner's copies in disc/.
+    ("drivereu", "disc/driver_eu_sym/SLES_535.56",
+     "024b78b2ed45ecebfe094fb17ea5a20f1ec1e0b40d2c7dcf20c8cd2565a71b7c", ".text", None),
+    ("driverus", "disc/driver_us06_sym/SLUS_212.71",
+     "42f04b421a923baab266b8e9e02aead8f7e96c7f3282306b458655a77d0eb9eb", ".text", None),
+    ("chicken", "disc/chicken_sym/CHICK.ELF",
+     "5d5448aa0cb39b5f74914231a6713ab16523f2ee995bdf098f0e2b9dee4a49db", ".text", None),
     # Tried 2026-11-29 and left out: Sakura Taisen 3 (SLPM-65900) and Steamboy
     # (SLPS-25502, demo SLPM-60265) keep DWARF 1 names (tools/dwarf1.py reads
     # them) but are Metrowerks builds: 0 and 3 matches, and those 3 are the

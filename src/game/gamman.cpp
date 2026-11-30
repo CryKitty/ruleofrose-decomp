@@ -473,7 +473,7 @@ extern "C" int X_func_001E7724(...) asm("func_001E7724");
 extern "C" int X_func_001E7D7C(...) asm("func_001E7D7C");
 extern "C" int X_func_00243788(...) asm("func_00243788");
 extern "C" int X_func_002437F8(...) asm("rxFileClose");
-extern "C" int X_func_00243938(...) asm("func_00243938");
+extern "C" int X_func_00243938(...) asm("rxFileRead");
 extern "C" int X_func_00243CD8(...) asm("rxFileSync");
 extern "C" int X_func_00247EB8(...) asm("func_00247EB8");
 extern "C" int X_func_00247F00(...) asm("func_00247F00");

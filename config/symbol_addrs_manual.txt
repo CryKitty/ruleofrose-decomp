@@ -659,3 +659,12 @@ RpcOpen = 0x0023F9B0; // type:func
 RpcClose = 0x0023FAA8; // type:func
 RpcCall = 0x0023FAF8; // type:func
 _SndRpcTerm = 0x0023FBF8; // type:func
+
+// Donor disagreements settled by hand (2026-11-29): Uo (2004 SDK) calls the cdvd
+// callback loop _Cdvd_cbLoop, Suikoden Tactics (2005, nearer our 2006 build) the
+// SDK-renamed _sceCd_cbLoop; keep the newer name and vfiprintf. 0x2049D4 sits in
+// the game's own code next to main: a Driver engine name there
+// (release__11PS2Renderer) is a coincidence of a tiny function.
+_sceCd_cbLoop = 0x0024B598; // type:func size:0xD0
+vfiprintf = 0x0027BCD8; // type:func size:0x74
+func_002049D4 = 0x002049D4; // type:func size:0x2C
