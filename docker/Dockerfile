@@ -62,6 +62,12 @@ RUN set -e; mkdir -p /compilers/ps2/ee-gcc3.2-040921 \
  && mkdir -p /compilers/ps2/ee-gcc3.2-030926 \
  && curl -fsSL "$DL/ee-gcc3.2-030926.tar.gz" | tar xz -C /compilers/ps2/ee-gcc3.2-030926
 
+# objdiff-cli (encounter/objdiff, Apache-2.0): per-function progress report
+# for decomp.dev (tools/objdiff_report.sh; objdiff.json from configure.py).
+RUN curl -fsSL -o /usr/local/bin/objdiff-cli \
+      https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-linux-x86_64 \
+ && chmod +x /usr/local/bin/objdiff-cli
+
 RUN chmod -R a+rX /compilers && find /compilers -type f \( -path "*/bin/*" -o -name "*.exe" -o -path "*/gcc-lib/*" \) -exec chmod +x {} +
 
 COPY ee-cc /usr/local/bin/ee-cc
