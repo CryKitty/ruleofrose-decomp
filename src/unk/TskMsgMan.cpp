@@ -210,7 +210,7 @@ extern "C" char vtbl_TskSeqEvent[] asm("_vt$11TskSeqEvent");
 extern "C" char vtbl_TskGenFrameFunc[] asm("_vt$15TskGenFrameFunc");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_00131184(...) asm("func_00131184");
+extern "C" void func_00131184(MagScene *, int, int, int);
 extern MagSystem D_006E9840;
 extern MagScene D_006FBD80;
 extern int D_0073E91C;
@@ -3159,7 +3159,7 @@ extern "C" int func_001F27E0(TskFrameFunc *arg0)
         } else {
             int off = 0x12540;
             int p = (int)&D_006E9840 + off;
-            X_func_00131184(p, 0, 7, 0);
+            func_00131184((MagScene *)p, 0, 7, 0);
             int t = arg0->m_param.i[0] / 2;
             arr[0] = 1;
             arr[2] = t;
@@ -3175,7 +3175,7 @@ extern "C" int func_001F27E0(TskFrameFunc *arg0)
     return 0;
 }
 
-extern "C" void X_func_00131184_2920(int, int, int, int) asm("func_00131184");
+
 extern "C" int func_001F2920(TskFrameFunc *arg0)
 {
     int arr[8];
@@ -3204,7 +3204,7 @@ extern "C" int func_001F2920(TskFrameFunc *arg0)
             arr[1] = 0;
             arr[2] = 0;
             func_001311F4((MagScene *)p, (int *)arr);
-            X_func_00131184_2920(p, arg0->m_cnt, 7, 0);
+            func_00131184((MagScene *)p, arg0->m_cnt, 7, 0);
             arg0->m_step = 0x63;
         }
         break;
@@ -3233,7 +3233,7 @@ extern "C" int func_001F2A84(TskFrameFunc *arg0)
         } else {
             int off = 0x12540;
             int p = (int)&D_006E9840 + off;
-            X_func_00131184(p, 0, 7, 0);
+            func_00131184((MagScene *)p, 0, 7, 0);
             int t = arg0->m_param.i[0] / 2;
             arr[0] = 2;
             arr[1] = 2;
@@ -3249,9 +3249,6 @@ extern "C" int func_001F2A84(TskFrameFunc *arg0)
     return 0;
 }
 
-// NON_MATCHING: 3/91 differ, 6 edits
-#ifdef NON_MATCHING
-extern "C" int X_func_00131184_2bcc(int, int, int, int) asm("func_00131184");
 extern "C" int func_001F2BCC(TskFrameFunc *arg0)
 {
     int arr[8];
@@ -3262,7 +3259,9 @@ extern "C" int func_001F2BCC(TskFrameFunc *arg0)
         arr[0] = 2;
         arr[1] = 6;
         arr[2] = t;
-        func_001311F4(&D_006E9840.m_scene, arr);
+        int offset = offsetof(MagSystem, m_scene);
+        int scene = (int)&D_006E9840 + offset;
+        func_001311F4((MagScene *)scene, arr);
         arg0->m_step++;
         arg0->m_cnt = arg0->m_param.i[0] / 2;
         break;
@@ -3271,14 +3270,14 @@ extern "C" int func_001F2BCC(TskFrameFunc *arg0)
         if (arg0->m_cnt-- > 0) {
             return 0;
         } else {
-            int off = 0x12540;
-            int p = (int)&D_006E9840 + off;
+            int offset = offsetof(MagSystem, m_scene);
+            int scene = (int)&D_006E9840 + offset;
             arg0->m_cnt = arg0->m_param.i[0] / 2;
             arr[0] = 2;
             arr[1] = 0;
             arr[2] = 0;
-            func_001311F4((MagScene *)p, (int *)arr);
-            X_func_00131184_2bcc(p, arg0->m_cnt, 7, 0);
+            func_001311F4((MagScene *)scene, arr);
+            func_00131184((MagScene *)scene, arg0->m_cnt, 7, 0);
             arg0->m_step = 0x63;
         }
         break;
@@ -3287,13 +3286,10 @@ extern "C" int func_001F2BCC(TskFrameFunc *arg0)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001F2BCC);
-#endif
 
 // NON_MATCHING: 12/99 differ, 2 relocs differ (size 0x18C == game 0x18C), 12 edits
 #ifdef NON_MATCHING
-extern "C" void X_func_00131184_2d38(int, int, int, int) asm("func_00131184");
+
 extern "C" void X_func_001CFA5C_2d38(void *, int, int, int, int, int) asm("func_001CFA5C");
 extern "C" int X_func_001CF9D4_2d38(void *) asm("func_001CF9D4");
 extern "C" int func_001F2D38(TskFrameFunc *arg0)
@@ -3304,7 +3300,7 @@ extern "C" int func_001F2D38(TskFrameFunc *arg0)
     switch (arg0->m_step) {
     case 0x64:
         gm = &D_007812C0;
-        X_func_00131184_2d38((int)&D_006E9840 + off, 0xA, 7, 0);
+        func_00131184((MagScene *)((int)&D_006E9840 + off), 0xA, 7, 0);
         cmd = 0xD;
     start_ev:
         X_func_001CFA5C_2d38(gm, cmd, -1, -1, -1, -1);
@@ -3319,7 +3315,7 @@ extern "C" int func_001F2D38(TskFrameFunc *arg0)
         return 1;
     case 0xC8:
         gm = &D_007812C0;
-        X_func_00131184_2d38((int)&D_006E9840 + off, 0xA, 7, 0);
+        func_00131184((MagScene *)((int)&D_006E9840 + off), 0xA, 7, 0);
         cmd = 0xE;
         goto start_ev;
     case 0x65:
@@ -3426,7 +3422,7 @@ extern "C" void death001CB638(int) asm("func_001CB638");
 extern "C" void death001F5BDC(int,int,int,int,int,float,float) asm("func_001F5BDC");
 extern "C" void death001311BC(int,int,int,int) asm("func_001311BC");
 extern "C" void death00140B20(int,int) asm("func_00140B20");
-extern "C" void death00131184(int,int,int,int) asm("func_00131184");
+
 extern "C" void death001F438C(int,char *) asm("func_001F438C");
 extern "C" int func_001F2F0C(int input) {
     register int arg0 PS2_REG("$18") = input;
@@ -3548,7 +3544,7 @@ case 103:
         M2C_FIELD(arg0, int *, 0x14) = 0x28;
         temp_s0 = (int)&D_006E9840 + sceneOffset;
         death00140B20(temp_s0, 0);
-        death00131184(temp_s0, M2C_FIELD(arg0, int *, 0x14), 7, 0);
+        func_00131184((MagScene *)temp_s0, M2C_FIELD(arg0, int *, 0x14), 7, 0);
         temp_v0_7 = (int)operator new(0x80);
         death001F438C(temp_v0_7, sp40);
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_7), 0, reinterpret_cast<int *>(arg0 + 0x20), 0x11);
@@ -4076,7 +4072,7 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskMsgMan", D_002FE590);
 extern "C" int movieReady04(int) asm("func_001928B8");
 extern "C" int movieStatus04(int) asm("func_001928D4");
 extern "C" int movieEnd04(int) asm("func_00181780");
-extern "C" int movieFade04(int, int, int, int) asm("func_00131184");
+
 extern "C" int movieSkip04(int, int, int, int) asm("func_001311BC");
 extern int D_0079A0C0;
 extern int D_007B40C0;
@@ -4098,7 +4094,7 @@ extern "C" int TskMovie__vfunc_04(TskMovie *arg0) {
         break;
     case 102:
         if(arg0->m_unk0C-- <= 0) {
-            movieFade04((int)&D_006E9840 + sceneOff, 10, 7, 0);
+            func_00131184((MagScene *)((int)&D_006E9840 + sceneOff), 10, 7, 0);
             arg0->m_step = 103;
         }
         break;
@@ -4125,7 +4121,7 @@ extern "C" int TskMovie__vfunc_04(TskMovie *arg0) {
     case 105:
         if(arg0->m_unk0C++ >= 31) {
             int *flags = &D_007B2060->m_flags;
-            if(*flags >= 0) movieFade04((int)&D_006E9840 + sceneOff, 30, 7, 0);
+            if(*flags >= 0) func_00131184((MagScene *)((int)&D_006E9840 + sceneOff), 30, 7, 0);
             else *flags &= 0x7FFFFFFF;
             int actor = (int)&D_007812C0 + actorOff;
             int rate = 2;
