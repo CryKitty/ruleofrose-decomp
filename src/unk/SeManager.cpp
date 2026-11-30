@@ -1,5 +1,16 @@
 #include "include_asm.h"
 #include "sdk/string.h"
+struct BgIter {
+    char *m_top;
+    int m_unk04;
+    int m_end;
+    int m_no;
+    char m_name[0xC];
+};
+extern "C" int func_001FCA84(BgIter *, int);
+extern "C" void func_001FCAAC(BgIter *, int);
+extern "C" int func_001FCCF4(BgIter *, const char *);
+extern "C" char *func_001FCDB8(BgIter *);
 struct SeManager {
     char *m_unk00[0x20];
     int m_unk80;
@@ -79,7 +90,18 @@ INCLUDE_RODATA("asm/nonmatchings/unk/SeManager", D_002FE7A0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/SeManager", D_002FE7B0);
 
-INCLUDE_ASM("asm/nonmatchings/unk/SeManager", func_001F6D8C);
+extern "C" void func_001F6D8C(SeManager *self, int arg1)
+{
+    BgIter iter;
+    func_001FCA84(&iter, arg1);
+    self->m_unk80 = 0;
+    self->m_unk88 = 0;
+    self->m_unk84 = -1;
+    while (func_001FCCF4(&iter, "strings")) {
+        func_001F6D20(self, func_001FCDB8(&iter));
+    }
+    func_001FCAAC(&iter, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/SeManager", func_001F6DFC);
 
