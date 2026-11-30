@@ -1972,7 +1972,44 @@ extern "C" void func_001CA0D4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CA0DC);
 
+// NON_MATCHING: 120/131 differ, 11 relocs differ, 97 edits
+#ifdef NON_MATCHING
+extern "C" void func_00218470(const char *fmt, ...);
+extern "C" int func_001189E4__9MagSystemiii(void *, int, void *, int);
+extern "C" void func_001CA38C(GamMan *arg0, unsigned short arg1, char *arg2, int arg3)
+{
+    GamElem1D240 elem;
+    GamList<GamElem1D240>::iterator it;
+    GamList<GamElem1D240>::iterator last;
+    func_00218470("loadMapPack(%d,%x,%d) \n", arg1, arg2, arg3);
+
+    GamList<GamElem1D240> *list = &arg0->m_unk1D240;
+    it = list->begin();
+    last = list->end();
+    while (it != last) {
+        if ((*it).m_unk04[0] == arg1) {
+            func_001C9E20(arg0, arg3);
+            func_00218470("loadMapPack no load exit. \n");
+            return;
+        }
+        ++it;
+    }
+
+    if (arg2[0] != 'R' || arg2[1] != 'T' || arg2[2] != 'P' || arg2[3] != 'K') {
+        scePrintf("map binary magic error.\n");
+    }
+
+    elem.m_unk04[0] = arg1;
+    elem.m_unk04[1] = func_001189E4__9MagSystemiii(&D_006E9840, arg1, arg2, 0);
+    func_001C4610(arg0);
+    elem.m_flg = arg3 << 30;
+    arg0->m_unk1D240.push_back(elem);
+    arg0->m_unk1D300 = elem.m_unk04[1];
+    func_001C9E20(arg0, arg3);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CA38C);
+#endif
 
 extern "C" void func_001CA598(int unused, int arg1, unsigned int arg2)
 {
