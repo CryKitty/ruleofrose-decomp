@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "game/gamtrg.h"
 #include "game/gamman.h"
+#include "game/gamdoor.h"
 #include "spr/sprtexture.h"
 #include "unk/Eff0.h"
 #include "dog/dogcamera.h"
