@@ -2,7 +2,13 @@
 #include "mag/magscene.h"
 extern "C" void func_00139664(MagScene *, void *, DogActor *, void *);
 extern "C" int func_0021F7E0(void *, float);
+extern "C" void func_00139B4C(MagScene *, int, void *, DogActor *, void *);
+extern "C" int func_0021B148(void *, void *);
+extern "C" void func_00223240(int, int);
+extern "C" void func_00223260(int, int);
+extern "C" int func_0021A8E0(tag_I3rRoot_s *);
 extern const char D_002EDFD0[];
+extern const char D_002EE020[];
 extern const char D_002EE1D0[];
 struct MagSceneSortItem {
     int m_unk00;
@@ -104,7 +110,27 @@ INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013A57C);
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013A924);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013AB30);
+extern "C" void func_0013AB30(MagScene *scene, int theChara, int theCount, void *arg3, int arg4, int arg5, int arg6)
+{
+    ((theChara >= 0 && theChara < 128) ? (void)0 : ror_assert(D_002EDFD0, 0x592, "theChara >= 0 && theChara < 128"));
+    ((theCount >= 0 && theCount < 10) ? (void)0 : ror_assert(D_002EDFD0, 0x593, D_002EE020));
+    if (theChara >= 0) {
+        func_00139B4C(scene, theCount, arg3, scene->getActor(theChara), scene->m_unk2AA90);
+        int renderstage = func_0021F7E0(arg3, (float)theCount * 10.0f + 705.0f);
+        ((renderstage != 0) ? (void)0 : ror_assert(D_002EDFD0, 0x5A2, "renderstage != __null"));
+        func_00139590(renderstage, arg4, arg5);
+        func_00223240(renderstage, func_0021B148(arg3, scene->m_shadow));
+        func_00223260(renderstage, arg6);
+        DogModel *m = &((MagSceneLayerView *)scene)->m_layers[0].m_model[1];
+        for (int i = 3; i >= 0; i--, m = (DogModel *)((char *)m + sizeof(MagSceneLayerEntry))) {
+            if (isAliveModel2EE(m)) {
+                int r = func_0021A8E0(m->m_i3r_root);
+                ((r == I3D_OK) ? (void)0 : ror_assert(D_002EDFD0, 0x5FA, "r == I3D_OK"));
+                m->DogModel::vfunc13((void *)renderstage);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013AD24);
 
