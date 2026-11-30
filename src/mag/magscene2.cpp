@@ -11,6 +11,8 @@ extern const char D_002EDED0[];
 #include "mag/magscene.h"
 #include "dog/dogtexinfo.h"
 #include "bed/bedmemory.h"
+extern "C" void reset4MapJump__10MagLifeBwn(MagLifeBwn *theBwn);
+extern "C" void func_0012AB18(void *theCtrl);
 extern "C" int Xiii_func_001388E8(int, int) asm("func_001388E8");
 extern "C" int Xiii_func_00142B18(int, int) asm("func_00142B18");
 extern "C" int Xiii_func_00142C88(int, int) asm("func_00142C88");
@@ -50,7 +52,18 @@ static inline bool actorAlive(DogModel *theModel)
     return theModel->m_i3r_root != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_00135FA4);
+extern "C" void func_00135FA4(MagScene *self)
+{
+    for (int i = 0; i < 256; i++) {
+        self->m_private_colli[i].m_p1.m_y = self->m_private_colli[i].m_p2.m_y = 0.0f;
+    }
+    for (int i = 0; i < MAG_MAX_ACTOR; i++) {
+        self->m_actor[i].func_0010F298();
+    }
+    self->m_pc.reset4MapJump();
+    reset4MapJump__10MagLifeBwn(&self->m_bwn);
+    func_0012AB18(&self->m_unk2BD20);
+}
 
 void MagScene::func_0013604C()
 {
