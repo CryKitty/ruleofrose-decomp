@@ -3532,7 +3532,42 @@ extern "C" void func_001CC044(GamMan *arg0, int arg1, unsigned int arg2, int arg
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CC250);
+extern "C" void func_001CC250(GamMan *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+{
+    ACHRstat *chr;
+    FCHRstat *obj;
+    int sp18;
+    unsigned short uid = arg3 & 0xFFFF;
+    if (arg1 == 0xFFFF) {
+        arg1 = -1;
+    }
+    switch (((unsigned int)arg2 >> 28) & 3) {
+    case 1:
+        chr = new ACHRstat(0, arg2, arg1, uid);
+        arg0->m_achrTbl[arg2 & 0x1FF] = chr;
+        if (arg4 != 0) {
+            func_001D89C4((int)chr, arg4);
+        }
+        arg0->m_achrList.push_back(chr);
+        if ((((unsigned int)arg2 >> 23) & 0x1F) == 2) {
+            func_001DC48C(arg0->m_unq, uid, 0x72, &sp18);
+            func_00162C2C(&D_007B2140, (unsigned short)sp18, uid, chr, arg0->m_emyParam, arg0->m_unk222E4[arg5], (const float *)arg4, arg2, 0);
+            if (arg4 != 0) {
+                func_001CFBE4((int)arg0, arg2, arg4);
+            }
+        }
+        break;
+    case 2:
+        func_001D3588(arg0);
+        obj = new FCHRstat(0, arg2, arg1, uid);
+        arg0->m_fchrTbl[arg2 & 0x1FF] = obj;
+        if (arg4 != 0) {
+            func_001DB7CC((int)obj, arg4);
+        }
+        arg0->m_fchrList.push_back(obj);
+        break;
+    }
+}
 
 extern "C" void func_001CC560(GamMan *arg0, unsigned short arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, float fparg0, int arg9, int arg10, const float *arg11, int arg12)
 {
