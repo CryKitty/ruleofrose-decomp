@@ -1,8 +1,10 @@
 #include "ror.h"
 #include "include_asm.h"
-#include "mnu/mnucommon.h"
+#include "bed/bedmemory.h"
+#include "unk/0018BD94.h"
+extern BedMemory D_006E9800;
 #define I(p, off) (*(int *)((char *)(p) + (off)))
-extern "C" int func_0018BCC0(void *self, int theN);
+extern "C" int func_0018BCC0(MnuRpk *self, int theN);
 
 // NON_MATCHING: close, not identical yet.
 #ifdef NON_MATCHING
@@ -72,10 +74,28 @@ MnuRpk::~MnuRpk()
     m_packetByCtx[1] = 0;
 }
 
-extern "C" int func_0018BCA8(void *self)
+extern "C" int func_0018BCA8(MnuRpk *self)
 {
     return func_0018BCC0(self, 0x100);
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/spr/sprman", func_0018BCC0);
+extern "C" int func_0018BCC0(MnuRpk *self, int theN)
+{
+    self->m_sprCount = theN;
+    self->m_unk04 = 0;
+    func_0018F60C(&self->m_loader);
+    self->m_renderCtx[0] = 0;
+    self->m_renderCtx[1] = 0;
+    self->m_sprTbl = (MnuSprElem *)D_006E9800.alloc(
+        self->m_sprCount * sizeof(MnuSprElem), __FILE__, 0x70, 0, 2);
+    if (self->m_sprTbl == 0) {
+        return 1;
+    }
+    self->m_packetByCtx[0] = 0;
+    self->m_packetByCtx[1] = 0;
+    for (int i = 0; i < self->m_sprCount; i++) {
+        func_0018C814(self, &self->m_sprTbl[i]);
+    }
+    return 0;
+}
