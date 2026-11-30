@@ -94,8 +94,10 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
 
 
-def apply_match(name, fn):
-    outs = sorted((ROOT / "build" / "cpp_perm" / fn / "permuter_out").glob("output-0-*"))
+def apply_match(name, fn, outs=None):
+    """Apply a matching output (score 0, or outs: outputs match.py already
+    found to match although cpp_permuter scored them 1-3)."""
+    outs = outs or sorted((ROOT / "build" / "cpp_perm" / fn / "permuter_out").glob("output-0-*"))
     if not outs:
         return False
     src = ROOT / "src" / f"{name}.cpp"
@@ -220,7 +222,11 @@ def main():
         if best and best[0] == 0 and apply_match(name, fn):
             found += 1
         elif best and best[0] <= 3:
-            measure_near(name, fn, e)
+            near = measure_near(name, fn, e)
+            # match.py's verdict wins over cpp_permuter's score (which ignores
+            # relocation addends and .rodata): a full MATCH is applied too
+            if near and near[1] == 0 and apply_match(name, fn, [near[0]]):
+                found += 1
     log(f"== queue done: {found} merged")
 
 
