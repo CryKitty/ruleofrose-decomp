@@ -558,7 +558,15 @@ extern "C" int func_0020E400()
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020E40C);
+extern "C" char *func_0020E40C(char *arg0, int arg1, int arg2)
+{
+    if (arg2 != 0) {
+        snprintf(arg0, arg1, "data/SEQ/G000.GRB");
+    } else {
+        snprintf(arg0, arg1, "data/seq/seq_global/g000.seq");
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020E454);
 
