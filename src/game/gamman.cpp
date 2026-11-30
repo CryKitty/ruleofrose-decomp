@@ -62,6 +62,13 @@ extern "C" void func_001D10D0(GamMan *, unsigned int, int);
 extern "C" void func_001D1410(GamMan *, unsigned int, int);
 inline void *operator new(unsigned int, void *p) throw() { return p; }
 extern "C" void func_001DB520(void *, int, void *);
+extern int *D_007B2060;
+extern "C" int func_001D83D0(GamMan *, int, int, int);
+extern "C" void func_001DCD38(void *, unsigned short, unsigned int);
+extern "C" int func_001C8C50(GamMan *);
+extern "C" int func_001C7E40(GamMan *, int, int);
+extern "C" void func_0020EFAC(void *, int, void *);
+extern "C" void func_001DBCF0(void *, void *);
 extern "C" int Xiii_func_001DB7CC(int, int) asm("func_001DB7CC");
 extern "C" int Xiiii_func_001CB8E4(int, int, int) asm("func_001CB8E4");
 extern "C" int Xiiii_func_001DB520(int, int, int) asm("func_001DB520");
@@ -644,7 +651,7 @@ extern "C" int func_001C1A6C(GamMan *self, int theIdx)
     return p[theIdx];
 }
 
-extern "C" void func_001C1A88(void) {
+extern "C" void func_001C1A88(GamMan *) {
 }
 
 extern "C" void func_001C1A90(int arg0, int arg1)
@@ -794,7 +801,32 @@ extern "C" void func_001C387C(GamMan *self)
     }
 }
 
+// NON_MATCHING: 176/189 differ, 15 relocs differ (size 0x2F4, game 0x2F0), 50 edits
+#ifdef NON_MATCHING
+extern "C" void func_001C3A48(GamMan *arg0, void *arg1)
+{
+    int cnt = 0;
+    func_001C387C(arg0);
+    func_001C1A88(arg0);
+    BedPfh pfh(arg1);
+    pfh.getSize();
+    int num = pfh.getNumFile();
+    unsigned short *tbl = (unsigned short *)pfh.getFileTop(0);
+    unsigned short idx = 0;
+    while (tbl[idx] != 0xFFFF && cnt < num) {
+        cnt++;
+        idx++;
+    }
+    cnt = 1;
+    pfh.getFileTop(cnt);
+    cnt = (unsigned short)(num - idx - 6) + idx + 2;
+    func_0020EFAC(&D_007A4440, 2, pfh.getFileTop(cnt));
+    pfh.getFileTop(cnt + 1);
+    func_001DBCF0(arg0->m_mapObj, pfh.getFileTop(cnt + 2));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C3A48);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C3D38);
 
