@@ -56,6 +56,13 @@ struct GamItemStock {
     }
 } __attribute__((aligned(16)));
 
+// m_unk18BC0's element, 6 bytes (func_001C4168).
+struct GamElem18BC0 {
+    short m_unk00;
+    unsigned short m_unk02;
+    unsigned short m_unk04;
+};
+
 // m_unk1D240's element, 16 bytes; func_001CB1C0 clears bit 0 of the first word.
 struct GamElem1D240 {
     int m_flg;                  // +0x00
@@ -124,7 +131,7 @@ public:
     int m_unk04;                                    // +0x00004
     unsigned char m_pad00008[0x38];
     unsigned char m_trg[0x18B80];                   // +0x00040: trigger manager (game/gamtrg.cpp: ctor func_001DD1E8, dtor func_001DD3EC; create_trg..regist_ftb pass this+0x40); real size unknown (game/gamtrg.cpp reads this+0x18B40..0x18B5C)
-    int m_unk18BC0;                                 // +0x18BC0
+    GamElem18BC0 *m_unk18BC0;                       // +0x18BC0
     GamPair *m_unk18BC4;                            // +0x18BC4
     unsigned char m_pad18BC8[0x4];
     DOOR_OBJ_HEAD *m_doorObjHead;                   // +0x18BCC: getDoorObj
@@ -219,7 +226,9 @@ public:
     ACHRstat *m_pc;                                 // +0x22090: getPCPtr
     ACHRstat *m_dog;                                // +0x22094: getDogPtr
     ACHRstat *m_murder;                             // +0x22098: getMurderPtr
-    unsigned char m_pad2209C[0x164];
+    unsigned char m_pad2209C[4];
+    int m_unk220A0[0xB0 / 4];                       // +0x220A0: ObjStatSave for m_pc
+    int m_unk22150[0xB0 / 4];                       // +0x22150: ObjStatSave for m_dog
     int *m_unk22200;                                // +0x22200: an array: func_001C1A6C reads [theIdx]
     unsigned char m_pad22204[0x4];
     int m_pcEquipItemOID;                           // +0x22208: getPcEquipItemOID

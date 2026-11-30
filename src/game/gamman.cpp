@@ -5,6 +5,21 @@
 #include "spr/sprtexture.h"
 #include "unk/Eff0.h"
 #include "dog/dogcamera.h"
+struct GamFlags4440 {
+    int m_unk00;
+    int m_unk04;
+    unsigned int m_unk08;
+};
+struct GamGlobals4440 {
+    unsigned char m_pad00[0xDC1C];
+    int *m_sysWork;
+    GamFlags4440 *m_flags;
+};
+extern GamGlobals4440 D_007A4440;
+extern "C" void func_001C541C(GamMan *, int);
+extern "C" int func_001D9830(ObjStat *, const ObjStatSave *);
+extern "C" int func_001C9920(GamMan *, int, int, void *, void *);
+extern "C" int func_001C9C1C(GamMan *, unsigned int, int);
 extern "C" void func_001C3D38(GamMan *);
 extern "C" void func_001E15D0(void *, void *);
 extern "C" void func_001E1920(void *, int, int, int);
@@ -751,7 +766,45 @@ INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C3A48);
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C3D38);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C4168);
+extern "C" void func_001C4168(GamMan *arg0)
+{
+    if (arg0->chkSysFlg2(0x40)) {
+        func_001C541C(arg0, arg0->m_inuMode);
+        func_001D9830(arg0->m_pc, (const ObjStatSave *)arg0->m_unk220A0);
+        if (arg0->m_dog != 0) {
+            func_001D9830(arg0->m_dog, (const ObjStatSave *)arg0->m_unk22150);
+        }
+        GamElem18BC0 *p = arg0->m_unk18BC0;
+        while (p->m_unk00 != 0) {
+            unsigned int tmp = p->m_unk02;
+            func_001C9920(arg0, p->m_unk00, 0x11, &tmp, 0);
+            tmp = p->m_unk04;
+            func_001C9920(arg0, p->m_unk00, 4, &tmp, 0);
+            p++;
+        }
+        if (!arg0->chkSysFlg2(0x400)) {
+            func_001C9C1C(arg0, 0, arg0->m_unk21F9C);
+            func_001C9C1C(arg0, 1, arg0->m_unk21F98);
+            func_001C9C1C(arg0, 2, arg0->m_unk21FA8);
+            func_001C9C1C(arg0, 3, arg0->m_unk21FA4);
+            func_001C9C1C(arg0, 6, arg0->m_unk21F8C);
+            func_001C9C1C(arg0, 7, arg0->m_unk21F90);
+            arg0->m_sysFlg2 &= ~0x400;
+        }
+        if (arg0->m_findTargetItem != 0xA00) {
+            func_001C9784(arg0, arg0->m_findTargetItem);
+        }
+    }
+    if (D_007A4440.m_flags->m_unk08 & 0x8000) {
+        if (arg0->m_pc != 0) {
+            func_001D9830(arg0->m_pc, (const ObjStatSave *)arg0->m_unk220A0);
+            func_001D9830(arg0->m_dog, (const ObjStatSave *)arg0->m_unk22150);
+            unsigned int *p = &D_007A4440.m_flags->m_unk08;
+            *p &= ~0x8000;
+        }
+    }
+    arg0->unsetSysFlg2(0x2000);
+}
 
 extern "C" void func_001C43F0(GamMan *arg0)
 {
@@ -2261,8 +2314,9 @@ static inline void GamGetSound15(int sound, int *left, int *right) { int l = *(i
 static inline void GamGetSound14(int sound, int *left, int *right) { int l = *(int *)((char *)sound + 0x1590); int r = *(int *)((char *)sound + 0x1594); *left = l; *right = r; }
 static inline void GamApplySound(int sound, int channel, int *pair, int left, int right, int zero, int unused) { GamSetSound(sound, channel, pair[0] = left, pair[1] = right, zero, unused); }
 static inline void GamMasterStore(int raw, int bias) { D_00780D04 = raw + bias; }
-extern "C" int func_001C9C1C(int self, unsigned int mode, int value)
+extern "C" int func_001C9C1C(GamMan *self_p, unsigned int mode, int value)
 {
+    int self = (int)self_p;
     int pair[2];
     register int sound PS2_REG("$3");
     register int receiver PS2_REG("$4");
@@ -3416,8 +3470,7 @@ extern "C" void func_001CD7C0(void) {
 
 // NON_MATCHING: 22/99 differ, 1 reloc differs, 25 edits
 #ifdef NON_MATCHING
-extern char D_007A4440[];
-static inline int *sysWork_CD7C8() { char *p = D_007A4440; return *(int **)(p + 0xDC1C); }
+static inline int *sysWork_CD7C8() { return D_007A4440.m_sysWork; }
 extern "C" void func_001C47C4(GamMan *);
 extern "C" void func_001CD60C(GamMan *);
 extern "C" void func_001FBBD0();
