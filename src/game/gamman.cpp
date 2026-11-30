@@ -44,6 +44,12 @@ extern "C" void func_00218470(const char *, ...);
 extern "C" void func_001CA38C(GamMan *, unsigned short, char *, int);
 extern BedMemory D_006E9800;
 extern const char D_002FB3C8[];
+extern "C" int func_001C8598(GamMan *, unsigned short, int);
+extern "C" void func_001CB4F0(GamMan *, int, void *);
+extern "C" unsigned int func_001F6578(unsigned short, float *, float *);
+extern "C" int func_001CBE38(int, unsigned int);
+extern "C" int func_001C8508(int, unsigned short);
+extern "C" void func_001C772C(GamMan *, unsigned short, int);
 struct GamColliQuad {
     float m_pt[4][2];
     float m_y;
@@ -186,6 +192,10 @@ struct ModelStub_D1A5C {
         return func_0022B3D8(m_i3r_root, p);
     } };
 extern ModelStub_D1A5C D_006FE6A0_D1A5C[] asm("D_006FE6A0");
+struct SceneStub_C7A4C {
+    char pad00[0x2920];
+    ModelStub_D1A5C m_actor[128];
+};
 class EntityStub_687C {
 public:
     char pad00[0x94];
@@ -1785,7 +1795,48 @@ extern "C" void func_001C76CC(GamMan *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C772C);
 
+// NON_MATCHING: 67/173 differ, 7 relocs differ (size 0x2B4, game 0x2B8), 19 edits
+#ifdef NON_MATCHING
+extern "C" void func_001C7A4C(GamMan *arg0, unsigned short arg1)
+{
+    if (arg1 == 0xA3E || arg1 == 0xA43) {
+        func_001C8598(arg0, arg1, arg0->m_unk1D200);
+    }
+    if (arg0->m_pcEquipItem != arg1) {
+        arg0->m_sysFlg2 |= 0x200000;
+    }
+    arg0->m_pcEquipItem = arg1;
+    func_001CB4F0(arg0, 0x32, &arg1);
+    float pos[4];
+    memset(pos, 0, sizeof(pos));
+    register int neg1 PS2_REG("$17") = -1;
+    if (arg0->m_pcEquipItemChrID != neg1) {
+        func_001CCC30(arg0, arg0->m_pcEquipItemOID);
+    }
+    if (arg1 == 0xA00) {
+        if (arg0->m_pcEquipItemOID != 0) {
+            func_001CCC30(arg0, arg0->m_pcEquipItemOID);
+            arg0->m_pcEquipItemOID = 0;
+            arg0->m_pcEquipItemChrID = neg1;
+        }
+    } else {
+        arg0->m_pcEquipItemOID = func_001F6578(arg1, pos, pos);
+        arg0->m_pcEquipItemChrID = func_001CBE38((int)&D_007812C0, arg0->m_pcEquipItemOID);
+        SceneStub_C7A4C *scene = (SceneStub_C7A4C *)D_006FBD80;
+        int node = scene->m_actor[arg0->m_pcChrNo].getNodeIndexByName("p_hn_r");
+        func_001331F4(D_006FBD80, arg0->m_pcEquipItemChrID, 2, 0, 0, 0, 0.016666694f);
+        attachActor__9MagSystemiii(&D_006E9840, arg0->m_pcEquipItemChrID, arg0->m_pcChrNo, node);
+        if (arg0->m_pcEquipItem == 0xA3E || arg0->m_pcEquipItem == 0xA43) {
+            arg0->m_unk1D200 = func_001C8508((int)arg0, arg0->m_pcEquipItem);
+        }
+    }
+    if (*(unsigned long long *)&arg0->m_sysFlg & (0x8001ULL << 38)) {
+        func_001C772C(arg0, arg1, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C7A4C);
+#endif
 
 extern "C" void func_001C7D04(GamMan *arg0, int arg1)
 {
@@ -3013,7 +3064,7 @@ extern "C" void func_001CB4C0(GamMan *arg0)
     }
 }
 
-extern "C" void func_001CB4F0(GamMan *arg0)
+extern "C" void func_001CB4F0(GamMan *arg0, int, void *)
 {
     int temp_v0;
 
