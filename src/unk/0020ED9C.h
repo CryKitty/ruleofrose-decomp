@@ -64,14 +64,60 @@ struct ScrCtxChain {
         m_head.m_prev = theNode;
         ++m_num;
     }
+
+    void unlink(ScrCtxNode *theNode)
+    {
+        if (theNode == m_head.m_next) {
+            ScrCtxNode *next = theNode->m_next;
+            m_head.m_next = next;
+            next->m_prev = &m_head;
+        } else if (theNode == m_head.m_prev) {
+            ScrCtxNode *p = theNode->m_prev;
+            m_head.m_prev = p;
+            p->m_next = &m_head;
+        } else {
+            ScrCtxNode *p = theNode->m_prev;
+            p->m_next = theNode->m_next;
+            ScrCtxNode *prev = theNode->m_prev;
+            p = theNode->m_next;
+            p->m_prev = prev;
+        }
+        --m_num;
+    }
 }; // size 0xD0
 
 struct ScrCtxList {
+    struct iterator {
+        ScrCtxNode *m_node;
+        iterator() : m_node(0) {}
+        iterator(ScrCtxNode *theNode) : m_node(theNode) {}
+        iterator(const iterator &theIt) : m_node(theIt.m_node) {}
+        ScrCtx &operator*() const { return m_node->m_ctx; }
+        iterator &operator++()
+        {
+            m_node = m_node->m_next;
+            return *this;
+        }
+        bool operator!=(const iterator &theIt) const { return m_node != theIt.m_node; }
+    };
+
     ScrCtxChain m_free;                 // +0x00..+0xCF
     ScrCtxChain m_used;                 // +0xD0..+0x19F
     int m_pad1A0[8];                    // +0x1A0..+0x1BF
     void *m_poolBuf;                    // +0x1C0
     int m_pad1C4[3];                    // +0x1C4..+0x1CF
+
+    iterator begin() { return iterator(m_used.m_head.m_next); }
+    iterator end() { return iterator(&m_used.m_head); }
+    iterator erase(iterator thePos)
+    {
+        iterator next = thePos;
+        ++next;
+        ScrCtxNode *n = thePos.m_node;
+        m_used.unlink(n);
+        m_free.push_back(n);
+        return next;
+    }
 
     void push_back(const ScrCtx &theData)
     {

@@ -20,79 +20,6 @@ extern "C" void F12A5C_run(int, unsigned int, int, int, int, int) asm("func_0021
 extern "C" int F11BE4_check(int, unsigned int, int, unsigned int) asm("func_00213D00");
 #ifdef NON_MATCHING
 
-struct Data20F4FC { unsigned char b[0xB0]; };
-struct List20F4FC {
-    struct Node {
-        Node *m_prev;
-        Node *m_next;
-        int pad[2];
-        Data20F4FC m_data;
-    } ALIGNED(16);
-    struct Chain {
-        Node m_head;
-        int m_num;
-        void push_back(Node *theNode)
-        {
-            if (m_num == 0) {
-                m_head.m_next = theNode;
-                theNode->m_prev = &m_head;
-            } else {
-                m_head.m_prev->m_next = theNode;
-                theNode->m_prev = m_head.m_prev;
-            }
-            theNode->m_next = &m_head;
-            m_head.m_prev = theNode;
-            ++m_num;
-        }
-        void unlink(Node *theNode)
-        {
-            if (theNode == m_head.m_next) {
-                Node *next = theNode->m_next;
-                m_head.m_next = next;
-                next->m_prev = &m_head;
-            } else if (theNode == m_head.m_prev) {
-                Node *p = theNode->m_prev;
-                m_head.m_prev = p;
-                p->m_next = &m_head;
-            } else {
-                Node *p = theNode->m_prev;
-                p->m_next = theNode->m_next;
-                Node *prev = theNode->m_prev;
-                p = theNode->m_next;
-                p->m_prev = prev;
-            }
-            --m_num;
-        }
-    };
-    struct iterator {
-        Node *m_node;
-        iterator() : m_node(0) {}
-        iterator(Node *theNode) : m_node(theNode) {}
-        iterator(const iterator &theIt) : m_node(theIt.m_node) {}
-        Data20F4FC &operator*() const { return m_node->m_data; }
-        iterator &operator++()
-        {
-            m_node = m_node->m_next;
-            return *this;
-        }
-        bool operator!=(const iterator &theIt) const { return m_node != theIt.m_node; }
-    };
-    Chain m_free;
-    Chain m_used;
-    iterator begin() { return iterator(m_used.m_head.m_next); }
-    iterator end() { return iterator(&m_used.m_head); }
-    iterator erase(iterator thePos)
-    {
-        iterator next = thePos;
-        ++next;
-        Node *n = thePos.m_node;
-        m_used.unlink(n);
-        m_free.push_back(n);
-        return next;
-    }
-};
-
-struct Obj20F4FC { char pad[0x6200]; List20F4FC list; };
 extern "C" void F4FC_start(void *) asm("func_001C4168");
 extern "C" void F4FC_stop(void *) asm("func_001C43F0");
 #endif
@@ -179,7 +106,7 @@ struct Obj215430 {
     unsigned char pad[0xDC20];
     unsigned char *m_flags;
 };
-extern "C" int X2D08_func_00213C6C(int arg0, int arg1, int arg2, int arg3) asm("func_00213C6C");
+extern "C" int func_00213C6C(ScrMan *, unsigned int, ScrCtxNode **, int);
 extern "C" int func_00213D90(int arg0, int arg1, int arg2);
 struct Block30000_1 { char b[0x30000]; };
 extern ScrBlock80 D_007B4920[];
@@ -429,24 +356,24 @@ extern "C" void func_0020F428(int arg0, char *arg1)
 
 // NON_MATCHING: 84/145 differ, 1 reloc differs (size 0x244, game 0x28C), 62 edits
 #ifdef NON_MATCHING
-extern "C" void func_0020F4FC(Obj20F4FC *self)
+extern "C" void func_0020F4FC(ScrMan *self)
 {
 
-    List20F4FC::iterator it;
-    List20F4FC::iterator end;
-    List20F4FC::iterator found;
-    it = self->list.begin();
-    end = self->list.end();
+    ScrCtxList::iterator it;
+    ScrCtxList::iterator end;
+    ScrCtxList::iterator found;
+    it = self->m_doneList.begin();
+    end = self->m_doneList.end();
     for (; it != end; ++it) {
-        unsigned int id = *(unsigned int *)((*it).b + 4);
+        unsigned int id = (*it).m_id;
         int kind = id >> 30;
-        if (X2D08_func_00213C6C((int)self, id, (int)&found, *(int *)((*it).b + 0x28))) {
-            if (*(unsigned int *)((*it).b + 4) == 0x44000000) F4FC_start(&D_007812C0);
-            if (*(unsigned int *)((*it).b + 4) == 0x84000000) F4FC_stop(&D_007812C0);
+        if (func_00213C6C(self, id, &found.m_node, (*it).m_arg)) {
+            if ((*it).m_id == 0x44000000) F4FC_start(&D_007812C0);
+            if ((*it).m_id == 0x84000000) F4FC_stop(&D_007812C0);
             switch (kind) {
-            case 0: ((List20F4FC *)*(int *)((char *)self + 0x10))->erase(found); break;
-            case 1: ((List20F4FC *)*(int *)((char *)self + 0x14))->erase(found); break;
-            case 2: ((List20F4FC *)*(int *)((char *)self + 0x18))->erase(found); break;
+            case 0: self->m_slot0->erase(found); break;
+            case 1: self->m_slot1->erase(found); break;
+            case 2: self->m_slot2->erase(found); break;
             }
             func_0020F428((int)self, (char *)&*found);
         }
@@ -1890,7 +1817,7 @@ extern "C" void func_00212A5C(ScrMan *self, unsigned int arg1, int arg2, int arg
 extern "C" void func_00212D08(ScrMan *arg0, int arg1, int arg2)
 {
     ScrCtxNode *p = 0;
-    if (X2D08_func_00213C6C((int)arg0, arg1, (int)&p, arg2) != 0) {
+    if (func_00213C6C(arg0, arg1, &p, arg2) != 0) {
         arg0->m_doneList.push_back(p->m_ctx);
     }
 }
@@ -1954,20 +1881,19 @@ extern "C" int func_00213ADC(int arg0, int arg1, int arg2, int arg3, int arg4)
     return 0;
 }
 
-extern "C" int func_00213B28(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+extern "C" int func_00213B28(ScrMan *, unsigned int id, ScrCtxList::iterator begin,
+                             ScrCtxList::iterator end,
+                             ScrCtxNode **found, int arg)
 {
-    NodeIter it;
-    int *end = *(int **)arg3;
-    int **found = (int **)arg4;
-
-    it.m_node = *(int **)arg2;
-    while (it.m_node != end) {
-        int *sub = (int *)((char *)it.m_node + 0x10);
-        if (sub[1] == arg1 && sub[10] == arg5) {
+    ScrCtxList::iterator it(begin);
+    ScrCtxNode *last = end.m_node;
+    while (it.m_node != last) {
+        ScrCtx *ctx = &it.m_node->m_ctx;
+        if (ctx->m_id == id && ctx->m_arg == arg) {
             *found = it.m_node;
             return 1;
         }
-        it.m_node = (int *)it.m_node[1];
+        it.m_node = it.m_node->m_next;
     }
     return 0;
 }
@@ -2001,50 +1927,24 @@ extern "C" int func_00213BFC(int arg0, int arg1, int arg2, int arg3)
     return 0;
 }
 
-// NON_MATCHING: 1/37 differ, 1 edits
-#ifdef NON_MATCHING
-extern "C" int func_00213B28(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
-extern "C" int func_00213C6C(int arg0, unsigned int arg1, int arg2, int arg3)
+extern "C" int func_00213C6C(ScrMan *manager, unsigned int id, ScrCtxNode **found, int arg)
 {
-    register int self PS2_REG("$7") = arg0;
-    int a2 = arg2;
-    NodeIter beg;
-    NodeIter end0;
-    NodeIter end1;
-    NodeIter end2;
-    register NodeIter *end_ptr PS2_REG("$10");
-    register char *p PS2_REG("$2");
-    switch ((int)(arg1 >> 30)) {
-    case 0:
-        p = *(char **)(self + 0x10);
-        end_ptr = &end0;
-        goto do_call;
-    case 1:
-        p = *(char **)(self + 0x14);
-        end_ptr = &end1;
-        goto do_call;
-    case 2:
-        p = *(char **)(self + 0x18);
-        end_ptr = &end2;
-    do_call:
-        register int out PS2_REG("$8");
-        register NodeIter *begin PS2_REG("$6");
-        do {
-            out = a2;
-            begin = &beg;
-        } while (0);
-        int *firstNode = *(int **)(p + 0xD4);
-        int *endNode = (int *)(p + 0xD0);
-        register NodeIter *endArg PS2_REG("$7") = end_ptr;
-        beg.m_node = firstNode;
-        end_ptr->m_node = endNode;
-        return func_00213B28(arg0, arg1, (int)begin, (int)endArg, out, arg3);
+    switch ((int)(id >> 30)) {
+    case 0: {
+        ScrCtxList *list = manager->m_slot0;
+        return func_00213B28(manager, id, list->begin(), list->end(), found, arg);
+    }
+    case 1: {
+        ScrCtxList *list = manager->m_slot1;
+        return func_00213B28(manager, id, list->begin(), list->end(), found, arg);
+    }
+    case 2: {
+        ScrCtxList *list = manager->m_slot2;
+        return func_00213B28(manager, id, list->begin(), list->end(), found, arg);
+    }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213C6C);
-#endif
 
 // NON_MATCHING: 1/36 differ, 1 edits
 #ifdef NON_MATCHING
