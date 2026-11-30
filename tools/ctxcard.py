@@ -133,7 +133,27 @@ def src_state():
     return state
 
 
+def inferred_names():
+    """address -> (name, confidence, description) from symbols/inferred_names.tsv
+    (not original names: R33's proposals from the native port's tables)."""
+    out = {}
+    p = ROOT / "symbols/inferred_names.tsv"
+    if p.exists():
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            parts = ln.split("	")
+            if ln.startswith("#") or len(parts) < 4 or not parts[0].startswith("0x"):
+                continue
+            out[int(parts[0], 16)] = (parts[1], parts[2], parts[3])
+    return out
+
+
+INFERRED = None
+
+
 def card(name, idx, state, callers, where):
+    global INFERRED
+    if INFERRED is None:
+        INFERRED = inferred_names()
     rel = where.get(name)
     if rel is None:
         return f"# {name}\n\nnot found in the whole-file asm\n"
@@ -143,7 +163,11 @@ def card(name, idx, state, callers, where):
     lines = [f"# {name}", "",
              f"- file: `{file}` (asm/{file}.s), 0x{f['addr']:08X}..0x{f['end']:08X} "
              f"({(f['end'] - f['addr']) // 4} instructions)",
-             f"- state: {st}", ""]
+             f"- state: {st}"]
+    inf = INFERRED.get(f["addr"])
+    if inf:
+        lines.append(f"- inferred name (not original, {inf[1]} confidence, R33): {inf[0]}: {inf[2]}")
+    lines.append("")
     cs = callers.get(name, [])
     lines.append(f"## Callers ({len(cs)})")
     for c in cs[:25]:

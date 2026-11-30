@@ -1,0 +1,147 @@
+# Inferred names: not original. Proposed by R33 (notes/research/R33-native-port-names.md)
+# from the Rule of Rose native Mac port's routine tables (used with their team's permission),
+# each checked against our asm. tools/ctxcard.py shows them; use one in code only as a
+# placeholder-quality name, never as an original identifier.
+address	name	confidence	their_description
+0x0010c568	DogActor::attachMotionPack	high	Attach one of four motion banks, build 0x20-byte clip records
+0x0010cd5c	DogActor::initPackage	high	Mode 2 copies declared package size, retains allocation; model/motion callbacks
+0x0010d388	DogActor::updateMotion	medium	Motion-state and transform update, called per slot by 13262C
+0x0010df54	DogActor::blendPosture	medium	Conditional pose blend and conversion; +0x1CC pose, +0x1C8 count
+0x0010e5c0	DogActor::prepareModel	medium	Gate pose refresh (+0x45C interval, +0x460 counter) and invoke model callbacks
+0x00114034	segmentContactCallback__FP8I3cQueryPvPUsPA3_fPfT4	medium	Publish segment contact normal and triangle (world conversion)
+0x001141c8	wallContactCallback__FP8I3cQueryPvPUsPA3_fPfT4	medium	Filter wall normals and publish cylinder result
+0x0011533c	DogModel::initMatrices	high	Allocate/init local/hierarchy matrices and node words; +0x12C/+0x130/+0x134, 0x84 bytes/node
+0x00117dc8	MagSystem::initSceneState	medium	Init rendering and mode/common-resource state via 117990 / 131840
+0x00117f80	MagSystem::selectResources	medium	Select original resource groups and mode data
+0x00119e1c	adjustGroundHeight	medium	Ground correction: query Y-60..Y+120, clamp -7..7
+0x0011b07c	startPickup	high	Collect nearby pickup, request player mode 0x13; radius 50, ten slots
+0x0011c64c	collectPickupItems	high	Query placed category-5 items, check height and character ID
+0x0011cbf4	canAcquireItem	high	Delegate acquisition-capacity check to 1C8CA4 with shared state
+0x0011cc14	acquirePickupItem	medium	Add item, publish script fields, remove placed object
+0x0011ea04	probeForwardCylinder	medium	Prepare forward-position vertical cylinder (radius 25, Y-95)
+0x0011ee00	resolveMotionMove	medium	Resolve clip-derived motion against world queries (+0x210=45, +0x214=20)
+0x00120668	getRootMotion	medium	Obtain rotate and resolve clip displacement
+0x001207a8	updateRootMotion	medium	Root motion update into movement resolver 120788 -> 11EE00
+0x0012f080	resetFade	medium	Set fade component state 4 and secondary state -1
+0x0012f128	MagLifeFader::render	medium	Fader draw
+0x00130de0	MagLifeNoise::setNoiseLevel	medium	Store scalar at object +0x30
+0x00131184	requestFadeIn	medium	VM fade request: selector 1 fade in (0x131184)
+0x001311bc	requestFadeOut	medium	VM fade request: selector 2 fade out (0x1311bc)
+0x001311f4	processFadeRequest	medium	Fade request lifecycle: clear request selector (+0x43700) to -1 on cancel
+0x00131550	getFadeState	high	Query selected fade component; selector -1 means no fade
+0x00131840	MagScene::initContext	medium	mode-context-init
+0x00131a28	MagScene::initCommonResources	medium	mode-common-resources-init
+0x0013262c	MagScene::updateActors	high	Conditional update across 128 slots (stride 0x4D0, flags +0x29120)
+0x001327dc	MagScene::updateNormal	medium	State 1 normal-update branch of the mode (0x6FBD80)
+0x00133454	MagScene::collideSegment	high	World segment query: pick active collision background (+0x29890) and query
+0x00133d10	MagScene::collideWall	high	World cylinder query (negative-Y vertical cylinder with radius)
+0x00138ce8	MagScene::bindActor	medium	Select/reset actor slot, bind existing resource or initialize section
+0x0013d8f8	updateCameraPath	high	Update selected path position and evaluate range
+0x0013e190	interpolateCameraPath	high	Interpolate selected point and next point
+0x0013e548	updatePathCamera	medium	State-4 camera path: +0x2AD50 kind, +0x2AD64 record, +0x2AD68 bg
+0x0013f0c0	canOpenStartMenu	medium	Exclude player states 7, 19, 10 then shared flag gate 1C97C8
+0x0017c340	querySurfaces	medium	Visit four descriptors (stride 0x18) and accumulate result records
+0x0017cb50	findNearestCandidate	medium	Search 0x90-byte records, choose nearest accepted (squared distance)
+0x0017cc68	checkCandidateHeight	medium	Compare computed height against query Y with tolerance
+0x0017dd5c	getSurfaceHeight	medium	Constant/slope height cases, 100000 invalid sentinel
+0x0017e5c0	loadMapMetadata	medium	Non-99 chapter loads a part of data/wrd/WRD.BIN
+0x0017ea44	getMapRecord	high	Bounded map-ID table lookup (owner +4 -> table +8)
+0x0017f0d0	sndManCtor	medium	Sound manager (0x7B2580) constructor
+0x0017f164	sndEnable	medium	Enable original sound (called from startup 20499C)
+0x0017f188	sndShutdown	medium	Shut down audio
+0x0017f200	sndUpdate	high	Original sound job updates on mapped object
+0x0017f3b8	sndUpdateMasterFade	high	Retained master fades
+0x00180230	sndOpenStream	medium	Stream handles/looping/job feeds
+0x001809d8	sndOpenXVab	high	Register uploaded XVAB bank handle in registry
+0x00180f44	sndPlaySe	medium	Request jobs for sound effects
+0x0018120c	movieUpdate	medium	Movie update wrapper (called from sound update)
+0x0018154c	movieOpen	medium	movie-open entry
+0x00181644	movieStart	medium	movie-start entry
+0x001816b0	movieClose	medium	movie-close entry
+0x001828c4	movieInitDecoder	medium	Native decoder lifecycle: init
+0x00182a6c	movieOpenStream	medium	Native decoder lifecycle: open file
+0x00182c08	movieDemux	medium	Native decoder lifecycle: feed stream
+0x0018c814	initSpriteDefaults	medium	Initialize sprite defaults
+0x0018d640	advanceSpriteTexAnim	medium	Advance sprite texture animation
+0x0018e05c	buildSpritePackets	medium	Compute position, size, clipping, texture region, RGBA/Q
+0x0018f024	GamMan::restoreHeldNoise	medium	Shared control callback, arg 1 when sentinel permits
+0x0018f060	GamMan::saveNoise	medium	Shared control callback, arg 0 when sentinel permits
+0x001a9258	termTitle	medium	title-term entry
+0x001a92a0	updateTitle	high	title-update entry
+0x001be524	FileReader::beginRead	medium	Install request descriptor, advance loader
+0x001be564	runRead	medium	Request phases and poll loop with audio callback
+0x001c05c0	GamMan::GamMan	medium	Shared game/script/resource state (0x7812C0) constructor
+0x001c0d70	GamMan::initDefaults	medium	Initialize shared game defaults, settings, buffers, lists
+0x001c1a88	GamMan::noopPrepareArea	medium	Original empty area-preparation routine
+0x001c1b48	GamMan::loadCommonPackage	medium	Load/bind common script package DATA/SEQ/G000.GRB
+0x001c204c	GamMan::loadChapter	high	Chapter package script and context binding (+0x21F50 chapter)
+0x001c2f50	GamMan::loadChapterAudio	high	Select audio-bank requests by chapter
+0x001c46f4	GamMan::noopAreaLoaded	medium	Original empty post-allocation callback
+0x001c47c4	GamMan::loadArea	high	Read area package, bind VM sections, map owner, actor resources
+0x001c4f30	GamMan::noopTransitionKind3	medium	Original empty kind-3 transition target
+0x001c526c	GamMan::updateWorld	medium	World action update: refresh actor pos/rot, run context selection when shared bit 1
+0x001c574c	isFadeBusy	medium	Predicate over fade state via 131550
+0x001c57a0	GamMan::onExitNotify	medium	Exit-notification handler called by task scheduler
+0x001c5ffc	GamMan::pushCameraSnapshot	medium	Inspection camera stack push (+0x22530 depth, 0x30-byte entries, cap 3)
+0x001c621c	GamMan::popCameraSnapshot	medium	Inspection camera stack pop/restore
+0x001c6c28	GamMan::getMapId	high	Read selected map ID (+0x21F7C)
+0x001c6ccc	GamMan::getSetting	medium	Selector-based read of stored settings (options/flags)
+0x001c7210	GamMan::setCameraKind	medium	Script request 1 selects camera kind 0; 4/5 matching kinds
+0x001c7e40	GamMan::addItem	high	Insert or increment bounded 12-entry ID record (+0x1A6C0)
+0x001c8ca4	GamMan::canAddItem	high	Find compatible stack below 99 or free slot below 12
+0x001c97c8	GamMan::isMenuAllowed	high	Require 64-bit flags at +0x21F48 masked 0x80000000004 == 4
+0x001c97f0	GamMan::canSelectMap	medium	Chapter-dependent map item (0x0AD0/0AD1/0AD2) plus menu gate
+0x001c9920	GamMan::findAreaLink	medium	Find ID in 0x50-byte chapter records, dispatch query
+0x001c9c1c	GamMan::setSetting	medium	Selector-based apply (restore applied value)
+0x001ccc30	GamMan::removeObject	medium	Remove actor or placed world object and links
+0x001cd044	GamMan::requestTransition	medium	Publish pending transition fields, notify scheduler
+0x001cd224	GamMan::prepareArea	medium	Call 1CB01C and lifetime worker 1CDF5C with kind 2
+0x001cd7c8	GamMan::dispatchTransition	high	Dispatch transition kinds 1/2/3 then commit to script context
+0x001cdf5c	GamMan::cleanupObjects	medium	Filter lists by ID category; clean/unlink/recycle (+0x1D350/+0x1D990)
+0x001cf854	GamMan::createMsgTask	medium	Allocate message owner (0x9C0 bytes), register handle (+0x222A0)
+0x001cf9d4	GamMan::isMsgTaskDone	medium	Message wait completion: stored handle (+0x222A0), modal handle +0x2227C
+0x001cfbe4	GamMan::setActorPos	medium	Resolve actor ID, invoke position setter 1D89C4
+0x001d1a48	GamMan::hasActiveMode	high	Test stored active-mode value (0x727BD0) against -1
+0x001d2ff0	GamMan::findActorsInRange	medium	Filter category/flags then strict X/Z radius (+0x1D350 list)
+0x001d35ac	GamMan::findWorldObjectsInRange	medium	Query two world-object lists using model or fallback position
+0x001d3a38	GamMan::setNoise	medium	Scale a scalar and pass to downstream setter 130DE0 (they call it a shared scalar/brightness)
+0x001d3ac8	GamMan::holdNoise	medium	Preserve/restore stored scalar through setNoise
+0x001d3b44	GamMan::onScriptExit	medium	Script-context actions during exit notification
+0x001d890c	GamMan::getActorPosition	high	Copy model-slot position or fallback object coordinates
+0x001db71c	GamMan::getWorldObjectPosition	medium	Same for world objects
+0x001db8e8	GamMan::lookupMapName	high	Look up selected map metadata, choose name/path string
+0x001dbcf0	GamMan::bindMapMetadata	high	Set embedded map fields from metadata lookup (+0x1C0/+0x1D0)
+0x001dbfa0	GamMan::getIdRecord	high	Encoded ID category -> table and stride
+0x001dd00c	GamMan::chkIdFlag	high	Check mask in category-specific metadata flag word
+0x001dd5e8	GamMan::registerTrg	high	Register 0xB0-byte descriptor, optionally activate
+0x001de104	GamMan::activateTrg	medium	Copy registered context into active list ordered by priority
+0x001dee78	GamMan::checkTrgWork	high	Evaluate active contexts and dispatch matching script
+0x001f184c	newTaskByKind	medium	Task-kind dispatch through jump table 0x2FE420
+0x001f4a24	TskMsgMan::TskMsgMan	high	Init two embedded text controllers and kind-4 message task
+0x001f4f5c	update__10TskMsgMan (vfunc_04)	medium	Kind 4 polls inner text completion then cleanup
+0x00205570	vmWait	medium	Dispatch wait condition; selector 7 checks message task
+0x00206640	vmCamera	high	Selectors stage kind/eye/rotation/lens; restore region camera
+0x00208b98	vmAreaTransition	high	Selector 2 requests kind-2 transition with map and placement
+0x00208e24	vmFade	high	Selector 2 fade out, 1 fade in
+0x002090e0	vmAreaLinkQuery	high	Selectors 12/11 query angle and endpoint metadata for area-link ID
+0x00209d4c	vmActorPosition	high	Selector 1 routes position vector and actor ID to actor owner
+0x0020abfc	vmGroundQuery	high	Selector 1 segment collision, copies contact output
+0x0020e400	getAreaPathPrefix	high	Return address of runtime directory-prefix buffer (0x2D9910)
+0x0020e690	initVm	medium	Initialize control-VM queues
+0x0020efac	installAreaScript	medium	Copy fixed 0x30000 span into VM bank then install/start script
+0x002113dc	runVmTaskImmediate	medium	Resolve bank-biased callback, run bytecode immediately
+0x00211be4	addVmTask	medium	Deferred VM task creation (pending list +0x110)
+0x002120ac	queueVmTask	medium	Queue resolved callback with inherited register bank
+0x00213f48	installVmBank	medium	Install code/data/register bases (ELFR header)
+0x00214ac4	saveVmRegisters	medium	Copy VM registers into one of eight context banks
+0x0021a760	i3dLocalToModelMatrices	medium	Parent-local matrix traversal with VU0 composition
+0x0021b490	setGifTag	high	Low-level packet header fields
+0x0021b4d0	setGifTagN	medium	Count/mask/header wrapper
+0x0021b550	setGifRegWrite	medium	Register-write packet
+0x0021c928	packUV	high	UV pair packing
+0x0021c940	packXYZ	high	XYZ packing
+0x0022b4b8	i3mCheckSignature	high	G1 candidate Candidate_I3M_CheckSignature
+0x0022b518	i3mRelocate	high	G1 candidate Candidate_I3M_Relocate
+0x00230160	i3mDecodeKeyInterval	medium	Decode key interval into pose node (0x30-byte pose)
+0x00230380	i3mFindKeyInterval	medium	Find interval in floating time keys
+0x00232120	i3cTraverse	medium	Traverse I3C nodes/compressed tree with query callbacks
