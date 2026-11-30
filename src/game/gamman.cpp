@@ -5,6 +5,7 @@
 #include "spr/sprtexture.h"
 #include "unk/Eff0.h"
 #include "dog/dogcamera.h"
+#include "dog/dogactor.h"
 struct GamFlags4440 {
     int m_unk00;
     int m_unk04;
@@ -20,6 +21,13 @@ extern "C" void func_001C541C(GamMan *, int);
 extern "C" int func_001D9830(ObjStat *, const ObjStatSave *);
 extern "C" int func_001C9920(GamMan *, int, int, void *, void *);
 extern "C" int func_001C9C1C(GamMan *, unsigned int, int);
+extern "C" void setPlayer__9MagSystemii(void *, int, int);
+extern "C" int func_001D544C(GamMan *, unsigned int, void *, int);
+extern "C" void func_001C6A04(int);
+extern "C" void func_001C687C(GamMan *, unsigned int);
+extern "C" int func_00144334(int);
+extern "C" int func_0011825C__9MagSystemii(void *, int, int);
+extern "C" void func_0014457C(int);
 extern "C" void func_001C3D38(GamMan *);
 extern "C" void func_001E15D0(void *, void *);
 extern "C" void func_001E1920(void *, int, int, int);
@@ -420,7 +428,7 @@ extern "C" void func_0018BD94(char *);
 extern "C" int X4_func_0013F280(int, int, int, int) asm("func_0013F280");
 extern "C" int X_func_00243C40(int, int, int) asm("rxFileSeek");
 extern "C" int X_func_001CBE38(int, int) asm("func_001CBE38");
-extern int D_006FE6A0;
+extern DogActor D_006FE6A0[128];
 extern "C" void X_func_00144500(...) asm("func_00144500");
 extern "C" int func_001C0298(int arg0, int arg1);
 extern char *D_007B205C;
@@ -1039,7 +1047,7 @@ extern "C" void func_001C57A0(GamMan *arg0)
     }
 }
 
-extern "C" int func_001C58B8()
+extern "C" int func_001C58B8(GamMan *, int)
 {
     return 0;
 }
@@ -1158,7 +1166,7 @@ extern "C" void func_001C5E1C(GamMan *arg0, int arg1)
     } while (0);
 }
 
-extern "C" void func_001C5F70(GamMan *arg0)
+extern "C" void func_001C5F70(GamMan *arg0, int)
 {
     if ((int)arg0->m_sysFlg2 & 0x20) {
         unsigned int off = 0x42BB0;
@@ -1172,6 +1180,7 @@ extern "C" void func_001C5F70(GamMan *arg0)
 // NON_MATCHING: 114/135 differ, 1 reloc differs (size 0x21C, game 0x220), 15 edits
 #ifdef NON_MATCHING
 #include "dog/dogcamera.h"
+#include "dog/dogactor.h"
 extern "C" void func_00118960__9MagSystemPi(void *, int *);
 extern "C" float func_0013D4D0(void *);
 extern "C" void func_001C5FFC(GamMan *arg0)
@@ -1322,7 +1331,55 @@ extern "C" void func_001C651C(GamMan *arg0)
     }
 }
 
+// NON_MATCHING: 85/164 differ, 9 relocs differ (size 0x290, game 0x294), 12 edits
+#ifdef NON_MATCHING
+extern "C" void func_001C65E8(GamMan *arg0, int arg1)
+{
+    if (arg1 & 0x100000) {
+        func_001C5F70(arg0, 0);
+    }
+    if (arg1 & 0x100004) {
+        func_001C58C0(arg0, 0);
+        func_001C58B8(arg0, 0);
+        arg0->m_sysFlg &= ~0x10000;
+        arg0->m_sysFlg2 &= ~0x08000000;
+        if (!arg0->chkSysFlg2(0x1000)) {
+            arg0->unsetSysFlg2(0x800);
+        }
+        if (arg0->m_pc != 0) {
+            setPlayer__9MagSystemii(&D_006E9840, arg0->m_pcChrNo, arg0->m_unk21FF0);
+            func_001D9F10(arg0->m_pc, 1);
+            if (!arg0->chkSysFlg2(0x1000)) {
+                char sp[32];
+                func_001D544C(arg0, arg0->m_unk21FCC, sp, 1);
+            }
+        }
+        if (arg0->m_pcEquipItemChrID != -1) {
+            (D_006FE6A0 + arg0->m_pcEquipItemChrID)->setHide(false);
+        }
+        func_001C6A04((int)arg0);
+        func_001C687C(arg0, arg0->m_unk21FCC);
+        func_001E1920(arg0->m_snd, 0, 0, 1);
+    }
+    if (arg1 & 0x100104) {
+        if (arg0->m_inuMode == 1 && !arg0->chkSysFlg2(0x2000)) {
+            func_00144334(1);
+            if (arg0->m_dog != 0 && arg0->m_dogChrNo != -1) {
+                func_0011825C__9MagSystemii(&D_006E9840, arg0->m_dogChrNo, 0);
+                func_001D9F10(arg0->m_dog, 1);
+            }
+        } else {
+            arg1 &= ~0x100;
+        }
+    }
+    if (arg1 & 0x80000) {
+        func_0014457C(1);
+    }
+    arg0->m_sysFlg |= arg1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C65E8);
+#endif
 
 extern "C" void func_001C687C(GamMan *self, unsigned int theOID)
 {
