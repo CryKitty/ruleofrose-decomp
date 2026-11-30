@@ -182,9 +182,12 @@ void func_001331F4(MagScene *, int, int, int, int, int, float);
 void func_00176CC8(void *, void *);
 
 // EmyManager / enemy helpers.
+void func_00163ACC(EmyManager *, unsigned int, int);
 int func_00163BE4(EmyManager *, unsigned int);
+int func_00163C74(EmyManager *, unsigned int, int);
 int func_00163DB8(EmyManager *, unsigned int);
 void func_00163EE4(EmyManager *, unsigned int, int);
+void func_0016404C(EmyManager *, unsigned int);
 void func_001640AC(EmyManager *, unsigned int, int);
 int func_001640E8(EmyManager *);
 int func_00169A98(const float *, const float *, float);
@@ -217,6 +220,7 @@ float func_001D4AEC(GamMan *, unsigned int, int);
 int func_001D5A0C(GamMan *, float *, unsigned int, int, int, void *);
 int func_001D7F48(GamMan *, float *, int);
 int func_001D890C(ACHRstat *, float *);
+void func_001D8964(ACHRstat *, float *);
 void func_001DA228(ACHRstat *, int, void *);
 void func_001DA740(ACHRstat *, int, void *);
 int func_001DC48C(void *, unsigned short, int, void *);
@@ -225,6 +229,7 @@ int func_001DC48C(void *, unsigned short, int, void *);
 void func_001EEAEC(void *, unsigned int, void *);
 int func_001F5410(unsigned int, unsigned int, const char *, float);
 int func_001F5BDC(unsigned int, int, int, int, int, float, float);
+void func_001F97C8(int, int);
 int func_001FAC60(unsigned int, unsigned int, int, int, int, unsigned int, int);
 int func_001FBB04(TskEnemyAct *);
 
@@ -234,6 +239,7 @@ int func_001FD6BC(TskEnemyAct *);
 int func_001FD9BC(TskEnemyAct *);
 int func_001FDDB8(TskEnemyAct *);
 int func_001FDF8C(TskEnemyAct *);
+int func_001FE160(TskEnemyAct *);
 void func_001FE87C(ACHRstat *, unsigned int, int, unsigned short, int);
 void func_001FF25C(TskEnemyAct *);
 int func_001FF2E0(TskEnemyAct *);

@@ -279,7 +279,184 @@ extern "C" int func_001FDF8C(TskEnemyAct *arg0)
     return arg0->m_step;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FE160);
+static inline int chkFlag3EC(const ACHRstat *obj, int mask)
+{
+    return (obj->m_unk3EC[0] & mask) ? 1 : 0;
+}
+
+extern "C" int func_001FE160(TskEnemyAct *arg0)
+{
+    float rot[4];
+
+    if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+        if (func_001FBB04(arg0) != 0) {
+            return 1;
+        }
+        goto block_6;
+    }
+    if (arg0->m_flags & 4) {
+block_6:
+        switch (arg0->m_step) {
+        case 0: {
+            arg0->m_mtnNo = 0x27;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 3), 0);
+            int prob = 80;
+            int f = arg0->m_obj->m_unk3EC[0];
+            if (!(f & 0x800)) {
+                prob = (f & 0x400) ? 40 : 10;
+            }
+            if (func_0010423C(0, 99) < prob) {
+                arg0->m_step = func_001FDDB8(arg0) - 1;
+            } else {
+                arg0->m_flags |= 8;
+            }
+            break;
+        }
+        case 10:
+            arg0->m_mtnNo = 0x27;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 3), 0);
+            if (func_0010423C(0, 99) < 10) {
+                arg0->m_step = func_001FDF8C(arg0) - 1;
+            } else {
+                arg0->m_flags |= 8;
+            }
+            break;
+        case 5000:
+            arg0->m_mtnNo = 0x49;
+            arg0->m_flags |= 8;
+            break;
+        case 5001:
+            arg0->m_mtnNo = 6;
+            arg0->m_flags |= 8;
+            break;
+        case 5002:
+            arg0->m_mtnNo = 0x4A;
+            arg0->m_flags |= 8;
+            break;
+        case 5003:
+            arg0->m_mtnNo = 0x4B;
+            arg0->m_flags |= 8;
+            break;
+        case 20:
+            arg0->m_mtnNo = 0x29;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 5), 0);
+            break;
+        case 21:
+            if (chkFlag3EC(arg0->m_obj, 0x400000) && func_0010423C(0, 99) < 50) {
+                func_0016404C(&D_007B2140, arg0->m_oid);
+            }
+            func_00163ACC(&D_007B2140, arg0->m_oid, 1);
+            arg0->m_obj->m_flg &= ~0x400;
+            arg0->m_mtnNo = 0x2B;
+            break;
+        case 22:
+            arg0->m_mtnNo = func_0010423C(0, 2) + 0x2B;
+            break;
+        case 23:
+            func_00163ACC(&D_007B2140, arg0->m_oid, 0);
+            arg0->m_obj->m_flg |= 0x400;
+            arg0->m_mtnNo = 0x2A;
+            arg0->m_flags |= 8;
+            break;
+        case 30:
+            arg0->m_mtnNo = 0x2F;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 5), 0);
+            break;
+        case 31:
+            if (chkFlag3EC(arg0->m_obj, 0x400000) && func_0010423C(0, 99) < 50) {
+                func_0016404C(&D_007B2140, arg0->m_oid);
+            }
+            func_00163ACC(&D_007B2140, arg0->m_oid, 1);
+            arg0->m_obj->m_flg &= ~0x400;
+            arg0->m_mtnNo = 0x31;
+            break;
+        case 32:
+            arg0->m_mtnNo = func_0010423C(0, 2) + 0x31;
+            break;
+        case 33:
+            func_00163ACC(&D_007B2140, arg0->m_oid, 0);
+            arg0->m_obj->m_flg |= 0x400;
+            arg0->m_mtnNo = 0x30;
+            arg0->m_flags |= 8;
+            break;
+        case 60:
+            if (chkFlag3EC(arg0->m_obj, 0x400000) && func_0010423C(0, 99) < 50) {
+                func_0016404C(&D_007B2140, arg0->m_oid);
+            }
+            func_00163ACC(&D_007B2140, arg0->m_oid, 1);
+            arg0->m_mtnNo = 0x2E;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 4), 0);
+            break;
+        case 61:
+            func_00163ACC(&D_007B2140, arg0->m_oid, 0);
+            arg0->m_mtnNo = 0x30;
+            arg0->m_flags |= 8;
+            break;
+        case 70:
+            if (chkFlag3EC(arg0->m_obj, 0x400000) && func_0010423C(0, 99) < 50) {
+                func_0016404C(&D_007B2140, arg0->m_oid);
+            }
+            func_00163ACC(&D_007B2140, arg0->m_oid, 1);
+            arg0->m_mtnNo = 0x28;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 4), 0);
+            break;
+        case 71:
+            func_00163ACC(&D_007B2140, arg0->m_oid, 0);
+            arg0->m_mtnNo = 0x2A;
+            arg0->m_flags |= 8;
+            break;
+        case 80:
+            arg0->m_mtnNo = 0x2E;
+            arg0->m_flags |= 8;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 4), 0);
+            break;
+        case 10000:
+        case 10010:
+            arg0->m_mtnNo = 0x27;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 6), 0);
+            break;
+        case 10001:
+            arg0->m_mtnNo = 0x29;
+            arg0->m_flags |= 8;
+            break;
+        case 10011:
+            arg0->m_mtnNo = 0x2F;
+            arg0->m_flags |= 8;
+            break;
+        case 10020:
+            arg0->m_mtnNo = 0x29;
+            arg0->m_flags |= 8;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 6), 0);
+            break;
+        case 10030:
+            arg0->m_mtnNo = 0x2F;
+            arg0->m_flags |= 8;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 6), 0);
+            break;
+        case 10060:
+        case 10080:
+            arg0->m_mtnNo = 0x2E;
+            arg0->m_flags |= 8;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 6), 0);
+            break;
+        case 10070:
+            arg0->m_mtnNo = 0x28;
+            arg0->m_flags |= 8;
+            func_001F97C8(func_00163C74(&D_007B2140, arg0->m_oid, 6), 0);
+            break;
+        }
+        arg0->m_step++;
+        if (arg0->m_obj->m_mtnTaskID == -1) {
+            func_001D8964(arg0->m_obj, rot);
+        } else {
+            rot[1] = 32769.0f;
+        }
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, rot[1]);
+        arg0->m_flags &= ~4;
+    }
+    arg0->m_timer++;
+    return 0;
+}
 
 // NON_MATCHING: 0 text diffs (MATCH in .text); blocked by TU merge with TskEnemyMove (0x0020067C) — ee-gcc deduplicates DogModel::getNodeIndexByName ASSERT strings ("dog/dogmodel.h", "m_i3r_root", "p") against func_0020313C
 #ifdef NON_MATCHING
