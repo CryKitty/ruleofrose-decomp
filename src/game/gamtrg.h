@@ -147,6 +147,8 @@ public:
 
     // Vtable pointer at +0x258: GamMan's func_001CC7C8 deletes one through
     // it (slot 1, the destructor at 0x001D88C8). Two slots. Tail-padded to 0x280.
+    ObjStat() {}
+    ObjStat(int theStat, int theOID, int theChrID, unsigned short theUID, int thePoolMax) asm("func_001D87F4");
     virtual ~ObjStat();
 
     int getOID() const { return m_oid; }
@@ -313,7 +315,18 @@ public:
     int m_unk294;                       // +0x294
     int m_unk298;                       // +0x298
     unsigned char m_pad29C[0x24];       // -> 0x2C0
+
+    inline FCHRstat(int theStat, int theOID, int theChrID, unsigned short theUID);
+    virtual ~FCHRstat();
 };
+
+extern "C" void func_001DB1F0(FCHRstat *, int);
+
+inline FCHRstat::FCHRstat(int theStat, int theOID, int theChrID, unsigned short theUID)
+    : ObjStat(theStat, theOID, theChrID, theUID, 8)
+{
+    func_001DB1F0(this, theUID);
+}
 
 // Map object sub-struct at GamMan + 0x18C00 (size 0x200).
 // Methods: func_001DB8E8..func_001DBDF0.

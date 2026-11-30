@@ -4,6 +4,8 @@
 #include "game/gamman.h"
 #include "spr/sprtexture.h"
 #include "unk/Eff0.h"
+inline void *operator new(unsigned int, void *p) throw() { return p; }
+extern "C" void func_001DB520(void *, int, void *);
 extern "C" int Xiii_func_001DB7CC(int, int) asm("func_001DB7CC");
 extern "C" int Xiiii_func_001CB8E4(int, int, int) asm("func_001CB8E4");
 extern "C" int Xiiii_func_001DB520(int, int, int) asm("func_001DB520");
@@ -2680,7 +2682,24 @@ extern "C" void func_001CC004(GamMan *self, int arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CC044);
+extern "C" void func_001CC044(GamMan *arg0, int arg1, unsigned int arg2, int arg3, unsigned short arg4, void *arg5)
+{
+    if (func_001D2B10((int)arg0, arg2) != 0) {
+        return;
+    }
+    func_001D3588(arg0);
+    ObjStat *obj = new (func_001CBFB0((int)arg0, arg2)) FCHRstat(0, arg2, arg1, arg4);
+    if (arg5 != 0) {
+        func_001DB7CC((int)obj, (int)arg5);
+    }
+    func_001DB520(obj, 8, &arg3);
+    func_001DB520(obj, 0x43, arg5);
+    obj->set_flg_v(1);
+    arg0->m_vfchrList.push_back(obj);
+    if (arg0->m_unk21F7C == arg3) {
+        arg0->m_avfchrList.push_back(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CC250);
 
