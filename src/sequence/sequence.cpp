@@ -1,5 +1,6 @@
 #include "ror.h"
 #include "include_asm.h"
+extern "C" int snprintf(char *, unsigned int, const char *, ...);
 extern "C" int Xii___builtin_delete(int) asm("__builtin_delete");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" void Xv_ObjStatDtor(int arg0, int arg1) asm("_$_7ObjStat");
@@ -531,7 +532,25 @@ INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020DF98);
 
 INCLUDE_RODATA("asm/nonmatchings/sequence/sequence", D_003015E0);
 
-INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020E3D8);
+extern "C" int func_0020E3D8(int arg0, int arg1)
+{
+    if (1) {
+        return snprintf((char *)&D_002D9910, 0x40, "SEQ");
+    } else {
+        snprintf((char *)&D_002D9910, 0x40, "seq");
+        snprintf((char *)&D_002D9910, 0x40, "SEQ_ENG");
+        snprintf((char *)&D_002D9910, 0x40, "SEQ_FRE");
+        snprintf((char *)&D_002D9910, 0x40, "SEQ_GER");
+        snprintf((char *)&D_002D9910, 0x40, "SEQ_SPA");
+        snprintf((char *)&D_002D9910, 0x40, "SEQ_ITA");
+        snprintf((char *)&D_002D9910, 0x40, "seq_eng");
+        snprintf((char *)&D_002D9910, 0x40, "seq_fre");
+        snprintf((char *)&D_002D9910, 0x40, "seq_ger");
+        snprintf((char *)&D_002D9910, 0x40, "seq_spa");
+        snprintf((char *)&D_002D9910, 0x40, "seq_ita");
+        return 0;
+    }
+}
 
 extern "C" int func_0020E400()
 {
