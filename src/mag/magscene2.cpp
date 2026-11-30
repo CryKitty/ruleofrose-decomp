@@ -12,6 +12,7 @@ extern const char D_002EDED0[];
 #include "dog/dogtexinfo.h"
 #include "bed/bedmemory.h"
 #include "utl/filereader.h"
+#include "sdk/string.h"
 extern "C" int func_001BE768(const char *theName);
 extern const char D_002EDD68[];
 extern const char D_002EDD78[];
@@ -535,4 +536,43 @@ extern "C" int func_0013910C__8MagSceneiii(MagScene *self, int theA, int theB, i
     return self->m_actor[theA].func_0010C568(&pfh, theB);
 }
 
+// NON_MATCHING: function matches 0x238, D_002EDF98 asm holds 0x002EDFA0 (.word 8)
+#ifdef NON_MATCHING
+extern const char D_002EDC70[];
+extern const char D_002EDCB0[];
+extern "C" int func_00139308(MagScene *self, const char *thePack, const char *theTexName)
+{
+    char tmp[0x840];
+    memset(tmp, 0, sizeof(tmp));
+    FileReader reader;
+    FileReadReq req;
+    req.m_name = thePack;
+    req.m_buf = (void *)((int)tmp / 0x40 * 0x40 + 0x40);
+    req.m_size = 0x800;
+    reader.func_001BE524(&req, 0);
+    BedPfh pfh_head(req.m_buf);
+#line 1548
+    ASSERT_S(pfh_head.getFileOffset(0) == (2048), D_002EDC70);
+    int n = pfh_head.getIndex(theTexName);
+#line 1553
+    ASSERT(n >= 0);
+    int filelen = pfh_head.getFileSize(n);
+#line 1557
+    ASSERT_S(filelen > 0, D_002EDCB0);
+    int size = (filelen + 0x7FF) / 0x800 * 0x800;
+    void *p = D_006E9800.alloc(size, 1);
+#line 1563
+    ASSERT_S(p != __null, D_002EDEA8);
+    int ofs = pfh_head.getFileOffset(n);
+    req.m_size = size;
+    req.m_buf = p;
+    req.m_offset = ofs;
+    req.m_unk14 = 0;
+    reader.func_001BE524(&req, 0);
+    int ret = self->m_tex_info.loadTM2(theTexName, p, 1, -1);
+    D_006E9800.free(p);
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_00139308);
+#endif
