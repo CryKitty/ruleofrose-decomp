@@ -19,6 +19,7 @@ extern "C" void *func_0021C140(void *, unsigned long long, unsigned long long, u
 extern "C" void *func_00223378(void *);
 extern "C" void func_00223398(void *, void *);
 extern "C" void func_0013B20C(MagScene *, void *);
+float vecDist(const float *, const float *);
 extern "C" void func_0021AC80(void *);
 extern "C" void func_002372D0(float *, const float *);
 extern "C" void func_00237408(void *, const void *, const void *);
@@ -285,7 +286,64 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscenerender", D_002EE1C0);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenerender", D_002EE1D0);
 
+// NON_MATCHING: 112/174 differ, 1 reloc differs (size 0x2B8, game 0x2D4), 11 edits
+#ifdef NON_MATCHING
+extern "C" int func_0013B2AC(MagScene *scene, int *theNumChild, MagSceneSortItem *theArray, int theMax, int theTransparent)
+{
+    ((theArray) ? (void)0 : ror_assert(D_002EDFD0, 0x6E6, D_002EE1D0));
+    ((128 <= theMax) ? (void)0 : ror_assert(D_002EDFD0, 0x6E7, "128 <= theMax"));
+    int count = 0;
+    int trans = (theTransparent != 0);
+    int childCount = 0;
+    int i = 0;
+    int *flg = scene->m_unk29120;
+    for (; i < 128; i++, flg++) {
+        DogActor *actor = scene->getActor(i);
+        if (isAliveModel2EE(actor)) {
+            bool skip = ((*flg >> 3) & 1) ? !trans : trans;
+            if (skip) {
+                continue;
+            }
+            {
+                DogEntityEx *parent = actor->getParent();
+                if (parent && ((DogActor *)parent)->isHide()) {
+                    actor->setHide(true);
+                }
+                if (!actor->isHide()) {
+                    if (parent) {
+                        theArray[count].m_key = 0x10000;
+                        childCount++;
+                        theArray[count].m_unk0C = (unsigned int)((char *)parent - (char *)scene->m_actor) / sizeof(DogActor);
+                    } else {
+                        theArray[count].m_unk0C = -1;
+                        theArray[count].m_key = 0;
+                    }
+                    if (i != scene->m_unk853B8) {
+                        DogVector camPos = scene->getCamera()->m_unk40;
+                        float dist = vecDist(&camPos.m_x, &actor->m_unk40.m_x);
+                        if (dist > 65535.0f) {
+                            dist = 65535.0f;
+                        }
+                        if (dist < 0.0f) {
+                            dist = 0.0f;
+                        }
+                        theArray[count].m_key |= (unsigned short)(int)(65535.0f - dist);
+                    } else {
+                        theArray[count].m_key = 0;
+                    }
+                    theArray[count].m_unk00 = actor;
+                    theArray[count].m_unk08 = i;
+                    count++;
+                }
+            }
+        }
+    }
+    *theNumChild = childCount;
+    return count;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B2AC);
+#endif
 
 extern "C" void func_0013B580(MagScene *scene, MagSceneSortItem *theArray, int theMax)
 {
