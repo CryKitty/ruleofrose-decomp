@@ -13,6 +13,14 @@ extern const char D_002EDED0[];
 #include "bed/bedmemory.h"
 #include "utl/filereader.h"
 #include "sdk/string.h"
+extern const char D_002EDDA8[];
+static inline int pfhGetNumFile(const BedPfh *pfh)
+{
+    extern const char D_002EDD68[];
+    extern const char D_002EDD78[];
+    (pfh->m_top ? (void)0 : ror_assert(D_002EDD68, 71, D_002EDD78));
+    return pfh->m_top->m_num_file;
+}
 extern "C" int func_001BE768(const char *theName);
 extern const char D_002EDD68[];
 extern const char D_002EDD78[];
@@ -265,7 +273,44 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscene2", D_002EDE20);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscene2", D_002EDE30);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_0013836C);
+extern "C" int func_0013836C(MagScene *self, I3dDraw *theDraw, int theNo)
+{
+#line 705
+    ASSERT(theNo >= 0);
+    const int SIZE_HEADER = 0x2000;
+    char buf[SIZE_HEADER + 0x40];
+    FileReader reader;
+    FileReadReq req;
+    req.m_unk08 = 1;
+    req.m_name = "data/bg/mapunit.bin";
+    req.m_buf = (void *)((int)buf / 64 * 64 + 0x40);
+    req.m_size = SIZE_HEADER;
+    reader.func_001BE524(&req, 0);
+    BedPfh pfh1(req.m_buf);
+#line 726
+    ASSERT(pfh1.getFileOffset(0) <= SIZE_HEADER);
+#line 728
+    ASSERT_S(theNo < pfhGetNumFile(&pfh1), "theNo < pfh1.getNumFile()");
+    int size = pfh1.getFileSize(theNo);
+    if (size <= 0) {
+#line 734
+        ASSERT_S(0, D_002EDDA8);
+        return -6;
+    }
+    int bytes = (size + 0x7FF) / 0x800 * 0x800;
+#line 739
+    void *p = D_006E9800.alloc(bytes, ASSERT_FILE, __LINE__, 0, 1);
+    ASSERT_S(p != __null, D_002EDEA8);
+    ASSERT_S((((int)p) % 64) == 0, D_002EDEB8);
+    int ofs = pfh1.getFileOffset(theNo);
+    req.m_buf = p;
+    req.m_offset = ofs;
+    req.m_size = bytes;
+    req.m_unk20 = 1;
+    req.m_unk14 = 0;
+    reader.func_001BE524(&req, 0);
+    return func_001377F0_0(self, theDraw, theNo, p, 0);
+}
 
 extern "C" int func_00138610(MagScene *self, I3dDraw *theDraw, const char *theName)
 {
