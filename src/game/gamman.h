@@ -20,6 +20,8 @@
 class ObjStat;
 class ACHRstat;
 class FCHRstat;
+class DogActor;
+class GamSndMan;
 struct DOOR_OBJ_HEAD;
 struct DOOR_OBJ;
 
@@ -189,7 +191,7 @@ public:
     int m_unk21F94;                                 // +0x21F94
     int m_unk21F98;                                 // +0x21F98
     int m_unk21F9C;                                 // +0x21F9C
-    unsigned char m_pad21FA0[0x4];
+    int m_unk21FA0;                                 // +0x21FA0: sound volume passed to func_001D3A38
     int m_unk21FA4;                                 // +0x21FA4
     int m_unk21FA8;                                 // +0x21FA8
     unsigned char m_pad21FAC[0x10];
@@ -200,7 +202,7 @@ public:
     int m_inuMode;                                  // +0x21FD4: getInuMode
     int m_unk21FD8;                                 // +0x21FD8
     int m_pcChrNo;                                  // +0x21FDC: getPcChrNo
-    int m_unk21FE0;                                 // +0x21FE0: an object: func_001C46C8 writes a float at +0x1E8 of it
+    DogActor *m_unk21FE0;                           // +0x21FE0: actor selected in func_001CB24C
     int m_pcLastMot;                                // +0x21FE4: get_pc_last_mot, set_pc_last_mot
     int m_dogChrNo;                                 // +0x21FE8: getDogChrNo
     int m_murderChrNo;                              // +0x21FEC: getMurderChrNo
@@ -230,7 +232,7 @@ public:
     int m_unk220A0[0xB0 / 4];                       // +0x220A0: ObjStatSave for m_pc
     int m_unk22150[0xB0 / 4];                       // +0x22150: ObjStatSave for m_dog
     int *m_unk22200;                                // +0x22200: an array: func_001C1A6C reads [theIdx]
-    unsigned char m_pad22204[0x4];
+    int *m_unk22204;                                // +0x22204: relocated data in func_001C19C4
     int m_pcEquipItemOID;                           // +0x22208: getPcEquipItemOID
     unsigned short m_pcEquipItem;                   // +0x2220C: getPcEquipItem
     unsigned short m_findTargetItem;                // +0x2220E: getFindTargetItem
@@ -317,6 +319,7 @@ public:
     unsigned short getFindTargetItem() const { return m_findTargetItem; }
     GamItemHave *getItemHavePtr() { return &m_itemHave; }
     GamPool<GamItemStock, 0x14E> *getItemStockPtr() { return &m_itemStock; }
+    GamSndMan *getGamSnd() { return reinterpret_cast<GamSndMan *>(m_snd); }
     void *getMapObjPtr() { return m_mapObj; }
     GamList<ACHRstat *> *getAchrListPtr() { return &m_achrList; }
     GamList<FCHRstat *> *getFchrListPtr() { return &m_fchrList; }
