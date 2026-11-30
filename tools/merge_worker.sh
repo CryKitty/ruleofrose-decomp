@@ -106,7 +106,10 @@ else
   # file boundaries since the worker started), not the worker's branch tip.
   verify() {   # $1: git revision whose src/ is checked
     FAIL=0
-    "$PY" tools/match.py --server start >/dev/null 2>&1 || true
+    # a server that did not come up made every file look like a MISMATCH
+    "$PY" tools/match.py --server start >/dev/null 2>&1 ||
+      "$PY" tools/match.py --server start >/dev/null 2>&1 ||
+      { echo "the compile server (tools/match.py --server start) did not start: nothing verified"; exit 1; }
     for f in $FILES; do
       src="build/merge-verify/$f.cpp"; mkdir -p "$(dirname "$src")"
       git show "$1:src/$f.cpp" > "$src"
@@ -130,6 +133,17 @@ else
     for c in $(git rev-list "$BEFORE..HEAD"); do
       git notes --ref=worker add -f -m "$NAME ${m:-?}" "$c" 2>/dev/null || true
     done
+  }
+  # Lower the merged files' baselines in config/rules_check.tsv to what they
+  # are now (a merge never raises one: rules_check refused that above), so no
+  # slack is left for a later change to spend unnoticed; committed at once,
+  # since an uncommitted config/ change would stall the next merge.
+  tighten() {
+    # shellcheck disable=SC2086
+    "$PY" tools/rules_check.py --update $FILES >/dev/null 2>&1 || return 0
+    if ! git diff --quiet -- config/rules_check.tsv; then
+      git commit -q -m "rules_check: baselines of $NAME's merged files down to their counts" -- config/rules_check.tsv         && echo "rules_check baselines tightened"
+    fi
   }
   undo_merge() { git reset -q --keep "$BEFORE" 2>/dev/null || git reset -q --hard "$BEFORE"; }
   BEFORE="$(git rev-parse HEAD)"; P0="$(progress)"
@@ -171,6 +185,7 @@ else
     note_merged
     echo "merged range: $BEFORE..$(git rev-parse HEAD)"
     echo "merged (full build in the background); progress $P0 -> $(progress)"
+    tighten
   else
     rm -f build/ok
     if ! tools/dock ninja >build/ninja-merge.log 2>&1 || [ ! -e build/ok ]; then
@@ -180,6 +195,7 @@ else
     note_merged
     echo "merged range: $BEFORE..$(git rev-parse HEAD)"
     echo "merged, build/ok; progress $P0 -> $(progress)"
+    tighten
   fi
 fi
 
@@ -195,7 +211,7 @@ elif [ -z "$(git -C "$WT" status --porcelain --untracked-files=no)" ]; then
   # New file boundaries or alignment (config/) need the worktree's asm/ and
   # build.ninja made again, or its next match.py compares the wrong ranges.
   if ! git diff --quiet "$OLDWT" "$BRANCH" -- config/splits.tsv config/splits_manual.tsv \
-       config/rodata_align_manual.tsv config/symbol_addrs_manual.txt; then
+       config/rodata_align_manual.tsv config/symbol_addrs_manual.txt tools/configure.py tools/split_files.py; then
     (cd "$WT" && "$MAIN/tools/dock" python3 tools/configure.py >/dev/null 2>&1) &&
       echo "wt/$NAME reconfigured (config/ changed)" || echo "wt/$NAME: configure failed"
   fi
