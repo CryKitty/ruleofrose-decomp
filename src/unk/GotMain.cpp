@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+#include "game/gamman.h"
 #include "game/gamtrg.h"
+#include "mag/magsystem.h"
 
 struct GotVtblEntry {
     short m_delta;
@@ -58,13 +60,14 @@ extern "C" int func_001685C0(EmyOut *, int, int);
 extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
 extern "C" int func_001696FC(void *, int);
 extern "C" int func_0016976C(const float *, const float *);
+extern "C" int func_00169BAC(float, float, int, int, void *);
 extern "C" int func_001CBEDC(void *, int);
 extern "C" int func_001D19A8(void *, unsigned int);
 extern "C" int func_001D35AC(void *, const float *, void *, int, unsigned int, unsigned int, float);
 extern "C" int func_001D890C(void *, float *);
-extern "C" int X_func_001DA228(void *, int, void *) asm("func_001DA228");
+extern "C" int func_001DA228(void *, int, void *);
 
-extern int D_007812C0;
+extern MagSystem D_006E9840;
 extern int D_007B2140;
 
 static inline int GotCheckBlocked(GotMain *self, int idx)
@@ -197,7 +200,68 @@ extern "C" int func_00158EB4(GotMain *self)
 
 // D_002F0D08..D_002F0D18: the end of unk/FshMain's .rodata now (config/splits_manual.tsv)
 
+// NON_MATCHING: 76/89 differ, 9 relocs differ (size 0x164, game 0x160), 6 edits
+#ifdef NON_MATCHING
+static inline int GotHasBit0(GotObjStatView *s)
+{
+    int v = s->m_partsFlags & 1;
+    return v != 0;
+}
+
+extern "C" int func_00158F2C(GotMain *self)
+{
+    if (func_00158EA0() == 0) {
+        return 0;
+    }
+    float dist;
+    int mode;
+    int oid;
+    int r1;
+    int r2;
+    if (GotHasBit0((GotObjStatView *)self->m_objStat)) {
+        goto do_switch;
+    }
+    if (self->m_curState == 1) {
+        goto do_switch;
+    }
+    func_001DA228(self->m_objStat, 0x5F, &dist);
+    mode = 1;
+    goto call_trg;
+do_switch:
+    switch (D_006E9840.func_00118FEC()) {
+    case 2:
+    case 3:
+    case 7:
+        dist = 200.0f;
+        break;
+    case 6:
+        dist = 100.0f;
+        break;
+    case 0:
+    case 12:
+    default:
+        dist = 60.0f;
+        break;
+    }
+    mode = 0;
+call_trg:
+    if (D_007812C0.m_pc != 0) {
+        oid = D_007812C0.m_pc->m_oid;
+    } else {
+        oid = 0;
+    }
+    r1 = func_00169BAC(dist, 3.1415926218032837f, mode, oid, self->m_objStat);
+    if (D_007812C0.m_dog != 0) {
+        oid = D_007812C0.m_dog->m_oid;
+    } else {
+        oid = 0;
+    }
+    r2 = func_00169BAC(dist, 3.1415926218032837f, mode, oid, self->m_objStat);
+    return (r1 != 0) | (r2 != 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/GotMain", func_00158F2C);
+#endif
 
 extern "C" int func_0015908C(GotMain *self)
 {
@@ -414,7 +478,7 @@ extern "C" void GotOutParts__vfunc_02(GotOutParts *self)
         anim = 1;
     } else {
         int val;
-        X_func_001DA228(stat, 0x67, &val);
+        func_001DA228(stat, 0x67, &val);
         anim = (func_001CBEDC(&D_007812C0, val) == 0xA2E) ? 0x4F : 0x14;
     }
     func_001685C0(self, anim, 0);
