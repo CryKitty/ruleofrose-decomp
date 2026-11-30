@@ -344,6 +344,35 @@ def align_manual():
     print(f"manual .align in {n} asm files")
 
 
+def align_auto():
+    """.align 3 for every INCLUDE_RODATA piece of a C++ file that the game
+    has at a multiple of 8. ee-gcc 2.96 -Os puts every string literal, array
+    and struct at a multiple of 8 (measured 2026-11-23), so such a piece's
+    data was 8-aligned in the original. In the all-asm build the bytes before
+    it already pad to that boundary, so this changes nothing there; once the
+    data before it compiles from C++ (which emits no padding for the asm that
+    follows) the piece no longer lands early. This is what
+    config/rodata_align_manual.tsv did one symbol at a time (10 rows, 5 of
+    them in five days). Pieces already aligned to 8 or more are left alone."""
+    n = 0
+    for src in sorted((ROOT / "src").glob("**/*.cpp")):
+        text = src.read_text(errors="replace")
+        for folder, sym in re.findall(r'^\s*INCLUDE_RODATA\("([^"]+)",\s*(D_[0-9A-F]{8})\)', text, re.M):
+            if int(sym[2:], 16) % 8:
+                continue
+            f = ROOT / folder / f"{sym}.s"
+            if not f.exists():
+                continue
+            s = f.read_text(errors="replace")
+            m = re.search(rf"^(?:\.align (\d+)\n)?nonmatching {re.escape(sym)}\n", s, re.M)
+            if not m or (m.group(1) and int(m.group(1)) >= 3):
+                continue
+            new = s[:m.start()] + f".align 3\nnonmatching {sym}\n" + s[m.end():]
+            f.write_text(new)
+            n += 1
+    print(f"automatic .align 3 in {n} rodata pieces")
+
+
 def align_jump_tables():
     """ee-gcc 2.96 aligns every jump table to 16 (all 267 of the game's are
     at multiples of 16); splat writes them with .align 3. Once a function
@@ -462,6 +491,7 @@ def main():
         sh(["splat", "split", str(CONFIG)])
         write_missing_rodata()
         align_jump_tables()
+        align_auto()
         align_manual()
         for name in a.new:
             # splat writes absolute paths; the assembler searches from the repo root

@@ -1,42 +1,54 @@
 # Próxima sesión del coordinador
 
-Reescrito el 2026-11-23 (tarde), a 40.33 %; puesto al día el 24 nov a 45.10 %. Las versiones anteriores
+Reescrito el 2026-11-23 (tarde), a 40.33 %; puesto al día el 29 nov a 47.19 %. Las versiones anteriores
 (12 al 15 de noviembre) están en el historial de git; lo que seguía vigente
 de ellas está aquí. Léelo después de `CLAUDE.md`, `notes/PROJECT_STATE.md`
 (sobre todo el último «Estado») y `docs/DECOMPILING.md`.
 
 ## Al abrir
 
-**Pausa del 24 nov, 13:05, a 45.10 %** (el dueño: «pongamos pausa a todo»).
-Todos los workers en `STATUS='paused'`, ningún ciclo en marcha, todo
-integrado, `build/ok` en verde, árbol limpio. Para seguir:
+Puesto al día el 29 nov (tarde), a 47.19 %. Tras un reinicio del PC:
 
-1. Docker, `sh tools/orca/resume.sh --start`, `tools/match.py --server
-   start`, la pestaña «Progreso workers» (`tools/orca/bars.py --watch 20`).
-2. Volver a crear el informe de media hora (cron `7,37 * * * *`).
-3. Hydrogen (gemini): `nohup sh tools/orca/next_batch.sh gemini --loop --max
+1. Docker, `sh tools/orca/resume.sh` (comprueba candado, build, servidor de
+   compilación y terminales), `tools/match.py --server start`.
+2. Terminales de agentes: si no existen, `orca agent launch --agent
+   antigravity|codex --worktree "path:<ruta ABSOLUTA>" --surface terminal
+   --json` (con ruta relativa falla) y guardar el `HANDLE` en `<name>.env`;
+   `sh tools/orca/switch_model.sh <name> "<modelo>" high`.
+3. Pestaña «Progreso workers»: `orca terminal create --title "Progreso
+   workers" --command 'tools\.venv\Scripts\python.exe tools\orca\bars.py
+   --watch 20' --focus` (la última línea dice «actualizado HH:MM:SS»).
+4. Despertador: `nohup tools/.venv/Scripts/python.exe tools/orca/tick.py
+   --loop 600 >> build/workers/tick.out 2>&1 &` (reanuda ciclos parados por
+   cuota, avisa a Neon/Codex tras su reinicio, lanza `nightly_check.sh` a
+   las 3:00).
+5. Hydrogen (gemini): `nohup sh tools/orca/next_batch.sh gemini --loop --max
    120 --names 6 --budget 400 --avoid
    mcd/mcdman,unk/TskEnemyMove,unk/0018BD94,unk/TskMsgMan >>
-   build/workers/gemini-loop.log 2>&1 &` (se paró por cuota a las 13:00).
-4. Codex: ~5 % semanal hasta el 29 nov 13:08; tandas de 1-2 casi
-   (`codex-brief-close21.txt` como plantilla). G11 hecha.
-5. Cada informe: `tools/techniques.py --since "1 day ago"` y aplicar su
-   sección «Only data alignment left» (`config/rodata_align_manual.tsv`,
-   configure, build completo): tres funciones gratis el 24 nov.
+   build/workers/gemini-loop.log 2>&1 &`. **Un solo modelo de Antigravity a
+   la vez**: Hydrogen y Carbon comparten cuota (prueba del 29 nov).
+6. Informe de media hora (cron `7,37 * * * *`), con `tools/techniques.py
+   --since "1 day ago"` y su sección «Only data alignment left».
 
-Lo hecho el 24 nov: G11 (gamsnd.h, Codex), `main` nombrado, registro de
-técnicas (`Technique:`/`Blocker:` en cada commit, `tools/techniques.py`) y
-su primera promoción a `docs/EE_GCC_TECHNIQUES.md`, `merge_worker.sh`
-(acepta bajar `rules_check.tsv`; revisa los que incluyen una cabecera
-cambiada de forma indirecta: el fallo de 07:23), triage completo
-(`build/regalloc_triage.tsv`), Smoke (1 de 10) y Cyrax (0). Investigación
-nueva: R29 (rule-of-rose-recomp, MIT) y R30 (nombres SDK de RozuRecomp).
-Las tareas G8-G10 y G12 siguen reservadas para Neon/Argon (29-30 nov).
+Estado de tareas: G8 (mcdman, Neon), G10 (MnuRpk, Codex), G11, G13, G14
+hechas; G9 (TskEnemyMove) con Neon a medias; G12 (TskMsgMan, segunda
+pasada) pendiente. Codex pasa a GPT-6.2-Sol high (y prueba GPT-6.2-Astra en
+casi difíciles) desde la ventana de las 19:00 del 29 nov.
 
-- Todo cambio que integre o haga el coordinador debe pasar
-  `tools/rules_check.py` (no subir la deuda de desplazamientos ni de alias),
-  y se hace commit en el acto (un cambio sin commit en el checkout principal
-  para todas las integraciones).
+Herramientas nuevas del 29 nov (revisión del sistema,
+`notes/research/SYSTEM_REVIEW_2026-11-29.md`): `tools/verify_head.sh`
+(comprobaciones de integración para commits a mano: úsalo siempre),
+`tools/orca/task.sh` (barras de tareas), `tools/orca/tick.py`,
+`tools/orca/make_brief.py` + `docs/briefs/` (briefs desde plantillas),
+`docs/WORKER_CHEATSHEET.md` (lo que leen los workers), `tools/selftest.sh`,
+`tools/nightly_check.sh`, `tools/docs_sync.py` (cifras del README antes de
+un push), `match.py --diff` con resumen por bloques, `regalloc_triage.py`
+con caché, `cpp_perm_queue.py` mide con match.py las salidas de Smoke de
+puntuación 1-3 (`build/cpp_perm/leads.tsv`), `configure.py` alinea a 8 las
+piezas `INCLUDE_RODATA` de dirección múltiplo de 8.
+
+- Todo cambio que integre o haga el coordinador pasa `tools/verify_head.sh`
+  (o `merge_worker.sh`), y se hace commit en el acto.
 
 ## Trabajo para el coordinador, de más a menos útil
 
