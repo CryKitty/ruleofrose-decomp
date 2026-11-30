@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mag/magscene.h"
+#include "dog/dogcamera.h"
 extern "C" void func_00139664(MagScene *, void *, DogActor *, void *);
 extern "C" int func_0021F7E0(void *, float);
 extern "C" void func_00139B4C(MagScene *, int, void *, DogActor *, void *);
@@ -7,6 +8,8 @@ extern "C" int func_0021B148(void *, void *);
 extern "C" void func_00223240(int, int);
 extern "C" void func_00223260(int, int);
 extern "C" int func_0021A8E0(tag_I3rRoot_s *);
+extern "C" int func_00226C58(void *, void *, float (*)[4]);
+extern "C" void func_0013AB30(MagScene *, int, int, void *, int, int, int);
 extern const char D_002EDFD0[];
 extern const char D_002EE020[];
 extern const char D_002EE1D0[];
@@ -108,7 +111,28 @@ extern "C" void func_0013A464(MagScene *scene, void *arg1, int arg2, int arg3)
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013A57C);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013A924);
+extern "C" void func_0013A924(MagScene *scene, void *arg1, int arg2, int arg3)
+{
+    int *flg = scene->m_unk29120;
+    int count = 0;
+    for (int i = 0; i < 128; i++, flg++) {
+        if (isAliveModel2EE(scene->getActor(i))) {
+            if (!scene->getActor(i)->isHide() && (*flg & 0x60) == 0x60) {
+                if (scene->m_unk022B0 != 1.0f) {
+                    float f = (scene->m_opt_shadow_offset - 1.0f) * scene->m_unk022B0 + 1.0f;
+                    scene->m_unk2AA64 = f;
+                    scene->m_unk2AA60 = f * 65530.0f;
+                } else {
+                    scene->m_unk2AA64 = scene->m_opt_shadow_offset;
+                    scene->m_unk2AA60 = scene->m_opt_shadow_offset * 65530.0f;
+                }
+                int vs = func_00226C58(arg1, &scene->m_unk2AA48, scene->getCamera()->getViewMatrix());
+                ((vs != 0) ? (void)0 : ror_assert(D_002EDFD0, 0x587, "vs != __null"));
+                func_0013AB30(scene, i, count++, arg1, arg2, arg3, vs);
+            }
+        }
+    }
+}
 
 extern "C" void func_0013AB30(MagScene *scene, int theChara, int theCount, void *arg3, int arg4, int arg5, int arg6)
 {

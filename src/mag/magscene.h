@@ -105,7 +105,9 @@ public:
     float m_opt_shadow_blackness;   // +0x022A0
     float m_opt_shadow_offset;      // +0x022A4
     float m_opt_ambient_extra;      // +0x022A8
-    unsigned char m_unk022AC[0x10];
+    unsigned char m_unk022AC[0x4];
+    float m_unk022B0;               // +0x022B0
+    unsigned char m_unk022B4[0x8];
     int m_dbg_window[4];            // +0x022BC
     int m_unk022CC;                 // +0x022CC
     BedSubMode m_sub_mode;          // +0x022D0
@@ -137,7 +139,10 @@ public:
     unsigned char m_unk2AA18[0x30];
     float m_unk2AA48;               // +0x2AA48
     float m_unk2AA4C;               // +0x2AA4C
-    unsigned char m_unk2AA50[0x34];
+    unsigned char m_unk2AA50[0x10];
+    float m_unk2AA60;               // +0x2AA60
+    float m_unk2AA64;               // +0x2AA64
+    unsigned char m_unk2AA68[0x1C];
     int m_unk2AA84;                 // +0x2AA84
     unsigned char m_unk2AA88[0x8];
     unsigned char m_unk2AA90[0xE0];
