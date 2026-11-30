@@ -62,7 +62,10 @@ not), `align` (the function matches, only the `.rodata` alignment differs),
    even backwards; a constructor stores its vtable first, then fields by offset.
 2. Inline helper: a sequence repeated across a class family's functions is
    the family's inline helper (`NorAnimDone`, `getGamSnd`, `getSctMap`,
-   `ABS_F(wrap_angle(...))`). Write it once in the header and reuse it.
+   `ABS_F(wrap_angle(...))`). **When a helper closes a function, put it in
+   the class's header** (not in the .cpp), so the next worker finds it
+   instead of rediscovering it (`getGamSnd` was found three times, `getSctMap`
+   four). Grep the headers for an existing one before writing your own.
 3. Loop shape: a natural `for (i = 0; i < n; i++)` lets gcc make its own
    down-counter; hand-written `do`/`while` with `p++` rarely matches.
 4. Switch shape: one `switch` with each case written out (identical bodies
