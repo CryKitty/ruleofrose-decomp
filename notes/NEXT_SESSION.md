@@ -7,48 +7,45 @@ de ellas está aquí. Léelo después de `CLAUDE.md`, `notes/PROJECT_STATE.md`
 
 ## Al abrir
 
-Puesto al día el 29 nov (tarde), a 47.19 %. Tras un reinicio del PC:
+**Pausa del 30 nov, 13:20, a 49.76 % (middleware 2.52 %).** El dueño pausó
+todo mientras espera la respuesta de wagrenier (autor de RosePan/YamiPan;
+correo en `Downloads/CORREO_WAGRENIER_2026-11-30.md`: licencia MIT de su
+capa de PC y su reimplementación de RX). Todo integrado; main limpio.
 
-1. Docker, `sh tools/orca/resume.sh` (comprueba candado, build, servidor de
-   compilación y terminales), `tools/match.py --server start`.
-2. Terminales de agentes: si no existen, `orca agent launch --agent
-   antigravity|codex --worktree "path:<ruta ABSOLUTA>" --surface terminal
-   --json` (con ruta relativa falla) y guardar el `HANDLE` en `<name>.env`;
-   `sh tools/orca/switch_model.sh <name> "<modelo>" high`.
-3. Pestaña «Progreso workers»: `orca terminal create --title "Progreso
-   workers" --command 'tools\.venv\Scripts\python.exe tools\orca\bars.py
-   --watch 20' --focus` (la última línea dice «actualizado HH:MM:SS»).
-4. Despertador: `nohup tools/.venv/Scripts/python.exe tools/orca/tick.py
-   --loop 600 >> build/workers/tick.out 2>&1 &` (reanuda ciclos parados por
-   cuota, avisa a Neon/Codex tras su reinicio, lanza `nightly_check.sh` a
-   las 3:00).
-5. Hydrogen (gemini): `nohup sh tools/orca/next_batch.sh gemini --loop --max
-   120 --names 6 --budget 400 --avoid
-   mcd/mcdman,unk/TskEnemyMove,unk/0018BD94,unk/TskMsgMan >>
-   build/workers/gemini-loop.log 2>&1 &`. **Un solo modelo de Antigravity a
-   la vez**: Hydrogen y Carbon comparten cuota (prueba del 29 nov).
-6. Informe de media hora (cron `7,37 * * * *`), con `tools/techniques.py
-   --since "1 day ago"` y su sección «Only data alignment left».
+Al reanudar:
 
-Estado de tareas: G8 (mcdman, Neon), G10 (MnuRpk, Codex), G11, G13, G14
-hechas; G9 (TskEnemyMove) con Neon a medias; G12 (TskMsgMan, segunda
-pasada) pendiente. Codex pasa a GPT-6.2-Sol high (y prueba GPT-6.2-Astra en
-casi difíciles) desde la ventana de las 19:00 del 29 nov.
+1. Docker, `sh tools/orca/resume.sh`, `tools/match.py --server start` (la
+   imagen `ror-build` ya trae ee-gcc 3.2; un servidor de compilación
+   arrancado antes de reconstruirla no lo tiene: reiniciarlo).
+2. **Antigravity sin cuota hasta ~6 dic, 10:30**: todos los modelos Gemini
+   (Hydrogen, Neon, Argon, Flash) dicen "Resets in ~144h". `gemini.env` y
+   `fable.env` en `paused`. Al volver: Hydrogen con
+   `nohup sh tools/orca/next_batch.sh gemini --loop --max 200 --names 4
+   --budget 600 --avoid mcd/mcdman,unk/TskEnemyMove,unk/0018BD94,unk/TskMsgMan,unk/001FD424,mw/i3d
+   >> build/workers/gemini-loop.log 2>&1 &`; Neon con G19 (cabecera de
+   `game/gamman`, brief listo en `build/workers/fable-brief-header-*`).
+3. Codex (GPT-6.2-Sol high) en `paused`; quitar la pausa en `codex.env` y
+   darle cabeceras (`config/rules_check.tsv`: gamman, MnuPBook, MnuDiary,
+   mnuSelectLanguage...) o casi resueltas (`make_brief.py near`). Astra
+   solo para casi resueltas difíciles.
+4. Smoke: segunda ronda interrumpida al empezar: `nohup
+   tools/.venv/Scripts/python.exe tools/cpp_perm_queue.py --retry --minutes 20
+   --max-off 12 --avoid mw/i3d >> build/workers/cpp-perm.log 2>&1 &` (ahora
+   aplica también lo que match.py confirma aunque su puntuación sea 1-3).
+5. Pestaña de barras, despertador (`tick.py --loop 600`) e informe de media
+   hora como antes.
 
-Herramientas nuevas del 29 nov (revisión del sistema,
-`notes/research/SYSTEM_REVIEW_2026-11-29.md`): `tools/verify_head.sh`
-(comprobaciones de integración para commits a mano: úsalo siempre),
-`tools/orca/task.sh` (barras de tareas), `tools/orca/tick.py`,
-`tools/orca/make_brief.py` + `docs/briefs/` (briefs desde plantillas),
-`docs/WORKER_CHEATSHEET.md` (lo que leen los workers), `tools/selftest.sh`,
-`tools/nightly_check.sh`, `tools/docs_sync.py` (cifras del README antes de
-un push), `match.py --diff` con resumen por bloques, `regalloc_triage.py`
-con caché, `cpp_perm_queue.py` mide con match.py las salidas de Smoke de
-puntuación 1-3 (`build/cpp_perm/leads.tsv`), `configure.py` alinea a 8 las
-piezas `INCLUDE_RODATA` de dirección múltiplo de 8.
+Hecho el 30 nov: el motor `mw/i3d` compila como C con ee-gcc 3.2 -O2
+(`configure.py` FILE_TOOLCHAIN: compila a ensamblador y ensambla con el de
+2.96), 108 funciones; donantes nuevos (Uo, Driver, Chicken Little, Ka 2,
+Arc EoD, Fatal Frame 2, FSW/TOCA vía `.sndata`); herramientas
+`ctxcard.py`, `sinit.py`, `seqdis.py` (scripts de eventos, R32);
+cabeceras de Codex (mnuBase, Eff0, rxmpeg, sysnowloading, 001A6830,
+TskMsgMan): 991 -> 587 desplazamientos, 2989 -> 2339 alias.
 
-- Todo cambio que integre o haga el coordinador pasa `tools/verify_head.sh`
-  (o `merge_worker.sh`), y se hace commit en el acto.
+Siguiente en `i3d`: los grupos de accesores que quedan (otras formas,
+`func_0022B370`/`B488` con otra base) y las funciones grandes, ahora con el
+compilador correcto. BLOOD+ (`disc/bloodplus/`) comparte el 97 % del motor.
 
 ## Trabajo para el coordinador, de más a menos útil
 
