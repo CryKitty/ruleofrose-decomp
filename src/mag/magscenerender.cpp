@@ -1,7 +1,8 @@
 #include "include_asm.h"
+#include "sdk/math.h"
 #include "mag/magscene.h"
 #include "dog/dogcamera.h"
-extern "C" void func_00139664(MagScene *, void *, DogActor *, void *);
+extern "C" void func_00139664(MagScene *, void *, DogActor *, DogEntity *);
 extern "C" int func_0021F7E0(void *, float);
 extern "C" void func_00139B4C(MagScene *, int, void *, DogActor *, void *);
 extern "C" int func_0021B148(void *, void *);
@@ -18,6 +19,12 @@ extern "C" void *func_0021C140(void *, unsigned long long, unsigned long long, u
 extern "C" void *func_00223378(void *);
 extern "C" void func_00223398(void *, void *);
 extern "C" void func_0013B20C(MagScene *, void *);
+extern "C" void func_0021AC80(void *);
+extern "C" void func_002372D0(float *, const float *);
+extern "C" void func_00237408(void *, const void *, const void *);
+extern "C" void func_00237BA0(float (*)[4], const float *, const float *, const float *);
+extern const float D_002EDFB0[4];
+extern const float D_002EDFC0[4];
 extern const char D_002EDFD0[];
 extern const char D_002EDFE8[];
 extern const char D_002EE020[];
@@ -30,6 +37,7 @@ struct MagSceneQuad298C78 {
     float m_x1;
     float m_y1;
 };
+extern MagSceneQuad298C78 D_00298C40;
 extern MagSceneQuad298C78 D_00298C78;
 struct MagSceneSortItem {
     DogActor *m_unk00;
@@ -93,7 +101,57 @@ extern "C" int func_0013963C(MagScene *scene)
     return (mode == 7) ? 0x200 : 0x101;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_00139664);
+extern "C" void func_00139664(MagScene *scene, void *arg1, DogActor *actor, DogEntity *arg3)
+{
+    float light[16];
+    float mat[4][4];
+    float sp80[4];
+    float sp90[4];
+    float spA0[4];
+    float tmpB0[4];
+    float radius;
+
+    func_0021AC80(light);
+    func_002372D0(light, D_002EDFB0);
+    int renderStage = func_0021F7E0(arg1, 1000.0f);
+    ((renderStage != 0) ? (void)0 : ror_assert(D_002EDFD0, 0xAE, D_002EDFE8));
+
+    void *pkt = func_00223378((void *)renderStage);
+    pkt = func_0021B550(pkt, 0x4C, 0x40118ULL);
+    pkt = func_0021B550(pkt, 0x4E, 0x3A000200ULL);
+    pkt = func_0021B550(pkt, 0x18, 0ULL);
+    pkt = func_0021B550(pkt, 0x47, 0x5000DULL);
+    pkt = func_0021B550(pkt, 0x42, 0ULL);
+    unsigned long long p0 = func_0021C940(0, 0, 0);
+    unsigned long long p1 = func_0021C940(0x1000, 0x1000, 0);
+    unsigned long long p2 = func_0021C8C8(0, 0, 0, 0x80, 1.0f);
+    func_00223398((void *)renderStage, func_0021C140(pkt, p0, p1, p2));
+
+    func_0021A828(actor->m_i3r_root, sp90, &radius);
+    float dist = radius * 4.0f;
+    tmpB0[0] = 0.0f;
+    tmpB0[1] = 0.0f;
+    tmpB0[2] = -dist;
+    tmpB0[3] = 1.0f;
+    func_002372D0(spA0, tmpB0);
+    func_00237408(sp80, sp90, spA0);
+    func_00237BA0(mat, spA0, sp80, D_002EDFC0);
+
+    float s = radius / dist;
+    float f1 = s / sqrtf(1.0f - s * s);
+    MagSceneQuad298C78 *q = &D_00298C40;
+    float w = q->m_w;
+    float a = f1 * w;
+    float b = -f1 * w;
+    q->m_y1 = a;
+    q->m_y0 = a;
+    q->m_x1 = b;
+    q->m_x0 = b;
+
+    func_00223240(renderStage, func_0021B148(arg1, light));
+    func_00223260(renderStage, func_00226C58(arg1, q, mat));
+    actor->vfunc19((void *)renderStage, 1, arg3);
+}
 
 extern "C" void func_00139920(MagScene *scene, void *arg1, int arg2, const float *arg3, const float *arg4)
 {
