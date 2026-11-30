@@ -10,6 +10,7 @@
 #include "bed/bedpfh.h"
 #include "utl/filereader.h"
 #include "sdk/string.h"
+#include "sdk/stddef.h"
 struct GamSysWork4440 {
     int m_unk00[0x144 / 4];
     int m_unk144;
@@ -69,6 +70,8 @@ extern "C" int func_001C8C50(GamMan *);
 extern "C" int func_001C7E40(GamMan *, int, int);
 extern "C" void func_0020EFAC(void *, int, void *);
 extern "C" void func_001DBCF0(void *, void *);
+extern "C" ObjStat *func_001D2C0C(GamMan *, int);
+extern "C" void func_001DB774(ObjStat *, float *);
 extern "C" int Xiii_func_001DB7CC(int, int) asm("func_001DB7CC");
 extern "C" int Xiiii_func_001CB8E4(int, int, int) asm("func_001CB8E4");
 extern "C" int Xiiii_func_001DB520(int, int, int) asm("func_001DB520");
@@ -1241,6 +1244,7 @@ extern "C" void func_001C5F70(GamMan *arg0, int)
 #include "bed/bedpfh.h"
 #include "utl/filereader.h"
 #include "sdk/string.h"
+#include "sdk/stddef.h"
 extern "C" void func_00118960__9MagSystemPi(void *, int *);
 extern "C" float func_0013D4D0(void *);
 extern "C" void func_001C5FFC(GamMan *arg0)
@@ -2459,7 +2463,123 @@ INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FBB88);
 
 INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FBB98);
 
+// NON_MATCHING: 65/188 differ (size 0x2F0, game 0x2FC), 29 edits
+#ifdef NON_MATCHING
+struct DoorInfo16 {
+    int m_oid;
+    float m_rotY;
+    float m_pos[3];
+    int m_side;
+    int m_flg;
+    int m_unk1C;
+};
+extern "C" int func_001C9920(GamMan *arg0, int arg1, int arg2, void *arg3, void *arg4)
+{
+    int ret = -1;
+    DOOR_OBJ *p = arg0->m_doorObj;
+    if (arg1 == -1) {
+        return 0;
+    }
+    for (int i = 0; i < arg0->m_doorObjHead->m_unk08; i++, p++) {
+            if (p->m_unk00 == arg1) {
+                switch (arg2) {
+                case 0:
+                    ret = 0;
+                    p->m_unk04 |= *(int *)arg3;
+                    break;
+                case 17:
+                    ret = 0;
+                    p->m_unk04 = *(int *)arg3;
+                    break;
+                case 1:
+                    ret = 0;
+                    p->m_unk04 &= ~*(int *)arg3;
+                    break;
+                case 2:
+                    ret = (p->m_unk04 & *(int *)arg3) != 0;
+                    break;
+                case 4:
+                    ret = 0;
+                    p->m_unk0C = *(int *)arg3;
+                    break;
+                case 5:
+                    *(int *)arg3 = p->m_unk0C;
+                    ret = 0;
+                    break;
+                case 6:
+                    *(int *)arg3 = p->m_unk28;
+                    ret = 0;
+                    break;
+                case 7:
+                    *(int *)arg3 = p->m_unk2C;
+                    ret = 0;
+                    break;
+                case 8:
+                    *(DoorVec4 *)arg3 = p->m_unk10;
+                    ret = 0;
+                    break;
+                case 9:
+                    ret = 0;
+                    p->m_unk08 = *(int *)arg3;
+                    break;
+                case 10:
+                    *(int *)arg3 = p->m_unk08;
+                    ret = 0;
+                    break;
+                case 11:
+                    if (arg4 == 0) {
+                        *(DoorVec4 *)arg3 = p->m_unk30[0];
+                    } else {
+                        *(DoorVec4 *)arg3 = p->m_unk30[1];
+                    }
+                    break;
+                case 12:
+                    ((int *)arg3)[0] = p->m_unk28;
+                    ((int *)arg3)[1] = p->m_unk2C;
+                    break;
+                case 13:
+                    *(float *)arg3 = p->m_unk20;
+                    break;
+                case 14:
+                    *(DoorVec4 *)arg3 = p->m_unk10;
+                    break;
+                case 15:
+                    *(int *)arg3 = p->m_unk08;
+                    break;
+                case 16: {
+                    ObjStat *obj = func_001D2C0C(arg0, arg1);
+                    if (obj == 0) {
+                        break;
+                    }
+                    DoorInfo16 info;
+                    float rot[4];
+                    func_001DB774(obj, rot);
+                    int side = (p->m_unk28 != arg0->m_unk21F7C);
+                    info.m_side = side;
+                    int off = side * sizeof(DoorVec4) + offsetof(DOOR_OBJ, m_unk30);
+                    info.m_rotY = rot[1];
+                    info.m_oid = obj->m_oid;
+                    float *v = (float *)((char *)p + off);
+                    info.m_pos[0] = v[0];
+                    info.m_pos[1] = v[1];
+                    info.m_pos[2] = v[2];
+                    info.m_flg = p->m_unk04 & 0xF8;
+                    *(DoorInfo16 *)arg3 = info;
+                    break;
+                }
+                case 3:
+                case 18:
+                case 19:
+                    break;
+                }
+                return ret;
+            }
+        }
+    return -1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C9920);
+#endif
 
 // NON_MATCHING: 3/129 differ, 3 edits
 #ifdef NON_MATCHING
