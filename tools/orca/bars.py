@@ -516,92 +516,6 @@ def flag_sweep():
     return out
 
 
-def qwen():
-    """tools/qwen_variants.py (log build/workers/qwen.log): the local model
-    proposing variants of NON_MATCHING attempts. The last run: a bar for
-    its functions, one row per function (base -> best edits, round)."""
-    path = os.path.join(ST, "qwen.log")
-    try:
-        lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
-        age = time.time() - os.path.getmtime(path)
-    except OSError:
-        return []
-    starts = [i for i, ln in enumerate(lines) if " qwen run: " in ln]
-    if not starts:
-        return []
-    run_ = lines[starts[-1]:]
-    done = any(" qwen run done" in ln for ln in run_)
-    m = re.search(r"qwen run: (\d+) functions, (\d+) rounds", run_[0])
-    total, rounds = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
-    fns = {}
-    for ln in run_:
-        p = re.match(r"^\S+ \[(\d+)/\d+\] (\S+) (\S+): (.*)$", ln)
-        if not p:
-            continue
-        k, file, fn, rest = int(p.group(1)), p.group(2), p.group(3), p.group(4)
-        st = fns.setdefault(k, {"name": f"{file.split('/')[-1]} {fn}", "base": None, "best": None,
-                                "round": 0, "end": False, "note": ""})
-        if (b := re.match(r"start, base (\d+)", rest)):
-            st["base"] = st["best"] = int(b.group(1))
-        if (r := re.search(r"round (\d+)/\d+ done, .*best (\d+)", rest)):
-            st["round"], st["best"] = int(r.group(1)), int(r.group(2))
-        if (e := re.match(r"(MATCH|end), base (\d+) -> best (\d+)", rest)):
-            st["end"], st["best"] = True, int(e.group(3))
-        if "skipped" in rest:
-            st["end"], st["note"] = True, rest
-    finished = sum(s["end"] for s in fns.values())
-    state = (col("terminado", "dim") if done else col("trabajando", "green") if age < 300
-             else col("parado", "yellow"))
-    out = [f"{col('qwen (local)', 'bold')} {state}  (qwen2.5-coder 7B en tu GPU, sin cuota; log {os.path.relpath(path, MAIN)})"]
-    f = round(WIDTH * finished / total) if total else 0
-    out.append(f"  funciones  {chr(0x2588) * f}{chr(0x2591) * (WIDTH - f)} {finished}/{total}, "
-               f"{rounds} rondas cada una")
-    for k in sorted(fns):
-        s = fns[k]
-        if s["note"]:
-            out.append(f"    {col('·', 'dim')} {s['name']:<36} {col(s['note'][:60], 'dim')}")
-            continue
-        gain = (s["base"] or 0) - (s["best"] or 0)
-        mark = (col("✓", "green") if s["best"] == 0 else col("~", "yellow") if gain > 0
-                else col("·", "dim"))
-        now = "" if s["end"] or done else col("  ◀ ahora", "bold")
-        out.append(f"    {mark} {s['name']:<36} {s['base']} → {s['best']} cambios"
-                   f"  (ronda {s['round']}/{rounds}){now}")
-    return out
-
-
-def qwen_names():
-    """tools/qwen_names.py (log build/workers/qwen-names.log): the local
-    model guessing method names; the last run's bar and its result."""
-    path = os.path.join(ST, "qwen-names.log")
-    try:
-        lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
-        age = time.time() - os.path.getmtime(path)
-    except OSError:
-        return []
-    starts = [i for i, ln in enumerate(lines) if " qwen names " in ln and "methods, model" in ln]
-    if not starts:
-        return []
-    run_ = lines[starts[-1]:]
-    m = re.search(r"qwen names (\w+): (\d+) methods", run_[0])
-    kind, total = (m.group(1), int(m.group(2))) if m else ("?", 0)
-    prog = [p for p in (re.match(r"^\S+ \[(\d+)/\d+\] (.*)$", ln) for ln in run_) if p]
-    end = next((ln.split(" ", 1)[1] for ln in run_ if " done:" in ln), None)
-    state = (col("terminado", "dim") if end else col("trabajando", "green") if age < 300 else col("parado", "yellow"))
-    what = "prueba a ciegas con nombres reales" if kind == "test" else "propuestas para vfunc_NN (a revisar)"
-    out = [f"{col('qwen nombres', 'bold')} {state}  ({what}; log {os.path.relpath(path, MAIN)})"]
-    k = int(prog[-1].group(1)) if prog else 0
-    exact = sum("(exact)" in p.group(2) for p in prog)
-    f = round(WIDTH * k / total) if total else 0
-    out.append(f"  métodos  {chr(0x2588) * f}{chr(0x2591) * (WIDTH - f)} {k}/{total}"
-               + (f", {col(f'{exact} acertados', 'green')}" if kind == "test" else ""))
-    for p in prog[-3:]:
-        out.append(f"    {col('·', 'dim')} {p.group(2)[:110]}")
-    if end:
-        out.append(f"  {end[:150]}")
-    return out
-
-
 def research():
     """Research subagents (build/workers/research-R<n>.log, one "[k/N] step"
     line per step they finish, "DONE ..." at the end): the newest one."""
@@ -851,8 +765,7 @@ def render(reset=False):
                  key=lambda p: os.path.getmtime(os.path.join(ST, p)), default=None)
     if res and newest and (recent(newest, 1) or "terminada" not in res[0]):
         pq += res                                  # a finished one stays an hour
-    for log_name, fn in (("qwen.log", qwen), ("qwen-names.log", qwen_names),
-                         ("cpp-perm.log", cpp_perm), ("mnudiary-perm.log", mnudiary_perm), ("perm-official.log", perm_official), ("perm-loop.log", permuter),
+    for log_name, fn in (("cpp-perm.log", cpp_perm), ("mnudiary-perm.log", mnudiary_perm), ("perm-official.log", perm_official), ("perm-loop.log", permuter),
                          ("auto-run.log", auto_m2c), ("twin-sweep.log", twin_sweeps),
                          ("flag-sweep.log", flag_sweep), ("regalloc-triage.log", triage_bar), ("tick.log", tick_bar)):
         if not recent(log_name, STALE_HOURS):
