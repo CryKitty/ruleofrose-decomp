@@ -214,15 +214,19 @@ extern "C" void func_0012FE68(MagLifeWindow *self, int a1, int a2, int a3)
 INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", func_0012FE68);
 #endif
 
-// NON_MATCHING: 4/35 differ, 3 edits
+// NON_MATCHING: 2/35 differ, 2 edits
 #ifdef NON_MATCHING
 extern "C" void func_0012FEF8(MagLifeWindow *self, int a1, int a2, int a3)
 {
+    register int durationPositive PS2_REG("$3") = a1 > 0;
+#ifdef TARGET_PS2
+    asm("" : "+r"(durationPositive));
+#endif
+    if (!durationPositive) {
+        a1 = 1;
+    }
     if (a2 < 0) {
         a2 = 0;
-    }
-    if (a1 <= 0) {
-        a1 = 1;
     }
     if (a3 < 0) {
         a3 = self->m_unkA8;
