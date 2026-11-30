@@ -2,6 +2,8 @@
 #include "mag/maglifebwn.h"
 #include "utl/utlfind.h"
 #include "mag/magscene.h"
+extern "C" void func_00125A3C(MagLifeBwn *, MagBwnVec4 *);
+extern const int D_002EBE10[];
 void vecNormalize(float *);
 extern "C" void func_00125A20(MagLifeBwn *, int);
 extern const char D_002EC320[];
@@ -234,7 +236,62 @@ extern "C" void MagLifeBwnCtrlModeWait__vfunc_01(int arg0, MagLifeBwnCtrl *arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifebwnctrl", MagLifeBwnCtrlModeWait__vfunc_02);
+extern "C" void MagLifeBwnCtrlModeWait__vfunc_02(int arg0, MagLifeBwnCtrl *arg1)
+{
+    if (arg1->m_unk74 == 0) {
+        return;
+    }
+    DogVector v0;
+    arg1->m_unk74->func_00119F88(&v0);
+    DogVector v1;
+    if (arg1->m_bwn == 0) {
+        return;
+    }
+    arg1->m_bwn->func_00119F88(&v1);
+    if (vecDist(&v1.m_x, &v0.m_x) >= 170.0f) {
+        func_0012A56C(arg1, 2, 0, 0);
+        return;
+    }
+    if (arg1->m_bwn->m_unkCB8 < 3 && (arg1->m_unk84 % 30) == 0 && func_001267F4(arg0, arg1, 500.0f) > 0) {
+        func_0012A56C(arg1, 0xB, 0, 0);
+        return;
+    }
+    if (arg1->m_bwn->m_sctFlag != 0) {
+        return;
+    }
+    if (arg1->m_bwn->m_unkCB8 == 4) {
+        func_0012A56C(arg1, 0xD, 0, 0);
+        return;
+    }
+    if (arg1->m_unk84 >= 0xE11) {
+        arg1->m_bwn->message(4, 0, 0);
+        return;
+    }
+    if (arg1->m_unk84 >= 0x709) {
+        arg1->m_bwn->message(3, 0, 0);
+        return;
+    }
+    if ((arg1->m_unk84 % 300) == 0) {
+        unsigned int r = func_0010423C(0, 0xA);
+        if (r < 5) {
+            func_00125A20(arg1->m_bwn, 0);
+            MagLifeBwn *bwn = arg1->m_bwn;
+            bwn->m_unk04 = -1;
+            bwn->m_unk00 = -1;
+            arg1->m_bwn->message(1, D_002EBE10[r], 0);
+        }
+    }
+    if (arg1->m_bwn->m_unkCD4 == 0 && arg1->m_bwn->func_0011A028() == 2) {
+        func_00125A20(arg1->m_bwn, 2);
+    }
+    if (arg1->m_bwn->m_unkCD4 > 0 && arg1->m_bwn->func_0011A028() == 2) {
+        func_00125A20(arg1->m_bwn, 2);
+        DogVector pos;
+        arg1->m_unk74->func_00119F88(&pos);
+        pos.m_y -= 80.0f;
+        func_00125A3C(arg1->m_bwn, (MagBwnVec4 *)&pos);
+    }
+}
 
 extern "C" void MagLifeBwnCtrlModeFollow__vfunc_01(MagLifeBwnCtrlModeFollow *arg0, MagLifeBwnCtrl *arg1)
 {
