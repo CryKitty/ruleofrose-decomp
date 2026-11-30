@@ -1,6 +1,5 @@
-#include "ror.h"
 #include "include_asm.h"
-#include "mw/i3d.h"
+#include "mw/i3ditem.h"
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218500);
 
@@ -1150,24 +1149,24 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C5D0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C608);
 
-extern "C" I3rItemData *func_0022C640(I3rItem *theItem) { return theItem->m_data; }
+I3rItemData *func_0022C640(I3rItem *theItem) { return theItem->m_data; }
 
-extern "C" int func_0022C648(I3rItem *theItem) { return theItem->m_data->m_unk0 != 0; }
+int func_0022C648(I3rItem *theItem) { return theItem->m_data->m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C658);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C670);
 
-extern "C" unsigned int func_0022C688(I3rItem *theItem) { return theItem->m_data->m_num; }
+unsigned int func_0022C688(I3rItem *theItem) { return I3D_U24(theItem->m_data->m_unk4); }
 
-extern "C" I3rItemEntry *func_0022C6A0(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
+I3rItemEntry *func_0022C6A0(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-extern "C" I3rItemEntry *func_0022C6B8(I3rItem *theItem) { return theItem->m_data->m_entries; }
+I3rItemEntry *func_0022C6B8(I3rItem *theItem) { return theItem->m_data->m_entries; }
 
-extern "C" I3rItemEntry *func_0022C6C8(I3rItem *theItem)
+I3rItemEntry *func_0022C6C8(I3rItem *theItem)
 {
     I3rItemData *data = theItem->m_data;
-    return &data->m_entries[data->m_num];
+    return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
 void func_0022C6E8(void) {

@@ -51,6 +51,31 @@ SEG = "main"
 COMPILER = "ee-gcc2.96"
 # Run from src/; see CLAUDE.md. -Wa,-I.. lets INCLUDE_ASM find asm/nonmatchings/.
 CFLAGS = "-Os -G0 -fno-exceptions -fno-strict-aliasing -x c++ -I. -I../include -Wa,-I.."
+# Files built with another compiler or flags than the game's own code.
+# mw/i3d (SCE Japan's i3d library): C, ee-gcc 3.2 -O2 ($t7/$t6 first, every
+# function 8-aligned; checked 2026-11-30, notes/I3D.md).
+FILE_TOOLCHAIN = {
+    "mw/i3d": ("ee-gcc3.2-040921", "-O2 -G0 -x c -I. -I../include -Wa,-I.."),
+}
+
+
+def toolchain(name):
+    """(compiler id, flags) for a file as in config/splits.tsv."""
+    return FILE_TOOLCHAIN.get(name, (COMPILER, CFLAGS))
+
+
+def compile_cmd(name, src, out, extra=""):
+    """Shell command, run from src/, that compiles src to the object out.
+    A file built with ee-gcc 3.2 is compiled to assembly and assembled
+    by the game's own assembler (ee-gcc 2.96's binutils 2.10-ee): the
+    3.2 assembler pads our INCLUDE_ASM pieces (a `.set reorder` after a
+    piece, or a `.align`, leaves extra zero words; measured 2026-11-30),
+    and the compiled code is the same instructions either way."""
+    comp, flags = toolchain(name)
+    if comp == COMPILER:
+        return f"ee-cc {comp} {flags} {extra} -c {src} -o {out}"
+    return (f"ee-cc {comp} {flags} {extra} -S {src} -o {out}.s"
+            f" && ee-cc {COMPILER} -G0 -I. -I../include -Wa,-I.. -c {out}.s -o {out}")
 C_PREAMBLE = '#include "ror.h"\n#include "include_asm.h"'  # of a --new file
 ASFLAGS = "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -Iinclude"
 # Section alignment for assembled objects, like the original objects': code
@@ -451,7 +476,7 @@ def write_ninja():
         # strip -N rewrites the symbol table: the old assembler emits an sh_info
         # modern ld rejects ("local symbol at index N (>= sh_info of N)").
         # fix_hi16.py puts back the lui the old assembler sometimes loses.
-        n.rule("cc", f"cd src && ee-cc {COMPILER} $cflags -c $srcrel -o ../$out"
+        n.rule("cc", "cd src && $compile"
                      " && cd .. && mips-linux-gnu-strip $out -N dummy-symbol-name"
                      " && python3 tools/fix_hi16.py $out",
                description="CC $in")
@@ -474,7 +499,9 @@ def write_ninja():
         for p in src:
             rel = p.relative_to(ROOT)
             o = f"build/{rel.with_suffix('.o')}"
-            n.build(o, "cc", str(rel), variables={"srcrel": str(p.relative_to(ROOT / "src"))},
+            fname = str(rel.relative_to("src").with_suffix("")).replace("\\", "/")
+            srcrel = str(p.relative_to(ROOT / "src")).replace("\\", "/")
+            n.build(o, "cc", str(rel), variables={"compile": compile_cmd(fname, srcrel, f"../{o}")},
                     implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
                              [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")] +
                              # the .s files its INCLUDE_ASM/INCLUDE_RODATA pull in

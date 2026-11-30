@@ -1,0 +1,30 @@
+/* mw/i3ditem.h: the i3r items as the i3d library's own C code sees them
+   (built as C with ee-gcc 3.2, so this header is plain C). Names ours. */
+#ifndef MW_I3DITEM_H
+#define MW_I3DITEM_H
+
+/* An i3r item and its data, as the per-type accessors after the fixup
+   pairs see them (0x22C5A0..0x22E840). */
+typedef struct I3rItemEntry {       /* 0x10 */
+    int m_unk0;
+    int m_unk4;
+    int m_unk8;
+    int m_unkC;
+} I3rItemEntry;
+
+typedef struct I3rItemData {
+    int m_unk0;                     /* +0x00 */
+    unsigned int m_unk4;            /* +0x04: low 24 bits: entries */
+    I3rItemEntry *m_entries;        /* +0x08 */
+} I3rItemData;
+
+typedef struct I3rItem {
+    int m_unk0;                     /* +0x00 */
+    int m_unk4;                     /* +0x04 */
+    I3rItemData *m_data;            /* +0x08 */
+} I3rItem;
+
+/* The low 24 bits of a word, as the library extracts them (shifts). */
+#define I3D_U24(x) (((unsigned int)(x) << 8) >> 8)
+
+#endif
