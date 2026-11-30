@@ -1,4 +1,10 @@
 #include "include_asm.h"
+#include "game/gamtrg.h"
+#include "mag/magsystem.h"
+#include "sdk/string.h"
+#include "sdk/stddef.h"
+extern "C" void func_001E7F28(void *, int, int, int, int, int, float, float);
+extern "C" void func_001331F4(MagScene *, int, int, int, int, int, float);
 extern "C" void X_func_001E71FC(int, int, int, int, int, int, int, int *, int) asm("func_001E71FC");
 extern "C" int Xii___builtin_new(int) asm("__builtin_new");
 extern "C" void Xiiiiiiuf_func_001E8FC4(int, int, int, int, int, unsigned int, float) asm("func_001E8FC4");
@@ -21,7 +27,6 @@ extern "C" int Xiiu_func_001D2B8C(int, unsigned int) asm("func_001D2B8C");
 extern int D_007A3D80;
 extern "C" int Xii___builtin_delete(int) asm("__builtin_delete");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
-extern int _vt$7ObjStat;
 extern "C" void Xv_ObjStatDtor(int arg0, int arg1) asm("DisplayMessage__vfunc_01");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" void Xv_ObjStatDtor(int arg0, int arg1) asm("DisplayMessage__vfunc_01");
@@ -92,7 +97,33 @@ extern "C" int func_001F5D90(int arg0, int arg1, int arg2, int arg3, float fparg
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F5E48);
+extern "C" void *func_001F5E48(int arg0, int arg1, int arg2, int arg3, float fparg0, float fparg1)
+{
+    int no = Xiiu_func_001CBE38((int)&D_007812C0, (unsigned int)arg0);
+    if (((arg0 >> 0x1C) & 3) == 1) {
+        ACHRstat *obj = (ACHRstat *)Xiiu_func_001D2B8C((int)&D_007812C0, (unsigned int)arg0);
+        int *p = &obj->m_mtnTaskID;
+        if (Xiii_func_001E7D7C((int)&D_007A3D80, *p) != 0) {
+            if (fparg1 >= 32769.0f) {
+                fparg1 = ((DogActor *)&D_006FE6A0)[no].func_0010A650();
+                float rot[4];
+                memset(rot, 0, sizeof(rot));
+                rot[1] = fparg1;
+                ((MagSystem *)&D_006E9840)->setActorRot(no, rot);
+            }
+            X_func_001E7724((int)&D_007A3D80, *p);
+            *p = -1;
+        }
+        obj->m_unk13C = arg1;
+        void *ret = (void *)Xii___builtin_new(0xC0);
+        func_001E7F28(ret, no, arg1, arg2, arg3, arg0, fparg0, fparg1);
+        X_func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, (int)ret, 0, p, 0x11);
+        return ret;
+    }
+    int off = offsetof(MagSystem, m_scene);
+    func_001331F4((MagScene *)((char *)&D_006E9840 + off), no, arg1, arg2, arg3, arg0, fparg0);
+    return 0;
+}
 
 extern "C" int func_001F603C(int arg0, int arg1, int arg2, int arg3, float fparg0)
 {
