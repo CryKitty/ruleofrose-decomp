@@ -176,7 +176,10 @@ def tick(dry):
         # scrollback after the agent went back to work.
         import json
         recent = json.dumps({"result": {"terminal": {"tail": lines[-8:]}}})
-        secs = run([PY, os.path.join(MAIN, "tools", "orca", "screen.py"), "wait"], stdin=recent).strip()
+        # a reset time alone is not a limit (Codex's /status prints "resets
+        # 1:22 AM" with 52 % left): the screen must say the limit was hit
+        hit = re.search(r"usage limit|quota (reached|exceeded)|limit reached|try again at|Resets in \d", "\n".join(lines[-8:]), re.I)
+        secs = run([PY, os.path.join(MAIN, "tools", "orca", "screen.py"), "wait"], stdin=recent).strip() if hit else ""
         if secs and not secs.startswith("long") and status != "quota":
             when = time.strftime("%H:%M", time.localtime(time.time() + int(secs)))
             log(f"{name}: usage limit on screen, back at {when}")
