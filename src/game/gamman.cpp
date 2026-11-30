@@ -336,6 +336,7 @@ extern "C" void func_00118880__9MagSystemii(void *, int, int, int *);
 extern "C" void func_0013D52C(void *, float);
 extern "C" void func_00162B68(void *, int, int, int, int, int, const float *, float);
 extern "C" unsigned int func_00162C2C(void *, unsigned short, unsigned short, ACHRstat *, unsigned int, int, const float *, unsigned int, int);
+extern "C" int func_001C8604(GamMan *, int *);
 extern "C" int func_001D890C(int, int);
 extern "C" int Xiii_func_001DB71C(int, int) asm("func_001DB71C");
 extern "C" int func_001D89C4(int, int);
@@ -1795,7 +1796,74 @@ INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C8598);
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C8604);
 
+// NON_MATCHING: 124/157 differ, 2 relocs differ (size 0x274, game 0x280), 35 edits
+#ifdef NON_MATCHING
+extern "C" int func_001C870C(GamMan *arg0, int arg1)
+{
+    int i = 0;
+    int sp = 0;
+    int idx = func_001C8604(arg0, &sp);
+
+    if (idx == 0) {
+        return 0;
+    }
+
+    int isPistol = (arg0->m_pcEquipItem != 0xA3E);
+    if (arg1 != -1) {
+        GamItemHave *have = arg0->getItemHavePtr();
+        if (have->m_begin[arg1].m_uid != 0xA3F) {
+            return 0;
+        }
+        int sum = arg0->m_unk1D200 + have->m_begin[arg1].m_num;
+        if (sum >= 7) {
+            int rem = sum - 6;
+            arg0->m_unk1D200 = 6;
+            have->m_begin[arg1].m_num = rem;
+        } else {
+            arg0->m_unk1D200 = sum;
+            func_001C8214(arg0, arg1);
+        }
+    } else {
+        GamItemHave *have = arg0->getItemHavePtr();
+        int slot = idx - 1;
+        int sum = arg0->m_unk1D200 + have->m_begin[slot].m_num;
+        if (sum >= 7) {
+            int rem = sum - 6;
+            arg0->m_unk1D200 = 6;
+            have->m_begin[slot].m_num = rem;
+        } else {
+            arg0->m_unk1D200 = sum;
+            func_001C8214(arg0, slot);
+            if (arg0->m_unk1D200 < 6) {
+                do {
+                    if ((!isPistol && arg0->m_itemHave.m_begin[i].m_uid == 0xA42) ||
+                        (isPistol == 1 && arg0->m_itemHave.m_begin[i].m_uid == 0xA3F)) {
+                        GamItemHave *have2 = arg0->getItemHavePtr();
+                        int sum2 = arg0->m_unk1D200 + have2->m_begin[i].m_num;
+                        if (sum2 >= 7) {
+                            int rem2 = sum2 - 6;
+                            arg0->m_unk1D200 = 6;
+                            have2->m_begin[i].m_num = rem2;
+                        } else {
+                            arg0->m_unk1D200 = sum2;
+                            func_001C8214(arg0, i);
+                            break;
+                        }
+                    }
+                    i++;
+                } while (i < 0xC);
+            }
+        }
+    }
+
+    if (arg0->m_unk1D204 != 0) {
+        arg0->m_unk1D204->m_num = arg0->m_unk1D200;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C870C);
+#endif
 
 extern "C" int func_001C898C(GamMan *arg0)
 {
