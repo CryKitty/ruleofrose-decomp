@@ -80,6 +80,25 @@ piezas `INCLUDE_RODATA` de dirección múltiplo de 8.
    `func_0019BD6C`, `func_0019B384` (tamaño exacto, registros). Quedan 18
    funciones en asm, varias grandes (`func_0019E474`, 5.7 KB).
 
+## Herramientas propias para después (inspiradas en RosePan, 30 nov)
+
+RosePan (`wagrenier/RosePan`, sin licencia: solo ideas, nada de su código;
+`notes/research/external-2026-11-30-rosepan-ror-ar.md`) tiene herramientas
+que conviene rehacer a nuestra manera cuando lleguemos a su parte. Las de
+decompilación (familias de `i3d`, tarjeta de contexto, inicializadores
+estáticos, scripts de secuencia) se hacen ya; estas tres quedan para el port:
+
+5. **Desensamblador de microcódigo VU** (idea de su `vudis.py`): sigue los
+   códigos VIF MPG de una imagen de microprograma en el ELF e imprime las
+   instrucciones superior | inferior hasta el bit [E]. Para reimplementar el
+   dibujo de `i3d` en PC/Vita (la imagen VU0 de i3d está cerca de 0x2949F0).
+6. **Lector de módulos IOP** (idea de `iop.py`/`iopdec.py`): los `.irx` e
+   `IOPRP*.IMG` del disco (nombre, versión, imports por librería) y el
+   controlador de sonido `RXSNDDRV`, para reimplementar el sonido RX.
+7. **Volcado de tablas a C++ y TIM2 a PNG** (ideas de `datadump.py`,
+   `tm2png.py`): tablas `.data`/`.rodata` como inicializadores de C++ host
+   (punteros como símbolos) y texturas TIM2 para comparar pantallas.
+
 ## Pendientes antiguos que siguen vigentes
 
 - `magscene.h` tiene su propio `MagLifePC` falso (0xE0 bytes, sin vtable)
