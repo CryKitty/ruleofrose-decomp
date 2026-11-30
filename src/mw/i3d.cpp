@@ -1215,7 +1215,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7E0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7F8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C810);
+unsigned int func_0022C810(I3rItem *theItem) { return I3D_U24(theItem->m_data->m_unk4); }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C828);
 
