@@ -206,10 +206,20 @@ extern "C" int Xiiii_func_001BE524__10FileReaderP11FileReadReqi(void *, void *, 
 extern "C" int Xiiii_memmove_queue(void *, void *, int) asm("memmove");
 extern "C" int Xiiiiii_loadTM2__10DogTexInfoPCcPvii(int, const char *, int, int, int) asm("loadTM2__10DogTexInfoPCcPvii");
 extern "C" char *Xpi_func_00194588(int) asm("func_00194588");
+// NON_MATCHING: 2/192 differ, 2 edits
 #ifdef NON_MATCHING
-extern "C" void func_00193A1C(int arg0)
+#include "dog/dogtexinfo.h"
+#include "mw/i3d.h"
+#include "sdk/stdlib.h"
+extern "C" void *memmove(void *, const void *, size_t);
+extern "C" void func_00193E20(MnuBase *, int);
+extern "C" char *func_00194588(unsigned int);
+extern "C" int func_001BE564(FileReader *, int);
+extern "C" void func_00193A1C(MnuBase *arg0)
 {
-    int first, second;
+    char *first;
+    register char *second PS2_REG("$3");
+    register char *third PS2_REG("$17");
     char *temp_v0_2;
     int temp_a0_2;
     int temp_a0_3;
@@ -221,102 +231,109 @@ extern "C" void func_00193A1C(int arg0)
     int var_a0;
     int var_v0;
     unsigned int temp_a0;
-    int temp_a0_4;
-    int temp_a0_5;
-    int temp_a1;
-    int temp_s0_2;
-    int temp_s0_3;
-    int temp_s2;
-    int temp_s4;
-    register int temp_s4_2 PS2_REG("$20");
-    int temp_v0_3;
+    MnuResSlot *temp_a0_4;
+    FileReader *temp_a0_5;
+    FileReadReq *temp_a1;
+    MnuTexSlot *temp_s0_2;
+    MnuAnimSlot *temp_s0_3;
+    MnuModelSlot *temp_s2;
+    MnuResSlot *temp_s4;
+    register MnuResSlot *temp_s4_2 PS2_REG("$20");
+    DogTexInfo *temp_v0_3;
 
 loop_1:
-    temp_s4 = M2C_FIELD(arg0, int *, 0x18);
-    if (M2C_FIELD(arg0, int *, 4) & 4) {
-        if (Xiii_func_001BE564((void *)(arg0 + 0x68), 1) == 0) {
-            if (M2C_FIELD(arg0, int *, 4) & 8) {
-                Xiii_func_00193E20_queue((MnuBase *)arg0, 0);
-                M2C_FIELD(arg0, int *, 4) = (int) (M2C_FIELD(arg0, int *, 4) & ~8);
+    temp_s4 = arg0->m_resSlots;
+    if (arg0->m_flags & 4) {
+        if (func_001BE564(&arg0->m_fileReader, 1) == 0) {
+            if (arg0->m_flags & 8) {
+                func_00193E20(arg0, 0);
+                arg0->m_flags = (int) (arg0->m_flags & ~8);
             } else {
-                temp_a0 = M2C_FIELD(temp_s4, int *, 8) & 0xF;
+                temp_a0 = temp_s4->m_type & 0xF;
                 switch (temp_a0) {
                 case 1:
-                    temp_a0_2 = M2C_FIELD(temp_s4, int *, 0);
-                    temp_s2 = M2C_FIELD(arg0, int *, 0x94) + (M2C_FIELD(temp_s4, int *, 0xC) << 5);
-                    M2C_FIELD(temp_s2, int *, 0) = temp_a0_2;
-                    X_func_0022B330(temp_a0_2);
-                    M2C_FIELD(temp_s2, int *, 0x14) = (int) M2C_FIELD(temp_s4, int *, 4);
-                    temp_s1 = X_func_0022B370(M2C_FIELD(temp_s2, int *, 0));
+                    temp_a0_2 = temp_s4->m_unk00;
+                    temp_s2 = &arg0->m_models[temp_s4->m_slotIdx];
+                    temp_s2->m_data = (char *)temp_a0_2;
+                    func_0022B330((tag_I3rRoot_s *)temp_a0_2);
+                    temp_s2->m_pad14[0] = (int) temp_s4->m_unk04;
+                    temp_s1 = func_0022B370((tag_I3rRoot_s *)temp_s2->m_data);
                     temp_s0 = temp_s1 * 0x30;
                     temp_v0 = ((((((temp_s1 * 3) << 2) - temp_s1) << 3) + temp_s1) << 1) + 2;
                     temp_s1 <<= 6;
-                    temp_v0_2 = Xpi_func_00194588(temp_v0);
-                    first = (int)temp_v0_2 + temp_s0;
+                    temp_v0_2 = func_00194588(temp_v0);
+                    first = temp_v0_2 + temp_s0;
                     second = first + temp_s1;
-                    M2C_FIELD(temp_s2, int *, 4) = (int)temp_v0_2;
-                    M2C_FIELD(temp_s2, int *, 8) = first;
-                    M2C_FIELD(temp_s2, int *, 0xC) = second;
-                    M2C_FIELD(temp_s2, int *, 0x10) = (int) (second + temp_s1);
-                    temp_v0_3 = M2C_FIELD(arg0, int *, 0xC);
-                    X_func_0021A5B0(M2C_FIELD(temp_s2, int *, 0), M2C_FIELD(temp_v0_3, int *, 8), M2C_FIELD(temp_v0_3, int *, 4));
-                    X_func_0021A700(M2C_FIELD(temp_s2, int *, 0), M2C_FIELD(temp_s2, int *, 8));
+#ifdef TARGET_PS2
+                    asm("" : "+r"(second));
+#endif
+                    temp_s2->m_unk04 = (int)temp_v0_2;
+                    temp_s2->m_unk08 = (int)first;
+                    third = second + temp_s1;
+#ifdef TARGET_PS2
+                    asm("" : "+r"(third));
+#endif
+                    temp_s2->m_unk0C = (int)second;
+                    temp_s2->m_unk10 = (int)third;
+                    temp_v0_3 = (DogTexInfo *)arg0->m_unk0C;
+                    func_0021A5B0((tag_I3rRoot_s *)temp_s2->m_data, temp_v0_3->m_tex_info, temp_v0_3->m_num_tex);
+                    func_0021A700((tag_I3rRoot_s *)temp_s2->m_data, (void *)temp_s2->m_unk08);
                     break;
                 case 2:
-                    temp_a0_3 = M2C_FIELD(temp_s4, int *, 0);
-                    temp_s0_3 = M2C_FIELD(arg0, int *, 0x9C) + (M2C_FIELD(temp_s4, int *, 0xC) * 0x10);
-                    M2C_FIELD(temp_s0_3, int *, 0) = temp_a0_3;
-                    X_func_0022B518(temp_a0_3);
-                    M2C_FIELD(temp_s0_3, int *, 4) = (int)(Xfi_func_0022E958(M2C_FIELD(temp_s0_3, int *, 0)) * 30.0f);
+                    temp_a0_3 = temp_s4->m_unk00;
+                    temp_s0_3 = &arg0->m_animSlots[temp_s4->m_slotIdx];
+                    temp_s0_3->m_unk00 = temp_a0_3;
+                    func_0022B518((void *)temp_a0_3);
+                    temp_s0_3->m_len = (int)(func_0022E958((void *)temp_s0_3->m_unk00) * 30.0f);
                     break;
                 case 4:
-                    temp_s0_2 = M2C_FIELD(arg0, int *, 0xA4) + (M2C_FIELD(temp_s4, int *, 0xC) * 0x10);
-                    M2C_FIELD(temp_s0_2, int *, 8) = Xiiiiii_loadTM2__10DogTexInfoPCcPvii((int) M2C_FIELD(arg0, int *, 0xC), (const char *)(temp_s4 + 0x10), M2C_FIELD(temp_s4, int *, 0), 0, -1);
-                    M2C_FIELD(temp_s0_2, int *, 0) = (int) M2C_FIELD(temp_s4, int *, 0);
-                    M2C_FIELD(temp_s0_2, int *, 4) = (int) M2C_FIELD(temp_s4, int *, 4);
+                    temp_s0_2 = &arg0->m_texSlots[temp_s4->m_slotIdx];
+                    temp_s0_2->m_texId = ((DogTexInfo *)arg0->m_unk0C)->loadTM2(temp_s4->m_name, (void *)temp_s4->m_unk00, 0, -1);
+                    temp_s0_2->m_unk00 = (int) temp_s4->m_unk00;
+                    temp_s0_2->m_unk04 = (int) temp_s4->m_unk04;
                     break;
                 }
             }
-            M2C_FIELD(temp_s4, int *, 0) = 0;
-            Xiii_func_00193E20_queue((MnuBase *)arg0, 0);
-            temp_a0_4 = M2C_FIELD(arg0, int *, 0x18);
-            Xiiii_memmove_queue((void *)temp_a0_4, (void *)(temp_a0_4 + 0x30), (M2C_FIELD(arg0, int *, 0x20) * 0x30) - 0x30);
-            M2C_FIELD(arg0, int *, 0x20) = (int) (M2C_FIELD(arg0, int *, 0x20) - 1);
-            M2C_FIELD(arg0, int *, 4) = (int) (M2C_FIELD(arg0, int *, 4) & ~4);
+            temp_s4->m_unk00 = 0;
+            func_00193E20(arg0, 0);
+            temp_a0_4 = arg0->m_resSlots;
+            memmove(temp_a0_4, temp_a0_4 + 1, (arg0->m_resUsed - 1) * sizeof(MnuResSlot));
+            arg0->m_resUsed = (int) (arg0->m_resUsed - 1);
+            arg0->m_flags = (int) (arg0->m_flags & ~4);
             goto block_19;
         }
     } else {
 block_19:
-        if (M2C_FIELD(arg0, int *, 0x20) != 0) {
+        if (arg0->m_resUsed != 0) {
             BedPfh stack;
-            temp_s4_2 = M2C_FIELD(arg0, int *, 0x18);
-            stack.setTop(M2C_FIELD(arg0, void **, 0x64));
-            temp_s0_4 = stack.getIndex((const char *)(temp_s4_2 + 0x10));
+            temp_s4_2 = arg0->m_resSlots;
+            stack.setTop(arg0->m_readBuf);
+            temp_s0_4 = stack.getIndex(temp_s4_2->m_name);
             if (stack.m_file_size != 0) {
                 var_a0 = stack.m_file_size[temp_s0_4];
             } else {
                 var_a0 = -1;
             }
-            M2C_FIELD(temp_s4_2, int *, 4) = var_a0;
-            M2C_FIELD(temp_s4_2, int *, 0) = Xii_func_00194588(var_a0);
-            M2C_FIELD(arg0, int *, 0x84) = 0;
+            temp_s4_2->m_unk04 = var_a0;
+            temp_s4_2->m_unk00 = (int)func_00194588(var_a0);
+            arg0->m_fileReq.m_unk14 = 0;
             if (stack.m_file_offset != 0) {
                 var_v0 = stack.m_file_offset[temp_s0_4];
             } else {
                 var_v0 = -1;
             }
-            M2C_FIELD(arg0, int *, 0x80) = var_v0;
-            temp_a0_5 = arg0 + 0x68;
-            M2C_FIELD(arg0, int *, 0x8C) = (int) M2C_FIELD(temp_s4_2, int *, 4);
-            M2C_FIELD(arg0, int *, 0x88) = (int) M2C_FIELD(temp_s4_2, int *, 0);
-            temp_a1 = arg0 + 0x70;
-            if (M2C_FIELD(temp_s4_2, int *, 8) & 0x10) {
-                Xiiii_func_001BE524__10FileReaderP11FileReadReqi((void *) temp_a0_5, (void *) temp_a1, 0);
-                M2C_FIELD(arg0, int *, 4) = (int) (M2C_FIELD(arg0, int *, 4) | 4);
+            arg0->m_fileReq.m_offset = var_v0;
+            temp_a0_5 = &arg0->m_fileReader;
+            arg0->m_fileReq.m_size = (int) temp_s4_2->m_unk04;
+            arg0->m_fileReq.m_buf = (void *)temp_s4_2->m_unk00;
+            temp_a1 = &arg0->m_fileReq;
+            if (temp_s4_2->m_type & 0x10) {
+                temp_a0_5->func_001BE524(temp_a1, 0);
+                arg0->m_flags = (int) (arg0->m_flags | 4);
                 goto loop_1;
             }
-            Xiiii_func_001BE524__10FileReaderP11FileReadReqi((void *) temp_a0_5, (void *) temp_a1, 1);
-            M2C_FIELD(arg0, int *, 4) = (int) (M2C_FIELD(arg0, int *, 4) | 4);
+            temp_a0_5->func_001BE524(temp_a1, 1);
+            arg0->m_flags = (int) (arg0->m_flags | 4);
         }
     }
 }
