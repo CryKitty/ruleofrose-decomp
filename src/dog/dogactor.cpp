@@ -3375,12 +3375,12 @@ int DogActor::func_0010DF54(int theStep)
     int offset;
     while (i < m_unk1C8) {
         offset = i * 0x30;
+#ifdef TARGET_PC
+        float rrr = func_0010DD30(i);
+#else
         asm volatile("daddu $5, %0, $0" : : "r"(i) : "$5");
         float rrr = func_0010DD30_onearg(this);
-
-
-
-
+#endif
 
 
 
