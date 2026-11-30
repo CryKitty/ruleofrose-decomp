@@ -1377,7 +1377,11 @@ I3rItemEntry *func_0022CF68(I3rItem *theItem, int theN) { return &theItem->m_dat
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF80);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF90);
+I3rItemEntry *func_0022CF90(I3rItem *theItem)
+{
+    I3rItemData *data = theItem->m_data;
+    return &data->m_entries[I3D_U24(data->m_unk4)];
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFB0);
 
