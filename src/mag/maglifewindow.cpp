@@ -61,8 +61,6 @@ extern "C" void func_0012F824(MagFadeKey *self, MagFadeReq *theReq)
 }
 
 
-// NON_MATCHING: 3/68 differ, 3 edits
-#ifdef NON_MATCHING
 extern "C" void MagLifeFadeKeyHole__vfunc_02(MagFadeKey *self)
 {
     int mode = self->m_mode;
@@ -91,6 +89,7 @@ extern "C" void MagLifeFadeKeyHole__vfunc_02(MagFadeKey *self)
     }
 
     if (done) {
+        int nextMode;
         self->m_time = 0;
         switch (mode) {
         case 2:
@@ -98,23 +97,22 @@ extern "C" void MagLifeFadeKeyHole__vfunc_02(MagFadeKey *self)
             self->m_unk04 = -1;
             return;
         case 3:
-            self->m_mode = 4;
+            nextMode = 4;
             break;
         case 6:
-            self->m_mode = 7;
+            nextMode = 7;
             break;
         case 7:
-            self->m_mode = 8;
+            nextMode = 8;
             break;
         default:
             return;
         }
-        self->m_unk04 = -1;
+        register int restart PS2_REG("$3") = -1;
+        self->m_mode = nextMode;
+        self->m_unk04 = restart;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", MagLifeFadeKeyHole__vfunc_02);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", MagLifeFadeKeyHole__vfunc_06);
 
