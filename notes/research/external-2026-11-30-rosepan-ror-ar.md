@@ -33,3 +33,13 @@ config/slus_21448.csv/.toml (its function boundaries and names) and the
 generator. Already covered: R30 checked its 29 name leads against our
 disassembly (notes/research/R30-rozu-names.md), and tools/entry_check.py
 found no function start we miss.
+
+## Siren discs (checked 2026-11-30)
+
+Owner's discs: Forbidden Siren 2 (Europe, SCES-53851, mastered 2006-05-18; the game of
+wagrenier's YamiPan port), Forbidden Siren (Europe, SCES-51920) and its demo (SCED-52260).
+All stripped. Siren 2 links RX 4 (no i3d): **96.9 %** of our RX code's instruction 24-grams
+(0x237D00..0x24B490, immediates masked) are in it, BLOOD+ 99.7 %, PoPoLoCrois 69.2 %: Siren 2
+and BLOOD+ carry nearly the same RX build as ours, so a PC reimplementation of RX for Siren 2
+(YamiPan) is close to what our port needs. Siren 1 has neither RX nor i3d. The Arc the Lad
+2002-04-04 archive from debugging.games is byte-identical to disc/arc_koga/DATAIMG_KOGA_MAIN_OLD.ELF.
