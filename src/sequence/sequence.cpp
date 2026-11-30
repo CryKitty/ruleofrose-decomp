@@ -1,5 +1,9 @@
 #include "ror.h"
 #include "include_asm.h"
+#include "mag/magscene.h"
+extern MagScene D_006FBD80;
+extern "C" void func_0017C45C(SctMap *self, int arg1, int arg2, int arg3);
+extern "C" void func_0017C4F4(SctMap *self, int arg1, int arg2, int arg3);
 extern "C" int snprintf(char *, unsigned int, const char *, ...);
 extern "C" int Xii___builtin_delete(int) asm("__builtin_delete");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
@@ -524,7 +528,18 @@ extern "C" int func_0020DE24() { return 0; }
 
 extern "C" int func_0020DE2C() { return 0; }
 
-INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020DE34);
+extern "C" int func_0020DE34(int arg0, int arg1, int arg2)
+{
+    switch (arg0 - 0xC8) {
+    case 0:
+        func_0017C45C(D_006FBD80.getSctMap(), arg1, arg2, -1);
+        break;
+    case 1:
+        func_0017C4F4(D_006FBD80.getSctMap(), arg1, arg2, -1);
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020DEA8);
 
