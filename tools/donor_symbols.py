@@ -70,6 +70,14 @@ DONORS = [
      "42f04b421a923baab266b8e9e02aead8f7e96c7f3282306b458655a77d0eb9eb", ".text", None),
     ("chicken", "disc/chicken_sym/CHICK.ELF",
      "5d5448aa0cb39b5f74914231a6713ab16523f2ee995bdf098f0e2b9dee4a49db", ".text", None),
+    # Full Spectrum Warrior (SCED-52196, OPS2M Special Edition 20 demo, 2004)
+    # and TOCA Race Driver 3 (SCUS-97454, OPM 102 demo): SN ProDG builds with
+    # an empty .symtab and their names in .sndata (tools/sndata.py). Okami's
+    # demo (SCED-54407) has .sndata too, but its names are scrambled.
+    ("fsw", "disc/fsw_sym/FSW.ELF",
+     "e9060f4957b61e1b9790b141e446460e1b8877fc1f22f5c6603337d4ff147727", ".text", None),
+    ("toca3", "disc/toca3_sym/RD3.ELF",
+     "337e6dee1ec640ae96b5fbe2791a73e8103cab4ee9f1b78997a35c22a0ca1449", ".text", None),
     # Tried 2026-11-29 and left out: Sakura Taisen 3 (SLPM-65900) and Steamboy
     # (SLPS-25502, demo SLPM-60265) keep DWARF 1 names (tools/dwarf1.py reads
     # them) but are Metrowerks builds: 0 and 3 matches, and those 3 are the
@@ -128,6 +136,12 @@ def donor_functions(path, sha, code, relsec):
     if symtab is not None and symtab.num_symbols():
         funcs = [(s.name, s["st_value"], s["st_size"], s["st_info"]["bind"]) for s in symtab.iter_symbols()
                  if s["st_info"]["type"] == "STT_FUNC" and s["st_shndx"] == idx]
+    elif e.get_section_by_name(".sndata") is not None:
+        # empty .symtab, SN Systems ProDG names in .sndata (Full Spectrum
+        # Warrior, TOCA Race Driver 3 demos: tools/sndata.py)
+        import sndata
+        funcs = [(n, lo, hi - lo, "STB_GLOBAL") for n, lo, hi, _ in sndata.functions(ROOT / path)
+                 if base <= lo and hi <= base + len(body)]
     else:
         # no .symtab: the DWARF 1 .debug names every function and its range
         # (Sakura Taisen 3, Steamboy: tools/dwarf1.py)
@@ -163,6 +177,8 @@ def main():
                 continue        # first word relocated: no cheap prefilter (rare)
             h = ss.masked_sha1(fb, 0, len(fb), mk)
             for a in by_first.get(fb[:4], ()):
+                if a - ss.BASE + len(fb) > len(rom):
+                    continue    # longer than what is left of our image
                 if ss.masked_sha1(rom, a - ss.BASE, len(fb), mk) == h:
                     at[a].add((name, bind, len(fb)))
                     where[name].add(a)
