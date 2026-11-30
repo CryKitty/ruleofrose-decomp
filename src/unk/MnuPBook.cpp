@@ -162,7 +162,6 @@ extern "C" int X_memset(...) asm("memset");
 extern "C" int X_mnuBase__vfunc_03(...) asm("mnuBase__vfunc_03");
 extern "C" int X_releaseTex__10DogTexInfoi(...) asm("releaseTex__10DogTexInfoi");
 extern "C" int X_strcpy(...) asm("strcpy");
-extern "C" int Xiii_func_001BE524__10FileReaderP11FileReadReqi(int, int, int) asm("func_001BE524__10FileReaderP11FileReadReqi");
 extern int D_0029BFB4;
 extern int D_0029C0F8;
 extern int D_006E9800;
@@ -405,11 +404,11 @@ extern "C" int func_00193E7C(MnuBase *arg0, int arg1, int *arg2)
     int idx = pfh.getIndex((const char *)arg1);
     int size = pfh.getFileSize(idx);
     int result = X_func_00194588(size);
-    arg0->m_reqSeekWhence = 0;
-    arg0->m_reqSeekOff = pfh.getFileOffset(idx);
-    arg0->m_reqSize = size;
-    arg0->m_reqBuf = (void *)result;
-    Xiii_func_001BE524__10FileReaderP11FileReadReqi((int)arg0->m_fileReader, (int)arg0->m_fileReq, 0);
+    arg0->m_fileReq.m_unk14 = 0;
+    arg0->m_fileReq.m_offset = pfh.getFileOffset(idx);
+    arg0->m_fileReq.m_size = size;
+    arg0->m_fileReq.m_buf = (void *)result;
+    arg0->m_fileReader.func_001BE524(&arg0->m_fileReq, 0);
     if (arg2 != 0) {
         *arg2 = size;
     }

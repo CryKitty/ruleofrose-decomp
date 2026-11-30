@@ -12,6 +12,25 @@
 #ifndef UNK_MNUBASE_H
 #define UNK_MNUBASE_H
 
+#include "mnu/mnucommon.h"
+#include "utl/filereader.h"
+
+class MagScene;
+class MagSystem;
+
+// State used by the s2dman.rpk loader.
+struct S2dMan {
+    int m_active;                       // +0x000
+    int m_open;                         // +0x004
+    unsigned int m_state;              // +0x008
+    int m_unk0C;                        // +0x00C
+    int m_unk10;                        // +0x010
+    int m_unk14;                        // +0x014
+    MnuRpk m_rpk;                       // +0x018
+    MagSystem *m_system;                // +0x904
+    MagScene *m_scene;                  // +0x908
+};
+
 struct MnuResSlot {
     int m_unk00;                // +0x00
     int m_unk04;                // +0x04
@@ -82,21 +101,8 @@ struct MnuBase {
     int m_resUsed;                      // +0x020
     char m_rpkPath[0x40];               // +0x024
     void *m_readBuf;                    // +0x064
-    unsigned char m_fileReader[0x08];   // +0x068 (FileReader)
-    union {
-        unsigned char m_fileReq[0x24];  // +0x070 (FileReadReq)
-        struct {
-            int m_reqFd;                // +0x070
-            int m_reqState;             // +0x074
-            int m_reqUnk08;             // +0x078
-            char *m_reqPath;            // +0x07C
-            int m_reqSeekOff;           // +0x080
-            int m_reqSeekWhence;        // +0x084
-            void *m_reqBuf;             // +0x088
-            int m_reqSize;              // +0x08C
-            int m_reqCloseFlag;         // +0x090
-        };
-    };
+    FileReader m_fileReader;            // +0x068
+    FileReadReq m_fileReq;              // +0x070
     MnuModelSlot *m_models;             // +0x094
     int m_unk98;                        // +0x098
     MnuAnimSlot *m_animSlots;           // +0x09C

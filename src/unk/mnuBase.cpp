@@ -1,166 +1,118 @@
 #include "include_asm.h"
 #include "unk/mnuBase.h"
-extern "C" void Xvi_func_0019279C(int) asm("func_0019279C");
-extern "C" int Xii_func_001927EC(int) asm("func_001927EC");
-extern "C" int Xii_func_0019280C(int) asm("func_0019280C");
+#include "dog/dogcamera.h"
+#include "sdk/stddef.h"
+#include "game/gamman.h"
+#include "mag/magsystem.h"
+#include "unk/0018BD94.h"
+#include "spr/sprtexture.h"
+#include "sdk/string.h"
+inline void *operator new(size_t, void *p) { return p; }
+
+int i3dCallLocked(void *, void *, void *, void *, void *);
+extern "C" void func_0019368C(MnuBase *, int, float (*)[4], int, int, int);
+extern "C" void func_002378B0(float (*)[4], float (*)[4], const float *);
+extern "C" void func_00237A40(float (*)[4], float (*)[4], const float *);
+extern "C" void func_00192850(S2dMan *, const char *, int, int);
+extern "C" void func_00131618(MagScene *, float);
+extern "C" void func_001C621C(GamMan *);
+extern "C" void func_001C5FFC(GamMan *);
+extern "C" void func_001D3AC8(GamMan *, int);
+extern "C" void func_00132784(MagScene *);
+extern "C" void func_00132744(MagScene *);
+extern "C" int func_00192794(S2dMan *);
+extern "C" int func_0018BCC0(MnuRpk *, int);
+extern "C" int func_001925F0(S2dMan *, int, float);
+extern "C" int func_0019280C(S2dMan *);
+extern "C" int func_001927EC(S2dMan *);
+extern "C" void func_0019279C(S2dMan *);
+extern "C" int func_001926C0(S2dMan *);
+extern "C" int func_001926A4(S2dMan *);
+extern "C" int func_00192670(S2dMan *);
+extern "C" void func_001923C4(S2dMan *);
+extern "C" void func_0019237C(S2dMan *);
+extern "C" void mnuBase__vfunc_03(MnuBase *);
+extern "C" int func_001943D8(MnuBase *, int);
+extern "C" void func_00194370(MnuBase *, int);
+extern "C" void func_00194280(MnuBase *, int);
+extern "C" void func_00193F98(MnuBase *, int);
+extern "C" int func_00191938(S2dMes *);
+extern "C" int func_001918C8(S2dMes *);
+extern "C" int func_001918A8(S2dMes *);
+extern "C" void func_00191844(S2dMes *);
+extern "C" char *func_00194588(unsigned int);
+extern "C" void func_00194688(char *);
+extern "C" void func_001946E4();
 extern "C" int Xiii_func_0021B5A0(int, int) asm("func_0021B5A0");
 extern "C" int Xiiii_func_0021E5A0(int, int, int) asm("func_0021E5A0");
 extern "C" int Xif_func_00223298(int, float) asm("func_00223298");
-extern "C" void Xvppp_func_002377D0(void *, void *, void *) asm("func_002377D0");
-struct m2c_v94_10_i { char pad[148]; virtual void v1(); virtual int call(); };
-extern "C" int Xii_func_00194688(void *) asm("func_00194688");
-extern "C" int Xiii_func_00193F98(MnuBase *, int) asm("func_00193F98");
-extern "C" int Xiii_func_00194280(MnuBase *, int) asm("func_00194280");
-extern "C" int Xiii_func_00194370(MnuBase *, int) asm("func_00194370");
-extern "C" float Xfp_func_0022E958(int) asm("func_0022E958");
-extern "C" void Xviii_func_0021A760(int, int, int) asm("func_0021A760");
-extern "C" void Xviiif_func_0022E960(int, int, int, float) asm("func_0022E960");
-extern "C" void Xviii_func_0022F7A0(int, int, int) asm("func_0022F7A0");
-extern "C" int Xiiiiii_i3dCallLocked__FPvN40(int, int, int, int, int) asm("i3dCallLocked__FPvN40");
-extern "C" void Xvii_func_00191844(int) asm("func_00191844");
-extern "C" int Xii_func_001918A8(int) asm("func_001918A8");
-extern "C" int Xii_func_001918C8(int) asm("func_001918C8");
-extern "C" int Xii_func_00191938(int) asm("func_00191938");
-extern "C" int Xii_func_0018BD94(int) asm("func_0018BD94");
-extern int D_0029BBA8;
-extern int D_0029BBE0;
-extern int D_0029BC18;
-extern int D_0029BC50;
-extern int D_0029BC88;
-extern int D_0029BCC0;
+extern int D_0029BBA8[14];
+extern int D_0029BBE0[14];
+extern int D_0029BC18[14];
+extern int D_0029BC50[14];
+extern int D_0029BC88[14];
+extern int D_0029BCC0[14];
 extern "C" void Xvii_func_00223228(int, int) asm("func_00223228");
 extern "C" int Xii_func_00223558(int, void *) asm("func_00223558");
-extern "C" int Xiii_func_001943D8(MnuBase *, int) asm("func_001943D8");
-extern "C" void Xviiiiii_func_0019368C(MnuBase *, int, void *, int, int, int) asm("func_0019368C");
-extern "C" void Xvp_func_00237340(void *) asm("func_00237340");
-extern "C" void Xvppi_func_002378B0(void *, void *, int) asm("func_002378B0");
-extern "C" void Xvppi_func_00237A40(void *, void *, int) asm("func_00237A40");
 extern "C" int Xiii_func_0021B550(int, int, unsigned long long) asm("func_0021B550");
 extern "C" void Xvii_func_00223240(int, int) asm("func_00223240");
 extern "C" void Xvii_func_00223260(int, int) asm("func_00223260");
 extern "C" int Xii_func_00223378(int) asm("func_00223378");
 extern "C" void Xvii_func_00223398(int, int) asm("func_00223398");
 extern "C" void Xvii_func_001812A8(int, int) asm("func_001812A8");
-extern "C" int Xiiif_func_001925F0(int, int, float) asm("func_001925F0");
-extern "C" int Xii_getViewMatrix__9DogCamera(int) asm("getViewMatrix__9DogCamera");
-extern "C" int Xii___10FileReader(void *) asm("__10FileReader");
-extern "C" int Xii___11FileReadReq(void *) asm("__11FileReadReq");
-extern "C" void *Xii_func_00194588(int) asm("func_00194588");
-extern "C" int Xiiii_func_001BE524__10FileReaderP11FileReadReqi(void *, void *, int) asm("func_001BE524__10FileReaderP11FileReadReqi");
-extern "C" int Xii__10FileReader(void *, int) asm("_$_10FileReader");
-extern "C" int Xv_mnuBase__vfunc_03(MnuBase *) asm("mnuBase__vfunc_03");
 extern "C" char vtbl_7mnuBase[] asm("_vt$7mnuBase");
 extern "C" void Xv_func_0018154C(int, int, int, int) asm("func_0018154C");
-extern int D_0029BFB0;
-extern "C" void Xv_func_00192850(int, int, int, int) asm("func_00192850");
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int Xii_func_0019237C(int) asm("func_0019237C");
-extern "C" int Xii_func_0018BC18(int, int) asm("func_0018BC18");
-extern "C" int Xiii_func_0018C190(int, int) asm("func_0018C190");
+extern int D_0029BFB0[];
 extern int D_0029A388;
-extern int D_0029B7F8;
+extern MnuRpkInitEnt D_0029B7F8[];
 extern int D_0029BD28;
-extern int D_0029BF10;
-extern int _9MagSystem$m_current_system;
+extern MnuRpkInitEnt D_0029BF10[];
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int Xii_func_001C621C(int) asm("func_001C621C");
-extern "C" int Xiif_func_00131618(int, float) asm("func_00131618");
-extern "C" int Xiii_func_001D3AC8(int, int) asm("func_001D3AC8");
-extern "C" int Xiiiiiii_func_0018D7EC(int, int, int, int, int, int) asm("func_0018D7EC");
 extern int D_00299990;
-extern int D_0029BB70;
+extern int D_0029BB70[14];
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X___11FileReadReq(...) asm("__11FileReadReq");
-extern "C" int X_func_00118980__9MagSystemiiiiii(...) asm("func_00118980__9MagSystemiiiiii");
-extern "C" int X_func_001189BC__9MagSystemiiiii(...) asm("func_001189BC__9MagSystemiiiii");
-extern "C" int X_func_00131618(...) asm("func_00131618");
-extern "C" int X_func_00132744(...) asm("func_00132744");
-extern "C" int X_func_00132784(...) asm("func_00132784");
-extern "C" int X_func_00134730(...) asm("func_00134730");
-extern "C" int X_func_001348B0(...) asm("func_001348B0");
-extern "C" int X_func_00135088(...) asm("func_00135088");
-extern "C" int X_func_0013511C(...) asm("func_0013511C");
-extern "C" int X_func_001351B0(...) asm("func_001351B0");
-extern "C" int X_func_0013555C(...) asm("func_0013555C");
-extern "C" int X_func_00135594(...) asm("func_00135594");
-extern "C" int X_func_0017EA44(...) asm("func_0017EA44");
 extern "C" int X_func_00181150(...) asm("func_00181150");
-extern "C" int X_func_0018154C(...) asm("func_0018154C");
 extern "C" int X_func_00181644(...) asm("func_00181644");
 extern "C" int X_func_001816B0(...) asm("func_001816B0");
 extern "C" int X_func_0018173C(...) asm("func_0018173C");
 extern "C" int X_func_0018176C(...) asm("func_0018176C");
-extern "C" int X_func_0018BB8C(...) asm("func_0018BB8C");
-extern "C" int X_func_0018BCC0(...) asm("func_0018BCC0");
-extern "C" int X_func_0018BD94(...) asm("func_0018BD94");
-extern "C" int X_func_0018C068(...) asm("func_0018C068");
-extern "C" int X_func_0018C130(...) asm("func_0018C130");
-extern "C" int X_func_0018F338(...) asm("func_0018F338");
-extern "C" int X_func_0018F520(...) asm("func_0018F520");
-extern "C" int X_func_0018F744(...) asm("func_0018F744");
-extern "C" int X_func_0018FEBC(...) asm("func_0018FEBC");
-extern "C" int X_func_00191844(...) asm("func_00191844");
-extern "C" int X_func_001918A8(...) asm("func_001918A8");
-extern "C" int X_func_001918C8(...) asm("func_001918C8");
-extern "C" int X_func_00191938(...) asm("func_00191938");
-extern "C" int X_func_001923C4(...) asm("func_001923C4");
-extern "C" int X_func_001925F0(...) asm("func_001925F0");
-extern "C" int X_func_00192670(...) asm("func_00192670");
-extern "C" int X_func_001926A4(...) asm("func_001926A4");
-extern "C" int X_func_001926C0(...) asm("func_001926C0");
-extern "C" int X_func_00192794(...) asm("func_00192794");
-extern "C" int X_func_0019279C(...) asm("func_0019279C");
-extern "C" int X_func_001927EC(...) asm("func_001927EC");
-extern "C" int X_func_0019280C(...) asm("func_0019280C");
-extern "C" int X_func_00192850(...) asm("func_00192850");
-extern "C" int X_func_00194588(...) asm("func_00194588");
-extern "C" int X_func_00194688(...) asm("func_00194688");
-extern "C" int X_func_001BE524__10FileReaderP11FileReadReqi(...) asm("func_001BE524__10FileReaderP11FileReadReqi");
-extern "C" int X_func_001C621C(...) asm("func_001C621C");
-extern "C" int X_func_001D3AC8(...) asm("func_001D3AC8");
 extern "C" int X_func_0021B260(...) asm("func_0021B260");
 extern "C" int X_func_0021B4F8(...) asm("func_0021B4F8");
-extern "C" int X_func_0021B550(...) asm("func_0021B550");
 extern "C" int X_func_0021E688(...) asm("func_0021E688");
 extern "C" int X_func_0021F7E0(...) asm("func_0021F7E0");
-extern "C" int X_func_00223240(...) asm("func_00223240");
 extern "C" int X_func_00223260(...) asm("func_00223260");
 extern "C" int X_func_002232F0(...) asm("func_002232F0");
-extern "C" int X_func_00223378(...) asm("func_00223378");
-extern "C" int X_func_00223398(...) asm("func_00223398");
 extern "C" int X_func_00226C58(...) asm("func_00226C58");
-extern "C" int X_getViewMatrix__9DogCamera(...) asm("getViewMatrix__9DogCamera");
-extern "C" int X_strcpy(...) asm("strcpy");
 extern int D_00298EE0;
 extern int D_002999B0;
-extern int D_0029BCF8;
-extern int D_007812C0;
+extern MnuRpkEntry D_0029BCF8[];
+extern GamMan D_007812C0;
 extern int D_007B40C0;
 
-extern "C" int func_001916C4(int arg0)
+extern "C" int func_001916C4(S2dMes *arg0)
 {
-    if (M2C_FIELD(arg0, int *, 0x30) == 1) {
+    if (arg0->m_active == 1) {
         return -1;
     }
-    M2C_FIELD(arg0, int *, 0x30) = 1;
-    M2C_FIELD(arg0, int *, 0x3C) = 0;
-    M2C_FIELD(arg0, int *, 0x40) = 0;
-    M2C_FIELD(arg0, int *, 0x44) = 2;
-    M2C_FIELD(arg0, int *, 0x38) = 0;
+    arg0->m_active = 1;
+    arg0->m_unk3C = 0;
+    arg0->m_unk40 = 0;
+    arg0->m_unk44 = 2;
+    arg0->m_state = 0;
     return 0;
 }
 
-extern "C" int func_001916F8(int arg0)
+extern "C" int func_001916F8(S2dMes *arg0)
 {
-    if (M2C_FIELD(arg0, int *, 0x30) == 0) {
+    if (arg0->m_active == 0) {
         return -1;
     }
-    M2C_FIELD(arg0, int *, 0x30) = 0;
-    M2C_FIELD(arg0, int *, 0x93C) = 0;
+    arg0->m_active = 0;
+    arg0->m_unk93C = 0;
     return 0;
 }
 
-extern "C" int func_00191718(int arg0)
+extern "C" int func_00191718(S2dMes *arg0)
 {
     int temp_s1;
     int temp_v0;
@@ -168,52 +120,52 @@ extern "C" int func_00191718(int arg0)
     int var_s2 = 0;
     unsigned int temp_v1;
 
-    if (M2C_FIELD(arg0, int *, 0x30) == 0) {
+    if (arg0->m_active == 0) {
         return -1;
     }
-    temp_v1 = M2C_FIELD(arg0, unsigned int *, 0x38);
+    temp_v1 = arg0->m_state;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, unsigned int *, 0x38) = 3U;
+        arg0->m_state = 3U;
     case 3:
-        M2C_FIELD(arg0, unsigned int *, 0x38) = 4U;
-        Xvii_func_00191844(arg0);
+        arg0->m_state = 4U;
+        func_00191844(arg0);
         break;
     case 4:
-        temp_s1 = M2C_FIELD(arg0, int *, 0x3C);
+        temp_s1 = arg0->m_unk3C;
         switch (temp_s1) {
         case 0:
-            temp_v0 = Xii_func_001918C8(arg0);
+            temp_v0 = func_001918C8(arg0);
             switch (temp_v0) {
             case 0:
                 break;
             case 0x1:
-                M2C_FIELD(arg0, int *, 0x3C) = temp_v0;
+                arg0->m_unk3C = temp_v0;
                 break;
             case 0x3E7:
-                M2C_FIELD(arg0, unsigned int *, 0x38) = 6U;
+                arg0->m_state = 6U;
                 break;
             }
             break;
         case 1:
-            temp_v0_2 = Xii_func_00191938(arg0);
+            temp_v0_2 = func_00191938(arg0);
             if ((temp_v0_2 != 0) && (temp_v0_2 == temp_s1)) {
-                M2C_FIELD(arg0, int *, 0x3C) = 0;
+                arg0->m_unk3C = 0;
             }
             break;
         }
-        Xii_func_001918A8(arg0);
+        func_001918A8(arg0);
         break;
     case 6:
-        M2C_FIELD(arg0, unsigned int *, 0x38) = 7U;
+        arg0->m_state = 7U;
     case 1:
     case 2:
     case 5:
     case 7:
     default:
-        M2C_FIELD(arg0, unsigned int *, 0x38) = 0U;
+        arg0->m_state = 0U;
         var_s2 = 1;
-        M2C_FIELD(arg0, int *, 0x40) = 0;
+        arg0->m_unk40 = 0;
         break;
     }
     return var_s2;
@@ -225,43 +177,43 @@ extern "C" int func_0019183C()
 }
 
 
-extern "C" void func_00191844(int arg0)
+extern "C" void func_00191844(S2dMes *arg0)
 {
-    int temp_s0;
+    MnuRpk *rpk;
 
-    temp_s0 = arg0 + 0x48;
-    M2C_FIELD(arg0, int *, 0x934) = (int) (*(int *)&_9MagSystem$m_current_system);
-    M2C_FIELD(temp_s0, int *, 0x4B0) = (int)&D_0029A388;
-    Xiii_func_0018C190(temp_s0, (int)&D_0029B7F8);
-    M2C_FIELD(temp_s0, int *, 4) = 1;
-    M2C_FIELD(arg0, int *, 0x94C) = 0x1E;
+    rpk = &arg0->m_rpk;
+    arg0->m_system = MagSystem::m_current_system;
+    rpk->m_tbl = &D_0029A388;
+    func_0018C190(rpk, D_0029B7F8);
+    rpk->m_unk04 = 1;
+    arg0->m_unk94C = 0x1E;
 }
 
-extern "C" int func_001918A8(int arg0)
+extern "C" int func_001918A8(S2dMes *arg0)
 {
-    X_func_0018C068(arg0 + 0x48);
+    func_0018C068(&arg0->m_rpk);
     return 0;
 }
 
 
-extern "C" int func_001918C8(int arg0)
+extern "C" int func_001918C8(S2dMes *arg0)
 {
     int temp_v1;
     int var_a2;
 
-    temp_v1 = M2C_FIELD(arg0, int *, 0x40);
+    temp_v1 = arg0->m_unk40;
     var_a2 = 0;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, int *, 0x40) = 6;
-        M2C_FIELD(arg0, int *, 0x944) = 0;
+        arg0->m_unk40 = 6;
+        arg0->m_unk944 = 0;
     case 6:
-        if (M2C_FIELD(arg0, int *, 0x944) == 1) {
-            M2C_FIELD(arg0, int *, 0x40) = 0xE;
+        if (arg0->m_unk944 == 1) {
+            arg0->m_unk40 = 0xE;
         }
         break;
     case 0xE:
-        M2C_FIELD(arg0, int *, 0x40) = 0;
+        arg0->m_unk40 = 0;
         var_a2 = 1;
         break;
     }
@@ -270,69 +222,69 @@ extern "C" int func_001918C8(int arg0)
 
 INCLUDE_ASM("asm/nonmatchings/unk/mnuBase", func_00191938);
 
-extern "C" int func_00191BA8(int arg0, int arg1, int arg2, int arg3)
+extern "C" int func_00191BA8(S2dMes *arg0, int arg1, int arg2, int arg3)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x48);
-    idx = ((int *)&D_0029BB70)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x58) = arg2;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x5C) = arg3;
+    sub = &arg0->m_rpk;
+    idx = D_0029BB70[arg1];
+    sub->m_sprTbl[idx].m_unk58 = arg2;
+    sub->m_sprTbl[idx].m_unk5C = arg3;
     return 1;
 }
 
-extern "C" int func_00191C00(int arg0, int arg1, int arg2, int arg3, int arg4)
+extern "C" int func_00191C00(S2dMes *arg0, int arg1, int arg2, int arg3, int arg4)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x48);
-    idx = ((int *)&D_0029BB70)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x58) = arg2;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x5C) = arg3;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x60) = arg4;
+    sub = &arg0->m_rpk;
+    idx = D_0029BB70[arg1];
+    sub->m_sprTbl[idx].m_unk58 = arg2;
+    sub->m_sprTbl[idx].m_unk5C = arg3;
+    sub->m_sprTbl[idx].m_unk60 = arg4;
     return 1;
 }
 
-extern "C" int func_00191C64(int arg0, int arg1, int arg2, int arg3)
+extern "C" int func_00191C64(S2dMes *arg0, int arg1, int arg2, int arg3)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x48);
-    idx = ((int *)&D_0029BB70)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x64) = arg2;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x68) = arg3;
+    sub = &arg0->m_rpk;
+    idx = D_0029BB70[arg1];
+    sub->m_sprTbl[idx].m_basePos[0] = arg2;
+    sub->m_sprTbl[idx].m_basePos[1] = arg3;
     return 1;
 }
 
-extern "C" int func_00191CBC(int arg0, int arg1, int arg2, int arg3, int arg4)
+extern "C" int func_00191CBC(S2dMes *arg0, int arg1, int arg2, int arg3, int arg4)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x48);
-    idx = ((int *)&D_0029BB70)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x64) = arg2;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x68) = arg3;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x6C) = arg4;
+    sub = &arg0->m_rpk;
+    idx = D_0029BB70[arg1];
+    sub->m_sprTbl[idx].m_basePos[0] = arg2;
+    sub->m_sprTbl[idx].m_basePos[1] = arg3;
+    sub->m_sprTbl[idx].m_basePos[2] = arg4;
     return 1;
 }
 
-extern "C" int func_00191D20(int arg0, int arg1, int arg2)
+extern "C" int func_00191D20(S2dMes *arg0, int arg1, int arg2)
 {
     int flag;
 
@@ -340,11 +292,11 @@ extern "C" int func_00191D20(int arg0, int arg1, int arg2)
     if (arg1 >= 0xE) {
         return 0;
     }
-    M2C_FIELD(((((int *)&D_0029BB70)[arg1] * 0x154) + M2C_FIELD(arg0, int *, 0x4F4)), int *, 0x10) = flag;
+    arg0->m_rpk.m_sprTbl[D_0029BB70[arg1]].m_vis10 = flag;
     return 1;
 }
 
-extern "C" int func_00191D74(int arg0, int arg1, int arg2)
+extern "C" int func_00191D74(S2dMes *arg0, int arg1, int arg2)
 {
     int flag;
 
@@ -352,108 +304,107 @@ extern "C" int func_00191D74(int arg0, int arg1, int arg2)
     if (arg1 >= 0xE) {
         return 0;
     }
-    M2C_FIELD(((((int *)&D_0029BB70)[arg1] * 0x154) + M2C_FIELD(arg0, int *, 0x4F4)), int *, 0xC) = flag;
+    arg0->m_rpk.m_sprTbl[D_0029BB70[arg1]].m_vis0C = flag;
     return 1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/mnuBase", func_00191DC8);
 
-extern "C" int func_00191E04(int arg0, int arg1, int arg2)
+extern "C" int func_00191E04(S2dMes *arg0, int arg1, int arg2)
 {
     int var_v0;
 
     var_v0 = 0;
     if (arg1 < 0xE) {
-        Xiiiiiii_func_0018D7EC(arg0 + 0x48, ((int *)&D_0029BB70)[arg1], 1, arg2, (int)&D_002999B0, (int)&D_00299990);
+        func_0018D7EC(&arg0->m_rpk, D_0029BB70[arg1], 1, arg2, &D_002999B0, &D_00299990);
         var_v0 = 1;
     }
     return var_v0;
 }
 
-extern "C" int func_00191E58(int arg0, int arg1, int arg2)
+extern "C" int func_00191E58(S2dMes *arg0, int arg1, int arg2)
 {
-    int *sub;
+    MnuRpk *sub;
     int entry;
     int idx;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x48);
-    entry = ((int *)&D_0029BB70)[arg1];
-    idx = entry * 0x154;
-    if (M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x10) != 0) {
-        X_func_0018F520((int)sub, entry, arg2, (int)&D_002999B0, (int)&D_00299990);
+    sub = &arg0->m_rpk;
+    entry = D_0029BB70[arg1];
+    idx = entry;
+    if (sub->m_sprTbl[idx].m_vis10 != 0) {
+        func_0018F520(sub, entry, arg2, &D_002999B0, &D_00299990);
     }
     return 1;
 }
 
-extern "C" int func_00191ED0(int arg0, int arg1)
+extern "C" int func_00191ED0(S2dMes *arg0, int arg1)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x48);
-    idx = ((int *)&D_0029BB70)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x18) = 0x80;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x1C) = 0x80;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x20) = 0x80;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x24) = 0x80;
+    sub = &arg0->m_rpk;
+    idx = D_0029BB70[arg1];
+    sub->m_sprTbl[idx].m_rgba[0] = 0x80;
+    sub->m_sprTbl[idx].m_rgba[1] = 0x80;
+    sub->m_sprTbl[idx].m_rgba[2] = 0x80;
+    sub->m_sprTbl[idx].m_rgba[3] = 0x80;
     return 1;
 }
 
-extern "C" int func_00191F44(int arg0, int arg1)
+extern "C" int func_00191F44(S2dMes *arg0, int arg1)
 {
-    int *p;
+    MnuSprElem *p;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    p = (int *) (((int *)&D_0029BB70)[arg1] * 0x154 + M2C_FIELD(arg0, int *, 0x4F4));
-    p[1] |= 2;
+    int offset = D_0029BB70[arg1] * sizeof(MnuSprElem);
+    p = reinterpret_cast<MnuSprElem *>(offset + reinterpret_cast<int>(arg0->m_rpk.m_sprTbl));
+    p->m_unk04 |= 2;
     return 1;
 }
 
-extern "C" int func_00191F98(int arg0, int arg1)
+extern "C" int func_00191F98(S2dMes *arg0, int arg1)
 {
-    int *p;
+    MnuSprElem *p;
 
     if (arg1 >= 0xE) {
         return 0;
     }
-    p = (int *) (((int *)&D_0029BB70)[arg1] * 0x154 + M2C_FIELD(arg0, int *, 0x4F4));
-    p[1] &= ~2;
+    int offset = D_0029BB70[arg1] * sizeof(MnuSprElem);
+    p = reinterpret_cast<MnuSprElem *>(offset + reinterpret_cast<int>(arg0->m_rpk.m_sprTbl));
+    p->m_unk04 &= ~2;
     return 1;
 }
 
-extern "C" int func_00191FF0(int arg0, int arg1)
+extern "C" int func_00191FF0(S2dMes *arg0, int arg1)
 {
     int temp_a0;
-    int temp_a3;
+    MnuRpk *rpk;
 
-    temp_a3 = arg0 + 0x48;
+    rpk = &arg0->m_rpk;
     if (arg1 >= 0xE) {
         return 0;
     }
-    temp_a0 = ((int *)&D_0029BB70)[arg1] * 0x154;
-    ((int *)&D_0029BBA8)[arg1] = M2C_FIELD((temp_a0 + M2C_FIELD(temp_a3, int *, 0x4AC)), int *, 4) & 2;
-    ((int *)&D_0029BBE0)[arg1] = M2C_FIELD((temp_a0 + M2C_FIELD(temp_a3, int *, 0x4AC)), int *, 0x58);
-    ((int *)&D_0029BC18)[arg1] = M2C_FIELD((temp_a0 + M2C_FIELD(temp_a3, int *, 0x4AC)), int *, 0x58);
-    ((int *)&D_0029BC50)[arg1] = M2C_FIELD((temp_a0 + M2C_FIELD(temp_a3, int *, 0x4AC)), int *, 0x64);
-    ((int *)&D_0029BC88)[arg1] = M2C_FIELD((temp_a0 + M2C_FIELD(temp_a3, int *, 0x4AC)), int *, 0x68);
-    ((int *)&D_0029BCC0)[arg1] = M2C_FIELD((temp_a0 + M2C_FIELD(temp_a3, int *, 0x4AC)), int *, 0x10);
+    temp_a0 = D_0029BB70[arg1];
+    D_0029BBA8[arg1] = rpk->m_sprTbl[temp_a0].m_unk04 & 2;
+    D_0029BBE0[arg1] = rpk->m_sprTbl[temp_a0].m_unk58;
+    D_0029BC18[arg1] = rpk->m_sprTbl[temp_a0].m_unk58;
+    D_0029BC50[arg1] = rpk->m_sprTbl[temp_a0].m_basePos[0];
+    D_0029BC88[arg1] = rpk->m_sprTbl[temp_a0].m_basePos[1];
+    D_0029BCC0[arg1] = rpk->m_sprTbl[temp_a0].m_vis10;
     return 1;
 }
 
 // NON_MATCHING: 83/103 differ, 10 relocs differ (size 0x19C, game 0x1A8), 83 edits
 #ifdef NON_MATCHING
 extern "C" int Xiiii_func_00191DC8(int, int, int) asm("func_00191DC8");
-extern "C" int Xiii_func_00191ED0(int, int) asm("func_00191ED0");
-extern "C" int Xiiii_func_00191D20(int, int, int) asm("func_00191D20");
-extern "C" int Xiiii_func_00191D74(int, int, int) asm("func_00191D74");
 extern "C" int func_001920C4(int arg0, int arg1)
 {
     int temp_a2;
@@ -467,8 +418,8 @@ extern "C" int func_001920C4(int arg0, int arg1)
     var_v0 = 0;
     temp_a5 = arg0 + 0x48;
     if (arg1 < 0xE) {
-        temp_t0 = ((const int *)&D_0029BBA8)[arg1];
-        temp_a2 = ((const int *)&D_0029BB70)[arg1] * 0x154;
+        temp_t0 = D_0029BBA8[arg1];
+        temp_a2 = D_0029BB70[arg1] * 0x154;
         temp_a7 = arg0 + 0x48;
         if (temp_t0 == 2) {
             temp_v1 = temp_a2 + M2C_FIELD(temp_a7, int *, 0x4AC);
@@ -477,18 +428,18 @@ extern "C" int func_001920C4(int arg0, int arg1)
             temp_v0 = temp_a2 + M2C_FIELD(temp_a7, int *, 0x4AC);
             M2C_FIELD(temp_v0, int *, 4) = (int) (M2C_FIELD(temp_v0, int *, 4) & ~2);
         }
-        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x58) = (int) ((const int *)&D_0029BBE0)[arg1];
-        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x58) = (int) ((const int *)&D_0029BC18)[arg1];
-        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x64) = (int) ((const int *)&D_0029BC50)[arg1];
-        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x68) = (int) ((const int *)&D_0029BC88)[arg1];
-        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x10) = (int) ((const int *)&D_0029BCC0)[arg1];
-        if (((const int *)&D_0029BCC0)[arg1] == 0) {
-            Xiiii_func_00191D20(arg0, arg1, 0);
-            Xiiii_func_00191D74(arg0, arg1, 0);
+        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x58) = (int) D_0029BBE0[arg1];
+        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x58) = (int) D_0029BC18[arg1];
+        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x64) = (int) D_0029BC50[arg1];
+        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x68) = (int) D_0029BC88[arg1];
+        M2C_FIELD((temp_a2 + M2C_FIELD(temp_a5, int *, 0x4AC)), int *, 0x10) = (int) D_0029BCC0[arg1];
+        if (D_0029BCC0[arg1] == 0) {
+            func_00191D20(reinterpret_cast<S2dMes *>(arg0), arg1, 0);
+            func_00191D74(reinterpret_cast<S2dMes *>(arg0), arg1, 0);
         } else {
-            Xiii_func_00191ED0(arg0, arg1);
-            Xiiii_func_00191D20(arg0, arg1, 1);
-            Xiiii_func_00191D74(arg0, arg1, 1);
+            func_00191ED0(reinterpret_cast<S2dMes *>(arg0), arg1);
+            func_00191D20(reinterpret_cast<S2dMes *>(arg0), arg1, 1);
+            func_00191D74(reinterpret_cast<S2dMes *>(arg0), arg1, 1);
             Xiiii_func_00191DC8(arg0, arg1, 0);
         }
         var_v0 = 1;
@@ -499,51 +450,51 @@ extern "C" int func_001920C4(int arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/unk/mnuBase", func_001920C4);
 #endif
 
-extern "C" void func_0019226C(int arg0)
+extern "C" void func_0019226C(S2dMan *arg0)
 {
-    X_func_0018BB8C(arg0 + 0x18);
-    (*(int *)(int *)((char *)(arg0) + 0x0)) = 0;
-    X_func_00192794(arg0);
-    (*(int *)(int *)((char *)(arg0) + 0x4)) = 0;
+    new (&arg0->m_rpk) MnuRpk;
+    arg0->m_active = 0;
+    func_00192794(arg0);
+    arg0->m_open = 0;
 }
 
 
-extern "C" void func_001922A4(int arg0, int arg1)
+extern "C" void func_001922A4(S2dMan *arg0, int arg1)
 {
-    X_func_001926A4(arg0);
-    if (M2C_FIELD(arg0, int *, 4) == 1) {
-        Xii_func_0019237C(arg0);
+    func_001926A4(arg0);
+    if (arg0->m_open == 1) {
+        func_0019237C(arg0);
     }
-    Xii_func_0018BC18(arg0 + 0x18, 2);
+    arg0->m_rpk.~MnuRpk();
     if (arg1 & 1) {
-        return Xv___builtin_delete((void *)arg0);
+        return operator delete((void *)arg0);
     }
 }
 
-extern "C" void func_00192318(int arg0, int arg1, int arg2)
+extern "C" void func_00192318(S2dMan *arg0, int arg1, MagScene *arg2)
 {
-    (*(int *)(int *)((char *)(arg0) + 0x908)) = arg2;
-    X_func_0018BCC0(arg0 + 0x18, 2);
-    (*(int *)(int *)((char *)(arg0) + 0x434)) = (int) (arg2 + 0x29520);
-    X_func_00192670(arg0);
-    X_func_001923C4(arg0);
-    (*(int *)(int *)((char *)(arg0) + 0x4)) = 1;
+    arg0->m_scene = arg2;
+    func_0018BCC0(&arg0->m_rpk, 2);
+    arg0->m_rpk.m_loader.m_texInfo = &arg2->m_tex_info;
+    func_00192670(arg0);
+    func_001923C4(arg0);
+    arg0->m_open = 1;
 }
 
 
-extern "C" void func_0019237C(int arg0)
+extern "C" void func_0019237C(S2dMan *arg0)
 {
-    if ((*(int *)(int *)((char *)(arg0) + 0x4)) != 0) {
-        X_func_0018C130(arg0 + 0x18);
-        X_func_001926A4(arg0);
-        (*(int *)(int *)((char *)(arg0) + 0x4)) = 0;
+    if (arg0->m_open != 0) {
+        func_0018C130(&arg0->m_rpk);
+        func_001926A4(arg0);
+        arg0->m_open = 0;
     }
 }
 
 
-extern "C" int func_001923BC(int arg0)
+extern "C" int func_001923BC(S2dMan *arg0)
 {
-    return (*(int *)(int *)((char *)(arg0) + 0x4));
+    return arg0->m_open;
 }
 
 
@@ -557,31 +508,29 @@ INCLUDE_RODATA("asm/nonmatchings/unk/mnuBase", D_002F7CC0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/mnuBase", D_002F7CD0);
 
-extern "C" void func_001923C4(int arg0)
+extern "C" void func_001923C4(S2dMan *arg0)
 {
-    int temp_s0;
-
-    temp_s0 = arg0 + 0x20;
-    X_func_0018F744(temp_s0, (int)&D_0029BCF8, "data/mnurpk/s2dman.rpk");
+    SprTexture *loader = &arg0->m_rpk.m_loader;
+    func_0018F744(loader, D_0029BCF8, "data/mnurpk/s2dman.rpk");
     do {
 
-    } while (X_func_0018FEBC(temp_s0) == 0);
+    } while (func_0018FEBC(loader) == 0);
 }
 
 
-extern "C" int func_00192408()
+extern "C" int func_00192408(S2dMan *arg0)
 {
-    return X_func_001926C0();
+    return func_001926C0(arg0);
 }
 
 
-extern "C" void func_0019241C(int arg0, int arg1, int arg2, int arg3)
+extern "C" void func_0019241C(S2dMan *arg0, int arg1, int arg2, int arg3)
 {
     int temp_v0;
     int *p = &D_007B40C0;
 
     if (p[1] == 1) {
-        temp_v0 = Xiiif_func_001925F0(arg0, arg1, 890.0f);
+        temp_v0 = func_001925F0(arg0, arg1, 890.0f);
         if (temp_v0 != 0) {
             Xvii_func_00223240(temp_v0, arg2);
             Xvii_func_00223260(temp_v0, arg3);
@@ -594,14 +543,14 @@ extern "C" void func_0019241C(int arg0, int arg1, int arg2, int arg3)
 extern "C" void func_001924D8(void) {
 }
 
-extern "C" void func_001924E0(int arg0, int arg1, int arg2, int arg3)
+extern "C" void func_001924E0(S2dMan *arg0, int arg1, int arg2, int arg3)
 {
-    int temp_v0;
+    MnuRpk *rpk;
     int temp_s0;
     int temp_s1;
 
-    temp_s1 = Xiiif_func_001925F0(arg0, arg1, 900.0f);
-    temp_s0 = Xiiif_func_001925F0(arg0, arg1, 1000.0f);
+    temp_s1 = func_001925F0(arg0, arg1, 900.0f);
+    temp_s0 = func_001925F0(arg0, arg1, 1000.0f);
     if ((temp_s1 != 0) && (temp_s0 != 0)) {
         Xvii_func_00223240(temp_s1, arg2);
         Xvii_func_00223260(temp_s1, arg3);
@@ -609,143 +558,141 @@ extern "C" void func_001924E0(int arg0, int arg1, int arg2, int arg3)
         Xvii_func_00223240(temp_s0, arg2);
         Xvii_func_00223260(temp_s0, arg3);
         Xvii_func_00223398(temp_s0, Xiii_func_0021B550(Xii_func_00223378(temp_s0), 0x47, 0x5000D));
-        temp_v0 = arg0 + 0x18;
-        M2C_FIELD(temp_v0, int *, 0x4D0) = temp_s1;
-        M2C_FIELD(temp_v0, int *, 0x4D4) = temp_s0;
-        Xii_func_0018BD94(temp_v0);
+        rpk = &arg0->m_rpk;
+        rpk->m_renderCtx[0] = reinterpret_cast<void *>(temp_s1);
+        rpk->m_renderCtx[1] = reinterpret_cast<void *>(temp_s0);
+        func_0018BD94(rpk);
     }
 }
 
-extern "C" int func_001925F0(int arg0, int arg1)
+extern "C" int func_001925F0(S2dMan *arg0, int arg1, float)
 {
-    int temp_s0;
+    MagScene *scene;
     int temp_s2;
 
     temp_s2 = X_func_0021F7E0(arg1);
-    temp_s0 = M2C_FIELD(arg0, int *, 0x908);
-    int p = temp_s0 + 0x2AA10;
-    X_func_00223260(temp_s2, X_func_00226C58(arg1, p, Xii_getViewMatrix__9DogCamera(temp_s0 + 0x2AB70)));
+    scene = arg0->m_scene;
+    float *projection = &scene->m_unk2AA10;
+    X_func_00223260(temp_s2, X_func_00226C58(arg1, projection, scene->getCamera()->getViewMatrix()));
     return temp_s2;
 }
 
-extern "C" int func_00192670(int arg0)
+extern "C" int func_00192670(S2dMan *arg0)
 {
-    if (M2C_FIELD(arg0, int *, 0) == 1) {
+    if (arg0->m_active == 1) {
         return -1;
     }
-    M2C_FIELD(arg0, int *, 0) = 1;
-    M2C_FIELD(arg0, int *, 0xC) = 0;
-    M2C_FIELD(arg0, int *, 0x10) = 0;
-    M2C_FIELD(arg0, int *, 0x14) = 2;
-    M2C_FIELD(arg0, int *, 8) = 0;
+    arg0->m_active = 1;
+    arg0->m_unk0C = 0;
+    arg0->m_unk10 = 0;
+    arg0->m_unk14 = 2;
+    arg0->m_state = 0;
     return 0;
 }
 
-extern "C" int func_001926A4(int arg0)
+extern "C" int func_001926A4(S2dMan *arg0)
 {
-    if (M2C_FIELD(arg0, int *, 0) == 0) {
+    if (arg0->m_active == 0) {
         return -1;
     }
-    M2C_FIELD(arg0, int *, 0) = 0;
+    arg0->m_active = 0;
     return 0;
 }
 
-extern "C" int func_001926C0(int arg0)
+extern "C" int func_001926C0(S2dMan *arg0)
 {
     int temp_v0;
     int var_s1 = 0;
     unsigned int temp_v1;
 
-    if (M2C_FIELD(arg0, int *, 0) == 0) {
+    if (arg0->m_active == 0) {
         return -1;
     }
-    temp_v1 = M2C_FIELD(arg0, unsigned int *, 8);
+    temp_v1 = arg0->m_state;
     switch (temp_v1) {
     case 0:
-        M2C_FIELD(arg0, unsigned int *, 8) = 3U;
+        arg0->m_state = 3U;
     case 3:
-        M2C_FIELD(arg0, unsigned int *, 8) = 4U;
-        Xvi_func_0019279C(arg0);
+        arg0->m_state = 4U;
+        func_0019279C(arg0);
         break;
     case 4:
-        if (M2C_FIELD(arg0, int *, 0xC) == 0) {
-            temp_v0 = Xii_func_0019280C(arg0);
+        if (arg0->m_unk0C == 0) {
+            temp_v0 = func_0019280C(arg0);
             switch (temp_v0) {
             case 0:
                 break;
             case 1:
-                M2C_FIELD(arg0, unsigned int *, 8) = 6U;
+                arg0->m_state = 6U;
                 break;
             }
         }
-        Xii_func_001927EC(arg0);
+        func_001927EC(arg0);
         break;
     case 6:
-        M2C_FIELD(arg0, unsigned int *, 8) = 7U;
+        arg0->m_state = 7U;
     case 1:
     case 2:
     case 5:
     case 7:
     default:
-        M2C_FIELD(arg0, unsigned int *, 8) = 0U;
+        arg0->m_state = 0U;
         var_s1 = 1;
-        M2C_FIELD(arg0, int *, 0x10) = 0;
+        arg0->m_unk10 = 0;
         break;
     }
     return var_s1;
 }
 
-extern "C" int func_00192794()
+extern "C" int func_00192794(S2dMan *)
 {
     return 0;
 }
 
 
-extern "C" void func_0019279C(int arg0)
+extern "C" void func_0019279C(S2dMan *arg0)
 {
-    int temp_s0;
-
-    temp_s0 = arg0 + 0x18;
-    M2C_FIELD(arg0, int *, 0x904) = (int) (*(int *)&_9MagSystem$m_current_system);
-    M2C_FIELD(temp_s0, int *, 0x4B0) = (int)&D_0029BD28;
-    Xiii_func_0018C190(temp_s0, (int)&D_0029BF10);
-    M2C_FIELD(temp_s0, int *, 4) = 1;
+    MnuRpk *rpk = &arg0->m_rpk;
+    arg0->m_system = MagSystem::m_current_system;
+    rpk->m_tbl = &D_0029BD28;
+    func_0018C190(rpk, D_0029BF10);
+    rpk->m_unk04 = 1;
 }
 
-extern "C" int func_001927EC(int arg0)
+extern "C" int func_001927EC(S2dMan *arg0)
 {
-    X_func_0018C068(arg0 + 0x18);
+    func_0018C068(&arg0->m_rpk);
     return 0;
 }
 
 
-extern "C" int func_0019280C(int arg0)
+extern "C" int func_0019280C(S2dMan *arg0)
 {
-    int v = M2C_FIELD(arg0, int *, 0x10);
+    int v = arg0->m_unk10;
 
     if (v != 3) {
         if (v < 4) {
             if (v == 0) {
-                M2C_FIELD(arg0, int *, 0x10) = 3;
+                arg0->m_unk10 = 3;
             }
         }
     }
     return 0;
 }
 
-extern "C" void func_00192834(int arg0, int arg1)
+extern "C" void func_00192834(S2dMan *arg0, const char *arg1)
 {
-    return Xv_func_00192850(arg0, arg1, 0x200, 0x180);
+    return func_00192850(arg0, arg1, 0x200, 0x180);
 }
 
-extern "C" void func_00192850(int arg0, char *arg1, int arg2, int arg3)
+extern "C" void func_00192850(S2dMan *, const char *arg1, int arg2, int arg3)
 {
     char *base;
     char *p;
 
     base = (char *)&D_007B40C0;
     p = base + 0x44;
-    X_strcpy((int)p, (int)arg1);
+    strcpy(p, arg1);
     X_func_00181150((int)base);
     return Xv_func_0018154C((int)base, (int)p, arg2, arg3);
 }
@@ -756,9 +703,9 @@ extern "C" int func_001928B8()
 }
 
 
-extern "C" int func_001928D4(int arg0)
+extern "C" int func_001928D4(S2dMan *arg0)
 {
-    X_func_00132744((*(int *)(int *)((char *)(arg0) + 0x904)) + 0x12540);
+    func_00132744(&arg0->m_system->m_scene);
     return X_func_00181644((int)&D_007B40C0);
 }
 
@@ -769,49 +716,49 @@ extern "C" int func_00192904()
 }
 
 
-extern "C" int func_00192920(int arg0)
+extern "C" int func_00192920(S2dMan *arg0)
 {
     int temp_v0;
 
     temp_v0 = X_func_001816B0((int)&D_007B40C0);
     if (temp_v0 >= 0) {
-        X_func_00132784((*(int *)(int *)((char *)(arg0) + 0x904)) + 0x12540);
+        func_00132784(&arg0->m_system->m_scene);
     }
     return temp_v0;
 }
 
 
-extern "C" int func_00192978(int arg0, int arg1, int arg2, int arg3)
+extern "C" int func_00192978(S2dMan *arg0, int arg1, int arg2, int arg3)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 > 0) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x18);
-    idx = ((int *)&D_0029BFB0)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x58) = arg2;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x5C) = arg3;
+    sub = &arg0->m_rpk;
+    idx = D_0029BFB0[arg1];
+    sub->m_sprTbl[idx].m_unk58 = arg2;
+    sub->m_sprTbl[idx].m_unk5C = arg3;
     return 1;
 }
 
-extern "C" int func_001929CC(int arg0, int arg1, int arg2, int arg3)
+extern "C" int func_001929CC(S2dMan *arg0, int arg1, int arg2, int arg3)
 {
-    int *sub;
+    MnuRpk *sub;
     int idx;
 
     if (arg1 > 0) {
         return 0;
     }
-    sub = (int *)(arg0 + 0x18);
-    idx = ((int *)&D_0029BFB0)[arg1] * 0x154;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x64) = arg2;
-    M2C_FIELD((idx + M2C_FIELD(sub, int *, 0x4AC)), int *, 0x68) = arg3;
+    sub = &arg0->m_rpk;
+    idx = D_0029BFB0[arg1];
+    sub->m_sprTbl[idx].m_basePos[0] = arg2;
+    sub->m_sprTbl[idx].m_basePos[1] = arg3;
     return 1;
 }
 
-extern "C" int func_00192A20(int arg0, int arg1, int arg2)
+extern "C" int func_00192A20(S2dMan *arg0, int arg1, int arg2)
 {
     int flag;
 
@@ -819,11 +766,11 @@ extern "C" int func_00192A20(int arg0, int arg1, int arg2)
     if (arg1 > 0) {
         return 0;
     }
-    M2C_FIELD(((((int *)&D_0029BFB0)[arg1] * 0x154) + M2C_FIELD(arg0, int *, 0x4C4)), int *, 0x10) = flag;
+    arg0->m_rpk.m_sprTbl[D_0029BFB0[arg1]].m_vis10 = flag;
     return 1;
 }
 
-extern "C" int func_00192A70(int arg0, int arg1, int arg2)
+extern "C" int func_00192A70(S2dMan *arg0, int arg1, int arg2)
 {
     int flag;
 
@@ -831,14 +778,14 @@ extern "C" int func_00192A70(int arg0, int arg1, int arg2)
     if (arg1 > 0) {
         return 0;
     }
-    M2C_FIELD(((((int *)&D_0029BFB0)[arg1] * 0x154) + M2C_FIELD(arg0, int *, 0x4C4)), int *, 0xC) = flag;
+    arg0->m_rpk.m_sprTbl[D_0029BFB0[arg1]].m_vis0C = flag;
     return 1;
 }
 
 extern "C" void func_00192AC0(MnuBase *arg0)
 {
     M2C_FIELD(arg0, void **, 0x10C) = vtbl_7mnuBase;
-    Xii___10FileReader(arg0->m_fileReader);
+    new (&arg0->m_fileReader) FileReader;
     arg0->m_type = 0;
     arg0->m_state = -1;
     arg0->m_unk10 = -1;
@@ -861,110 +808,108 @@ extern "C" void func_00192AC0(MnuBase *arg0)
 extern "C" void mnuBase__vfunc_01(MnuBase *arg0, int arg1)
 {
     M2C_FIELD(arg0, void **, 0x10C) = vtbl_7mnuBase;
-    Xv_mnuBase__vfunc_03(arg0);
-    Xii__10FileReader(arg0->m_fileReader, 2);
+    mnuBase__vfunc_03(arg0);
+    arg0->m_fileReader.~FileReader();
     if (arg1 & 1) {
-        return Xv___builtin_delete(arg0);
+        return operator delete(arg0);
     }
 }
 
-extern "C" int Xi_func_001946E4() asm("func_001946E4");
-extern "C" int Xiiii_memset(int, int, int) asm("memset");
-extern "C" void func_00192BA4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+extern "C" void func_00192BA4(MnuBase *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-    int temp_s0_2;
+    char *temp_s0_2;
     int temp_s3;
     int temp_v1;
     int var_a1_2;
     int temp_s0;
-    int temp_v0_2;
+    char *temp_v0_2;
     int var_a0;
     int temp_s6;
-    int temp_v0;
-    temp_s6 = arg4 * 0x10;
+    char *temp_v0;
+    temp_s6 = arg4 * sizeof(MnuAnimSlot);
 
     int var_a1;
-    M2C_FIELD(arg0, int *, 0xC) = arg1;
-    temp_s3 = arg3 << 5;
-    Xi_func_001946E4();
-    register int sz2 PS2_REG("$2") = (arg4 + arg5) * 0x10;
-    temp_s0 = arg2 * 0x30;
-    temp_v0 = (int)Xii_func_00194588(sz2 + (temp_s0 + temp_s3));
-    M2C_FIELD(arg0, int *, 0x1C) = arg2;
+    arg0->m_unk0C = arg1;
+    temp_s3 = arg3 * sizeof(MnuModelSlot);
+    func_001946E4();
+    register int sz2 PS2_REG("$2") = arg4 * sizeof(MnuAnimSlot) + arg5 * sizeof(MnuTexSlot);
+    temp_s0 = arg2 * sizeof(MnuResSlot);
+    temp_v0 = func_00194588(sz2 + (temp_s0 + temp_s3));
+    arg0->m_resNum = arg2;
     temp_s0_2 = temp_v0 + temp_s0;
-    M2C_FIELD(arg0, int *, 0x18) = temp_v0;
+    arg0->m_resSlots = reinterpret_cast<MnuResSlot *>(temp_v0);
     temp_v0_2 = temp_s0_2 + temp_s3;
-    M2C_FIELD(arg0, int *, 0x94) = temp_s0_2;
-    M2C_FIELD(arg0, int *, 0x9C) = temp_v0_2;
-    M2C_FIELD(arg0, int *, 0xA4) = (int) (temp_v0_2 + temp_s6);
+    arg0->m_models = reinterpret_cast<MnuModelSlot *>(temp_s0_2);
+    arg0->m_animSlots = reinterpret_cast<MnuAnimSlot *>(temp_v0_2);
+    arg0->m_texSlots = reinterpret_cast<MnuTexSlot *>(temp_v0_2 + temp_s6);
     var_a1 = 0;
     if (arg2 > 0) {
         var_a0 = 0;
         do {
             var_a1 += 1;
-            M2C_FIELD((var_a0 + M2C_FIELD(arg0, int *, 0x18)), int *, 8) = 0;
-            M2C_FIELD((var_a0 + M2C_FIELD(arg0, int *, 0x18)), signed char *, 0x10) = 0;
-            *(int *)(var_a0 + M2C_FIELD(arg0, int *, 0x18)) = 0;
-            M2C_FIELD((var_a0 + M2C_FIELD(arg0, int *, 0x18)), int *, 4) = 0;
-            M2C_FIELD((var_a0 + M2C_FIELD(arg0, int *, 0x18)), int *, 0xC) = -1;
-            var_a0 += 0x30;
-        } while (var_a1 < M2C_FIELD(arg0, int *, 0x1C));
+            arg0->m_resSlots[var_a0].m_type = 0;
+            arg0->m_resSlots[var_a0].m_name[0] = 0;
+            arg0->m_resSlots[var_a0].m_unk00 = 0;
+            arg0->m_resSlots[var_a0].m_unk04 = 0;
+            arg0->m_resSlots[var_a0].m_slotIdx = -1;
+            ++var_a0;
+        } while (var_a1 < arg0->m_resNum);
     }
-    M2C_FIELD(arg0, int *, 0x98) = arg3;
-    Xiiii_memset(M2C_FIELD(arg0, int *, 0x94), 0, temp_s3);
-    M2C_FIELD(arg0, int *, 0xA0) = arg4;
-    Xiiii_memset(M2C_FIELD(arg0, int *, 0x9C), 0, temp_s6);
-    M2C_FIELD(arg0, int *, 0xA8) = arg5;
+    arg0->m_unk98 = arg3;
+    memset(arg0->m_models, 0, temp_s3);
+    arg0->m_unkA0 = arg4;
+    memset(arg0->m_animSlots, 0, temp_s6);
+    arg0->m_texSlotNum = arg5;
     var_a1_2 = 0;
     if (arg5 > 0) {
         do {
-            temp_v1 = var_a1_2 * 0x10;
+            temp_v1 = var_a1_2 * sizeof(MnuTexSlot);
             var_a1_2 += 1;
-            *(int *)(temp_v1 + M2C_FIELD(arg0, int *, 0xA4)) = 0;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg0, int *, 0xA4)), int *, 4) = 0;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg0, int *, 0xA4)), int *, 8) = -1;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg0, int *, 0xA4)), int *, 0xC) = -1;
-        } while (var_a1_2 < M2C_FIELD(arg0, int *, 0xA8));
+            reinterpret_cast<MnuTexSlot *>(temp_v1 + reinterpret_cast<int>(arg0->m_texSlots))->m_unk00 = 0;
+            reinterpret_cast<MnuTexSlot *>(temp_v1 + reinterpret_cast<int>(arg0->m_texSlots))->m_unk04 = 0;
+            reinterpret_cast<MnuTexSlot *>(temp_v1 + reinterpret_cast<int>(arg0->m_texSlots))->m_texId = -1;
+            reinterpret_cast<MnuTexSlot *>(temp_v1 + reinterpret_cast<int>(arg0->m_texSlots))->m_unk0C = -1;
+        } while (var_a1_2 < arg0->m_texSlotNum);
     }
-    if (M2C_FIELD(arg0, int *, 0x98) == 0) {
-        M2C_FIELD(arg0, int *, 0x94) = 0;
+    if (arg0->m_unk98 == 0) {
+        arg0->m_models = 0;
     }
-    if (M2C_FIELD(arg0, int *, 0xA0) == 0) {
-        M2C_FIELD(arg0, int *, 0x9C) = 0;
+    if (arg0->m_unkA0 == 0) {
+        arg0->m_animSlots = 0;
     }
-    if (M2C_FIELD(arg0, int *, 0xA8) == 0) {
-        M2C_FIELD(arg0, int *, 0xA4) = 0;
+    if (arg0->m_texSlotNum == 0) {
+        arg0->m_texSlots = 0;
     }
 }
 
-extern "C" void mnuBase__vfunc_03(MnuBase *arg0, int arg1)
+extern "C" void mnuBase__vfunc_03(MnuBase *arg0)
 {
     MnuResSlot *temp_a0;
 
     if (arg0->m_models != 0) {
         for (int i = 0; i < arg0->m_unk98; i++) {
-            Xiii_func_00193F98(arg0, i);
+            func_00193F98(arg0, i);
         }
         arg0->m_models = 0;
         arg0->m_unk98 = 0;
     }
     if (arg0->m_animSlots != 0) {
         for (int i = 0; i < arg0->m_unkA0; i++) {
-            Xiii_func_00194280(arg0, i);
+            func_00194280(arg0, i);
         }
         arg0->m_animSlots = 0;
         arg0->m_unkA0 = 0;
     }
     if (arg0->m_texSlots != 0) {
         for (int i = 0; i < arg0->m_texSlotNum; i++) {
-            Xiii_func_00194370(arg0, i);
+            func_00194370(arg0, i);
         }
         arg0->m_texSlots = 0;
         arg0->m_texSlotNum = 0;
     }
     temp_a0 = arg0->m_resSlots;
     if (temp_a0 != 0) {
-        Xii_func_00194688(temp_a0);
+        func_00194688(reinterpret_cast<char *>(temp_a0));
         arg0->m_resSlots = 0;
     }
     arg0->m_resNum = 0;
@@ -976,43 +921,29 @@ extern "C" void mnuBase__vfunc_03(MnuBase *arg0, int arg1)
     arg0->m_unk10 = -1;
 }
 
-struct MnuCamEntity {
-    unsigned char m_pad00[0x40];
-    float m_x, m_y, m_z, m_w;
-    unsigned char m_pad50[0x40];
-    int m_dirty;
-    unsigned char m_pad94[0xAC];
-    float m_fov;
-
-    inline void setPos(float x, float y, float z) {
-        m_dirty = 1;
-        m_x = x;
-        m_y = y;
-        m_z = z;
-    }
-};
-
-extern "C" int Xii_func_001C5FFC(int) asm("func_001C5FFC");
-extern "C" void Xiifff_setRot__9DogEntityfff(MnuCamEntity *, float, float, float) asm("setRot__9DogEntityfff");
 extern "C" void func_00192E94(MnuBase *arg0, float fparg0, float fparg1)
 {
-    int temp_a0;
-    MnuCamEntity *cam;
+    MagScene *scene;
+    DogCamera *cam;
 
-    Xii_func_001C5FFC((int)&D_007812C0);
-    cam = (MnuCamEntity *)(arg0->m_scene + 0x2AB70);
-    cam->setPos(0.0f, 0.0f, 0.0f);
-    Xiifff_setRot__9DogEntityfff(cam, 0.0f, 0.0f, 0.0f);
+    func_001C5FFC(&D_007812C0);
+    cam = reinterpret_cast<MagScene *>(arg0->m_scene)->getCamera();
+    register float zero PS2_REG("$f0") = 0.0f;
+    cam->m_unk90 = 1;
+    cam->m_unk40.m_x = zero;
+    cam->m_unk40.m_y = zero;
+    cam->m_unk40.m_z = zero;
+    cam->setRot(zero, zero, zero);
     cam->m_fov = fparg1;
-    temp_a0 = arg0->m_scene;
-    arg0->m_savedFov = M2C_FIELD(temp_a0, float *, 0x2AA14);
-    Xiif_func_00131618(temp_a0, fparg0);
+    scene = reinterpret_cast<MagScene *>(arg0->m_scene);
+    arg0->m_savedFov = scene->m_unk2AA14;
+    func_00131618(scene, fparg0);
 }
 
 extern "C" void func_00192F3C(MnuBase *arg0)
 {
-    Xiif_func_00131618(arg0->m_scene, arg0->m_savedFov);
-    Xii_func_001C621C((int)&D_007812C0);
+    func_00131618(reinterpret_cast<MagScene *>(arg0->m_scene), arg0->m_savedFov);
+    func_001C621C(&D_007812C0);
 }
 
 extern "C" void func_00192F68(MnuBase *arg0, int arg1)
@@ -1032,26 +963,26 @@ extern "C" void func_00192F68(MnuBase *arg0, int arg1)
     int temp_v0_3;
     int temp_v0_4;
     int temp_v0_5;
-    int temp_s0;
-    int temp_s0_2;
+    MagScene *scene;
+    DogEntityEx *transform;
     int temp_s2_2;
 
-    temp_s0 = arg0->m_scene;
-    temp_s0_2 = temp_s0 + 0x2AB70;
-    ((m2c_v94_10_i *)(temp_s0_2))->call();
-    *(Mat64 *)arg0->m_camMat = *(Mat64 *)temp_s0_2;
-    temp_s2_2 = arg0->m_scene + 0x2AA10;
+    scene = reinterpret_cast<MagScene *>(arg0->m_scene);
+    transform = &scene->m_soundTransform;
+    transform->transform();
+    *reinterpret_cast<Mat64 *>(arg0->m_camMat) = *reinterpret_cast<const Mat64 *>(transform->m_unk00);
+    temp_s2_2 = reinterpret_cast<int>(&reinterpret_cast<MagScene *>(arg0->m_scene)->m_unk2AA10);
     temp_f2 = M2C_FIELD(temp_s2_2, float *, 4) / M2C_FIELD(temp_s2_2, float *, 0);
     arg0->m_projW = (M2C_FIELD(temp_s2_2, float *, 0xC) - M2C_FIELD(temp_s2_2, float *, 8)) * temp_f2;
     arg0->m_projH = (M2C_FIELD(temp_s2_2, float *, 0x14) - M2C_FIELD(temp_s2_2, float *, 0x10)) * temp_f2;
-    Xvp_func_00237340(&mat);
-    long long a = M2C_FIELD(arg0, long long *, 0xF0);
-    long long b = M2C_FIELD(arg0, long long *, 0xF8);
+    func_00237340(mat.m);
+    long long a = reinterpret_cast<const Mat64 *>(arg0->m_camMat)->q[6];
+    long long b = reinterpret_cast<const Mat64 *>(arg0->m_camMat)->q[7];
     mat.s.r3.p[0] = a;
     mat.s.r3.p[1] = b;
     float y = M2C_FIELD(temp_s2_2, float *, 4);
     mat.s.r3.f[2] += y;
-    Xvppp_func_002377D0(arg0->m_camMat, &mat, arg0->m_camMat);
+    func_002377D0(arg0->m_camMat, mat.m, arg0->m_camMat);
     arg0->vfunc07(arg1);
     temp_v0_3 = Xif_func_00223298(arg1, 0.0f);
     arg0->m_unkB0 = temp_v0_3;
@@ -1086,8 +1017,8 @@ extern "C" void mnuBase__vfunc_07(MnuBase *arg0, int arg1)
     if (arg0->m_texSlotNum > 0) {
         int *dst = arr;
         do {
-            if (Xiii_func_001943D8(arg0, i) != 0) {
-                MnuTexSlot *p = (MnuTexSlot *)(i * 0x10 + (int)arg0->m_texSlots);
+            if (func_001943D8(arg0, i) != 0) {
+                MnuTexSlot *p = (MnuTexSlot *)(i * sizeof(MnuTexSlot) + reinterpret_cast<int>(arg0->m_texSlots));
                 *dst++ = p->m_texId;
                 p->m_unk0C = count++;
             }
@@ -1113,23 +1044,26 @@ extern "C" void func_00193210(MnuBase *arg0, int arg1)
 
 INCLUDE_ASM("asm/nonmatchings/unk/mnuBase", func_00193258);
 
-extern "C" void func_001935C4(MnuBase *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7)
+extern "C" void func_001935C4(MnuBase *arg0, int arg1, const float *arg2, const float *arg3, const float *arg4, int arg5, int arg6, int arg7)
 {
-    struct Mat {
-        float m[3][4];
-        long long p[2];
+    union Mat {
+        float m[4][4];
+        struct {
+            float m3[3][4];
+            long long p[2];
+        } s;
     } mat;
-    Xvp_func_00237340(&mat);
-    Xvppi_func_002378B0(&mat, &mat, arg3);
-    Xvppi_func_00237A40(&mat, &mat, arg4);
-    long long a = ((long long *)arg2)[0];
-    long long b = ((long long *)arg2)[1];
-    mat.p[0] = a;
-    mat.p[1] = b;
-    Xviiiiii_func_0019368C(arg0, arg1, &mat, arg5, arg6, arg7);
+    func_00237340(mat.m);
+    func_002378B0(mat.m, mat.m, arg3);
+    func_00237A40(mat.m, mat.m, arg4);
+    long long a = reinterpret_cast<const long long *>(arg2)[0];
+    long long b = reinterpret_cast<const long long *>(arg2)[1];
+    mat.s.p[0] = a;
+    mat.s.p[1] = b;
+    func_0019368C(arg0, arg1, mat.m, arg5, arg6, arg7);
 }
 
-extern "C" void func_0019368C(MnuBase *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+extern "C" void func_0019368C(MnuBase *arg0, int arg1, float (*arg2)[4], int arg3, int arg4, int arg5)
 {
     int temp_s1;
     int temp_s2;
@@ -1138,16 +1072,18 @@ extern "C" void func_0019368C(MnuBase *arg0, int arg1, int arg2, int arg3, int a
 
     temp_s3 = &arg0->m_models[arg3];
     if (arg4 == -1) {
-        Xiiiiii_i3dCallLocked__FPvN40(arg1, (int)temp_s3->m_data, 0, arg2, 0);
+        i3dCallLocked(reinterpret_cast<void *>(arg1), temp_s3->m_data, 0, arg2, 0);
         return;
     }
     temp_s2 = temp_s3->m_unk04;
     temp_s0 = &arg0->m_animSlots[arg4];
     temp_s1 = temp_s0->m_unk00;
-    Xviiif_func_0022E960(temp_s1, temp_s2, 0x111, (Xfp_func_0022E958(temp_s1) * (float)arg5) / (float)temp_s0->m_len);
-    Xviii_func_0022F7A0(temp_s3->m_unk04, temp_s3->m_unk08, temp_s3->m_unk10);
-    Xviii_func_0021A760((int)temp_s3->m_data, temp_s3->m_unk0C, temp_s3->m_unk08);
-    Xiiiiii_i3dCallLocked__FPvN40(arg1, (int)temp_s3->m_data, temp_s3->m_unk0C, arg2, 0);
+    func_0022E960(reinterpret_cast<void *>(temp_s1), reinterpret_cast<tag_I3mPosture_s *>(temp_s2), 0x111, (func_0022E958(reinterpret_cast<void *>(temp_s1)) * (float)arg5) / (float)temp_s0->m_len);
+    func_0022F7A0(reinterpret_cast<tag_I3mPosture_s *>(temp_s3->m_unk04),
+                   reinterpret_cast<void *>(temp_s3->m_unk08), reinterpret_cast<short *>(temp_s3->m_unk10));
+    func_0021A760(temp_s3->m_data, reinterpret_cast<const void *>(temp_s3->m_unk0C),
+                  reinterpret_cast<const void *>(temp_s3->m_unk08));
+    i3dCallLocked(reinterpret_cast<void *>(arg1), temp_s3->m_data, reinterpret_cast<void *>(temp_s3->m_unk0C), arg2, 0);
 }
 
 extern "C" void func_001937C0(MnuBase *arg0, float *arg1, float *arg2)
@@ -1158,12 +1094,10 @@ extern "C" void func_001937C0(MnuBase *arg0, float *arg1, float *arg2)
 
 extern "C" void func_0019381C(MnuBase *arg0)
 {
-    int base;
-
-    base = (int)&D_007812C0;
-    if (~M2C_FIELD(base, int *, 0x22214) == 0) {
+    GamMan *manager = &D_007812C0;
+    if (~manager->m_unk22214 == 0) {
         arg0->m_flags = arg0->m_flags | 0x10;
-        Xiii_func_001D3AC8(base, 0);
+        func_001D3AC8(manager, 0);
     }
 }
 
@@ -1174,37 +1108,37 @@ extern "C" void func_00193868(MnuBase *arg0)
     temp_v1 = arg0->m_flags;
     if (temp_v1 & 0x10) {
         arg0->m_flags = temp_v1 & ~0x10;
-        Xiii_func_001D3AC8((int)&D_007812C0, 1);
+        func_001D3AC8(&D_007812C0, 1);
     }
 }
 
 extern "C" void mnuBase__vfunc_10(MnuBase *arg0)
 {
-    unsigned char *temp_s1;
+    FileReadReq *temp_s1;
 
-    temp_s1 = arg0->m_fileReq;
-    arg0->m_readBuf = Xii_func_00194588(0x1000);
-    Xii___11FileReadReq(temp_s1);
-    M2C_FIELD(arg0, char **, 0x7C) = arg0->m_rpkPath;
-    arg0->m_reqSize = 0x1000;
-    M2C_FIELD(arg0, void **, 0x88) = arg0->m_readBuf;
-    arg0->m_reqSeekWhence = 0;
-    arg0->m_reqSeekOff = 0;
-    arg0->m_reqCloseFlag = 0;
-    Xiiii_func_001BE524__10FileReaderP11FileReadReqi(arg0->m_fileReader, temp_s1, 0);
-    arg0->m_reqBuf = 0;
+    temp_s1 = &arg0->m_fileReq;
+    arg0->m_readBuf = func_00194588(0x1000);
+    new (temp_s1) FileReadReq;
+    arg0->m_fileReq.m_name = arg0->m_rpkPath;
+    arg0->m_fileReq.m_size = 0x1000;
+    arg0->m_fileReq.m_buf = arg0->m_readBuf;
+    arg0->m_fileReq.m_unk14 = 0;
+    arg0->m_fileReq.m_offset = 0;
+    arg0->m_fileReq.m_unk20 = 0;
+    arg0->m_fileReader.func_001BE524(temp_s1, 0);
+    arg0->m_fileReq.m_buf = 0;
 }
 
 extern "C" void mnuBase__vfunc_11(MnuBase *arg0)
 {
     if (arg0->m_readBuf != 0) {
-        arg0->m_reqSeekWhence = 0;
-        arg0->m_reqSeekOff = 0;
-        arg0->m_reqSize = 0;
-        arg0->m_reqBuf = 0;
-        arg0->m_reqCloseFlag = 1;
-        X_func_001BE524__10FileReaderP11FileReadReqi(arg0->m_fileReader, arg0->m_fileReq, 0);
-        X_func_00194688(arg0->m_readBuf);
+        arg0->m_fileReq.m_unk14 = 0;
+        arg0->m_fileReq.m_offset = 0;
+        arg0->m_fileReq.m_size = 0;
+        arg0->m_fileReq.m_buf = 0;
+        arg0->m_fileReq.m_unk20 = 1;
+        arg0->m_fileReader.func_001BE524(&arg0->m_fileReq, 0);
+        func_00194688(static_cast<char *>(arg0->m_readBuf));
         arg0->m_readBuf = 0;
     }
 }
