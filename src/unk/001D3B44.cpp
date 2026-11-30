@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "game/gamman.h"
 #include "game/gamtrg.h"
+#include "ror.h"
 struct GamSndMan;
 struct GamTaskMan;
 struct Tbl2_4370 {
@@ -404,11 +405,9 @@ INCLUDE_ASM("asm/nonmatchings/unk/001D3B44", func_001D50A8);
 extern "C" void func_001D5444(void) {
 }
 
-// NON_MATCHING: 1/113 differ, 1 edits
-#ifdef NON_MATCHING
 extern const char D_002FC178[];
 extern const GamCb225D0 D_002FC1D8;
-extern "C" ObjStat *func_001D2B8C(GamMan *, unsigned int);
+extern "C" ObjStat *func_001D2B8C(GamMan *, unsigned int) ASM_NOTHROW;
 extern "C" int func_001F5558(unsigned int, float *, const char *);
 extern "C" void func_001D890C(ObjStat *, float *);
 extern "C" int func_001D7C20(GamMan *, int *, unsigned int, StatOut544C *, void *);
@@ -448,6 +447,3 @@ extern "C" int func_001D544C(GamMan *arg0, unsigned int arg1, StatOut544C *arg2,
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/001D3B44", func_001D544C);
-#endif
