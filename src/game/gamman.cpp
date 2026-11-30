@@ -359,12 +359,6 @@ extern "C" void func_0018BC18(char *, int);
 extern "C" void func_00183B24(char *, int);
 extern "C" void X_del(void *) asm("__builtin_delete");
 extern "C" void func_0017762C(void *);
-struct ListNode {
-    ListNode *prev;
-    ListNode *next;
-    char pad[8];
-    int count;
-};
 extern "C" int func_00143D7C(char *, char *, int);
 extern "C" int func_001C6FE0(GamMan *, int, int, int);
 extern "C" void func_001CC250(GamMan *, int, int, int, int, int);
@@ -3357,22 +3351,23 @@ extern "C" void func_001CBD0C(GamMan *arg0)
     v0 += off;
     func_0017762C(v0);
 
-    // m_unk20B00.clear(): every node in use goes back to the free chain.
-    // Kept on ListNode: written with GamList<GamPair>::Chain the stores come
-    // out in another order (8 bytes longer).
-    ListNode *head1 = (ListNode *)((char *)&arg0->m_unk20B00.m_used.m_head.m_prev);
-    ListNode *head2 = (ListNode *)((char *)&arg0->m_unk20B00.m_free.m_head.m_prev);
+    typedef GamList<GamPair> List;
+    List::Chain *used = &arg0->m_unk20B00.m_used;
+    List::Chain *free = &arg0->m_unk20B00.m_free;
+    List::Node *head1 = &used->m_head;
+    List::Node *head2 = &free->m_head;
 
-    if (*(int *)((char *)head2 + 0x24) != 0 && head1->count != 0) {
-        head2->prev->next = head1->next;
-        head2->prev->next->prev = head2->prev;
-        head2->prev = head1->prev;
-        head2->prev->next = head2;
-        head2->count += head1->count;
-        head1->next = head1;
-        head1->count = 0;
+    // The free sentinel is the first member of the list.
+    if (reinterpret_cast<List *>(head2)->m_used.m_num != 0 && used->m_num != 0) {
+        head2->m_prev->m_next = head1->m_next;
+        head2->m_prev->m_next->m_prev = head2->m_prev;
+        head2->m_prev = head1->m_prev;
+        head2->m_prev->m_next = head2;
+        free->m_num += used->m_num;
+        head1->m_next = head1;
+        used->m_num = 0;
         asm("":::"memory");
-        head1->prev = head1;
+        head1->m_prev = head1;
     }
 }
 
