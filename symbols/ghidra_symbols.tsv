@@ -1,4 +1,5 @@
 addr	kind	class	name	size	source	mangled	signature	params
+00100008	function		_start	240	donor-arceodgui	_start		
 0010cffc	method	DogActor	vfunc_21	0	vtable-slot			
 0010e3ac	method	DogActor	vfunc_19	0	vtable-slot			
 0010e534	method	DogActor	vfunc_20	0	vtable-slot			
@@ -752,6 +753,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 002168bc	method	EventTestTask	vfunc_06	0	vtable-slot			
 002168f0	method	EventTestTask	vfunc_03	0	vtable-slot			
 002168f8	method	EventTestTask	vfunc_04	0	vtable-slot			
+00218470	function		dprintf	48	donor-arceodgui	dprintf		
 00237dd0	function		rxSndSysInit	5c	donor-popolo	rxSndSysInit		
 00237e30	function		rxSndSysTerm	80	donor-popolo	rxSndSysTerm		
 00237f90	function		rxSndSetOutputMode	4c	donor-popolo	rxSndSetOutputMode		
@@ -899,7 +901,6 @@ addr	kind	class	name	size	source	mangled	signature	params
 002422a8	function		rxSysRpcCall	c0	donor-popolo	rxSysRpcCall		
 00242368	function		RpcCallFinishedCallback	24	donor-popolo	RpcCallFinishedCallback		
 00242390	function		SysSifInit	3c	donor-popolo	SysSifInit		
-00242500	function		UpdateCdMmode	28	donor-popolo	UpdateCdMmode		
 00242528	function		rxSysOpen	50	donor-popolo	rxSysOpen		
 00242578	function		rxSysClose	38	donor-popolo	rxSysClose		
 00242740	function		ExceptionHandler	220	donor-popolo	ExceptionHandler		
@@ -1537,7 +1538,6 @@ addr	kind	class	name	size	source	mangled	signature	params
 00267ad8	function		TerminateLibrary	8	donor-suikot-layout	TerminateLibrary		
 00267ae0	function		ExecPS2	70	sce-sdb	ExecPS2		
 00267b50	function		LoadExecPS2	48	sce-sdb	LoadExecPS2		
-00267b98	function		Exit	28	donor-popolo	Exit		
 00267bc0	function		ExecOSD	4c	sce-sdb	ExecOSD		
 00267c30	function		kCopy	38	sce-sdb	kCopy		
 00267c78	function		InitAlarm	d4	sce-sdb	InitAlarm		

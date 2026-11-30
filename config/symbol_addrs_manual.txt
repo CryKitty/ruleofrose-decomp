@@ -668,3 +668,12 @@ _SndRpcTerm = 0x0023FBF8; // type:func
 _sceCd_cbLoop = 0x0024B598; // type:func size:0xD0
 vfiprintf = 0x0027BCD8; // type:func size:0x74
 func_002049D4 = 0x002049D4; // type:func size:0x2C
+
+// Ka 2 / Arc the Lad: End of Darkness donors (2026-11-30): a nameless Ka 2 symbol
+// and OpenSSL's sk_pop_free (Arc's NTGUI.ELF, a tiny wrapper) disagree with
+// PoPoLoCrois here; keep PoPoLoCrois' names. 0x218470 is the game's own debug
+// printf (EventTestTask's object): Arc's "dprintf" is the same tiny varargs
+// wrapper by coincidence, not the original name.
+UpdateCdMmode = 0x00242500; // type:func size:0x28
+Exit = 0x00267B98; // type:func size:0x28
+func_00218470 = 0x00218470; // type:func size:0x48

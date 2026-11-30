@@ -476,7 +476,8 @@ def write_outputs(syms, nodes, parents, vtables, order, src_strings, failed):
         f.write("// Names are GCC2-mangled: exact for provenance=linkonce, derived from the\n")
         f.write("// overridden method for provenance=vtable-override. Class__vfunc_NN names are\n")
         f.write("// placeholders until the real method is identified.\n")
-        f.write("_start = 0x00100008; // type:func // provenance=elf-entry\n")
+        if 0x00100008 not in syms:      # a donor may name the entry (with its size)
+            f.write("_start = 0x00100008; // type:func // provenance=elf-entry\n")
         used = set()
         for a in sorted(syms):
             s = syms[a]

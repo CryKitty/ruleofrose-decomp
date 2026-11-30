@@ -2,7 +2,7 @@
 // Names are GCC2-mangled: exact for provenance=linkonce, derived from the
 // overridden method for provenance=vtable-override. Class__vfunc_NN names are
 // placeholders until the real method is identified.
-_start = 0x00100008; // type:func // provenance=elf-entry
+_start = 0x00100008; // type:func size:0x240 // provenance=donor-arceodgui
 DogActor__vfunc_21 = 0x0010CFFC; // type:func // provenance=vtable-slot
 DogActor__vfunc_19 = 0x0010E3AC; // type:func // provenance=vtable-slot
 DogActor__vfunc_20 = 0x0010E534; // type:func // provenance=vtable-slot
@@ -756,6 +756,7 @@ release__11PS2Renderer = 0x002049D4; // type:func size:0x2C // provenance=donor-
 EventTestTask__vfunc_06 = 0x002168BC; // type:func // provenance=vtable-slot
 EventTestTask__vfunc_03 = 0x002168F0; // type:func // provenance=vtable-slot
 EventTestTask__vfunc_04 = 0x002168F8; // type:func // provenance=vtable-slot
+dprintf = 0x00218470; // type:func size:0x48 // provenance=donor-arceodgui
 rxSndSysInit = 0x00237DD0; // type:func size:0x5C // provenance=donor-popolo
 rxSndSysTerm = 0x00237E30; // type:func size:0x80 // provenance=donor-popolo
 rxSndSetOutputMode = 0x00237F90; // type:func size:0x4C // provenance=donor-popolo
@@ -903,7 +904,6 @@ rxSysRpcClose = 0x00242268; // type:func size:0x3C // provenance=donor-popolo
 rxSysRpcCall = 0x002422A8; // type:func size:0xC0 // provenance=donor-popolo
 RpcCallFinishedCallback = 0x00242368; // type:func size:0x24 // provenance=donor-popolo
 SysSifInit = 0x00242390; // type:func size:0x3C // provenance=donor-popolo
-UpdateCdMmode = 0x00242500; // type:func size:0x28 // provenance=donor-popolo
 rxSysOpen = 0x00242528; // type:func size:0x50 // provenance=donor-popolo
 rxSysClose = 0x00242578; // type:func size:0x38 // provenance=donor-popolo
 ExceptionHandler = 0x00242740; // type:func size:0x220 // provenance=donor-popolo
@@ -1541,7 +1541,6 @@ SetArg = 0x002679C0; // type:func size:0x118 // provenance=sce-sdb
 TerminateLibrary = 0x00267AD8; // type:func size:0x8 // provenance=donor-suikot-layout
 ExecPS2 = 0x00267AE0; // type:func size:0x70 // provenance=sce-sdb
 LoadExecPS2 = 0x00267B50; // type:func size:0x48 // provenance=sce-sdb
-Exit = 0x00267B98; // type:func size:0x28 // provenance=donor-popolo
 ExecOSD = 0x00267BC0; // type:func size:0x4C // provenance=sce-sdb
 kCopy_00267C30 = 0x00267C30; // type:func size:0x38 // provenance=sce-sdb
 InitAlarm = 0x00267C78; // type:func size:0xD4 // provenance=sce-sdb

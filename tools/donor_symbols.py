@@ -78,6 +78,18 @@ DONORS = [
      "e9060f4957b61e1b9790b141e446460e1b8877fc1f22f5c6603337d4ff147727", ".text", None),
     ("toca3", "disc/toca3_sym/RD3.ELF",
      "337e6dee1ec640ae96b5fbe2791a73e8103cab4ee9f1b78997a35c22a0ca1449", ".text", None),
+    # Ka 2: Let's Go Hawaii (SCPS-15045, SCEJ, retail disc mastered
+    # 2003-06-08): the shipped SCPS_150.45 keeps .symtab, .relmain and DWARF 1
+    # like PoPoLoCrois. Arc the Lad: End of Darkness prototype (2005-01-11,
+    # "For Print Preview Only 1-28-2005", Hidden Palace): the main ELF is
+    # stripped, but DATAIMG/NTGUI/NTGUI.ELF (.symtab + .mdebug) and the
+    # relocatable DLL/DO_DNAS.DLL (.symtab + .rel.text) keep their names.
+    ("ka2", "disc/ka2/SCPS_150.45",
+     "b46c7cf9bd951eeb043e5595bc1eab90f6626212c9facc1bc96c6f7e946dd0cc", "main", ".relmain"),
+    ("arceodgui", "disc/arceod_0111/DATAIMG_NTGUI_NTGUI.ELF",
+     "d028e4e084a52e400a9dff14df1c8027fb5827e7f0a5ab29925d4178a831ee0e", ".text", None),
+    ("arceoddnas", "disc/arceod_0111/DLL_DO_DNAS.DLL",
+     "57fdd2d6e789ad61eedac0cff84a459fdbeb1e28da3f76d086f368c48104cd65", ".text", ".rel.text"),
     # Tried 2026-11-29 and left out: Sakura Taisen 3 (SLPM-65900) and Steamboy
     # (SLPS-25502, demo SLPM-60265) keep DWARF 1 names (tools/dwarf1.py reads
     # them) but are Metrowerks builds: 0 and 3 matches, and those 3 are the
