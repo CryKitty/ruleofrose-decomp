@@ -249,6 +249,7 @@ public:
     int (TskMovePhysic::*m_func)();     // +0x70
     unsigned char m_pad78[0x8];
 
+    TskMovePhysic(unsigned int, void *) asm("func_001EEAEC");
     virtual int get_task_type() { return 0; }
     virtual void init() {}
     virtual int exec(int, int, void *);

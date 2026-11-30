@@ -134,92 +134,75 @@ extern "C" int func_001FD6BC(TskEnemyAct *arg0)
     return 0;
 }
 
-// NON_MATCHING: 235/252 differ, 32 relocs differ (size 0x3F0, game 0x3FC), 31 edits
+// NON_MATCHING: 0 text diffs (MATCH in .text); blocked by TU merge with TskEnemyMove (0x0020067C) — ee-gcc deduplicates DogModel::getNodeIndexByName ASSERT strings ("dog/dogmodel.h", "m_i3r_root", "p") against func_0020313C
 #ifdef NON_MATCHING
-extern int sysD9BC asm("D_006E9840");
-extern int queueD9BC asm("D_007A3D80");
-extern const char nameD9BC[] asm("D_002FF0A0");
-extern const char fileD9BC[] asm("D_002FF0A8");
-extern const char rootD9BC[] asm("D_002FF0B8");
-extern const char ptrD9BC[] asm("D_002FF0C8");
-extern "C" void assertD9BC(const char *, int, const char *) asm("ror_assert");
-extern "C" float yawD9BC(void *) asm("func_0010A650__8DogActor");
-extern "C" float sqrtf( float );
-extern "C" void *memset(void *, int, unsigned int);
-struct MotionD9BC { float v[8]; };
-struct ModelD9BC { char pad[148]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void call(float *, int); };
-extern "C" int d9_idx(void *, int) asm("func_001CBE38");
-extern "C" void d9_attach(void *, int, int, int) asm("attachActor__9MagSystemiii");
-extern "C" void d9_rot(void *, int, float *) asm("func_001D06B8");
-extern "C" int d9_bone(int, const char *) asm("func_0022B3D8");
-extern "C" void d9_pos(void *, int, float *) asm("func_001CFBE4");
-extern "C" void d9_setrot(void *, int, float *) asm("func_001CFE78");
-extern "C" void d9_effect(void *, int, int, int, int, int, float) asm("func_001331F4");
-extern "C" void * d9_alloc(unsigned int) asm("__builtin_new");
-extern "C" void d9_ctor(void *, int, MotionD9BC *) asm("func_001EEAEC");
-extern "C" void d9_queue(void *, int, int, int, int, void *, int, int, int) asm("func_001E71FC");
-extern "C" void d9_state(int, int) asm("func_0016A8A4");
-extern "C" void d9_start(int, int, int, int, int, float, float) asm("func_001F5BDC");
-extern "C" int d9_done(void *, int) asm("func_001D19A8");
-extern "C" int func_001FD9BC(void *arg0) {
-    float rot[4], pos[4], matrix[16], offset[4];
-    MotionD9BC motion, temp;
-    int mode = M2C_FIELD(arg0, int *, 0x20);
-    char *actor = (char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)&D_006FBD80 + 0x2920);
-    switch (mode) {
-    case 0: {
-        d9_state(M2C_FIELD(arg0, int *, 0x10), 11);
-        d9_start(M2C_FIELD(arg0, int *, 0x10), M2C_FIELD(arg0, int *, 0x24), -1, 0, 0, 0.016666667f, yawD9BC(actor));
-        int nextmode = M2C_FIELD(arg0, int *, 0x20) + 1;
-        M2C_FIELD(arg0, int *, 0x1C) = 0;
-        M2C_FIELD(arg0, int *, 0x20) = nextmode;
+struct TskEnemyThrowParam {
+    float m_v[8];
+};
+
+extern "C" int func_001FD9BC(TskEnemyAct *arg0)
+{
+    float rot[4];
+    float pos[4];
+    float mtx[4][4];
+    float offset[4];
+    TskEnemyThrowParam motion;
+    TskEnemyThrowParam temp;
+    DogActor *actor = D_006FBD80.getActor(arg0->m_chrID);
+    switch (arg0->m_step) {
+    case 0:
+        func_0016A8A4(arg0->m_oid, 0xB);
+        func_001F5BDC(arg0->m_oid, arg0->m_mtnNo, -1, 0, 0, 1.0f / 60.0f, actor->func_0010A650());
+        arg0->m_step++;
+        arg0->m_timer = 0;
         break;
-    }
     case 1:
-        if (M2C_FIELD(arg0, int *, 0x1C) >= M2C_FIELD(arg0, int *, 0x44)) {
-            int index = d9_idx(&D_007812C0, M2C_FIELD(arg0, int *, 0x4C));
-            d9_attach(&sysD9BC, index, -1, 0);
-            d9_rot(&D_007812C0, M2C_FIELD(arg0, int *, 0x10), rot);
-            const char *name = nameD9BC;
-            char *model = (char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)&D_006FBD80 + 0x2920);
-            if (!M2C_FIELD(model, int *, 0x11C)) assertD9BC(fileD9BC, 305, rootD9BC);
-            if (!name) assertD9BC(fileD9BC, 305, ptrD9BC);
-            int bone = d9_bone(M2C_FIELD(model, int *, 0x11C), name);
-            offset[0] = 0.0f; offset[1] = 0.0f; offset[2] = 0.0f;
-            ((ModelD9BC *)((char *)((M2C_FIELD(arg0, int *, 0x14) * 0x4D0) + (int)&D_006FBD80 + 0x2920)))->call(matrix, bone);
-            pos[0] = matrix[12] + offset[0];
-            pos[1] = matrix[13] + offset[1];
-            pos[2] = matrix[14] + offset[2];
-            d9_rot(&D_007812C0, M2C_FIELD(arg0, int *, 0x10), rot);
-            d9_pos(&D_007812C0, M2C_FIELD(arg0, int *, 0x4C), pos);
-            float x = sinf(rot[1]) * M2C_FIELD(arg0, float *, 0x58);
-            float z = cosf(rot[1]) * M2C_FIELD(arg0, float *, 0x58);
-            float length = sqrtf(x * x + z * z);
-            memset(&temp, 0, 32);
-            temp.v[0] = x;
-            float y = length * cosf(M2C_FIELD(arg0, float *, 0x54));
-            temp.v[2] = z;
-            temp.v[4] = 1.0f;
-            temp.v[1] = y;
+        if (arg0->m_timer >= arg0->m_unk44) {
+            int index = func_001CBE38(&D_007812C0, arg0->m_unk4C);
+            D_006E9840.attachActor(index, -1, 0);
+            func_001D06B8(&D_007812C0, arg0->m_oid, rot);
+            int bone = D_006FBD80.getActor(arg0->m_chrID)->getNodeIndexByName("p_hn_r");
+            offset[0] = 0.0f;
+            offset[1] = 0.0f;
+            offset[2] = 0.0f;
+            D_006FBD80.getActor(arg0->m_chrID)->vfunc17(mtx, bone);
+            pos[0] = mtx[3][0] + offset[0];
+            pos[1] = mtx[3][1] + offset[1];
+            pos[2] = mtx[3][2] + offset[2];
+            func_001D06B8(&D_007812C0, arg0->m_oid, rot);
+            func_001CFBE4(&D_007812C0, arg0->m_unk4C, pos);
+            float vx = sinf(rot[1]) * arg0->m_unk58[0];
+            float vz = cosf(rot[1]) * arg0->m_unk58[0];
+            float len = sqrtf(vx * vx + vz * vz);
+            memset(&temp, 0, sizeof(temp));
+            temp.m_v[0] = vx;
+            float vy = len * cosf(arg0->m_unk54f);
+            temp.m_v[2] = vz;
+            temp.m_v[4] = 1.0f;
+            temp.m_v[1] = vy;
             motion = temp;
-            d9_setrot(&D_007812C0, M2C_FIELD(arg0, int *, 0x4C), rot);
-            d9_effect(&D_006FBD80, index, 1, 0, 0, 0, 0.016666695f);
-            void *task = d9_alloc(128);
-            d9_ctor(task, M2C_FIELD(arg0, int *, 0x4C), &motion);
-            d9_queue(&queueD9BC, 1, -1, 1, 0, task, 0, 0, mode);
-            M2C_FIELD(arg0, int *, 0x20) = 20;
+            func_001CFE78(&D_007812C0, arg0->m_unk4C, rot);
+            func_001331F4(&D_006FBD80, index, 1, 0, 0, 0, 0.016666695f);
+            CmnITask *task = (CmnITask *)operator new(0x80);
+            func_001EEAEC(task, arg0->m_unk4C, &motion);
+            func_001E71FC(&D_007A3D80, 1, -1, 1, 0, task, 0, 0, 1);
+            arg0->m_step = 20;
         }
         break;
     case 10:
-        if (M2C_FIELD(arg0, int *, 0x1C) == 30) return 1;
+        if (arg0->m_timer == 30) {
+            return 1;
+        }
         break;
     case 20:
-        if (d9_done(&D_007812C0, M2C_FIELD(arg0, int *, 0x10))) return 1;
+        if (func_001D19A8(&D_007812C0, arg0->m_oid) != 0) {
+            return 1;
+        }
         break;
     case 999:
         return 1;
     }
-    M2C_FIELD(arg0, int *, 0x1C) = M2C_FIELD(arg0, int *, 0x1C) + 1;
+    arg0->m_timer++;
     return 0;
 }
 #else
@@ -298,88 +281,63 @@ extern "C" int func_001FDF8C(TskEnemyAct *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FE160);
 
-// NON_MATCHING: 4/175 differ, 4 edits
+// NON_MATCHING: 0 text diffs (MATCH in .text); blocked by TU merge with TskEnemyMove (0x0020067C) — ee-gcc deduplicates DogModel::getNodeIndexByName ASSERT strings ("dog/dogmodel.h", "m_i3r_root", "p") against func_0020313C
 #ifdef NON_MATCHING
-#define M2C_ULONG(expr, offset) (((e87_ulong *)((char *)(expr) + (offset)))->v)
-extern "C" int e87_X___builtin_new(int) asm("__builtin_new");
-extern "C" int e87_X_attachActor__9MagSystemiii(...) asm("attachActor__9MagSystemiii");
-extern "C" int e87_X_func_00163BE4(...) asm("func_00163BE4");
-extern "C" int e87_X_func_001CBE38(...) asm("func_001CBE38");
-extern "C" int e87_X_func_001CBEDC(int,int) asm("func_001CBEDC");
-extern "C" int e87_X_func_001CFBE4(...) asm("func_001CFBE4");
-extern "C" int e87_X_func_001D1410(...) asm("func_001D1410");
-extern "C" int e87_X_func_001DA228(...) asm("func_001DA228");
-extern "C" int e87_X_func_001DA740(...) asm("func_001DA740");
-extern "C" int e87_X_func_001E71FC(...) asm("func_001E71FC");
-extern "C" int e87_X_func_001EEAEC(...) asm("func_001EEAEC");
-extern "C" int e87_X_func_0022B3D8(...) asm("func_0022B3D8");
-extern "C" int e87_X_ror_assert(...) asm("ror_assert");
-extern const char D_002FF0A0[];
-extern const char D_002FF0A8[];
-extern const char D_002FF0B8[];
-extern const char D_002FF0C8[];
-extern int D_002FF110;
-extern int sysE87 asm("D_006E9840");
-struct copyE87 { int w[5]; };
-struct e87_ulong { long v; } __attribute__((packed));
-struct e87_v94 { char pad[148]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual int call(int, int); };
-extern "C" void func_001FE87C(int arg0, int arg1, int arg2, unsigned short arg3, int arg4)
-{
-    struct { int sp10; char pad14[44]; float sp40; float sp44; float sp48; char pad4C[4]; float sp50; float sp54; float sp58; char pad5C[4]; int sp60; short sp64; char pad66[10]; float sp70; float sp74; float sp78; char pad7C[4]; int sp80[5]; } stack;
-    int temp_v1_2;
-    int temp_v0;
-    register int temp_s0 PS2_REG("$16");
-    int temp_v0_2;
-    int temp_v0_3;
-    int temp_v1;
-    register int var_s1 PS2_REG("$17");
-    register int var_s1_2 PS2_REG("$17");
-    int temp_s0_2;
-    int temp_v1_3;
+struct TskEnemyDropParam {
+    float m_x;
+    float m_y;
+    float m_z;
+    int m_unk0C;
+    int m_unk10;
+};
 
-    temp_s0 = arg3 & 0xFFFF;
-    e87_X_func_001DA228(arg0, 0x67, (int)&stack.sp60);
-    if (stack.sp60 != 0) {
-        temp_v1 = M2C_FIELD(arg0, int *, 0x3EC);
-        var_s1 = 0;
-        if (temp_v1 & 8) {
-            var_s1 = (unsigned int)(temp_v1 & 0x10) > 0;
-        }
-        var_s1_2 = var_s1;
-        if (arg4 & 0x100) var_s1_2 = 1;
-        if ((e87_X_func_00163BE4((int)&D_007B2140, arg1) == 2) && (temp_v0 = e87_X_func_001CBEDC((int)&D_007812C0, stack.sp60), stack.sp64 = temp_v0, (temp_v0 == 0xA2E))) {
-            if ((temp_s0 == 0xBC3) || (temp_s0 == 0xBC1)) {
-                var_s1_2 = 1;
+extern "C" void func_001FE87C(ACHRstat *arg0, unsigned int arg1, int arg2, unsigned short arg3, int arg4)
+{
+    float mtx[4][4];
+    float offset[4];
+    unsigned int itemOid;
+    unsigned short uid;
+    float pos[4];
+    TskEnemyDropParam dropParam;
+
+    func_001DA228(arg0, 0x67, &itemOid);
+    if (itemOid != 0) {
+        int flags = arg0->m_unk3EC[0];
+        int drop = 0;
+        if (flags & 8) {
+            if (flags & 0x10) {
+                drop = 1;
             }
         }
-        if ((temp_s0 == 0xBC3) || (var_s1_2 != 0)) {
-            temp_v1_2 = (int) D_002FF0A0;
-            temp_s0_2 = (int)&D_006FE6A0 + (arg2 * 0x4D0);
-            if (M2C_FIELD(temp_s0_2, int *, 0x11C) == 0) {
-                e87_X_ror_assert((int) D_002FF0A8, 0x131, (int) D_002FF0B8);
+        if (arg4 & 0x100) {
+            drop = 1;
+        }
+        if (func_00163BE4(&D_007B2140, arg1) == 2) {
+            uid = func_001CBEDC(&D_007812C0, itemOid);
+            if (uid == 0xA2E && (arg3 == 0xBC3 || arg3 == 0xBC1)) {
+                drop = 1;
             }
-            if (temp_v1_2 == 0) {
-                e87_X_ror_assert((int) D_002FF0A8, 0x131, (int) D_002FF0C8);
-            }
-            temp_v0_2 = e87_X_func_0022B3D8(M2C_FIELD(temp_s0_2, int *, 0x11C), temp_v1_2);
-            stack.sp50 = 0.0f;
-            stack.sp54 = 0.0f;
-            stack.sp58 = 0.0f;
-            ((e87_v94 *)(temp_s0_2))->call((int)&stack.sp10, temp_v0_2);
-            stack.sp70 = stack.sp40 + stack.sp50;
-            stack.sp74 = stack.sp44 + stack.sp54;
-            stack.sp78 = stack.sp48 + stack.sp58;
-            e87_X_func_001CFBE4((int)&D_007812C0, stack.sp60, (int)&stack.sp70);
-            e87_X_func_001D1410((int)&D_007812C0, stack.sp60, 0x04000000);
-            e87_X_attachActor__9MagSystemiii((int)&sysE87, e87_X_func_001CBE38((int)&D_007812C0, stack.sp60), -1, 0);
-            *(copyE87 *)stack.sp80 = *(copyE87 *)&D_002FF110;
-            temp_v0_3 = e87_X___builtin_new(0x80);
-            e87_X_func_001EEAEC(temp_v0_3, stack.sp60, (int)&stack.sp80);
-            e87_X_func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, temp_v0_3, 0, 0, 1);
-            stack.sp64 = 0xA00;
-            e87_X_func_001DA740(arg0, 0x66, (int)&stack.sp64);
-            stack.sp60 = 0;
-            e87_X_func_001DA740(arg0, 0x67, (int) (int)&stack.sp60);
+        }
+        if (arg3 == 0xBC3 || drop != 0) {
+            DogActor *actor = &D_006FE6A0[arg2];
+            int bone = actor->getNodeIndexByName("p_hn_r");
+            offset[0] = 0.0f;
+            offset[1] = 0.0f;
+            offset[2] = 0.0f;
+            actor->vfunc17(mtx, bone);
+            pos[0] = mtx[3][0] + offset[0];
+            pos[1] = mtx[3][1] + offset[1];
+            pos[2] = mtx[3][2] + offset[2];
+            func_001CFBE4(&D_007812C0, itemOid, pos);
+            func_001D1410(&D_007812C0, itemOid, 0x04000000);
+            D_006E9840.attachActor(func_001CBE38(&D_007812C0, itemOid), -1, 0);
+            static const TskEnemyDropParam initParam = { 2.0f, -15.0f, 2.0f, 0, 0 };
+            dropParam = initParam;
+            func_001E71FC(&D_007A3D80, 1, -1, 1, 0, new TskMovePhysic(itemOid, &dropParam), 0, 0, 1);
+            uid = 0xA00;
+            func_001DA740(arg0, 0x66, &uid);
+            itemOid = 0;
+            func_001DA740(arg0, 0x67, &itemOid);
         }
     }
 }

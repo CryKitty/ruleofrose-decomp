@@ -22,6 +22,7 @@
 #include "emy/emy.h"
 #include "snd/sndman.h"
 #include "unk/WrdSrv.h"
+#include "unk/TskMsgMan.h"
 
 struct TskEnemyMoveParam {
     unsigned int m_oid;                 // +0x00
@@ -230,8 +231,10 @@ int func_001FBB04(TskEnemyAct *);
 // Functions in unk/TskEnemyMove.cpp.
 int func_001FD424(TskEnemyAct *);
 int func_001FD6BC(TskEnemyAct *);
+int func_001FD9BC(TskEnemyAct *);
 int func_001FDDB8(TskEnemyAct *);
 int func_001FDF8C(TskEnemyAct *);
+void func_001FE87C(ACHRstat *, unsigned int, int, unsigned short, int);
 void func_001FF25C(TskEnemyAct *);
 int func_001FF2E0(TskEnemyAct *);
 int func_001FF494(TskEnemyAct *);
