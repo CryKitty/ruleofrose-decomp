@@ -195,7 +195,8 @@ public:
     int m_unk853B4;                 // +0x853B4
     unsigned char m_unk853B8[0x74]; // +0x853B8
     SctMap m_sctMap;                // +0x8542C
-    unsigned char m_unk85494[0x4C]; // +0x85494
+    int m_unk85494;                 // +0x85494
+    unsigned char m_unk85498[0x48]; // +0x85498
     MagScene *m_unk854E0;           // +0x854E0
     int m_unk854E4;                 // +0x854E4
     MagScene *m_unk854E8;           // +0x854E8
