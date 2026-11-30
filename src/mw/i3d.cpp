@@ -2039,7 +2039,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E368);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E390);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3A0);
+I3rItemEntry *func_0022E3A0(I3rItem *theItem)
+{
+    I3rItemData *data = theItem->m_data;
+    return &data->m_entries[I3D_U24(data->m_unk4)];
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3C0);
 
