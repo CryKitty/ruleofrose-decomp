@@ -1,4 +1,11 @@
 #include "include_asm.h"
+#include "sdk/string.h"
+struct SeManager {
+    char *m_unk00[0x20];
+    int m_unk80;
+    int m_unk84;
+    int m_unk88;
+};
 extern "C" int Xii___builtin_delete(int) asm("__builtin_delete");
 extern "C" int Xii_func_001F723C(int) asm("func_001F723C");
 extern int _vt$10EmyManager;
@@ -43,7 +50,12 @@ extern "C" void func_001F6CEC(int arg0)
     Xii_func_001CF95C((int)&D_007812C0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/SeManager", func_001F6D20);
+extern "C" void func_001F6D20(SeManager *self, char *str)
+{
+    self->m_unk00[self->m_unk80] = str;
+    self->m_unk00[self->m_unk80][strlen(str)] = 0;
+    self->m_unk80++;
+}
 
 extern "C" void func_001F6D84(int arg0)
 {
