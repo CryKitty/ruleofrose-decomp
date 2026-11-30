@@ -10,11 +10,12 @@ extern "C" void func_00223260(int, int);
 extern "C" int func_0021A8E0(tag_I3rRoot_s *);
 extern "C" int func_00226C58(void *, void *, float (*)[4]);
 extern "C" void func_0013AB30(MagScene *, int, int, void *, int, int, int);
+extern "C" void func_0013B870(MagScene *, DogActor *, void *);
 extern const char D_002EDFD0[];
 extern const char D_002EE020[];
 extern const char D_002EE1D0[];
 struct MagSceneSortItem {
-    int m_unk00;
+    DogActor *m_unk00;
     int m_key;
     int m_unk08;
     int m_unk0C;
@@ -193,7 +194,39 @@ extern "C" void func_0013B580(MagScene *scene, MagSceneSortItem *theArray, int t
     }
 }
 
+// NON_MATCHING: 54/135 differ, 6 relocs differ (size 0x21C, game 0x220), 4 edits
+#ifdef NON_MATCHING
+extern "C" void func_0013B650(MagScene *scene, MagSceneSortItem *theArray, int theMaxArray, void **theRenderStage, int theMaxStage, int arg5)
+{
+    ((theArray) ? (void)0 : ror_assert(D_002EDFD0, 0x75E, D_002EE1D0));
+    ((theMaxArray > 0) ? (void)0 : ror_assert(D_002EDFD0, 0x75F, "theMaxArray > 0"));
+    ((theRenderStage) ? (void)0 : ror_assert(D_002EDFD0, 0x760, "theRenderStage"));
+    ((theMaxStage > 0) ? (void)0 : ror_assert(D_002EDFD0, 0x761, "theMaxStage > 0"));
+
+    int lightsetno;
+    DogActor *pactor;
+    if (arg5 == 0 && scene->m_unk85494 != 0) {
+        MagSceneSortItem *p = theArray;
+        for (int i = 0; i < theMaxArray; i++, p++) {
+            pactor = p->m_unk00;
+            ((pactor) ? (void)0 : ror_assert(D_002EDFD0, 0x770, "pactor"));
+            lightsetno = pactor->getLightID();
+            ((lightsetno < theMaxStage) ? (void)0 : ror_assert(D_002EDFD0, 0x773, "lightsetno < theMaxStage"));
+            func_0013B870(scene, pactor, theRenderStage[lightsetno]);
+        }
+    }
+    MagSceneSortItem *p = theArray;
+    for (int i = 0; i < theMaxArray; i++, p++) {
+        pactor = p->m_unk00;
+        ((pactor) ? (void)0 : ror_assert(D_002EDFD0, 0x781, "pactor"));
+        lightsetno = pactor->getLightID();
+        ((lightsetno < theMaxStage) ? (void)0 : ror_assert(D_002EDFD0, 0x785, "lightsetno < theMaxStage"));
+        pactor->vfunc12(theRenderStage[lightsetno], &scene->m_soundTransform.m_unk50, &scene->m_soundTransform.m_unk40);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B650);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenerender", func_0013B870);
 
