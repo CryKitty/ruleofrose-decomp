@@ -43,3 +43,13 @@ All stripped. Siren 2 links RX 4 (no i3d): **96.9 %** of our RX code's instructi
 and BLOOD+ carry nearly the same RX build as ours, so a PC reimplementation of RX for Siren 2
 (YamiPan) is close to what our port needs. Siren 1 has neither RX nor i3d. The Arc the Lad
 2002-04-04 archive from debugging.games is byte-identical to disc/arc_koga/DATAIMG_KOGA_MAIN_OLD.ELF.
+
+## William's answers (Discord, 2026-11-30)
+
+- Licence: the Pan ports (RosePan, YamiPan...) are **GPL-3.0**; he is fine with us using his
+  code and citing him. Decision (owner): the decomp stays MIT; the PC/Vita port will be a separate
+  GPL-3.0 repository, where his code can go. Nothing of his code enters this repository.
+- His PS2-SDK layer is his own code: nothing from Sony's SDK or ps2dev.
+- Siren 2 reuses the same RX library (we measured 96.9 %), nothing of the rendering.
+- VU1: not emulated but reimplemented on the GPU; most of i3d's VU1 math can be dropped on a
+  modern GPU, only the lighting was kept exact. The likely route for our port too.
