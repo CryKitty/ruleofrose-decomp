@@ -31,6 +31,9 @@ extern "C" int func_00187464(MsgWin *);
 extern "C" int func_001874AC(MsgWin *);
 extern "C" int func_001875C0(MsgWin *, int);
 extern "C" void sceVu0AddVector(float *, float *, const float *);
+extern "C" int func_001D9F84(ACHRstat *);
+extern "C" int func_001DA05C(ACHRstat *);
+extern "C" void func_001D8FEC(ObjStat *, int);
 struct GamSysWork4440 {
     int m_unk00[0x144 / 4];
     int m_unk144;
@@ -95,7 +98,6 @@ extern "C" int Xiii_func_001DB7CC(int, int) asm("func_001DB7CC");
 extern "C" int Xiiii_func_001CB8E4(int, int, int) asm("func_001CB8E4");
 extern "C" int Xiiiiiif_func_001331F4(int, int, int, int, int, float) asm("func_001331F4");
 extern "C" int Xiiu_func_001C96C8(int, unsigned int) asm("func_001C96C8");
-extern "C" void GamRotGetActor(void *, float *) asm("func_001D8964");
 extern "C" int Xii_func_001D966C(int) asm("func_001D966C");
 extern "C" int Xiiii_func_001D9044(int, int, int) asm("func_001D9044");
 extern "C" int Xiiii_loadModel__9MagSystemii(int, int, int) asm("loadModel__9MagSystemii");
@@ -234,7 +236,7 @@ struct SceneStub_687C {
 extern SceneStub_687C gScene_687C asm("D_006FBD80");
 extern "C" void func_001F688C();
 extern "C" void func_001D8F04(void *, float *);
-extern "C" void func_001D8964(void *, float *);
+extern "C" void func_001D8964(ObjStat *, float *);
 extern "C" void func_001E100C(void *, float *);
 extern "C" void func_001DEE78(void *, float *, float *);
 static inline GamItem *itemAt_8AE8(GamItem *base, int off)
@@ -479,12 +481,8 @@ extern "C" int Xii_func_00144334(int) asm("func_00144334");
 extern "C" int Xii_func_0018FEBC(int) asm("func_0018FEBC");
 extern "C" int Xii_func_001BE048(int) asm("func_001BE048");
 extern "C" int Xii_func_001D8DC4(int) asm("func_001D8DC4");
-extern "C" void Xii_func_001D8FEC(int, int) asm("func_001D8FEC");
 extern "C" int Xii_func_001D9F40(int) asm("func_001D9F40");
-extern "C" int Xii_func_001D9F84(int) asm("func_001D9F84");
-extern "C" int Xii_func_001DA05C(int) asm("func_001DA05C");
 extern "C" int Xiii_func_0018BCC0(int, int) asm("func_0018BCC0");
-extern "C" int Xiii_func_001D8964(int, int) asm("func_001D8964");
 extern "C" int Xiiii_func_0011825C__9MagSystemii(int, int, int) asm("func_0011825C__9MagSystemii");
 extern "C" int Xiiii_func_0018F744(int, int, int) asm("func_0018F744");
 extern "C" int Xiiii_func_001C82F8(int, int, int) asm("func_001C82F8");
@@ -1032,7 +1030,7 @@ extern "C" void func_001C526C(GamMan *arg0)
     if (!arg0->chkSysFlg2(0x8000000)) {
         if (arg0->m_pc != 0) {
             func_001D8F04(arg0->m_pc, arg0->m_pcPos);
-            func_001D8964(arg0->m_pc, arg0->m_pcRot);
+            func_001D8964((ObjStat *)arg0->m_pc, (float *)arg0->m_pcRot);
         }
         if (arg0->m_dog != 0) {
             func_001D8F04(arg0->m_dog, arg0->m_dogPos);
@@ -3732,7 +3730,7 @@ extern "C" void func_001CD404(GamMan *self)
     float *pcRot = self->m_pcRot;
     float *pcPos = self->m_pcPos;
     func_001D890C((int)self->m_pc, (int)pcPos);
-    GamRotGetActor(self->m_pc, pcRot);
+    func_001D8964((ObjStat *)self->m_pc, (float *)pcRot);
     float *savedRot = rot;
     register u_long128 state PS2_REG("$6") = *(u_long128 *)pcRot;
     *(u_long128 *)savedRot = state;
@@ -4180,10 +4178,10 @@ extern "C" void func_001CFDA4(int arg0, unsigned int arg1, int arg2)
     register unsigned int a3 PS2_REG("$7") = v0 & 3;
     switch (a3) {
     case 1:
-        Xii_func_001D8FEC(Xiiu_func_001D2B8C(arg0, arg1), arg2);
+        func_001D8FEC((ObjStat *)(Xiiu_func_001D2B8C(arg0, arg1)), arg2);
         break;
     case 2:
-        Xii_func_001D8FEC(Xiiu_func_001D2BA8(arg0, arg1), arg2);
+        func_001D8FEC((ObjStat *)(Xiiu_func_001D2BA8(arg0, arg1)), arg2);
         break;
     }
 }
@@ -4240,7 +4238,7 @@ extern "C" void func_001D024C(int self, unsigned int oid, float angle)
     }
     case 1: {
         void *object = (void *)Xiiu_func_001D2B8C(self, oid);
-        GamRotGetActor(object, rotation);
+        func_001D8964((ObjStat *)object, (float *)rotation);
         rotation[1] = angle;
         func_001D8A8C((ObjStat *)object, (float *)rotation);
         break;
@@ -4343,7 +4341,7 @@ extern "C" int func_001D06B8(int arg0, unsigned int arg1, int arg2)
     if (var_v0 != 0) {
         switch (temp_v1) {                          
         case 1:
-            Xiii_func_001D8964(Xiiu_func_001D2B8C((int) arg0, arg1), (int) arg2);
+            func_001D8964((ObjStat *)(Xiiu_func_001D2B8C((int) arg0, arg1)), (float *)arg2);
 block_6:
             var_v0 = (int) 1;
             
@@ -4652,7 +4650,7 @@ extern "C" int func_001D19A8(int arg0, unsigned int arg1)
     temp_a2 = (arg1 >> 0x1C) & 3;
     switch (temp_a2) {                              
     case 1:
-        return Xii_func_001D9F84(Xiiu_func_001D2B8C(arg0, arg1));
+        return func_001D9F84((ACHRstat *)(Xiiu_func_001D2B8C(arg0, arg1)));
     case 2:
         return 0;
     default:
@@ -4667,7 +4665,7 @@ extern "C" int func_001D19F8(int arg0, unsigned int arg1)
     temp_a2 = (arg1 >> 0x1C) & 3;
     switch (temp_a2) {                              
     case 1:
-        return Xii_func_001DA05C(Xiiu_func_001D2B8C(arg0, arg1));
+        return func_001DA05C((ACHRstat *)(Xiiu_func_001D2B8C(arg0, arg1)));
     case 2:
         return 0;
     default:
