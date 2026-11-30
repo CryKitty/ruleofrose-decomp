@@ -125,7 +125,7 @@ judgement and go to Sonnet.
   evidence per boundary, in the format of config/splits_manual.tsv; also
   which of our still-unnamed SDK functions sit inside a known object.
   Output notes/research/R31-sdk-split.md; nothing applied.
-- [ ] R32 The sequence (event script) format and VM, for tools/seqdis.py
+- [x] R32 The sequence (event script) format and VM, for tools/seqdis.py
   (2026-11-30, owner: "adelante con 4"). The game runs its rooms, events
   and chapters from compiled scripts; the interpreter is in
   sequence/sequence (0x20D624, many `return 0` stubs: natives?) and
@@ -144,6 +144,12 @@ judgement and go to Sonnet.
   README says its seqdis.py "disassembles a sequence script image from its
   pack: functions, natives by number, strings at their load" (idea only;
   its code has no licence).
+  Done 2026-11-30 (Sonnet, notes/research/R32-sequence-vm.md): scripts are
+  real MIPS code (ELFR101 images in RTPK packs, 1,150 of them) run by a MIPS
+  interpreter; natives are jal to 0x144+0x40n (table D_002D90F8, 41 real,
+  471 stubs). Checked: the worked example reproduces with tools/seqdis.py.
+  Side finding: system/sysnowloading (0x204BF8..0x20D624) is the script
+  native library, a misnamed split (rename when evidence gives the path).
 - [x] R28 Which near misses Smoke can close (2026-11-23). Smoke
   (tools/cpp_perm.py + tools/cpp_perm_queue.py, log
   build/workers/cpp-perm.log, runs in build/cpp_perm/) has 3 matches in
