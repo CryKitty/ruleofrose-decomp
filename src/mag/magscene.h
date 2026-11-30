@@ -17,6 +17,7 @@ class DogCamera;
 #include "mag/maglifebwn.h"
 #include "spr/sprtexture.h"
 #include "unk/WrdSrv.h"
+#include "mag/magloader.h"
 
 class BedPad;
 class MagLifeWindow;
@@ -97,7 +98,10 @@ public:
     int m_shadow_type;              // +0x02040
     void *m_shadow_light;           // +0x02044
     unsigned char m_unk02048[8];
-    unsigned char m_light_pool[0x250]; // +0x02050: DogLightPool (and what follows it)
+    unsigned char m_light_pool[0x10C]; // +0x02050: DogLightPool
+    MagCharaLoader m_chara_loader;  // +0x0215C..+0x0224B
+    MagMapLoader m_map_loader;      // +0x0224C..+0x0229B
+    unsigned char m_unk0229C[4];    // +0x0229C..+0x0229F
     float m_opt_shadow_blackness;   // +0x022A0
     float m_opt_shadow_offset;      // +0x022A4
     float m_opt_ambient_extra;      // +0x022A8
