@@ -35,32 +35,32 @@ extern "C" int func_001A06D4(MnuSub104 *self, int arg1)
 }
 
 
-// NON_MATCHING: 2/25 differ, 2 edits
-#ifdef NON_MATCHING
 extern "C" int func_001A06E8(MnuSub104 *self)
 {
     if (self->m_open == 1) {
         return -1;
     }
-    register int v100 PS2_REG("$5") = 100;
+
+    register int initialValue PS2_REG("$5") = 100;
+    register int bound PS2_REG("$2") = 0x7FFF;
+    register int noSelection PS2_REG("$3") = -1;
     do {
-    self->m_unk5C = 0x7FFF;
-    self->m_open = 1;
-    self->m_unk60 = -1;
-    self->m_active = 0;
-    self->m_unk58 = v100;
-    self->m_unk68 = 0;
-    self->m_step = 0;
-    self->m_mode = 0;
-    self->m_subStep = 0;
+        do {
+            self->m_unk5C = bound;
+            self->m_open = 1;
+            self->m_active = 0;
+        } while (0);
+        self->m_unk60 = noSelection;
+        self->m_unk58 = initialValue;
+        self->m_unk68 = 0;
+        self->m_step = 0;
+        self->m_mode = 0;
+        self->m_subStep = 0;
     } while (0);
-    self->m_unk54 = v100;
+    self->m_unk54 = initialValue;
     func_001A08D4(self);
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mnu/mnuselect", func_001A06E8);
-#endif
 
 
 extern "C" int func_001A074C(MnuSub104 *self)
