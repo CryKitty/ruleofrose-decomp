@@ -2101,7 +2101,7 @@ extern "C" int func_001AF1D4()
     return var_a1;
 }
 
-// NON_MATCHING: 6/117 differ, 10 edits
+// NON_MATCHING: 2/117 differ, 4 edits
 #ifdef NON_MATCHING
 extern "C" int func_001B1B34(MnuItem *, int);
 extern "C" int func_001AF4D0(int, int);
@@ -2111,13 +2111,13 @@ extern "C" void func_0018C4D8(MnuRpk *, int, int);
 extern "C" void func_001AF21C(MnuItem *arg0, int arg1)
 {
     GamItemHave *have = D_007812C0.getItemHavePtr();
-    GamItem *end = have->m_end;
     GamItem *it = have->m_begin;
+    GamItem *end = have->m_end;
 
     if (arg1 < 0) {
         int i = 0;
         while (it != end) {
-            arg0->m_slots[i] = (GamItem *)it;
+            arg0->m_slots[i] = it;
             it++;
             i++;
         }
@@ -2126,7 +2126,7 @@ extern "C" void func_001AF21C(MnuItem *arg0, int arg1)
 
     for (int i = 0; it != end; it++, i++) {
         if (i == arg1) {
-            arg0->m_slots[arg1] = (GamItem *)it;
+            arg0->m_slots[arg1] = it;
             break;
         }
     }
@@ -2137,11 +2137,13 @@ extern "C" void func_001AF21C(MnuItem *arg0, int arg1)
         func_0018C448(rpk, idx, func_001AF4D0((int)arg0, func_001B1B34(arg0, arg1)));
         rpk->m_sprTbl[idx].m_iconId = func_001AF4FC((int)arg0, func_001B1B34(arg0, arg1));
         func_0018C4D8(rpk, idx, 0);
-        rpk->m_sprTbl[idx].m_vis0C = 1;
+        int visible = 1;
+        rpk->m_sprTbl[idx].m_vis0C = visible;
         rpk->m_sprTbl[idx].m_vis10 = 1;
     } else {
+        int icon = func_001AF4D0((int)arg0, 0xB3B);
         int idx = arg1 + 0x30;
-        func_0018C448(rpk, idx, func_001AF4D0((int)arg0, 0xB3B));
+        func_0018C448(rpk, idx, icon);
         func_0018C4D8(rpk, idx, 0);
         rpk->m_sprTbl[idx].m_vis0C = 0;
         rpk->m_sprTbl[idx].m_vis10 = 0;
