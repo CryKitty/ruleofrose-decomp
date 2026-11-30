@@ -229,6 +229,7 @@ int func_001FBB04(TskEnemyAct *);
 
 // Functions in unk/TskEnemyMove.cpp.
 int func_001FD424(TskEnemyAct *);
+int func_001FD6BC(TskEnemyAct *);
 int func_001FDDB8(TskEnemyAct *);
 int func_001FDF8C(TskEnemyAct *);
 void func_001FF25C(TskEnemyAct *);
