@@ -340,7 +340,48 @@ extern "C" void MagLifeBwnCtrlModeFindEnd__vfunc_01(MagLifeBwnCtrlMode *arg0, Ma
     Xiiiii_func_0012A56C(arg1, 1, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifebwnctrl", MagLifeBwnCtrlModeFindEnd__vfunc_02);
+extern "C" void MagLifeBwnCtrlModeFindEnd__vfunc_02(MagLifeBwnCtrlMode *arg0, MagLifeBwnCtrl *arg1)
+{
+    int &step = arg1->m_unk08;
+    switch (step) {
+    case 0: {
+        DogVector pos;
+        arg1->m_bwn->func_00119F88(&pos);
+        DogVector dir = *(DogVector *)&arg1->m_targetPos;
+        DogVector *pd = &dir;
+        pd->m_x -= pos.m_x;
+        pd->m_w = 1.0f;
+        pd->m_y -= pos.m_y;
+        pd->m_z -= pos.m_z;
+        MagLifeBwn *bwn = arg1->m_bwn;
+        bwn->m_unk04 = -1;
+        bwn->m_unk00 = -1;
+        int msg = 0x26;
+        if (dir.m_y >= -40.0f) {
+            msg = 0x28;
+        } else if (dir.m_y <= -80.0f) {
+            msg = 0x29;
+        }
+        arg1->m_bwn->message(1, msg, 0);
+        arg1->m_unk80 = 1;
+        step = 1;
+        return;
+    }
+    case 1: {
+        if (Xii_func_0010344C(arg1->m_unk64) == 0) {
+            func_0012A56C(arg1, 1, 0, 0);
+        }
+        float t = arg1->m_bwn->getActor()->func_0010DA4C();
+        if ((t >= 10.0f && t < 11.0f) || (t >= 25.0f && t < 26.0f) || (t >= 42.0f && t < 43.0f)) {
+            arg1->m_bwn->func_0011A704(0xB);
+        }
+        return;
+    }
+    default:
+        ror_assert(D_002EBE28, 0x77C, D_002EBE40);
+        break;
+    }
+}
 
 extern "C" void MagLifeBwnCtrlModeMove__vfunc_01(MagLifeBwnCtrlMode *arg0, MagLifeBwnCtrl *arg1)
 {
