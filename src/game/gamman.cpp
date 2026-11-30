@@ -1286,7 +1286,89 @@ INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FB920);
 
 INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FB930);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C6CCC);
+extern "C" void func_001C6CCC(GamMan *arg0, int arg1, void *arg2)
+{
+    switch (arg1) {
+    case 1:
+        *(unsigned int *)arg2 = arg0->m_sysFlg;
+        break;
+    case 2:
+        *(unsigned int *)arg2 = arg0->m_vcount;
+        break;
+    case 4:
+        *(unsigned short *)arg2 = arg0->m_chapter;
+        break;
+    case 3:
+        *(int *)arg2 = func_001C6C98(arg0);
+        break;
+    case 5:
+        *(int *)arg2 = arg0->m_unk21F7C;
+        break;
+    case 6:
+        *(int *)arg2 = arg0->m_unk21F80;
+        break;
+    case 7:
+        *(int *)arg2 = arg0->m_unk21F68;
+        break;
+    case 8:
+        *(int *)arg2 = arg0->m_cameraMode;
+        break;
+    case 9:
+        *(int *)arg2 = arg0->m_pcChrNo;
+        break;
+    case 10:
+        *(int *)arg2 = arg0->m_dogChrNo;
+        break;
+    case 11:
+        *(int *)arg2 = arg0->m_murderChrNo;
+        break;
+    case 12:
+        *(ACHRstat **)arg2 = arg0->m_pc;
+        break;
+    case 13:
+        *(ACHRstat **)arg2 = arg0->m_dog;
+        break;
+    case 14:
+        *(ACHRstat **)arg2 = arg0->m_murder;
+        break;
+    case 15:
+        *(unsigned short *)arg2 = arg0->m_unk22218;
+        break;
+    case 16:
+        *(int *)arg2 = arg0->m_unk21F9C;
+        break;
+    case 17:
+        *(int *)arg2 = arg0->m_unk21F8C;
+        break;
+    case 18:
+        *(int *)arg2 = arg0->m_unk21F90;
+        break;
+    case 19:
+        *(int *)arg2 = arg0->m_unk21F94;
+        break;
+    case 20:
+        *(int *)arg2 = arg0->m_unk21F98;
+        break;
+    case 21:
+        *(int **)arg2 = &arg0->m_unk21F8C;
+        break;
+    case 22:
+        *(float *)arg2 = arg0->m_unk21FBC[0];
+        break;
+    case 23:
+        *(float *)arg2 = arg0->m_unk21FBC[1];
+        break;
+    case 25:
+        *(int *)arg2 = arg0->m_findTargetItem;
+        break;
+    case 26:
+        *(int *)arg2 = arg0->m_pcEquipItem;
+        break;
+    case 28:
+        *(int *)arg2 = arg0->m_unk04;
+        break;
+    }
+}
 
 extern "C" void func_001C6F08(char *arg0, int arg1, void *arg2)
 {
