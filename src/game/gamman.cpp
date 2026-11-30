@@ -28,6 +28,14 @@ extern "C" void func_001C687C(GamMan *, unsigned int);
 extern "C" int func_00144334(int);
 extern "C" int func_0011825C__9MagSystemii(void *, int, int);
 extern "C" void func_0014457C(int);
+extern "C" int func_00135E20(void *, const float *, const float *);
+extern "C" int func_001D932C(void *, int, void *);
+extern "C" void func_001D5BC8(GamMan *, int, unsigned int);
+struct GamColliQuad {
+    float m_pt[4][2];
+    float m_y;
+    float m_h;
+};
 extern "C" void func_001C3D38(GamMan *);
 extern "C" void func_001E15D0(void *, void *);
 extern "C" void func_001E1920(void *, int, int, int);
@@ -4074,7 +4082,100 @@ extern "C" void func_001D080C(int arg0, unsigned int arg1, int arg2)
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001D091C);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001D0C64);
+extern "C" void func_001D0C64(GamMan *arg0, unsigned int arg1, GamColliQuad *arg2)
+{
+    void *actor = 0;
+    if (func_001D046C((int)arg0, arg1) != 0) {
+        switch ((arg1 >> 28) & 3) {
+        case 1:
+            actor = (void *)Xiiu_func_001D2B8C((int)arg0, arg1);
+            break;
+        case 2:
+            actor = (void *)Xiiu_func_001D2BA8((int)arg0, arg1);
+            break;
+        }
+        float p1[4];
+        float p2[4];
+        float pts[4][2];
+        struct {
+            int m_type;
+            int m_num;
+            float m_unk08;
+            float m_unk0C;
+            float m_unk10;
+            int m_pad14;
+            int m_id[4];
+        } col;
+
+        char *p = (char *)&D_006E9840;
+        int off = 0x12540;
+        void *colli = p + off;
+
+        register float x2 PS2_REG("$f10") = arg2->m_pt[2][0];
+        register float z1 PS2_REG("$f3") = arg2->m_pt[1][1];
+        register float z2 PS2_REG("$f8") = arg2->m_pt[2][1];
+        register float three PS2_REG("$f6") = 3.0f;
+        col.m_unk10 = ((z1 - x2) + z2) / three;
+        col.m_type = 6;
+        col.m_num = 4;
+        col.m_unk08 = -arg2->m_h;
+        col.m_unk0C = arg2->m_y;
+
+        register float x0 PS2_REG("$f11") = arg2->m_pt[0][0];
+        register float z0 PS2_REG("$f9") = arg2->m_pt[0][1];
+        pts[0][0] = x0;
+        pts[0][1] = z0;
+        register float x1 PS2_REG("$f7") = arg2->m_pt[1][0];
+        pts[1][0] = x1;
+        pts[1][1] = z1;
+        register float x3 PS2_REG("$f4") = arg2->m_pt[3][0];
+        register float z3 PS2_REG("$f5") = arg2->m_pt[3][1];
+        pts[2][0] = x3;
+        pts[2][1] = z3;
+        pts[3][0] = x2;
+        pts[3][1] = z2;
+
+        p1[0] = x0;
+        p1[1] = arg2->m_y;
+        p1[2] = z0;
+        p2[0] = x1;
+        p2[1] = arg2->m_y - arg2->m_h;
+        p2[2] = z1;
+        col.m_id[0] = func_00135E20(colli, p1, p2);
+
+        p1[0] = pts[1][0];
+        p1[1] = arg2->m_y;
+        p1[2] = pts[1][1];
+        p2[0] = pts[2][0];
+        p2[1] = arg2->m_y - arg2->m_h;
+        p2[2] = pts[2][1];
+        col.m_id[1] = func_00135E20(colli, p1, p2);
+
+        p1[0] = pts[2][0];
+        p1[1] = arg2->m_y;
+        p1[2] = pts[2][1];
+        p2[0] = pts[3][0];
+        p2[1] = arg2->m_y - arg2->m_h;
+        p2[2] = pts[3][1];
+        col.m_id[2] = func_00135E20(colli, p1, p2);
+
+        p1[0] = pts[3][0];
+        p1[1] = arg2->m_y;
+        p1[2] = pts[3][1];
+        p2[0] = pts[0][0];
+        p2[1] = arg2->m_y - arg2->m_h;
+        p2[2] = pts[0][1];
+        col.m_id[3] = func_00135E20(colli, p1, p2);
+
+        func_001D932C(actor, 0x1003, pts);
+        p1[0] = pts[0][0];
+        p1[1] = arg2->m_y;
+        p1[2] = pts[0][1];
+        func_001D89C4((int)actor, (int)p1);
+        func_001D932C(actor, 0x18, &col);
+        func_001D5BC8(arg0, 0, arg1);
+    }
+}
 
 // NON_MATCHING: 96/116 differ, 9 relocs differ (size 0x1D0, game 0x1D4), 19 edits
 #ifdef NON_MATCHING
