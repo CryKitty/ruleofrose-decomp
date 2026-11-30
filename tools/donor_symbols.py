@@ -90,6 +90,17 @@ DONORS = [
      "d028e4e084a52e400a9dff14df1c8027fb5827e7f0a5ab29925d4178a831ee0e", ".text", None),
     ("arceoddnas", "disc/arceod_0111/DLL_DO_DNAS.DLL",
      "57fdd2d6e789ad61eedac0cff84a459fdbeb1e28da3f76d086f368c48104cd65", ".text", ".rel.text"),
+    # Fatal Frame II / Project Zero 2 (Tecmo, GCC, .symtab + .mdebug, from
+    # debugging.games): the 2004-02-06 prototype SLES-52384 (with ZERO2.MAP),
+    # USA SLUS-20766, the 2003-08-18 European build and Korea SCKA-20023.
+    ("ff2proto", "disc/ff2_proto/SLES_523.84",
+     "5bc47cb1de6004118cec3f2c614b576351196293f634caa9af1ff2500a0ea475", ".text", None),
+    ("ff2us", "disc/ff2_us/SLUS_207.66",
+     "a841842ebc16aec2c70da12415b0063e77d7c9ea534f2ed9ce7125a2fd74960d", ".text", None),
+    ("ff2eu", "disc/ff2_eu/SLPS_999.99",
+     "95ebb46b079f3f0c3ba1ece75397188cda26c7b23db4133e5c9b7ff935f897c8", ".text", None),
+    ("ff2kr", "disc/ff2_kr/SCKA_200.23",
+     "44b0e7e947f0f17452f64281d3fb5e05e1d7929ba611995b9a27386a0ae560d7", ".text", None),
     # Tried 2026-11-29 and left out: Sakura Taisen 3 (SLPM-65900) and Steamboy
     # (SLPS-25502, demo SLPM-60265) keep DWARF 1 names (tools/dwarf1.py reads
     # them) but are Metrowerks builds: 0 and 3 matches, and those 3 are the
