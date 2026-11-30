@@ -35,6 +35,8 @@ struct SprTexture {
     BedPfh m_pack;                     // +0x41C
     BedPfh *m_pfh;                     // +0x430
     int m_loadMode;                    // +0x434
+
+    ~SprTexture() asm("func_0018F5E4");
 };
 
 STATIC_ASSERT(sizeof(SprTexture) == 0x438, SprTexture_size);

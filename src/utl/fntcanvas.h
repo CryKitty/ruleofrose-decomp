@@ -48,6 +48,8 @@ struct FntCanvas {
     int m_bmpTbl;                       // +0x60
     int m_bgColor;                      // +0x64
     int m_alphaFlag;                    // +0x68
+
+    ~FntCanvas() asm("func_001BEBC4");
 }; // size 0x6C
 
 STATIC_ASSERT(sizeof(FntDataHdr) == 0x24, FntDataHdr_size);

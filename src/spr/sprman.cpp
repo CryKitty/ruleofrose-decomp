@@ -1,5 +1,6 @@
 #include "ror.h"
 #include "include_asm.h"
+#include "mnu/mnucommon.h"
 #define I(p, off) (*(int *)((char *)(p) + (off)))
 extern "C" int func_0018BCC0(void *self, int theN);
 
@@ -61,7 +62,15 @@ extern "C" void func_0018BB8C(int arg0)
 INCLUDE_ASM("asm/nonmatchings/spr/sprman", func_0018BB8C);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/spr/sprman", func_0018BC18);
+MnuRpk::~MnuRpk()
+{
+    FntDataHdr **p = &m_font;
+    if (*p != 0) {
+        *p = 0;
+    }
+    m_packetByCtx[0] = 0;
+    m_packetByCtx[1] = 0;
+}
 
 extern "C" int func_0018BCA8(void *self)
 {
