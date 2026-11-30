@@ -101,17 +101,15 @@ extern "C" void func_0017F264(SndMan *arg0, int arg1)
     }
 }
 
-// NON_MATCHING: 4/44 differ, 4 edits
-#ifdef NON_MATCHING
 extern "C" void func_0017F308(SndMan *arg0, int arg1)
 {
     switch (arg0->m_unk1AF8) {
     case 0:
+        arg0->m_unk1B00 = arg1;
         arg0->m_unk1AFC = arg1;
-        arg0->m_unk1B10 = arg0->m_masterRight;
         arg0->m_unk1AF8 = 1;
         arg0->m_unk1B0C = arg0->m_masterLeft;
-        arg0->m_unk1B00 = arg1;
+        arg0->m_unk1B10 = arg0->m_masterRight;
         break;
     case 1:
     case 2:
@@ -125,9 +123,6 @@ extern "C" void func_0017F308(SndMan *arg0, int arg1)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F308);
-#endif
 
 extern "C" void func_0017F3B8(SndMan *arg0)
 {
