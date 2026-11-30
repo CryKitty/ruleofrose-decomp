@@ -2,6 +2,8 @@
 #include "game/gamtrg.h"
 #include "game/gamman.h"
 #include "unk/001BE2CC.h"
+#include "ror.h"
+extern "C" int func_001BEE8C(FntCanvas *);
 extern int D_002B8DA8[];
 extern "C" void X_func_001C6A40(GamMan *, int) asm("func_001C6A40");
 extern "C" int X_func_001F184C(...) asm("func_001F184C");
@@ -708,23 +710,23 @@ extern "C" int func_001BEDB8()
     return 1;
 }
 
-// NON_MATCHING: 1/51 differ, 1 edits
-#ifdef NON_MATCHING
-extern "C" int Xii_func_001BEE8C(FntCanvas *) asm("func_001BEE8C");
 extern "C" int func_001BEDC0(FntCanvas *arg0, unsigned char *arg1, int arg2, int arg3, int arg4)
 {
-    Xii_func_001BEE8C(arg0);
+    func_001BEE8C(arg0);
     arg0->m_width = arg2 & 0xFF80;
+    int w;
     if (arg4 == 4) {
         arg0->m_height = arg3 & 0xFF80;
-    } else if (arg4 == 8) {
-        arg0->m_height = arg3 & 0xFFC0;
     } else {
-        return 0;
+        if (arg4 != 8) {
+            goto invalid;
+        }
+        arg0->m_height = arg3 & 0xFFC0;
     }
 
-    int w = arg0->m_width;
+    w = arg0->m_width;
     if (w == 0) {
+    invalid:
         return 0;
     }
     int h = arg0->m_height;
@@ -747,9 +749,6 @@ extern "C" int func_001BEDC0(FntCanvas *arg0, unsigned char *arg1, int arg2, int
     arg0->m_ownBuf = 0;
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/001BE2CC", func_001BEDC0);
-#endif
 
 extern "C" int func_001BEE8C(FntCanvas *arg0)
 {
