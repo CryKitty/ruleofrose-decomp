@@ -1457,7 +1457,7 @@ void func_0022D1B8(void) {
 
 unsigned int func_0022D1C0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m_unk4); }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D1D8);
+I3rItemEntry *func_0022D1D8(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D1F0);
 
