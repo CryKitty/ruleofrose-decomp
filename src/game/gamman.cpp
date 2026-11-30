@@ -1541,7 +1541,67 @@ extern "C" int func_001C6FE0(GamMan *arg0, int arg1, int arg2, int arg3)
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C7210);
+extern "C" void func_001C7210(GamMan *arg0, unsigned int arg1, unsigned short arg2)
+{
+    switch (arg1) {
+    case 0:
+        break;
+    case 1:
+        func_00118880__9MagSystemii(&D_006E9840, 0, 0, 0);
+        break;
+    case 2:
+        if (arg0->m_pcChrNo == -1) {
+            func_00118880__9MagSystemii(&D_006E9840, 2, 0, 0);
+        } else {
+            func_00118880__9MagSystemii(&D_006E9840, 2, arg0->m_cameraTarget, 0);
+        }
+        arg0->m_unk21F74 = -1;
+        arg0->m_sysFlg &= ~0x20000;
+        break;
+    case 3:
+        func_00118880__9MagSystemii(&D_006E9840, 3, 0, 0);
+        break;
+    case 4:
+        if (arg2 >= func_001C7494((GamMan *)&D_007812C0)) {
+            return;
+        }
+        {
+            int val = (arg0->m_unk1D300 << 8) | arg2;
+            arg0->m_unk21F78 = val;
+            int sp[3];
+            sp[0] = -1;
+            sp[1] = -1;
+            sp[2] = arg0->m_cameraTarget;
+            if (arg0->m_unk21F74 != val) {
+                func_00118880__9MagSystemii(&D_006E9840, 4, val, sp);
+                arg0->m_unk21F74 = arg0->m_unk21F78;
+                arg0->m_sysFlg &= ~0x20000;
+            } else {
+                arg0->m_sysFlg |= 0x20000;
+            }
+        }
+        break;
+    case 5:
+        if (arg2 >= func_001C7494((GamMan *)&D_007812C0)) {
+            return;
+        }
+        {
+            int val = (arg0->m_unk1D300 << 8) | arg2;
+            arg0->m_unk21F78 = val;
+            int sp[3];
+            sp[2] = arg0->m_cameraTarget;
+            sp[0] = -1;
+            sp[1] = -1;
+            func_00118880__9MagSystemii(&D_006E9840, 5, val, sp);
+            arg0->m_unk21F74 = -1;
+            arg0->m_sysFlg &= ~0x20000;
+        }
+        break;
+    case 6:
+        break;
+    }
+    arg0->m_cameraMode = arg1;
+}
 
 extern "C" int func_001C7494(GamMan *arg0)
 {
