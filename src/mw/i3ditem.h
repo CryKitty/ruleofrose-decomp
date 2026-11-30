@@ -12,10 +12,13 @@ typedef struct I3rItemEntry {       /* 0x10 */
     int m_unkC;
 } I3rItemEntry;
 
-typedef struct I3rItemData {
+/* One list of an item's data: an item's m_data is an array of them
+   (accessors read list i at 0x10 * i). */
+typedef struct I3rItemData {             /* 0x10 */
     int m_unk0;                     /* +0x00 */
     unsigned int m_unk4;            /* +0x04: low 24 bits: entries */
     I3rItemEntry *m_entries;        /* +0x08 */
+    int m_unkC;                     /* +0x0C */
 } I3rItemData;
 
 typedef struct I3rItem {
