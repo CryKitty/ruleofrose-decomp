@@ -139,7 +139,6 @@ struct Elem48_4310 {
 };
 extern ScrBlock80 D_002D9C08[];
 extern Elem48_4310 D_007B4850[];
-extern int X4310_D_007B4700[32] asm("D_007B4700");
 extern int D_007B47E0;
 extern int D_007B47F0;
 extern int D_007B4800;
@@ -277,7 +276,7 @@ extern int D_002D90F8;
 extern int D_007B4640;
 extern int D_007B4650;
 extern int D_007B4680;
-extern int D_007B4700;
+extern int D_007B4700[32];
 extern int D_007B477C;
 extern int D_007B4780;
 extern int D_007B47A0;
@@ -875,23 +874,27 @@ RESET_AT_STATE;
 #ifdef NON_MATCHING
 extern "C" void func_002107AC(unsigned int arg0, unsigned int arg1, int arg2)
 {
-    if (arg1 != 1) {
-        if (arg1 == 0) {
-            register unsigned int off PS2_REG("$2") = arg0 << 2;
-            if (*(int *)((char *)&D_007B4700 + off) < 0) {
-                goto do_branch;
-            }
-        }
-        return;
-    } else if (((int *)&D_007B4700)[arg0] < 0) {
+    if (arg1 == 1) {
+        goto nonnegative;
+    }
+    if (arg1 != 0) {
         return;
     }
-do_branch:
-    register int delta PS2_REG("$3") = (*(int *)&D_007B4780);
-    delta -= (*(int *)&D_007B47D0);
+    if (D_007B4700[arg0] < 0) {
+        goto takeBranch;
+    }
+    return;
+
+nonnegative:
+    if (D_007B4700[arg0] < 0) {
+        return;
+    }
+takeBranch:
+    register int delta PS2_REG("$3") = D_007B4780;
+    delta -= D_007B47D0;
     int result = (short)(arg2 * 4) + delta;
     delta = 0x80000000;
-    (*(int *)&D_007B47C0) = (result + 0x8164) | delta;
+    D_007B47C0 = (result + 0x8164) | delta;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_002107AC);
@@ -2132,24 +2135,24 @@ extern "C" void func_00213F48(int arg0, int arg1, int arg2)
     D_007B4820 = hdr->m_unk20;
     D_007B4830 = hdr->m_unk24;
     int tail = arg1 + hdr->m_unk0C + (hdr->m_unk18 + hdr->m_unk14);
-    X4310_D_007B4700[28] = tail + 0x8000;
-    X4310_D_007B4700[29] = tail + 0x8780;
-    D_002D9C08[arg2] = *(ScrBlock80 *)X4310_D_007B4700;
-    *F13F48_buffers[arg2] = *(ScrBlock780 *)X4310_D_007B4700[28];
+    D_007B4700[28] = tail + 0x8000;
+    D_007B4700[29] = tail + 0x8780;
+    D_002D9C08[arg2] = *(ScrBlock80 *)D_007B4700;
+    *F13F48_buffers[arg2] = *(ScrBlock780 *)D_007B4700[28];
     int off = arg2 * 0x30;
     int off10 = off + 0x10;
     D_007B4850[arg2].unk00 = D_007B47D0;
     *(int *)(off + (char *)&D_007B4850[0].unk04) = D_007B47E0;
-    int result = X4310_D_007B4700[28] - D_007B47E0 + 0x450000;
+    int result = D_007B4700[28] - D_007B47E0 + 0x450000;
     *(int *)(off + (char *)&D_007B4850[0].unk08) = D_007B4800;
     D_007B4850[arg2].unk0C = D_007B47F0;
     D_007B4850[arg2].unk10 = D_007B4820;
     *(int *)(off10 + (char *)&D_007B4850[0].unk04) = D_007B4830;
-    D_007B4850[arg2].unk20 = X4310_D_007B4700[28];
-    *(int *)(off + 0x20 + (char *)&D_007B4850[0].unk04) = X4310_D_007B4700[29];
+    D_007B4850[arg2].unk20 = D_007B4700[28];
+    *(int *)(off + 0x20 + (char *)&D_007B4850[0].unk04) = D_007B4700[29];
     *(int *)(off10 + (char *)&D_007B4850[0].unk08) = result;
     D_007B4810 = result;
-    X4310_D_007B4700[1] = result;
+    D_007B4700[1] = result;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213F48);
@@ -2179,11 +2182,11 @@ extern "C" void func_00214310(unsigned int arg0)
     D_007B47F0 = D_007B4850[arg0].unk0C;
     D_007B4820 = D_007B4850[arg0].unk10;
     D_007B4830 = D_007B4850[arg0].unk14;
-    X4310_D_007B4700[28] = D_007B4850[arg0].unk20;
-    X4310_D_007B4700[29] = D_007B4850[arg0].unk24;
+    D_007B4700[28] = D_007B4850[arg0].unk20;
+    D_007B4700[29] = D_007B4850[arg0].unk24;
     D_007B4810 = D_007B4850[arg0].unk18;
-    *(ScrBlock80 *)X4310_D_007B4700 = D_002D9C08[arg0];
-    X4310_D_007B4700[31] = 0;
+    *(ScrBlock80 *)D_007B4700 = D_002D9C08[arg0];
+    D_007B4700[31] = 0;
 }
 
 extern "C" void func_002144C4(void) {
