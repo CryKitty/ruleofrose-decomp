@@ -52,10 +52,11 @@ extern "C" int X_func_00166128(GotMain *) asm("func_00166128");
 extern "C" int X_func_00166178(GotMain *) asm("func_00166178");
 extern "C" int X_func_00166198(GotMain *) asm("func_00166198");
 extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
-extern "C" int X_func_001685C0(EmyOut *, int, int) asm("func_001685C0");
+extern "C" int func_001685C0(EmyOut *, int, int);
 extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
 extern "C" int X_func_001696FC(void *, int) asm("func_001696FC");
 extern "C" int X_func_001CBEDC(void *, int) asm("func_001CBEDC");
+extern "C" int func_001D19A8(void *, unsigned int);
 extern "C" int X_func_001DA228(void *, int, void *) asm("func_001DA228");
 
 extern int D_007812C0;
@@ -355,7 +356,7 @@ extern "C" void GotOutParts__vfunc_02(GotOutParts *self)
         X_func_001DA228(stat, 0x67, &val);
         anim = (X_func_001CBEDC(&D_007812C0, val) == 0xA2E) ? 0x4F : 0x14;
     }
-    X_func_001685C0(self, anim, 0);
+    func_001685C0(self, anim, 0);
     self->m_unk04 = 0;
 }
 #else
@@ -377,7 +378,43 @@ extern "C" void GotOutTest__vfunc_02(GotOutTest *self)
     self->m_unk04 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/GotMain", GotOutTest__vfunc_03);
+static inline int GotAnimDone(EmyOut *self)
+{
+    int ret = func_001D19A8(&D_007812C0, self->m_unk00);
+    if (ret != 0) {
+        self->m_owner->m_unk2C = 1;
+    }
+    return ret;
+}
+
+extern "C" int GotOutTest__vfunc_03(GotOutTest *self)
+{
+    switch (self->m_unk04) {
+    case 0:
+        func_001685C0(self, 0x36, 0);
+        self->m_unk04 = 1;
+        break;
+    case 1:
+        if (GotAnimDone(self) != 0) {
+            func_001685C0(self, 0x36, 0);
+            self->m_unk04 = 1;
+        }
+        break;
+    case 2:
+        if (GotAnimDone(self) != 0) {
+            func_001685C0(self, 0x34, 0);
+            self->m_unk04 = 3;
+        }
+        break;
+    case 3:
+        if (GotAnimDone(self) != 0) {
+            func_001685C0(self, 0x30, 0);
+            self->m_unk04 = 1;
+        }
+        break;
+    }
+    return -1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/unk/GotMain", D_002F0D68);
 INCLUDE_RODATA("asm/nonmatchings/unk/GotMain", D_002F0D78);
