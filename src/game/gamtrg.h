@@ -301,6 +301,11 @@ public:
     void get_a_avoid(void *theOut) { if (m_unqStat) *(unsigned short *)theOut = m_unqStat->m_avoid; }
     void get_a_agi(void *theOut) { if (m_unqStat) *(unsigned short *)theOut = m_unqStat->m_agi; }
     void get_a_neck_rot_range(void *theOut) { if (m_unqStat) *(unsigned short *)theOut = m_unqStat->m_neckRotRange; }
+
+    bool hasDamageFlag(unsigned int flag) const
+    {
+        return (m_unk3EC[flag >> 24] & (flag & 0xFFFFFF)) != 0;
+    }
 };
 
 // A field object / item / prop. sizeof 0x2C0 (from __builtin_new in game/gamman.s).

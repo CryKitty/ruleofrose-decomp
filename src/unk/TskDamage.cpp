@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "task/cmnitask.h"
 #include "game/gamman.h"
+#include "game/gamtrg.h"
 #include "game/gamsnd.h"
 #include "mag/magscene.h"
 extern "C" int func_001CBEDC(GamMan *, unsigned int);
@@ -8,15 +9,6 @@ extern "C" int func_001DC48C(void *, int, int, int *);
 extern "C" int func_001D05F4(GamMan *, unsigned int, float *);
 extern "C" void func_001FAE14(void *, int);
 extern "C" void func_001FB084(void *, int);
-
-struct TskDamageObj {
-    unsigned char m_pad00[0x120];
-    int m_flg;                          // +0x120
-    unsigned char m_pad124[0x2BC];      // +0x124..+0x3DF
-    int m_unk3E0;                       // +0x3E0
-    unsigned char m_pad3E4[8];          // +0x3E4..+0x3EB
-    unsigned int m_unk3EC[4];           // +0x3EC
-};
 
 struct TskDamageEffParam {
     int m_kind;                         // +0x00
@@ -44,7 +36,7 @@ public:
     int m_flags;                        // +0x0C
     int m_oid;                          // +0x10
     int m_unk14;                        // +0x14
-    TskDamageObj *m_obj;                // +0x18
+    ACHRstat *m_obj;                // +0x18
     int m_unk1C;                        // +0x1C
     int m_damage;                       // +0x20
     unsigned char m_pad24[0x20];        // +0x24..+0x43
@@ -71,8 +63,8 @@ extern GamMan D_007812C0;
 extern int D_007B2140;
 extern GamTaskMan D_007A3D80;
 extern MagScene D_006FBD80;
-extern "C" TskDamageObj *func_001D2B8C(void *, unsigned int);
-extern "C" void func_001D890C(TskDamageObj *, float *);
+extern "C" ACHRstat *func_001D2B8C(GamMan *, unsigned int);
+extern "C" void func_001D890C(ACHRstat *, float *);
 extern "C" void func_00176CC8(void *, TskDamageEffParam *);
 
 extern "C" void func_001F9E38(TskDamage *self)
@@ -121,7 +113,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskDamage", func_001F9E58);
 
 extern "C" void func_001FA5BC(int arg0, void *arg1, int *arg2, int arg3)
 {
-    TskDamageObj *obj = func_001D2B8C(&D_007812C0, (unsigned int)arg0);
+    ACHRstat *obj = func_001D2B8C(&D_007812C0, (unsigned int)arg0);
     if (!(obj->m_flg & 0x400)) {
         int *unk3E0 = &obj->m_unk3E0;
         func_00163E10(&D_007B2140, arg0, 1);
@@ -177,30 +169,27 @@ extern "C" void func_001FA9C4(TskDamage *self)
 INCLUDE_ASM("asm/nonmatchings/unk/TskDamage", func_001FA9C4);
 #endif
 
-// NON_MATCHING: 76/87 differ, 1 reloc differs (size 0x15C, game 0x160), 1 edits
-#ifdef NON_MATCHING
 extern "C" int func_0010423C(int, int);
 extern "C" int func_001FAA70(TskDamage *self)
 {
     unsigned int arr[8];
     int count = 0;
     register unsigned int mask PS2_REG("$17") = 0xFFFFFF;
-    unsigned int *p = self->m_obj->m_unk3EC;
+    ACHRstat *obj = self->m_obj;
 
-    if ((p[0] & 1) != 0) {
-    } else {
+    if (!obj->hasDamageFlag(1)) {
         arr[count++] = 1;
     }
-    if (!(p[0] & 2)) {
+    if (!obj->hasDamageFlag(2)) {
         arr[count++] = 2;
     }
-    if (!(p[0] & 4)) {
+    if (!obj->hasDamageFlag(4)) {
         arr[count++] = 4;
     }
-    if (!(p[0] & 8)) {
+    if (!obj->hasDamageFlag(8)) {
         arr[count++] = 8;
     }
-    if (!(p[0] & 0x10)) {
+    if (!obj->hasDamageFlag(0x10)) {
         arr[count++] = 0x10;
     }
     if (count == 0) {
@@ -215,13 +204,10 @@ extern "C" int func_001FAA70(TskDamage *self)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/TskDamage", func_001FAA70);
-#endif
 
 extern "C" void TskDamage__vfunc_05(TskDamage *self)
 {
-    TskDamageObj *temp_v0 = self->m_obj;
+    ACHRstat *temp_v0 = self->m_obj;
     if (temp_v0 != 0) {
         X_func_001DA074(temp_v0);
     }
@@ -352,7 +338,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskDamage", func_001FB624);
 extern "C" int func_001FBB04(TskDamage *self)
 {
     if (self->m_flags & 8) {
-        TskDamageObj *temp_v1 = self->m_obj;
+        ACHRstat *temp_v1 = self->m_obj;
         temp_v1->m_flg &= ~0x200;
         int temp_v1_2 = self->m_oid;
         if (self->m_damage < 0x2710) {
