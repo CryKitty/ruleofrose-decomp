@@ -112,7 +112,7 @@ public:
     unsigned char m_pad00004[0x3C];
     unsigned char m_trg[0x18B80];                   // +0x00040: trigger manager (game/gamtrg.cpp: ctor func_001DD1E8, dtor func_001DD3EC; create_trg..regist_ftb pass this+0x40); real size unknown (game/gamtrg.cpp reads this+0x18B40..0x18B5C)
     int m_unk18BC0;                                 // +0x18BC0
-    int m_unk18BC4;                                 // +0x18BC4
+    GamPair *m_unk18BC4;                            // +0x18BC4
     unsigned char m_pad18BC8[0x4];
     DOOR_OBJ_HEAD *m_doorObjHead;                   // +0x18BCC: getDoorObj
     DOOR_OBJ *m_doorObj;                            // +0x18BD0: getDoorObj
@@ -255,7 +255,8 @@ public:
     unsigned char m_pad225EC[0x4];
     int m_unk225F0;                                 // +0x225F0
     int m_unk225F4[26];                             // +0x225F4: func_001C0D70 sets them one by one
-    unsigned char m_pad2265C[0x424];
+    unsigned char m_pad2265C[0x400];
+    unsigned char m_unk22A5C[0x24];                 // +0x22A5C
     int m_evtPack;                                  // +0x22A80: getEvtPack (a pointer)
     int m_unk22A84;                                 // +0x22A84
     int m_cursolInitFlgItem;                        // +0x22A88: getCursolInitFlg_Item

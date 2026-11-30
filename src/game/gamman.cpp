@@ -4,6 +4,11 @@
 #include "game/gamman.h"
 #include "spr/sprtexture.h"
 #include "unk/Eff0.h"
+extern "C" void func_001C3D38(GamMan *);
+extern "C" void func_001E15D0(void *, void *);
+extern "C" void func_001E1920(void *, int, int, int);
+extern "C" void func_001D10D0(GamMan *, unsigned int, int);
+extern "C" void func_001D1410(GamMan *, unsigned int, int);
 inline void *operator new(unsigned int, void *p) throw() { return p; }
 extern "C" void func_001DB520(void *, int, void *);
 extern "C" int Xiii_func_001DB7CC(int, int) asm("func_001DB7CC");
@@ -736,7 +741,54 @@ INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C3D38);
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C4168);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C43F0);
+extern "C" void func_001C43F0(GamMan *arg0)
+{
+    if (arg0->m_pcEquipItem != 0xA00) {
+        func_001C7A4C(arg0, arg0->m_pcEquipItem);
+    }
+    if (arg0->chkSysFlg2(0x40)) {
+        arg0->unsetSysFlg2(0x40);
+        arg0->m_unk1A684 = -0x33333335;
+        int i = 0;
+        func_001C3D38(arg0);
+        func_001E15D0(arg0->m_snd, arg0->m_unk22A5C);
+        func_001E1920(arg0->m_snd, 1, 0, 0);
+        GamPair *p = arg0->m_unk18BC4;
+        unsigned int key = p->m_key;
+        while (key != 0 && i < 0x180) {
+            if (p->m_val & 4) {
+                func_001D10D0(arg0, key, 4);
+            } else {
+                func_001D1410(arg0, key, 4);
+            }
+            if (p->m_val & 1) {
+                func_001D10D0(arg0, key, 1);
+            } else {
+                func_001D1410(arg0, key, 1);
+            }
+            if (p->m_val & 0x40) {
+                func_001D10D0(arg0, key, 0x40);
+            } else {
+                func_001D1410(arg0, key, 0x40);
+            }
+            if (p->m_val & 0x80) {
+                func_001D10D0(arg0, key, 0x80);
+            } else {
+                func_001D1410(arg0, key, 0x80);
+            }
+            if (p->m_val & 0x10) {
+                func_001D10D0(arg0, key, 0x10);
+            } else {
+                func_001D1410(arg0, key, 0x10);
+            }
+            p++;
+            key = p->m_key;
+            i++;
+        }
+    }
+    arg0->unsetSysFlg2(0x1000);
+    arg0->unsetSysFlg2(0x800);
+}
 
 extern "C" void func_001C4610(GamMan *arg0)
 {
