@@ -6,6 +6,11 @@
 #include "unk/Eff0.h"
 #include "dog/dogcamera.h"
 #include "dog/dogactor.h"
+struct GamSysWork4440 {
+    int m_unk00[0x144 / 4];
+    int m_unk144;
+    int m_unk148;
+};
 struct GamFlags4440 {
     int m_unk00;
     int m_unk04;
@@ -13,7 +18,7 @@ struct GamFlags4440 {
 };
 struct GamGlobals4440 {
     unsigned char m_pad00[0xDC1C];
-    int *m_sysWork;
+    GamSysWork4440 *m_sysWork;
     GamFlags4440 *m_flags;
 };
 extern GamGlobals4440 D_007A4440;
@@ -3535,7 +3540,7 @@ extern "C" void func_001CD7C0(void) {
 
 // NON_MATCHING: 22/99 differ, 1 reloc differs, 25 edits
 #ifdef NON_MATCHING
-static inline int *sysWork_CD7C8() { return D_007A4440.m_sysWork; }
+static inline int *sysWork_CD7C8() { return D_007A4440.m_sysWork->m_unk00; }
 extern "C" void func_001C47C4(GamMan *);
 extern "C" void func_001CD60C(GamMan *);
 extern "C" void func_001FBBD0();
@@ -3578,7 +3583,66 @@ INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FBF68);
 
 INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FBF70);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CD954);
+extern "C" void func_001CD954(GamMan *arg0)
+{
+    arg0->m_sysFlg2 = (arg0->m_sysFlg2 & ~0x10000000) | 0x20000000;
+    if ((unsigned int)(arg0->m_pcCostume - 0x2005) >= 5U) {
+        arg0->m_pcCostume = 0x2000;
+    }
+    func_001CAF78((int)arg0, (unsigned short)arg0->m_pcCostume, 0x50000001);
+    if ((unsigned int)(arg0->m_pcCostume2 - 0x2401) >= 4U) {
+        arg0->m_pcCostume2 = 0x2400;
+    }
+    func_001CAF78((int)arg0, (unsigned short)arg0->m_pcCostume2, 0x50800002);
+    func_001CB24C((int)arg0, 0x50000001);
+    func_001CB384((int)arg0, 0x50800002);
+    func_001D1410(arg0, 0x50000001U, 1);
+    if (D_007A4440.m_flags->m_unk04 & 4) {
+        func_001D1410(arg0, 0x50800002U, 1);
+    } else {
+        func_001D10D0(arg0, 0x50800002U, 1);
+    }
+    switch (arg0->m_chapter) {
+    case 1:
+        func_001C4F38(arg0, 4);
+        break;
+    case 2:
+        func_001C4F38(arg0, 5);
+        break;
+    case 3:
+        func_001C4F38(arg0, 6);
+        break;
+    case 4:
+        func_001C4F38(arg0, 7);
+        break;
+    case 5:
+        func_001C4F38(arg0, 8);
+        break;
+    case 6:
+        func_001C4F38(arg0, 9);
+        break;
+    case 8:
+        func_001C4F38(arg0, 10);
+        break;
+    case 10:
+        func_001C4F38(arg0, 11);
+        break;
+    case 11:
+        func_001C4F38(arg0, 12);
+        break;
+    case 12:
+        func_001C4F38(arg0, 13);
+        break;
+    case 7:
+        func_001C4F38(arg0, 6);
+        break;
+    default:
+        break;
+    }
+    D_007A4440.m_sysWork->m_unk144 = arg0->m_pcCostume;
+    register int c2 PS2_REG("$3") = arg0->m_pcCostume2;
+    D_007A4440.m_sysWork->m_unk148 = c2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CDBF0);
 
