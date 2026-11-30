@@ -1,0 +1,2490 @@
+#include "ror.h"
+#include "include_asm.h"
+#include "mw/i3d.h"
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218500);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218528);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218638);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218778);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218D40);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00301E78);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00301EB8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00301F38);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00301FB8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00301FF8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302038);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302078);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218D58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218DB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218DB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218E08);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302220);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302240);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302260);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302280);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003022A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218E10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218FA8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002190C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002193F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002197C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219A98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219AB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219C70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219C88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DA8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219EB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219EF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219F18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219FB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A120);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302378);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302380);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A158);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A270);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A3E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A558);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A5B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A700);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A760);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A828);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A858);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A888);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A8E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A938);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AA70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AAD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AB30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ABA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AC10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AC80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ACD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AD88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AE58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AED8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030241C);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003024B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AF50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B100);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B110);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B148);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B220);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B238);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B260);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B288);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B300);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B320);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B490);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B4D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B4F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B518);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B550);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B5A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B5D0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302554);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003026B0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003026C0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003026D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B600);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B698);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B6C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B740);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B790);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B7C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B860);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B928);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B9D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BAC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BBB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BCE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BD78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BE40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BEF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BFE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C068);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C100);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C120);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C140);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C1A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C208);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C270);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C2D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C348);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C3B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C428);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C4B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C538);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C598);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C600);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C668);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C6D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C740);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C7B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C808);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C868);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C8C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C928);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C940);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302850);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302858);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302860);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302868);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302870);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302878);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302880);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302888);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302890);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302898);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003028A0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003028B0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302970);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003029F0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003029F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C960);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021CFB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021CFE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D310);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D378);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DD10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E1D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E428);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E488);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E4E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E520);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E5A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E688);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E690);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302A20);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302A30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E6F8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302A68);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302AA8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302AB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E8F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E9F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021EB28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ECF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F028);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F098);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F0D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F200);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F228);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F250);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F280);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F320);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F328);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F338);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F370);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F6A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F760);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F850);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F8C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F9C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021FB50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021FE68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220098);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220290);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220670);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220838);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220B58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220CF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220FB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00221080);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002210F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00221AB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00221D18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00221F50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002221E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222560);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222850);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222AA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222CE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222F50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222F88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223050);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002230E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223190);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223228);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223240);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223250);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223260);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223270);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223278);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223280);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223288);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223290);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223298);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002232D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002232F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223308);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223340);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223360);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223378);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223398);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002233B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002233D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002233E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223408);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223420);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223440);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223458);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223470);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223488);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223498);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002234A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223558);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223808);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223878);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223AA8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223AD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223B40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223B88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223BE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223C10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223C78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223CC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223D18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223D48);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223DA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223DE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223E20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224050);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002242E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224300);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224368);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002243A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224418);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224438);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224440);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002244F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224620);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224670);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224698);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002246C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224798);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224878);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002248C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224948);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224998);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002249E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224A30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224AD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224B28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224D88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224DE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224E70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224EC0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302AD0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302B70);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302B80);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302B90);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302BA0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302C30);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302C40);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303030);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003030C8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003031F0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030336C);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224ED0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224F58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224FB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224FF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225018);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225108);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225148);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002251F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225230);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002252A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225378);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002253E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225460);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225498);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225638);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225670);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225AF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225EC8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003033C8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303420);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225FD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226060);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002261B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226278);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226370);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226380);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226390);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002263A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002263B0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303520);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002263C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226410);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226498);
+
+void func_00226530(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226538);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226628);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002267E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002268B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226920);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226AD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226C18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226C58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002273D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227A98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227AC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227AF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227B38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227B70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227BC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227CA8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227CC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227D58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227DB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227DE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227E40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227EA8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227F30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227F98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228000);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002280A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228138);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002281C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228320);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002283E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228528);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228618);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228650);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228820);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228920);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228940);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228958);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228970);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002289E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002289F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228AE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228B50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228CD0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303600);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030366C);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228CE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002291C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00229380);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00229678);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00229B70);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003037D0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003037E0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003037F0);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303800);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003038D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A050);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A448);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A638);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A730);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A7A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A7B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A7D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A7E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A800);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A818);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A830);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A840);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A860);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A870);
+
+void func_0022A880(void) {
+}
+
+void func_0022A888(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A890);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A898);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8D8);
+
+void func_0022A8E8(void) {
+}
+
+void func_0022A8F0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A8F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A910);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A938);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A960);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A968);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A978);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A988);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A998);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A9F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA48);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AA88);
+
+void func_0022AAA8(void) {
+}
+
+void func_0022AAB0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AAB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AAD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AAE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AAF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AB18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ABE8);
+
+void func_0022ABF8(void) {
+}
+
+void func_0022AC00(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AC88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ACC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ACF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AD00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AD20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AEC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AED8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AEF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AF90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AFB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AFC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AFD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AFE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B000);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B020);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B038);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B078);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B0A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B0B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B0D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B0E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B100);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B110);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B130);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B140);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B150);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B160);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B170);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B180);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B190);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B1A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B1B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", I3rRoot__CheckIdString);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B280);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B330);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B350);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B370);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B388);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B3D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B428);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B438);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B450);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B478);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B488);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B500);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B518);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B5F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B6F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B730);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B790);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B820);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B878);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B8D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B970);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BA20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BA50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BAE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BBA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BDB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BFD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BFE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C010);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C018);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C048);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C0D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C158);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C188);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C2A0);
+
+void func_0022C318(void) {
+}
+
+void func_0022C320(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C328);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C478);
+
+void func_0022C5A8(void) {
+}
+
+void func_0022C5B0(void) {
+}
+
+void func_0022C5B8(void) {
+}
+
+void func_0022C5C0(void) {
+}
+
+void func_0022C5C8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C5D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C608);
+
+extern "C" I3rItemData *func_0022C640(I3rItem *theItem) { return theItem->m_data; }
+
+extern "C" int func_0022C648(I3rItem *theItem) { return theItem->m_data->m_unk0 != 0; }
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C658);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C670);
+
+extern "C" unsigned int func_0022C688(I3rItem *theItem) { return theItem->m_data->m_num; }
+
+extern "C" I3rItemEntry *func_0022C6A0(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
+
+extern "C" I3rItemEntry *func_0022C6B8(I3rItem *theItem) { return theItem->m_data->m_entries; }
+
+extern "C" I3rItemEntry *func_0022C6C8(I3rItem *theItem)
+{
+    I3rItemData *data = theItem->m_data;
+    return &data->m_entries[data->m_num];
+}
+
+void func_0022C6E8(void) {
+}
+
+void func_0022C6F0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C6F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C730);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C768);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C770);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C780);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C790);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C810);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C828);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C840);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C858);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C870);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C8A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C8D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C8E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C918);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C930);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C950);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C968);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C9A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C9D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C9E0);
+
+void func_0022CA00(void) {
+}
+
+void func_0022CA08(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA50);
+
+void func_0022CA70(void) {
+}
+
+void func_0022CA78(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CA98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CAB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CAC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CAE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CAF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CB80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CBA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CBB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CBD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CBF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC48);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CC80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CCA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CCB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CCD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CCF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD48);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CD80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CDF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CE90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CEA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CEC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CED8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CEF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CF90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFC0);
+
+void func_0022CFD0(void) {
+}
+
+void func_0022CFD8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D030);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D068);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D070);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D080);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D098);
+
+void func_0022D0B0(void) {
+}
+
+void func_0022D0B8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D0E8);
+
+void func_0022D0F8(void) {
+}
+
+void func_0022D100(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D108);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D110);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D120);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D138);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D150);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D168);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D180);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D190);
+
+void func_0022D1B0(void) {
+}
+
+void func_0022D1B8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D1C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D1D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D1F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D200);
+
+void func_0022D220(void) {
+}
+
+void func_0022D228(void) {
+}
+
+void func_0022D230(void) {
+}
+
+void func_0022D238(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D240);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D328);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D340);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D358);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D368);
+
+void func_0022D388(void) {
+}
+
+void func_0022D390(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D398);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D3F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D410);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D428);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D440);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D458);
+
+void func_0022D470(void) {
+}
+
+void func_0022D478(void) {
+}
+
+void func_0022D480(void) {
+}
+
+void func_0022D488(void) {
+}
+
+void func_0022D490(void) {
+}
+
+void func_0022D498(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D4A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D4B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D4D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D4E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D500);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D510);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D520);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D538);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D550);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D568);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D580);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D598);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D5F0);
+
+void func_0022D600(void) {
+}
+
+void func_0022D608(void) {
+}
+
+void func_0022D610(void) {
+}
+
+void func_0022D618(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D620);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D638);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D650);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D660);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D680);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D690);
+
+void func_0022D6A0(void) {
+}
+
+void func_0022D6A8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D6B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D710);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D770);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D778);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D788);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D798);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D7F8);
+
+void func_0022D808(void) {
+}
+
+void func_0022D810(void) {
+}
+
+void func_0022D818(void) {
+}
+
+void func_0022D820(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D828);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D840);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D858);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D868);
+
+void func_0022D888(void) {
+}
+
+void func_0022D890(void) {
+}
+
+void func_0022D898(void) {
+}
+
+void func_0022D8A0(void) {
+}
+
+void func_0022D8A8(void) {
+}
+
+void func_0022D8B0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D8E0);
+
+void func_0022D8F0(void) {
+}
+
+void func_0022D8F8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D908);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D918);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D928);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D938);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D948);
+
+void func_0022D958(void) {
+}
+
+void func_0022D960(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D968);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D970);
+
+void func_0022D980(void) {
+}
+
+void func_0022D988(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D990);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D9A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D9C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D9D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D9F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA00);
+
+void func_0022DA10(void) {
+}
+
+void func_0022DA18(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA60);
+
+void func_0022DA80(void) {
+}
+
+void func_0022DA88(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DA98);
+
+void func_0022DAA8(void) {
+}
+
+void func_0022DAB0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DAB8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DAC0);
+
+void func_0022DAD0(void) {
+}
+
+void func_0022DAD8(void) {
+}
+
+void func_0022DAE0(void) {
+}
+
+void func_0022DAE8(void) {
+}
+
+void func_0022DAF0(void) {
+}
+
+void func_0022DAF8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB08);
+
+void func_0022DB18(void) {
+}
+
+void func_0022DB20(void) {
+}
+
+void func_0022DB28(void) {
+}
+
+void func_0022DB30(void) {
+}
+
+void func_0022DB38(void) {
+}
+
+void func_0022DB40(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB48);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DB90);
+
+void func_0022DBA0(void) {
+}
+
+void func_0022DBA8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBB8);
+
+void func_0022DBC8(void) {
+}
+
+void func_0022DBD0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DBF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC00);
+
+void func_0022DC10(void) {
+}
+
+void func_0022DC18(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC48);
+
+void func_0022DC58(void) {
+}
+
+void func_0022DC60(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DC90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DCF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DD90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DDF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE20);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DE80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DF38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFB8);
+
+void func_0022DFC8(void) {
+}
+
+void func_0022DFD0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFE0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DFF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E008);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E020);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E040);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E058);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E098);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E0C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E0D0);
+
+void func_0022E0F0(void) {
+}
+
+void func_0022E0F8(void) {
+}
+
+void func_0022E100(void) {
+}
+
+void func_0022E108(void) {
+}
+
+void func_0022E110(void) {
+}
+
+void func_0022E118(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E120);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E138);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E150);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E160);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E180);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E1E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E240);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E258);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E270);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E280);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E2A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E2B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E2D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E2E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E300);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E318);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E330);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E368);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E390);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3D0);
+
+void func_0022E3E0(void) {
+}
+
+void func_0022E3E8(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E3F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E408);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E420);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E430);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E450);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E460);
+
+void func_0022E470(void) {
+}
+
+void func_0022E478(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E480);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E498);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4C0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E4F0);
+
+void func_0022E500(void) {
+}
+
+void func_0022E508(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E510);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E528);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E540);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E558);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E570);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E5A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E5D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E5E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E600);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E610);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E620);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E638);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E650);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E670);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E688);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E6C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E6F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E700);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E720);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E738);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E750);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E770);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E788);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E7C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E7F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E800);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E820);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E830);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E840);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E958);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E960);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EA08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EAB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EB78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EC48);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ED28);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EE08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EED8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EFA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F070);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F160);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F220);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F240);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F358);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F4D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F570);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F610);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F7A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F870);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F8D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F9D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022FB90);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303A80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022FC38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022FD58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230160);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230258);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230378);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230380);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230470);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002304E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230570);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230610);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230638);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230660);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230688);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230998);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230AE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230D70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230DF8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231198);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002312A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002312E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002314C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002314E8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231508);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231528);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231E90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231EB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231ED0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002324B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002324E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00232508);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00232530);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00232558);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00232580);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002325A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002325D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002331F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233218);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233228);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233238);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233248);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233258);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002333B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233628);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233650);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233718);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002337E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233C10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234050);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234390);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234A50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234AE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234B38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234BE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234C30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234CE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234D40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234D80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234DC0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234E00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234E40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234E88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234ED0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234F18);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234F70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234FC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235020);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235080);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002350E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235128);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235228);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002352A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002353C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235440);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002354B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002355C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235608);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235648);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235688);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303BB4);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235768);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303BC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235BE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236168);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236228);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002362A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236400);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002364F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002365F8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236678);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002367A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236960);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236968);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236980);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236990);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369B8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A08);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A50);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AF0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B38);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B70);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B80);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B90);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236BA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236BD8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236C78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236CE8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236D30);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236D78);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E00);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E88);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236F10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236F60);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236F98);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236FD0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237168);
+
+void func_00237178(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237180);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237188);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237190);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237198);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371C8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237210);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237240);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002372D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002372E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002372F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237318);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237340);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237360);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237378);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237390);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002373A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002373D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002373F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237408);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237420);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237438);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237450);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237468);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237480);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002374B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002374E0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237508);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237530);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237560);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237580);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002375A8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002375D8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237600);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237610);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237620);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237630);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237640);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237678);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237718);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237788);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002377D0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237818);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237830);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237848);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237860);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002378B0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237900);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237950);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002379A0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002379F0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237A40);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237A78);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303C10);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237AB0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237BA0);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C58);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C68);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237CC8);
+
+INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237CE8);
+
+INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303C60);

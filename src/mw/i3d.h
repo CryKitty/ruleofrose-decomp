@@ -37,6 +37,26 @@ enum I3M_INTER {
     I3M_INTER_DEFAULT
 };
 
+// An i3r item and its data, as the per-type accessors after the fixup
+// pairs see them (0x22C5A0..0x22E840; names ours).
+struct I3rItemEntry {               // 0x10
+    int m_unk0;
+    int m_unk4;
+    int m_unk8;
+    int m_unkC;
+};
+struct I3rItemData {
+    int m_unk0;                     // +0x00
+    unsigned int m_num : 24;        // +0x04: entries
+    unsigned int m_unk4hi : 8;
+    I3rItemEntry *m_entries;        // +0x08
+};
+struct I3rItem {
+    int m_unk0;                     // +0x00
+    int m_unk4;                     // +0x04
+    I3rItemData *m_data;            // +0x08
+};
+
 struct tag_I3dMatrixF4x4_s {
     float m[4][4];
 };

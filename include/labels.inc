@@ -20,7 +20,8 @@
     .\visibility \label
     .type \label, @function
     \label:
-        .aent \label
+    # no .aent: the assembler inside ee-gcc 2.96 (binutils 2.10-ee) does not
+    # know it, and it emits no bytes
 .endm
 
 # A label referenced by an error handler table.

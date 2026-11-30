@@ -344,6 +344,25 @@ def align_manual():
     print(f"manual .align in {n} asm files")
 
 
+def jlabel_starts():
+    """A function reached only through a jump or pointer table starts with
+    splat's `jlabel` (a plain label) yet ends with `endlabel` (`.end`), which
+    the assembler inside ee-gcc 2.96 rejects without a matching `.ent`. Two
+    such pieces exist, both in mw/i3d (func_00218E08 and one more, 2026-11-30);
+    give them `glabel` like any other function start."""
+    n = 0
+    for f in (ROOT / "asm/nonmatchings").glob("**/*.s"):
+        text = f.read_text(errors="replace")
+        m = re.search(r"^nonmatching (\S+?),", text, re.M)
+        if not m or f"\njlabel {m.group(1)}\n" not in text:
+            continue
+        first = re.search(r"^[a-z]+label (\S+)", text, re.M)
+        if first and first.group(0) == f"jlabel {m.group(1)}":
+            f.write_text(text.replace(f"\njlabel {m.group(1)}\n", f"\nglabel {m.group(1)}\n", 1))
+            n += 1
+    print(f"jlabel -> glabel at {n} function starts")
+
+
 def align_auto():
     """.align 3 for every INCLUDE_RODATA piece of a C++ file that the game
     has at a multiple of 8. ee-gcc 2.96 -Os puts every string literal, array
@@ -491,6 +510,7 @@ def main():
         sh(["splat", "split", str(CONFIG)])
         write_missing_rodata()
         align_jump_tables()
+        jlabel_starts()
         align_auto()
         align_manual()
         for name in a.new:
