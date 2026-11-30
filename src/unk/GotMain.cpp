@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+#include "game/gamtrg.h"
 
 struct GotVtblEntry {
     short m_delta;
@@ -39,6 +40,7 @@ extern int vtbl_GotMain asm("_vt$7GotMain");
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
+extern "C" int func_001637CC(void *, int);
 extern "C" int X_func_00165734(...) asm("func_00165734");
 extern "C" int X_func_00165794(GotMain *) asm("func_00165794");
 extern "C" int X_func_00165A68(GotMain *) asm("func_00165A68");
@@ -54,16 +56,20 @@ extern "C" int X_func_00166198(GotMain *) asm("func_00166198");
 extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
 extern "C" int func_001685C0(EmyOut *, int, int);
 extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_001696FC(void *, int) asm("func_001696FC");
-extern "C" int X_func_001CBEDC(void *, int) asm("func_001CBEDC");
+extern "C" int func_001696FC(void *, int);
+extern "C" int func_0016976C(const float *, const float *);
+extern "C" int func_001CBEDC(void *, int);
 extern "C" int func_001D19A8(void *, unsigned int);
+extern "C" int func_001D35AC(void *, const float *, void *, int, unsigned int, unsigned int, float);
+extern "C" int func_001D890C(void *, float *);
 extern "C" int X_func_001DA228(void *, int, void *) asm("func_001DA228");
 
 extern int D_007812C0;
+extern int D_007B2140;
 
 static inline int GotCheckBlocked(GotMain *self, int idx)
 {
-    int next = X_func_001696FC(self->m_brain, idx);
+    int next = func_001696FC(self->m_brain, idx);
     if (next == 0xB && self->m_unk268 == 0) {
         return 1;
     }
@@ -337,7 +343,62 @@ extern "C" int func_00159788(GotMain *self)
     return 0;
 }
 
+// NON_MATCHING: 4/190 differ, 3 edits
+#ifdef NON_MATCHING
+extern "C" int func_00159800(GotObjStatView *arg0)
+{
+    float selfPos[4];
+    float bestDelta[4];
+    float pos[4];
+    GamDynPool<ObjStat *> list(0x40);
+    int result = 0;
+    GamDynPool<ObjStat *>::iterator it;
+    GamDynPool<ObjStat *>::iterator end;
+
+    func_001D890C(arg0, selfPos);
+    func_001D35AC(&D_007812C0, selfPos, &list, 5, 0x800000U, 0x04000000U, 700.0f);
+    bestDelta[2] = 700.0f;
+    bestDelta[0] = 700.0f;
+
+    it = list.begin();
+    end = list.end();
+    for (; it != end; it++) {
+        int oid = (*it)->m_oid;
+        if (oid == 0) {
+            continue;
+        }
+        if (func_001637CC(&D_007B2140, oid) != 0) {
+            continue;
+        }
+        if (func_001CBEDC(&D_007812C0, oid) == 0xA2E) {
+            int f = arg0->m_partsFlags;
+            if (!(f & 2)) {
+                if (!(f & 4)) {
+                    continue;
+                }
+            }
+        }
+        func_001DB71C(*it, pos);
+        pos[0] -= selfPos[0];
+        pos[2] -= selfPos[2];
+        float bx = bestDelta[0] < 0.0f ? -bestDelta[0] : bestDelta[0];
+        float dx = pos[0] < 0.0f ? -pos[0] : pos[0];
+        float dz = pos[2];
+        float d = (dz < 0.0f) ? (dx - dz) : (dx + dz);
+        float bz = bestDelta[2];
+        if (d < ((bz < 0.0f) ? (bx - bz) : (bx + bz))) {
+            if (func_0016976C(selfPos, pos) != 0) {
+                result = oid;
+                bestDelta[0] = pos[0];
+                bestDelta[2] = pos[2];
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/GotMain", func_00159800);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/unk/GotMain", func_00159AF8);
 
@@ -354,7 +415,7 @@ extern "C" void GotOutParts__vfunc_02(GotOutParts *self)
     } else {
         int val;
         X_func_001DA228(stat, 0x67, &val);
-        anim = (X_func_001CBEDC(&D_007812C0, val) == 0xA2E) ? 0x4F : 0x14;
+        anim = (func_001CBEDC(&D_007812C0, val) == 0xA2E) ? 0x4F : 0x14;
     }
     func_001685C0(self, anim, 0);
     self->m_unk04 = 0;
