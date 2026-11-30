@@ -126,8 +126,9 @@ text	rodata	data	bss	file	confidence
 001F9E38	002FEB60	-	-	unk/TskDamage	manual
 001FBBA4	002FEF80	-	-	unk/TskCamera	manual
 001FC47C	002FEFF0	-	-	task/naga_chunk	manual
-001FCC20	002FF010	-	-	task/tsk_bg_load	likely
-001FD424	002FF040	-	-	unk/TskEnemyMove	likely
+001FCC20	002FF010	002D8FF4	-	task/tsk_bg_load	likely
+001FD424	002FF0A0	-	-	unk/001FD424	manual
+0020067C	002FF300	-	-	unk/TskEnemyMove	manual
 00203468	002FF620	-	-	unk/TskEnemyTurn	manual
 002039A4	002FF660	-	-	unk/002039A4	likely
 002043DC	002FF728	002D8FF8	-	unk/002043DC	anchor

@@ -246,3 +246,11 @@ INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF010);
 INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF020);
 
 INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF028);
+
+INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF040);
+
+INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF058);
+
+INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF068);
+
+INCLUDE_RODATA("asm/nonmatchings/task/tsk_bg_load", D_002FF078);
