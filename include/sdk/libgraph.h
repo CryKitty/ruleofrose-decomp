@@ -187,6 +187,7 @@ int sceGsSyncVCallback(int (*func)(int));
 int sceGsSetDefStoreImage(sceGsStoreImage *sp, short sbp, short sbw, short spsm, short x,
                           short y, short w, short h);
 int sceGsExecStoreImage(sceGsStoreImage *sp, void *dstaddr);
+int sceGsSetHalfOffset(sceGsDrawEnv1 *draw, short centerx, short centery, short halfoff);
 
 }
 

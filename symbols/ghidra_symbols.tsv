@@ -620,6 +620,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 0017b6d4	method	EffWater3	vfunc_08	0	vtable-slot			
 0017c5b0	method	SctLayer	vfunc_01	0	vtable-slot			
 0017e564	method	WrdSrv	vfunc_01	0	vtable-slot			
+0017f038	function		__static_initialization_and_destruction_0	58	donor-suikot	__static_initialization_and_destruction_0		
 00190ad4	method	S2dCineSco	vfunc_01	0	vtable-slot			
 00190c04	method	S2dCineSco	vfunc_02	0	vtable-slot			
 00190c20	method	S2dCineSco	vfunc_06	0	vtable-slot			
@@ -1026,6 +1027,8 @@ addr	kind	class	name	size	source	mangled	signature	params
 0024b3f8	function		rxGsVSync	94	donor-popolo	rxGsVSync		
 0024b490	function		sceCdCallback	68	sce-sdb	sceCdCallback		
 0024b4f8	function		_sceCd_cd_callback	a0	donor-popolo	_sceCd_cd_callback		
+0024b598	function		_sceCd_cbLoop	d0	donor-suikot	_sceCd_cbLoop		
+0024b668	function		sceCdInitEeCB	9c	donor-suikot	sceCdInitEeCB		
 0024b708	function		_sceCd_cd_read_intr	b8	sce-sdb	_sceCd_cd_read_intr		
 0024b7c0	function		cmd_sem_init	e4	sce-sdb	cmd_sem_init		
 0024b8a8	function		cdvd_exit	a0	sce-sdb	cdvd_exit		
@@ -1099,7 +1102,6 @@ addr	kind	class	name	size	source	mangled	signature	params
 0024faf8	function		sceMpegClearRefBuff	54	sce-sdb	sceMpegClearRefBuff		
 0024fb50	function		sceMpegGetPictureRAW8xy	50	sce-sdb	sceMpegGetPictureRAW8xy		
 0024fc48	function		_decPicture	cc	sce-sdb	_decPicture		
-0024fd50	function		_alalcAlloc	6c	donor-popolo	_alalcAlloc		
 0024fe28	function		_cpr8	290	sce-sdb	_cpr8		
 002500b8	function		_dispRefImage	2c0	sce-sdb	_dispRefImage		
 00250378	function		_dispRefImageField	420	sce-sdb	_dispRefImageField		
@@ -1109,7 +1111,6 @@ addr	kind	class	name	size	source	mangled	signature	params
 00250aa8	function		_sceMpegCscStoreRefImage	4d8	sce-sdb	_sceMpegCscStoreRefImage		
 00250f80	function		_ch3dmaCSC	148	sce-sdb	_ch3dmaCSC		
 002510c8	function		_ch4dma	d4	sce-sdb	_ch4dma		
-002511a0	function		_id2type	1fc	donor-popolo	_id2type		
 002513a0	function		_system_header	1d0	sce-sdb	_system_header		
 00251570	function		_pack_header	6a8	sce-sdb	_pack_header		
 00251c18	function		_PES_packet	1da8	sce-sdb	_PES_packet		
@@ -1138,6 +1139,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 002569a0	function		_sceMpegFlushBuf	94	sce-sdb	_sceMpegFlushBuf		
 00256a38	function		_waitIpuIdle	34	sce-sdb	_waitIpuIdle		
 00256a78	function		_skipMB0	bc	sce-sdb	_skipMB0		
+00256b38	function		_copyAddRefImage	ec	donor-suikot	_copyAddRefImage		
 00256ce8	function		dmaRefImage	17c	sce-sdb	dmaRefImage		
 00256e68	function		_rix_000	74	sce-sdb	_rix_000		
 00256ee0	function		_ri0_000	94	sce-sdb	_ri0_000		
@@ -1186,6 +1188,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 0025a120	function		sceGsExecLoadImage	17c	sce-sdb	sceGsExecLoadImage		
 0025a2a0	function		sceGsExecStoreImage	68c	sce-sdb	sceGsExecStoreImage		
 0025a930	function		sceGsSyncVCallback	a0	sce-sdb	sceGsSyncVCallback		
+0025a9d0	function		sceGsSetHalfOffset	88	donor-suikot	sceGsSetHalfOffset		
 0025aa58	function		sceGszbufaddr	c8	sce-sdb	sceGszbufaddr		
 0025ab20	function		sceGsSetDefDrawEnv	1e4	sce-sdb	sceGsSetDefDrawEnv		
 0025ad08	function		sceGsSetDefClear	104	sce-sdb	sceGsSetDefClear		
@@ -1398,6 +1401,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 00266eb0	function		SetTLBEntry	30	sce-sdb	SetTLBEntry		
 00266f40	function		InitTLB	40	sce-sdb	InitTLB		
 00266f80	function		InitTLB32MB	1f4	sce-sdb	InitTLB32MB		
+002672c0	function		_kExitTLBHandler	f4	donor-popolo	_kExitTLBHandler		
 002674e0	function		DIntr	50	sce-sdb	DIntr		
 00267548	function		supplement_crt0	60	sce-sdb	supplement_crt0		
 002675c8	function		kCopy	38	sce-sdb	kCopy		
@@ -1436,9 +1440,14 @@ addr	kind	class	name	size	source	mangled	signature	params
 00268960	function		iStartTimerCounter	ac	sce-sdb	iStartTimerCounter		
 00268a60	function		iStopTimerCounter	c4	sce-sdb	iStopTimerCounter		
 00268b78	function		SetTimerCount	cc	sce-sdb	SetTimerCount		
+00268c48	function		iGetTimerBaseTime	48	donor-suikot	iGetTimerBaseTime		
 00268ce0	function		iGetTimerCount	6c	sce-sdb	iGetTimerCount		
 00268da0	function		iSetTimerHandler	f4	sce-sdb	iSetTimerHandler		
 00268e98	function		SetTimerHandler	7c	sce-sdb	SetTimerHandler		
+00268f18	function		TimerBusClock2USec	a8	donor-suikot	TimerBusClock2USec		
+00268fc0	function		TimerUSec2BusClock	70	donor-suikot	TimerUSec2BusClock		
+00269030	function		TimerBusClock2Freq	54	donor-suikot	TimerBusClock2Freq		
+00269110	function		AlarmHandler	5c	donor-suikot	AlarmHandler		
 00269170	function		SetTimerAlarm	12c	sce-sdb	SetTimerAlarm		
 002692a0	function		iSetTimerAlarm	f0	sce-sdb	iSetTimerAlarm		
 00269390	function		ReleaseTimerAlarm	a8	sce-sdb	ReleaseTimerAlarm		
@@ -1543,7 +1552,10 @@ addr	kind	class	name	size	source	mangled	signature	params
 00272580	function		__floatdisf	e8	sce-sdb	__floatdisf		
 00272668	function		__fixunsdfdi	118	sce-sdb	__fixunsdfdi		
 00272780	function		__fixunssfdi	128	sce-sdb	__fixunssfdi		
+002728a8	function		__do_global_dtors	8c	donor-suikot	__do_global_dtors		
+002729f8	function		__main	38	donor-suikot	__main		
 00272a30	function		__pure_virtual	0	shared-stub	__pure_virtual		
+00272a78	function		__throw_type_match	2c	donor-suikot	__throw_type_match		
 00272ab0	function		new_eh_context	54	sce-sdb	new_eh_context		
 00272b08	function		eh_context_free	24	sce-sdb	eh_context_free		
 00272b30	function		__get_eh_context	24	sce-sdb	__get_eh_context		
@@ -1555,6 +1567,9 @@ addr	kind	class	name	size	source	mangled	signature	params
 00272ef8	function		__eh_alloc	e0	sce-sdb	__eh_alloc		
 00272fd8	function		__eh_free	90	sce-sdb	__eh_free		
 00273068	function		__get_dynamic_handler_chain	28	sce-sdb	__get_dynamic_handler_chain		
+00273090	function		__sjthrow	160	donor-suikot	__sjthrow		
+002731f0	function		__sjpopnthrow	128	donor-suikot	__sjpopnthrow		
+00273318	function		__eh_rtime_match	48	donor-suikot	__eh_rtime_match		
 00273370	function		old_find_exception_handler	d0	sce-sdb	old_find_exception_handler		
 00273440	function		find_exception_handler	13c	sce-sdb	find_exception_handler		
 00273580	function		get_reg_addr	90	sce-sdb	get_reg_addr		
@@ -1592,9 +1607,12 @@ addr	kind	class	name	size	source	mangled	signature	params
 002756f0	function		execute_cfa_insn	44c	sce-sdb	execute_cfa_insn		
 00275b40	function		__frame_state_for	1b8	sce-sdb	__frame_state_for		
 00275cf8	dtor	type_info	~type_info	0	vtable-override	_$_9type_info	type_info::~type_info()	-
+00275d30	function		__eq__C9type_infoRC9type_info	40	donor-suikot	__eq__C9type_infoRC9type_info		
 00275d70	function		__rtti_class	24	sce-sdb	__rtti_class		
 00275d98	function		__rtti_si	0	rtti-helper	__rtti_si		
 00275db8	function		__rtti_user	0	rtti-helper	__rtti_user		
+00275dd8	function		upcast__C16__user_type_infoRC9type_infoPvPPv	78	donor-suikot	upcast__C16__user_type_infoRC9type_infoPvPPv		
+00275e50	function		dyncast__C16__user_type_infoiRC9type_infoPvT2T3	148	donor-suikot	dyncast__C16__user_type_infoiRC9type_infoPvT2T3		
 00275f98	method	__user_type_info	vfunc_02	0	vtable-slot			
 00275ff8	method	__user_type_info	vfunc_03	0	vtable-slot			
 00276090	method	__user_type_info	vfunc_04	0	vtable-slot			
@@ -1604,6 +1622,14 @@ addr	kind	class	name	size	source	mangled	signature	params
 00276310	method	__class_type_info	vfunc_02	0	vtable-slot			
 00276550	method	__class_type_info	vfunc_03	0	vtable-slot			
 00276990	method	__class_type_info	vfunc_04	0	vtable-slot			
+00276b68	function		__cp_exception_info	24	donor-suikot	__cp_exception_info		
+00276bb0	function		__start_cp_handler	38	donor-suikot	__start_cp_handler		
+00276be8	function		__cplus_type_matcher	60	donor-suikot	__cplus_type_matcher		
+00276c48	function		__cp_push_exception	90	donor-suikot	__cp_push_exception		
+00276cd8	function		__cp_pop_exception	128	donor-suikot	__cp_pop_exception		
+00276e00	function		__uncatch_exception	60	donor-suikot	__uncatch_exception		
+00276e60	function		__check_eh_spec	1a8	donor-suikot	__check_eh_spec		
+002770f8	function		uncaught_exception__Fv	34	donor-suikot	uncaught_exception__Fv		
 00277130	method	exception	vfunc_02	0	vtable-slot			
 00277170	function		__floatdidf	a8	sce-sdb	__floatdidf		
 00277218	function		__unpack_f	5c	sce-sdb	__unpack_f		
@@ -1612,7 +1638,12 @@ addr	kind	class	name	size	source	mangled	signature	params
 00277380	function		__unpack_d	bc	sce-sdb	__unpack_d		
 00277440	function		__fpcmp_parts_d	120	sce-sdb	__fpcmp_parts_d		
 00277560	function		before__C9type_infoRC9type_info	24	sce-sdb	before__C9type_infoRC9type_info		
+00277588	function		__throw_type_match_rtti_2	50c	donor-suikot	__throw_type_match_rtti_2		
+00277a98	function		__throw_type_match_rtti	28	donor-suikot	__throw_type_match_rtti		
+00277ac0	function		__is_pointer__FPv	50	donor-suikot	__is_pointer__FPv		
 00277b30	function		__rtti_attr	24	sce-sdb	__rtti_attr		
+00277bd8	function		__dynamic_cast	88	donor-suikot	__dynamic_cast		
+00277c60	function		__dynamic_cast_2	8c	donor-suikot	__dynamic_cast_2		
 00278118	function		__pack_f	b4	sce-sdb	__pack_f		
 002781e8	function		atexit	a0	sce-sdb	atexit		
 002782a0	function		atoi	28	sce-sdb	atoi		
@@ -1661,6 +1692,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 0027b970	function		_strtol_r	238	sce-sdb	_strtol_r		
 0027bbd8	function		__sprint	48	sce-sdb	__sprint		
 0027bc20	function		__sbprintf	b4	sce-sdb	__sbprintf		
+0027bcd8	function		vfiprintf	74	donor-suikot	vfiprintf		
 0027bd50	function		_vfprintf_r	1670	sce-sdb	_vfprintf_r		
 0027d3c0	function		cvt	1c0	sce-sdb	cvt		
 0027d580	function		exponent	dc	sce-sdb	exponent		

@@ -624,6 +624,7 @@ EffWater3__vfunc_05 = 0x0017B5E0; // type:func // provenance=vtable-slot
 EffWater3__vfunc_08 = 0x0017B6D4; // type:func // provenance=vtable-slot
 SctLayer__vfunc_01 = 0x0017C5B0; // type:func // provenance=vtable-slot
 WrdSrv__vfunc_01 = 0x0017E564; // type:func // provenance=vtable-slot
+__static_initialization_and_destruction_0 = 0x0017F038; // type:func size:0x58 // provenance=donor-suikot
 S2dCineSco__vfunc_01 = 0x00190AD4; // type:func // provenance=vtable-slot
 S2dCineSco__vfunc_02 = 0x00190C04; // type:func // provenance=vtable-slot
 S2dCineSco__vfunc_06 = 0x00190C20; // type:func // provenance=vtable-slot
@@ -1030,6 +1031,8 @@ GpuGsSyncV = 0x0024B398; // type:func size:0x4C // provenance=donor-popolo
 rxGsVSync = 0x0024B3F8; // type:func size:0x94 // provenance=donor-popolo
 sceCdCallback = 0x0024B490; // type:func size:0x68 // provenance=sce-sdb
 _sceCd_cd_callback = 0x0024B4F8; // type:func size:0xA0 // provenance=donor-popolo
+_sceCd_cbLoop = 0x0024B598; // type:func size:0xD0 // provenance=donor-suikot
+sceCdInitEeCB = 0x0024B668; // type:func size:0x9C // provenance=donor-suikot
 _sceCd_cd_read_intr = 0x0024B708; // type:func size:0xB8 // provenance=sce-sdb
 cmd_sem_init = 0x0024B7C0; // type:func size:0xE4 // provenance=sce-sdb
 cdvd_exit = 0x0024B8A8; // type:func size:0xA0 // provenance=sce-sdb
@@ -1103,7 +1106,6 @@ _decodeOrSkip = 0x0024FAB0; // type:func size:0x44 // provenance=sce-sdb
 sceMpegClearRefBuff = 0x0024FAF8; // type:func size:0x54 // provenance=sce-sdb
 sceMpegGetPictureRAW8xy = 0x0024FB50; // type:func size:0x50 // provenance=sce-sdb
 _decPicture = 0x0024FC48; // type:func size:0xCC // provenance=sce-sdb
-_alalcAlloc = 0x0024FD50; // type:func size:0x6C // provenance=donor-popolo
 _cpr8 = 0x0024FE28; // type:func size:0x290 // provenance=sce-sdb
 _dispRefImage = 0x002500B8; // type:func size:0x2C0 // provenance=sce-sdb
 _dispRefImageField = 0x00250378; // type:func size:0x420 // provenance=sce-sdb
@@ -1113,7 +1115,6 @@ _doCSC2 = 0x002508E8; // type:func size:0x1C0 // provenance=sce-sdb
 _sceMpegCscStoreRefImage = 0x00250AA8; // type:func size:0x4D8 // provenance=sce-sdb
 _ch3dmaCSC = 0x00250F80; // type:func size:0x148 // provenance=sce-sdb
 _ch4dma = 0x002510C8; // type:func size:0xD4 // provenance=sce-sdb
-_id2type = 0x002511A0; // type:func size:0x1FC // provenance=donor-popolo
 _system_header = 0x002513A0; // type:func size:0x1D0 // provenance=sce-sdb
 _pack_header = 0x00251570; // type:func size:0x6A8 // provenance=sce-sdb
 _PES_packet = 0x00251C18; // type:func size:0x1DA8 // provenance=sce-sdb
@@ -1142,6 +1143,7 @@ _sceMpegPeepBit = 0x00256910; // type:func size:0x8C // provenance=sce-sdb
 _sceMpegFlushBuf = 0x002569A0; // type:func size:0x94 // provenance=sce-sdb
 _waitIpuIdle = 0x00256A38; // type:func size:0x34 // provenance=sce-sdb
 _skipMB0 = 0x00256A78; // type:func size:0xBC // provenance=sce-sdb
+_copyAddRefImage = 0x00256B38; // type:func size:0xEC // provenance=donor-suikot
 dmaRefImage = 0x00256CE8; // type:func size:0x17C // provenance=sce-sdb
 _rix_000 = 0x00256E68; // type:func size:0x74 // provenance=sce-sdb
 _ri0_000 = 0x00256EE0; // type:func size:0x94 // provenance=sce-sdb
@@ -1190,6 +1192,7 @@ sceGsSetDefStoreImage = 0x00259FE0; // type:func size:0x140 // provenance=sce-sd
 sceGsExecLoadImage = 0x0025A120; // type:func size:0x17C // provenance=sce-sdb
 sceGsExecStoreImage = 0x0025A2A0; // type:func size:0x68C // provenance=sce-sdb
 sceGsSyncVCallback = 0x0025A930; // type:func size:0xA0 // provenance=sce-sdb
+sceGsSetHalfOffset = 0x0025A9D0; // type:func size:0x88 // provenance=donor-suikot
 sceGszbufaddr = 0x0025AA58; // type:func size:0xC8 // provenance=sce-sdb
 sceGsSetDefDrawEnv = 0x0025AB20; // type:func size:0x1E4 // provenance=sce-sdb
 sceGsSetDefClear = 0x0025AD08; // type:func size:0x104 // provenance=sce-sdb
@@ -1402,6 +1405,7 @@ InitTLBFunctions = 0x00266DB8; // type:func size:0xC4 // provenance=sce-sdb
 SetTLBEntry = 0x00266EB0; // type:func size:0x30 // provenance=sce-sdb
 InitTLB = 0x00266F40; // type:func size:0x40 // provenance=sce-sdb
 InitTLB32MB = 0x00266F80; // type:func size:0x1F4 // provenance=sce-sdb
+_kExitTLBHandler = 0x002672C0; // type:func size:0xF4 // provenance=donor-popolo
 DIntr = 0x002674E0; // type:func size:0x50 // provenance=sce-sdb
 supplement_crt0 = 0x00267548; // type:func size:0x60 // provenance=sce-sdb
 kCopy_002675C8 = 0x002675C8; // type:func size:0x38 // provenance=sce-sdb
@@ -1440,9 +1444,14 @@ GetTimerUsedUnusedCounters = 0x00268900; // type:func size:0x5C // provenance=sc
 iStartTimerCounter = 0x00268960; // type:func size:0xAC // provenance=sce-sdb
 iStopTimerCounter = 0x00268A60; // type:func size:0xC4 // provenance=sce-sdb
 SetTimerCount = 0x00268B78; // type:func size:0xCC // provenance=sce-sdb
+iGetTimerBaseTime = 0x00268C48; // type:func size:0x48 // provenance=donor-suikot
 iGetTimerCount = 0x00268CE0; // type:func size:0x6C // provenance=sce-sdb
 iSetTimerHandler = 0x00268DA0; // type:func size:0xF4 // provenance=sce-sdb
 SetTimerHandler = 0x00268E98; // type:func size:0x7C // provenance=sce-sdb
+TimerBusClock2USec = 0x00268F18; // type:func size:0xA8 // provenance=donor-suikot
+TimerUSec2BusClock = 0x00268FC0; // type:func size:0x70 // provenance=donor-suikot
+TimerBusClock2Freq = 0x00269030; // type:func size:0x54 // provenance=donor-suikot
+AlarmHandler = 0x00269110; // type:func size:0x5C // provenance=donor-suikot
 SetTimerAlarm = 0x00269170; // type:func size:0x12C // provenance=sce-sdb
 iSetTimerAlarm = 0x002692A0; // type:func size:0xF0 // provenance=sce-sdb
 ReleaseTimerAlarm = 0x00269390; // type:func size:0xA8 // provenance=sce-sdb
@@ -1547,7 +1556,10 @@ __umoddi3 = 0x00272018; // type:func size:0x568 // provenance=sce-sdb
 __floatdisf = 0x00272580; // type:func size:0xE8 // provenance=sce-sdb
 __fixunsdfdi = 0x00272668; // type:func size:0x118 // provenance=sce-sdb
 __fixunssfdi = 0x00272780; // type:func size:0x128 // provenance=sce-sdb
+__do_global_dtors = 0x002728A8; // type:func size:0x8C // provenance=donor-suikot
+__main = 0x002729F8; // type:func size:0x38 // provenance=donor-suikot
 __pure_virtual = 0x00272A30; // type:func // provenance=shared-stub
+__throw_type_match = 0x00272A78; // type:func size:0x2C // provenance=donor-suikot
 new_eh_context = 0x00272AB0; // type:func size:0x54 // provenance=sce-sdb
 eh_context_free = 0x00272B08; // type:func size:0x24 // provenance=sce-sdb
 __get_eh_context = 0x00272B30; // type:func size:0x24 // provenance=sce-sdb
@@ -1559,6 +1571,9 @@ eh_context_specific = 0x00272E70; // type:func size:0x88 // provenance=sce-sdb
 __eh_alloc = 0x00272EF8; // type:func size:0xE0 // provenance=sce-sdb
 __eh_free = 0x00272FD8; // type:func size:0x90 // provenance=sce-sdb
 __get_dynamic_handler_chain = 0x00273068; // type:func size:0x28 // provenance=sce-sdb
+__sjthrow = 0x00273090; // type:func size:0x160 // provenance=donor-suikot
+__sjpopnthrow = 0x002731F0; // type:func size:0x128 // provenance=donor-suikot
+__eh_rtime_match = 0x00273318; // type:func size:0x48 // provenance=donor-suikot
 old_find_exception_handler = 0x00273370; // type:func size:0xD0 // provenance=sce-sdb
 find_exception_handler = 0x00273440; // type:func size:0x13C // provenance=sce-sdb
 get_reg_addr = 0x00273580; // type:func size:0x90 // provenance=sce-sdb
@@ -1596,9 +1611,12 @@ decode_stack_op = 0x002755D0; // type:func size:0x120 // provenance=sce-sdb
 execute_cfa_insn = 0x002756F0; // type:func size:0x44C // provenance=sce-sdb
 __frame_state_for = 0x00275B40; // type:func size:0x1B8 // provenance=sce-sdb
 _$_9type_info = 0x00275CF8; // type:func // provenance=vtable-override
+__eq__C9type_infoRC9type_info = 0x00275D30; // type:func size:0x40 // provenance=donor-suikot
 __rtti_class = 0x00275D70; // type:func size:0x24 // provenance=sce-sdb
 __rtti_si = 0x00275D98; // type:func // provenance=rtti-helper
 __rtti_user = 0x00275DB8; // type:func // provenance=rtti-helper
+upcast__C16__user_type_infoRC9type_infoPvPPv = 0x00275DD8; // type:func size:0x78 // provenance=donor-suikot
+dyncast__C16__user_type_infoiRC9type_infoPvT2T3 = 0x00275E50; // type:func size:0x148 // provenance=donor-suikot
 user_type_info__vfunc_02 = 0x00275F98; // type:func // provenance=vtable-slot
 user_type_info__vfunc_03 = 0x00275FF8; // type:func // provenance=vtable-slot
 user_type_info__vfunc_04 = 0x00276090; // type:func // provenance=vtable-slot
@@ -1608,6 +1626,14 @@ si_type_info__vfunc_04 = 0x00276278; // type:func // provenance=vtable-slot
 class_type_info__vfunc_02 = 0x00276310; // type:func // provenance=vtable-slot
 class_type_info__vfunc_03 = 0x00276550; // type:func // provenance=vtable-slot
 class_type_info__vfunc_04 = 0x00276990; // type:func // provenance=vtable-slot
+__cp_exception_info = 0x00276B68; // type:func size:0x24 // provenance=donor-suikot
+__start_cp_handler = 0x00276BB0; // type:func size:0x38 // provenance=donor-suikot
+__cplus_type_matcher = 0x00276BE8; // type:func size:0x60 // provenance=donor-suikot
+__cp_push_exception = 0x00276C48; // type:func size:0x90 // provenance=donor-suikot
+__cp_pop_exception = 0x00276CD8; // type:func size:0x128 // provenance=donor-suikot
+__uncatch_exception = 0x00276E00; // type:func size:0x60 // provenance=donor-suikot
+__check_eh_spec = 0x00276E60; // type:func size:0x1A8 // provenance=donor-suikot
+uncaught_exception__Fv = 0x002770F8; // type:func size:0x34 // provenance=donor-suikot
 exception__vfunc_02 = 0x00277130; // type:func // provenance=vtable-slot
 __floatdidf = 0x00277170; // type:func size:0xA8 // provenance=sce-sdb
 __unpack_f = 0x00277218; // type:func size:0x5C // provenance=sce-sdb
@@ -1616,7 +1642,12 @@ __pack_d = 0x002772A8; // type:func size:0xD8 // provenance=sce-sdb
 __unpack_d = 0x00277380; // type:func size:0xBC // provenance=sce-sdb
 __fpcmp_parts_d = 0x00277440; // type:func size:0x120 // provenance=sce-sdb
 before__C9type_infoRC9type_info = 0x00277560; // type:func size:0x24 // provenance=sce-sdb
+__throw_type_match_rtti_2 = 0x00277588; // type:func size:0x50C // provenance=donor-suikot
+__throw_type_match_rtti = 0x00277A98; // type:func size:0x28 // provenance=donor-suikot
+__is_pointer__FPv = 0x00277AC0; // type:func size:0x50 // provenance=donor-suikot
 __rtti_attr = 0x00277B30; // type:func size:0x24 // provenance=sce-sdb
+__dynamic_cast = 0x00277BD8; // type:func size:0x88 // provenance=donor-suikot
+__dynamic_cast_2 = 0x00277C60; // type:func size:0x8C // provenance=donor-suikot
 __pack_f = 0x00278118; // type:func size:0xB4 // provenance=sce-sdb
 atexit = 0x002781E8; // type:func size:0xA0 // provenance=sce-sdb
 atoi = 0x002782A0; // type:func size:0x28 // provenance=sce-sdb
@@ -1665,6 +1696,7 @@ strtodf = 0x0027B948; // type:func size:0x28 // provenance=sce-sdb
 _strtol_r = 0x0027B970; // type:func size:0x238 // provenance=sce-sdb
 __sprint = 0x0027BBD8; // type:func size:0x48 // provenance=sce-sdb
 __sbprintf = 0x0027BC20; // type:func size:0xB4 // provenance=sce-sdb
+vfiprintf = 0x0027BCD8; // type:func size:0x74 // provenance=donor-suikot
 _vfprintf_r = 0x0027BD50; // type:func size:0x1670 // provenance=sce-sdb
 cvt = 0x0027D3C0; // type:func size:0x1C0 // provenance=sce-sdb
 exponent = 0x0027D580; // type:func size:0xDC // provenance=sce-sdb

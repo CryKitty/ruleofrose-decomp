@@ -576,3 +576,8 @@ uncaught_exception__Fv = 0x002770F8; // type:func size:0x38
 // to inline methods emitted later (MagLifeBwnCtrl's mission assert, DogEntity's
 // RTTI name); a label of their own lets the C++ function replace the asm.
 D_002ED7B0 = 0x002ED7B0; // type:u8 size:0x50
+
+// __static_initialization_and_destruction_0 (Suikoden Tactics donor) is the name
+// GCC gives every file's own static-init function: not a unique name.
+// unk/WrdSrv.cpp defines this one by hand under its address name.
+func_0017F038 = 0x0017F038; // type:func size:0x58

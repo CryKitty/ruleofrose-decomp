@@ -49,6 +49,12 @@ DONORS = [
      "bda0381c685b6c183a4799e255aee64928e3457c1bd64dc2f1ebb15d2e04a580", ".text", None),
     ("arc2002old", "disc/arc_koga/DATAIMG_KOGA_MAIN_OLD.ELF",
      "e6885b4b6e722ac54a1008b55bcce6cb2a23c99bc2c827b8ed0773d748600b1b", ".text", None),
+    # Suikoden Tactics (USA) SLUS-21245, Konami 2005: the retail SLUS_212.45 is
+    # stripped, but the unstripped MAIN.ALL of the 2005-08-08 build (.symtab,
+    # 16,335 functions, .mdebug; the owner's copy, extracted to
+    # disc/suikot_sym/) names the 2005 SDK and GCC runtime.
+    ("suikot", "disc/suikot_sym/MAIN.ALL",
+     "06b6a953943a5f537ffd62614d9a92f37b13bcb78be3484631cd7dd549c53dc7", ".text", None),
 ]
 # I-type opcodes whose immediate can be the %lo of an address: addiu, ori
 # and the loads/stores (lb..sw, lwc1/swc1, ld/sd, lq/sq, ldl/ldr/sdl/sdr...)

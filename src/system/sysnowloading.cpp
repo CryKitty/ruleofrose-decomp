@@ -102,7 +102,6 @@ extern "C" void func_00204A00();
 extern "C" int X_func_0020F140(...) asm("func_0020F140");
 extern "C" int X_func_0020F1A8(...) asm("func_0020F1A8");
 extern "C" int X_func_002113A4(...) asm("func_002113A4");
-extern "C" int X_func_0025A9D0(sceGsDrawEnv1 *, int, int, int) asm("func_0025A9D0");
 extern const char D_002FF8D0[];
 extern const unsigned int D_002FF8C0[4];
 extern void *D_002D90A8[];
@@ -269,7 +268,7 @@ extern "C" void func_002051CC(SysNowLoading *self)
 
     func_00205078(self);
     odd = (sceGsSyncV(0) == 0);
-    X_func_0025A9D0((self->m_frame & 1) ? &self->m_dbuff.draw1 : &self->m_dbuff.draw0,
+    sceGsSetHalfOffset((self->m_frame & 1) ? &self->m_dbuff.draw1 : &self->m_dbuff.draw0,
                     0x800, 0x800, odd);
     FlushCache(0);
     sceGsSwapDBuff(&self->m_dbuff, self->m_frame & 1);
