@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "game/gamman.h"
+#include "game/gamtrg.h"
 struct Obj1FD8Item {
     unsigned char m_pad00[0x120];
     int m_unk120;
@@ -204,7 +206,6 @@ extern int D_006E9840;
 extern int D_006FBD80;
 extern int D_006FE6A0;
 extern int D_00724EA0;
-extern int D_007812C0;
 extern int D_007B205C;
 
 extern "C" void func_001D1BEC(int arg0, unsigned int arg1, unsigned int arg2)
@@ -599,41 +600,39 @@ extern "C" int func_001D2D7C(Obj2D7C *arg0, int arg1, int arg2)
 
 // NON_MATCHING: 1/113 differ, 1 edits
 #ifdef NON_MATCHING
-#include "game/gamlist.h"
-typedef struct {
-    unsigned char m_pad00[0x100]; // +0x00
-    unsigned int m_oid;           // +0x100
-    unsigned char m_pad104[0x1C]; // +0x104
-    unsigned int m_unk120;        // +0x120
-} Obj2E2CItem;
-typedef struct {
-    unsigned char m_pad00[0x1D340]; // +0x00
-    GamList<Obj2E2CItem *> m_achrList; // +0x1D340
-} Obj2E2C;
-extern "C" int func_001D2E2C(Obj2E2C *arg0, GamList<Obj2E2CItem *> *arg1, int arg2, unsigned int arg3, unsigned int arg4)
+extern "C" int func_001D2E2C(GamMan *arg0, GamList<ACHRstat *> *arg1, int arg2, unsigned int arg3, unsigned int arg4)
 {
-    GamList<Obj2E2CItem *>::iterator it;
-    GamList<Obj2E2CItem *>::iterator last;
+    GamList<ACHRstat *>::iterator it;
+    GamList<ACHRstat *>::iterator last;
     int count;
 
     if (arg1 == 0) {
         if (arg2 == -1) {
-            return arg0->m_achrList.size();
+            return arg0->getAchrListPtr()->size();
         }
     } else if (arg1->size() != 0) {
         arg1->clearUsed();
     }
 
     count = 0;
-    it = arg0->m_achrList.begin();
-    last = arg0->m_achrList.end();
+    it = arg0->getAchrListPtr()->begin();
+    last = arg0->getAchrListPtr()->end();
     goto test;
     do {
-        if (arg2 != -1 && arg2 != (int)(((*it)->m_oid >> 0x17) & 0x1F)) {
-            ++it;
-        } else if (arg3 != 0 && ((*it)->m_unk120 & arg3) == 0) {
-            ++it;
-        } else if (arg4 != 0 && ((*it)->m_unk120 & arg4) != 0) {
+        if (arg2 != -1) {
+            const unsigned int oid = (*it)->getOID();
+            if (arg2 != (int)((oid >> 23) & 0x1F)) {
+                ++it;
+                continue;
+            }
+        }
+        if (arg3 != 0) {
+            if (!(*it)->checkFlg(arg3)) {
+                ++it;
+                continue;
+            }
+        }
+        if (arg4 != 0 && (*it)->checkFlg(arg4)) {
             ++it;
         } else {
             if (arg1 != 0) {
