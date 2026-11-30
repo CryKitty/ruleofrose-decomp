@@ -11,6 +11,17 @@ extern const char D_002EDED0[];
 #include "mag/magscene.h"
 #include "dog/dogtexinfo.h"
 #include "bed/bedmemory.h"
+#include "utl/filereader.h"
+extern "C" int func_001BE768(const char *theName);
+extern const char D_002EDD68[];
+extern const char D_002EDD78[];
+extern const char D_002EDEA8[];
+extern const char D_002EDEB8[];
+static inline int pfhGetSize(const BedPfh *pfh)
+{
+    (pfh->m_top ? (void)0 : ror_assert(D_002EDD68, 72, D_002EDD78));
+    return pfh->m_top->m_size;
+}
 extern "C" void reset4MapJump__10MagLifeBwn(MagLifeBwn *theBwn);
 extern "C" void func_0012AB18(void *theCtrl);
 extern "C" int Xiii_func_001388E8(int, int) asm("func_001388E8");
@@ -492,6 +503,36 @@ extern "C" int func_001390D4__8MagSceneiii(int arg0, int arg1, int arg2, int arg
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_0013910C__8MagSceneiii);
+extern "C" int func_0013910C__8MagSceneiii(MagScene *self, int theA, int theB, int theC)
+{
+    if (!theC) {
+        return -1;
+    }
+    if (func_001BE768((const char *)theC) <= 0) {
+        return -2;
+    }
+    char buf[0x800 + 0x40];
+    FileReader reader;
+    FileReadReq req;
+    req.m_name = (const char *)theC;
+    req.m_buf = (void *)((int)buf / 64 * 64 + 0x40);
+    req.m_size = 0x800;
+    req.m_unk08 = 1;
+    reader.func_001BE524(&req, 0);
+    BedPfh pfh(req.m_buf);
+    int bytes = (pfhGetSize(&pfh) + 0x7FF) / 0x800 * 0x800;
+#line 1484
+    void *p = D_006E9800.alloc(bytes, ASSERT_FILE, __LINE__, 0, 1);
+    ASSERT_S(p != __null, D_002EDEA8);
+    ASSERT_S((((int)p) % 64) == 0, D_002EDEB8);
+    req.m_buf = p;
+    req.m_size = bytes;
+    req.m_unk20 = 1;
+    req.m_offset = 0;
+    req.m_unk14 = 0;
+    reader.func_001BE524(&req, 0);
+    pfh.setTop(p);
+    return self->m_actor[theA].func_0010C568(&pfh, theB);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_00139308);
