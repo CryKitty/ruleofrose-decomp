@@ -43,7 +43,7 @@ extern "C" int X_func_0018120C(...) asm("func_0018120C");
 extern "C" int X_func_00181494(...) asm("func_00181494");
 extern "C" int X_func_00237D80(...) asm("func_00237D80");
 extern "C" int X_func_00237DB0(...) asm("func_00237DB0");
-extern "C" int X_func_00237EB0(...) asm("func_00237EB0");
+extern "C" int X_func_00237EB0(...) asm("rxSndProc");
 extern "C" int X_func_0023C0F8(...) asm("rxSndSeStop");
 extern "C" int X_func_00241AC8(...) asm("rxSysTerm");
 extern "C" int X_memset(...) asm("memset");

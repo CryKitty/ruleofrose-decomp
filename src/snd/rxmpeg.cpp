@@ -136,7 +136,7 @@ extern "C" int X_func_0023C328(...) asm("rxSndSeSetReverb");
 extern "C" int X_func_0023C3C0(...) asm("rxSndSeSetVolume");
 extern "C" int X_func_0023C510(...) asm("rxSndSeSetPitch");
 extern "C" int X_func_0023CCA8(...) asm("rxSndPcmOpen");
-extern "C" int X_func_0023DCC8(...) asm("func_0023DCC8");
+extern "C" int X_func_0023DCC8(...) asm("rxSndAdpcmOpen");
 extern "C" int X_func_002437F8(...) asm("rxFileClose");
 extern "C" int X_func_00243E60(...) asm("rxFilePauseStr");
 extern "C" int X_func_00243ED8(...) asm("rxFileGetStrPtr");

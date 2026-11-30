@@ -581,3 +581,81 @@ D_002ED7B0 = 0x002ED7B0; // type:u8 size:0x50
 // GCC gives every file's own static-init function: not a unique name.
 // unk/WrdSrv.cpp defines this one by hand under its address name.
 func_0017F038 = 0x0017F038; // type:func size:0x58
+
+// R29 (notes/research/R29-recomp.md): rx/ sound library names from the
+// RXSNDDRV protocol of rule-of-rose-recomp (MIT) and the order and sizes of
+// Arc the Lad 2002's .mdebug names (R25); high-confidence ones only. Each was
+// checked to be one of our unnamed function starts, and those named after an
+// RPC command load that command number into $a0.
+rxSndProc = 0x00237EB0; // type:func
+rxSndGetDebugMode = 0x00238038; // type:func
+rxSndChangeThread = 0x00238268; // type:func
+_SndSysInit = 0x00238478; // type:func
+_SndSysTerm = 0x002384A8; // type:func
+_SndSysProc = 0x002384B0; // type:func
+_SndSysGetCurrentThread = 0x002384B8; // type:func
+_SndSysGetMasterVolumeL = 0x002384C8; // type:func
+_SndSysGetMasterVolumeR = 0x002384D8; // type:func
+_SndGetZeroBuffer = 0x002384E8; // type:func
+_SndDummy = 0x002384F8; // type:func
+rxSndIopSetMallocFunc = 0x002386E0; // type:func
+rxSndIopSetMallocRFunc = 0x00238700; // type:func
+rxSndIopSetFreeFunc = 0x00238720; // type:func
+rxSndIopMalloc = 0x00238740; // type:func
+rxSndIopMallocR = 0x00238768; // type:func
+rxSndIopFree = 0x00238790; // type:func
+_SndIopInit = 0x00238D28; // type:func
+_SndIopTerm = 0x00238D78; // type:func
+rxSndSpuMallocDirect = 0x00238FF0; // type:func
+rxSndSpuMallocRDirect = 0x00239010; // type:func
+rxSndSpuFreeDirect = 0x00239030; // type:func
+rxSndSpuSetMallocFunc = 0x00239048; // type:func
+rxSndSpuSetMallocRFunc = 0x00239068; // type:func
+rxSndSpuSetFreeFunc = 0x00239088; // type:func
+rxSndSpuMalloc = 0x002390A8; // type:func
+rxSndSpuMallocR = 0x002390D0; // type:func
+rxSndSpuFree = 0x002390F8; // type:func
+rxSndXVabOpen = 0x0023A1B8; // type:func
+rxSndXSeqOpen = 0x0023AA68; // type:func
+rxSndBgmSetMasterVolume = 0x0023B238; // type:func
+rxSndBgmPlay = 0x0023B2D0; // type:func
+rxSndBgmStop = 0x0023B3B8; // type:func
+rxSndBgmPause = 0x0023B4E8; // type:func
+rxSndBgmGetStatus = 0x0023B5B0; // type:func
+rxSndBgmSetChannelVolume = 0x0023B628; // type:func
+rxSndBgmSetTrackVolume = 0x0023B6E8; // type:func
+rxSndBgmSetReverb = 0x0023B7A8; // type:func
+rxSndBgmSetVolume = 0x0023B840; // type:func
+rxSndBgmSetPitch = 0x0023B990; // type:func
+rxSndBgmSetSpeed = 0x0023BA38; // type:func
+_SndBgmInit = 0x0023BB78; // type:func
+_SndBgmTerm = 0x0023BBD0; // type:func
+_SndBgmProc = 0x0023BBD8; // type:func
+_SndBgmGetMasterVolumeL = 0x0023BD50; // type:func
+_SndBgmGetMasterVolumeR = 0x0023BD60; // type:func
+_SndSeInit = 0x0023C910; // type:func
+_SndSeTerm = 0x0023C970; // type:func
+_SndSeGetMasterVolumeL = 0x0023CAE8; // type:func
+_SndSeGetMasterVolumeR = 0x0023CAF8; // type:func
+rxSndAdpcmSetMasterVolume = 0x0023DBD0; // type:func
+rxSndAdpcmOpen = 0x0023DCC8; // type:func
+rxSndAdpcmOpenPriority = 0x0023DCE8; // type:func
+AdpcmOpen = 0x0023DD08; // type:func
+rxSndAdpcmClose = 0x0023E020; // type:func
+AdpcmWrite = 0x0023E258; // type:func
+rxSndAdpcmWriteTerm = 0x0023EB28; // type:func
+rxSndAdpcmRegistCallback = 0x0023ED10; // type:func
+rxSndAdpcmPause = 0x0023EEF8; // type:func
+rxSndAdpcmSetReverb = 0x0023EF98; // type:func
+rxSndAdpcmSetVolume = 0x0023F038; // type:func
+rxSndAdpcmSetPitch = 0x0023F310; // type:func
+rxSndAdpcmSetVoice = 0x0023F3C0; // type:func
+_SndAdpcmInit = 0x0023F648; // type:func
+_SndAdpcmTerm = 0x0023F6E0; // type:func
+_SndAdpcmProc = 0x0023F6E8; // type:func
+_SndAdpcmGetMasterVolumeL = 0x0023F940; // type:func
+_SndAdpcmGetMasterVolumeR = 0x0023F950; // type:func
+RpcOpen = 0x0023F9B0; // type:func
+RpcClose = 0x0023FAA8; // type:func
+RpcCall = 0x0023FAF8; // type:func
+_SndRpcTerm = 0x0023FBF8; // type:func

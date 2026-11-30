@@ -1941,7 +1941,7 @@ extern "C" void func_001E6570(GamSndMan *arg0, int arg1) {
 #ifdef NON_MATCHING
 extern "C" void rxSndSetMasterVolume(int,int);
 extern "C" void rxSndSeSetMasterVolume(int,int);
-extern "C" void func_0023DBD0(int,int);
+extern "C" void rxSndAdpcmSetMasterVolume(int,int);
 extern "C" void func_001C9C1C(GamMan *,int,int *);
 extern "C" void func_001E6734(GamSndMan *arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     register float left PS2_REG("$f1");
@@ -2052,7 +2052,7 @@ extern "C" void func_001E6734(GamSndMan *arg0, int arg1, int arg2, int arg3, int
         if (arg3 <= 10) arg3 = 10;
         if (arg2 <= 10) arg2 = 10;
         if (arg4 == 0) {
-            func_0023DBD0(arg2, arg3);
+            rxSndAdpcmSetMasterVolume(arg2, arg3);
             return;
         }
         arg5 = (int)&D_007A3D80;
