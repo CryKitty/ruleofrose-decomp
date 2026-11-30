@@ -175,6 +175,7 @@ extern "C" {
 
 // Math / utility helpers.
 int func_0010423C(int minVal, int maxVal);
+float func_001044B8(float minVal, float maxVal);
 float func_0026CB00(float x, float z);
 
 // MagScene / Effect helpers.
@@ -229,6 +230,7 @@ int func_001DC48C(void *, unsigned short, int, void *);
 void func_001EEAEC(void *, unsigned int, void *);
 int func_001F5410(unsigned int, unsigned int, const char *, float);
 int func_001F5BDC(unsigned int, int, int, int, int, float, float);
+unsigned int func_001F6578(unsigned short, float *, float *);
 void func_001F97C8(int, int);
 int func_001FAC60(unsigned int, unsigned int, int, int, int, unsigned int, int);
 int func_001FBB04(TskEnemyAct *);
@@ -241,6 +243,7 @@ int func_001FDDB8(TskEnemyAct *);
 int func_001FDF8C(TskEnemyAct *);
 int func_001FE160(TskEnemyAct *);
 void func_001FE87C(ACHRstat *, unsigned int, int, unsigned short, int);
+void func_001FEB38(TskEnemyAct *, ACHRstat *, int);
 void func_001FF25C(TskEnemyAct *);
 int func_001FF2E0(TskEnemyAct *);
 int func_001FF494(TskEnemyAct *);

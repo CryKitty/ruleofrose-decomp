@@ -12,10 +12,6 @@ extern const char D_002FF2F8[];
 extern int D_002FF5C0[];
 extern int D_002FF600[];
 
-#ifdef NON_MATCHING
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-#endif
-
 extern "C" int func_001FD424(TskEnemyAct *arg0)
 {
     DogActor *actor = &D_006FE6A0[arg0->m_chrID];
@@ -524,7 +520,154 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FE87C);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskEnemyMove", D_002FF110);
 
+// NON_MATCHING: blocked by TU merge with TskEnemyMove (0x0020067C) — DogModel::getNodeIndexByName ASSERT strings deduplicate against func_0020313C; also 1-insn size diff (0x720 vs 0x724) around flag/arg2 branch scheduling and pre-switch pointer hoisting
+#ifdef NON_MATCHING
+struct TskEnemyEfxParam {
+    int m_unk00;
+    int m_unk04;
+    int m_unk08;
+    int m_unk0C;
+    float *m_pos;
+    float *m_dir;
+    float m_unk18;
+    union {
+        int m_unk1C;
+        float m_unk1C_f;
+    };
+    int m_pad[24];
+};
+
+static inline void *getSceneEfx(MagScene *s)
+{
+    return s->m_unk837E0;
+}
+
+extern "C" void func_001FEB38(TskEnemyAct *arg0, ACHRstat *arg1, int arg2)
+{
+    static const unsigned int sPartsUid[3][5] = {
+        { 0x0BBF, 0x0BC3, 0x0BC1, 0x0BC2, 0x0BC0 },
+        { 0x0BD3, 0x0BD7, 0x0BD5, 0x0BD6, 0x0BD4 },
+        { 0x0BCE, 0x0BD2, 0x0BD0, 0x0BD1, 0x0BCF },
+    };
+    static const float sDownDir[4] = { 0.0f, -1.0f, 0.0f, 0.0f };
+    float pos[4];
+    float rot[4];
+    TskEnemyEfxParam efx;
+    int chrID = arg1->m_chrID;
+    int bone = -1;
+    unsigned short uid = 0;
+    int enemyType;
+
+    switch (func_00163BE4(&D_007B2140, arg0->m_oid)) {
+    case 0:
+        enemyType = 0;
+        break;
+    case 1:
+        enemyType = 1;
+        break;
+    case 2:
+        enemyType = 2;
+        break;
+    default:
+        enemyType = 0;
+        break;
+    }
+
+    float *efxPos = arg0->m_unk58;
+    float *efxDir = arg0->m_unk68;
+    int *flags = arg1->m_unk3EC;
+
+    switch (arg2) {
+    case 1:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 Neck");
+        uid = sPartsUid[enemyType][0];
+        break;
+    case 2:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 R UpperArm");
+        uid = sPartsUid[enemyType][1];
+        break;
+    case 4:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 L UpperArm");
+        uid = sPartsUid[enemyType][2];
+        break;
+    case 8:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 R Thigh");
+        uid = sPartsUid[enemyType][3];
+        break;
+    case 16:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 L Thigh");
+        uid = sPartsUid[enemyType][4];
+        break;
+    }
+
+    func_001D890C(arg1, pos);
+    func_001D8964(arg1, rot);
+    func_001FE87C(arg1, arg0->m_oid, chrID, uid, arg0->m_flags);
+
+    arg0->m_unk50 = &D_006FE6A0[chrID];
+    switch (arg2) {
+    case 1:
+    case 2:
+    case 4:
+        break;
+    case 8:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 R Thigh");
+        break;
+    case 16:
+        bone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01 L Thigh");
+        break;
+    }
+    arg0->m_unk54 = bone;
+
+    efx.m_unk00 = 2;
+    efx.m_unk04 = 4;
+    efx.m_unk08 = 0;
+    efx.m_pos = efxPos;
+    efx.m_dir = efxDir;
+    efx.m_unk18 = 1.0f;
+    efx.m_unk1C = 0x2D;
+    func_00176CC8(getSceneEfx(&D_006FBD80), &efx);
+
+    if (*flags & 8) {
+        if (*flags & 0x10) {
+            if (arg2 == 8 || arg2 == 0x10) {
+                TskEnemyEfxParam efx2;
+                float mtx2[4][4];
+                efx2.m_unk00 = 4;
+                efx2.m_unk04 = 4;
+                efx2.m_unk08 = 0;
+                int rootBone = D_006FBD80.getActor(chrID)->getNodeIndexByName("Bip01");
+                D_006FBD80.getActor(chrID)->vfunc17(mtx2, rootBone);
+                efx2.m_pos = mtx2[3];
+                efx2.m_dir = (float *)sDownDir;
+                efx2.m_unk18 = func_001044B8(5.0f, 15.0f);
+                efx2.m_unk1C_f = func_001044B8(280.0f, 350.0f);
+            }
+        }
+    }
+
+    {
+        float offset[4];
+        float mtx[4][4];
+        TskEnemyDropParam dropParam;
+        DogActor *actor = D_006FBD80.getActor(chrID);
+        actor->func_0010EBA0(bone, 0.0f);
+        offset[0] = 0.0f;
+        offset[1] = 0.0f;
+        offset[2] = 0.0f;
+        actor->vfunc17(mtx, bone);
+        pos[0] = mtx[3][0] + offset[0];
+        pos[1] = mtx[3][1] + offset[1];
+        pos[2] = mtx[3][2] + offset[2];
+        unsigned int partOid = func_001F6578(uid, pos, rot);
+        static const TskEnemyDropParam initParam = { 1.0f, -10.0f, 1.0f, 0, 0 };
+        dropParam = initParam;
+        func_001E71FC(&D_007A3D80, 1, -1, 1, 0, new TskMovePhysic(partOid, &dropParam), 0, 0, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/TskEnemyMove", func_001FEB38);
+#endif
 
 extern "C" void func_001FF25C(TskEnemyAct *arg0)
 {
