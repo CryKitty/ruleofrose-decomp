@@ -1,9 +1,30 @@
 #ifndef GAME_GAMFLAGS_H
 #define GAME_GAMFLAGS_H
 
+struct MagGameState {
+    unsigned char m_unk00[0x54];
+    int m_unk54;
+    unsigned char m_unk58[0x60];
+    unsigned int m_unkB8;
+    unsigned char m_unkBC[0xB0];
+    int m_unk16C;
+    int m_unk170;
+    unsigned int m_unk174;
+    unsigned char m_unk178[0x10];
+    unsigned int m_unk188;
+};
+
+extern MagGameState *D_007B205C;
+
+// The script VM clears 0x7FC bytes after the first word of the flag bitmap.
 struct MagGameFlags {
-    int m_unk00;
-    int m_flags;
+    union {
+        struct {
+            int m_unk00;
+            int m_flags;
+        };
+        unsigned int m_words[0x200];
+    };
 };
 
 extern MagGameFlags *D_007B2060;

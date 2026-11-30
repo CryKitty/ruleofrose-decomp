@@ -463,4 +463,7 @@ public:
     virtual ~TskAttach();
 };
 
+extern "C" void func_001F0E90(unsigned int, float, int);
+extern "C" void func_001F10A4(unsigned int, float, int);
+
 #endif

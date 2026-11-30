@@ -151,7 +151,6 @@ extern "C" void Xv_func_0017F5E8(int, int) asm("func_0017F5E8");
 extern "C" void Xv_strncpy(char *, const char *, int) asm("strncpy");
 extern "C" void Xv_func_00191E58(int, int, int) asm("func_00191E58");
 extern "C" void Xv_func_00192834(int, char *) asm("func_00192834");
-extern "C" void Xv_func_001F0E90(unsigned int, float, int) asm("func_001F0E90");
 extern "C" int Xiff_func_001F6B8C(float, float) asm("func_001F6B8C");
 extern "C" void Xv_func_001F1298(int, float, int, float) asm("func_001F1298");
 struct GamHitInfo {
@@ -2987,7 +2986,7 @@ block_4:
     return var_v0;
 }
 
-extern "C" void func_001F0E90(unsigned int arg0, int arg1, float fparg0)
+extern "C" void func_001F0E90(unsigned int arg0, float fparg0, int arg1)
 {
     int *slot;
     int temp_v0_2;
@@ -3034,11 +3033,11 @@ extern "C" void func_001F0F9C(unsigned int arg0, float fparg0, float fparg1)
         if (diff > 3.14159265358979323846) {
             diff -= 2.0 * 3.14159265358979323846;
         }
-        Xv_func_001F0E90(arg0, diff, Xiff_func_001F6B8C(diff, fparg1));
+        func_001F0E90(arg0, diff, Xiff_func_001F6B8C(diff, fparg1));
     }
 }
 
-extern "C" void func_001F10A4(unsigned int arg0, int arg1, float fparg0)
+extern "C" void func_001F10A4(unsigned int arg0, float fparg0, int arg1)
 {
     TskVec4 rot;
     float diff;
@@ -3052,7 +3051,7 @@ extern "C" void func_001F10A4(unsigned int arg0, int arg1, float fparg0)
         if (diff > 3.14159265358979323846) {
             diff -= 2.0 * 3.14159265358979323846;
         }
-        Xv_func_001F0E90(arg0, diff, arg1);
+        func_001F0E90(arg0, diff, arg1);
     }
 }
 

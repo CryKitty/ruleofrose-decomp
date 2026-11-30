@@ -34,7 +34,6 @@ mnu/mnuselect	0	1
 mnu/mnusvld	2	43
 sequence/sequence	0	5
 snd/sndman	14	27
-system/sysnowloading	52	100
 task/naga_chunk	39	11
 task/tsk_bg_load	9	5
 task/tsk_scene	8	6
@@ -84,7 +83,7 @@ unk/TskAttack	0	8
 unk/TskCamera	0	3
 unk/TskDamage	0	8
 unk/TskEnemyTurn	0	15
-unk/TskMsgMan	15	120
+unk/TskMsgMan	15	119
 unk/TskMtnMove	0	4
 unk/TskSnd	0	1
 unk/VoiceManager	3	10

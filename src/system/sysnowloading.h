@@ -35,6 +35,10 @@ struct SysNowLoadReg {
     unsigned long m_addr;
 } __attribute__((aligned(16)));
 
+struct SysNowLoadTex64K {
+    unsigned long m_d[0x2000];
+};
+
 // sizeof 0x2A0.
 struct SysNowLoading {
     sceGsDBuff m_dbuff;             // +0x000 (0x230)
