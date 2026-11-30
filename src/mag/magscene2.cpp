@@ -581,8 +581,6 @@ extern "C" int func_0013910C__8MagSceneiii(MagScene *self, int theA, int theB, i
     return self->m_actor[theA].func_0010C568(&pfh, theB);
 }
 
-// NON_MATCHING: function matches 0x238, D_002EDF98 asm holds 0x002EDFA0 (.word 8)
-#ifdef NON_MATCHING
 extern const char D_002EDC70[];
 extern const char D_002EDCB0[];
 extern "C" int func_00139308(MagScene *self, const char *thePack, const char *theTexName)
@@ -618,6 +616,5 @@ extern "C" int func_00139308(MagScene *self, const char *thePack, const char *th
     D_006E9800.free(p);
     return ret;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_00139308);
-#endif
+
+INCLUDE_RODATA("asm/nonmatchings/mag/magscene2", D_002EDFA0);

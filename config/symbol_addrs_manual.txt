@@ -677,3 +677,7 @@ func_002049D4 = 0x002049D4; // type:func size:0x2C
 UpdateCdMmode = 0x00242500; // type:func size:0x28
 Exit = 0x00267B98; // type:func size:0x28
 func_00218470 = 0x00218470; // type:func size:0x48
+
+// mag/magscene2: 16 bytes ({8, 0, 0, 0}) after func_00139308's assert string "n >= 0"
+// (D_002EDF98); a label of their own keeps them in asm once the function is C++.
+D_002EDFA0 = 0x002EDFA0; // type:u8 size:0x10
