@@ -1032,7 +1032,72 @@ extern "C" int func_0012AB10(MagLifeBwnCtrl *arg0)
 extern "C" void func_0012AB18(void) {
 }
 
+// NON_MATCHING: 171/181 differ, 14 relocs differ (size 0x2D4, game 0x2CC), 21 edits
+#ifdef NON_MATCHING
+struct BwnTargetList;
+float vecDot(float *a, float *b);
+extern "C" int func_00103CCC(BwnTargetList *theOut, int theFlg);
+extern "C" int func_0012AB20(MagLifeBwnCtrl *arg0)
+{
+    BwnTargetList list;
+    int num = func_00103CCC(&list, 1);
+    if (num <= 0) {
+        return 0;
+    }
+    if (arg0->m_unk74 == 0) {
+        ror_assert(D_002EBE28, 0xDB7, "m_pc");
+    }
+    DogVector pos;
+    int best = -1;
+    int i = 0;
+    arg0->m_unk74->func_00119F88(&pos);
+    float bestScore = 1000000.0f;
+    float rot = arg0->m_unk74->func_00119FB0();
+    DogVector fwd(0.0f, 0.0f, 1.0f, 1.0f);
+    DogVector *pFwd = &fwd;
+    vecTurnY(&pFwd->m_x, rot);
+    for (; i < num; i++) {
+        DogVector dir;
+        BwnTarget *t = &list.m_item[i];
+        float dy = t->m_pos.m_y - pos.m_y;
+        if (dy <= -100.0f || dy >= 100.0f) {
+            continue;
+        }
+        DogVector *pDir = &dir;
+        *pDir = t->m_pos;
+        register DogVector *pPos PS2_REG("$23") = &pos;
+        pDir->m_x -= pPos->m_x;
+        dir.m_w = 1.0f;
+        dir.m_y -= pos.m_y;
+        dir.m_z -= pos.m_z;
+        vecNormalize(&pDir->m_x);
+        float dv = vecDot(&pDir->m_x, &pFwd->m_x);
+        if (dv < 0.7f) {
+            continue;
+        }
+        if (!(dv > 0.0f && dv <= 1.0f)) {
+            ror_assert(D_002EBE28, 0xDD0, "dv > 0.0f && dv <= 1.0f");
+        }
+        float dist = vecDist(&t->m_pos.m_x, &pPos->m_x);
+        t->m_unk30 = dist;
+        float score = dist / dv;
+        if (score < bestScore) {
+            bestScore = score;
+            best = i;
+        }
+    }
+    register int ret PS2_REG("$2") = 0;
+    if (best >= 0) {
+        ret = 1;
+        *(u_long128 *)&arg0->m_targetPos = *(u_long128 *)&list.m_item[best].m_pos;
+        arg0->m_unk64 = list.m_item[best].m_id;
+        arg0->m_unk68 = list.m_item[best].m_unk24;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifebwnctrl", func_0012AB20);
+#endif
 
 extern "C" int func_0012ADEC(MagLifeBwnCtrl *arg0)
 {
