@@ -192,7 +192,7 @@ extern "C" void Xv_TskMsgMan__vfunc_05(TskMsgMan *) asm("TskMsgMan__vfunc_05");
 extern "C" void Xvii_func_00183B24(void *, int) asm("func_00183B24");
 extern "C" char vtbl_TskMsgMan[] asm("_vt$9TskMsgMan");
 extern "C" void Xv_func_001EAF00(void *) asm("func_001EAF00");
-extern "C" void Xv_func_0025B878(...) asm("func_0025B878");
+extern "C" void Xv_func_0025B878(...) asm("sceVu0AddVector");
 extern "C" void Xvii_func_001D8B9C(int, int) asm("func_001D8B9C");
 extern "C" int Xii_func_00187464(int) asm("func_00187464");
 extern "C" int Xiiu_func_001348B0(int, unsigned int) asm("func_001348B0");
@@ -2074,7 +2074,7 @@ extern "C" int ee_001F5350(int, unsigned int, float) asm("func_001F5350");
 extern "C" void ee_001FAC60(int,int,int,int,int,int,int) asm("func_001FAC60");
 extern "C" int ee_001D7F48(void *, float *, int) asm("func_001D7F48");
 extern "C" void ee_001D05F4(void *, int, float *) asm("func_001D05F4");
-extern "C" void ee_0025B878(float *, float *, float *) asm("func_0025B878");
+extern "C" void ee_0025B878(float *, float *, float *) asm("sceVu0AddVector");
 extern "C" int func_001EEC4C(int arg0) {
     float sp[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
@@ -2331,7 +2331,7 @@ extern "C" void TskAvoidMove__vfunc_05(TskAvoidMove *arg0)
 // NON_MATCHING: 197/254 differ, 50 relocs differ (size 0x3F8, game 0x3F0), 96 edits
 #ifdef NON_MATCHING
 extern "C" void readPosF498(int, float *) asm("func_001D890C");
-extern "C" void addVecF498(float *, float *, float *) asm("func_0025B878");
+extern "C" void addVecF498(float *, float *, float *) asm("sceVu0AddVector");
 extern "C" int testF498(int, float *) asm("func_001D8B5C");
 extern "C" void setPosF498(int, float *) asm("func_001D89C4");
 extern "C" int queryF498(int, float *, unsigned int, int, int, void *) asm("func_001D5A0C");
@@ -2419,7 +2419,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001EF498);
 // NON_MATCHING: 78/82 differ, 8 relocs differ (size 0x148, game 0x144), 44 edits
 #ifdef NON_MATCHING
 extern "C" int Xiiiiii_func_001D5A0C(void *, void *, unsigned int, int, int, void *) asm("func_001D5A0C");
-extern "C" void Xviii_func_0025B878(void *, void *, void *) asm("func_0025B878");
+extern "C" void Xviii_func_0025B878(void *, void *, void *) asm("sceVu0AddVector");
 extern "C" int Xiuii_func_001F5558(unsigned int, int, int) asm("func_001F5558");
 extern const char D_002FDFE0[];
 extern "C" int func_001EF888(int arg0)

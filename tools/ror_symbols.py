@@ -398,13 +398,16 @@ def main():
 
     # --- names from other games' symbol tables (tools/donor_symbols.py): never
     # replace a name, never reuse one already given to another address
-    donor = ROOT / "symbols/donor_symbols.tsv"
-    if donor.exists():
-        used = {s["name"] for s in syms.values()} | {s.get("mangled") for s in syms.values()}
+    # (and tools/donor_layout.py: short SDK functions placed by their object's
+    # layout in Suikoden Tactics, bytes checked)
+    used = {s["name"] for s in syms.values()} | {s.get("mangled") for s in syms.values()}
+    for donor in (ROOT / "symbols/donor_symbols.tsv", ROOT / "symbols/donor_layout.tsv"):
+        if not donor.exists():
+            continue
         for line in donor.read_text(encoding="utf8").splitlines():
             if line.startswith(("#", "addr")):
                 continue
-            a, did, nm, size = line.split("\t")
+            a, did, nm, size = line.split("\t")[:4]
             a = int(a, 16)
             if a in syms or nm in used:
                 continue

@@ -17,7 +17,7 @@ extern "C" float func_00133454(MagScene *, DogModelHit *, DogVector *,
 extern "C" void func_001026B0(int, int, DogVector *);
 void vecDirToRot(float *, float *);
 void vecNormalize(float *);
-extern "C" void func_0025B890(DogVector *, DogVector *, DogVector *);
+extern "C" void sceVu0SubVector(DogVector *, DogVector *, DogVector *);
 extern "C" char vtbl_MagLifeControlChara[] asm("_vt$19MagLifeControlChara");
 
 extern "C" void func_0011A320(MagLifeControlChara *, int, int);
@@ -683,7 +683,7 @@ void MagLifeBillboard::live()
     DogVector b;
     b = *(DogVector *)((char *)scene + 0x2ABB0);
     DogVector c;
-    func_0025B890(&c, &b, &a);
+    sceVu0SubVector(&c, &b, &a);
     vecNormalize(&c.m_x);
     scaleXYZ(&c, m_distance);
     DogActor *q = m_actor;

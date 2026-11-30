@@ -2804,7 +2804,7 @@ extern "C" void func_001CD25C(GamMan *self)
 #ifdef NON_MATCHING
 extern "C" float X_sinf_CD404(float) asm("sinf");
 extern "C" float X_cosf_CD404(float) asm("cosf");
-extern "C" void X_func_0025B878_CD404(float *, const float *, const float *) asm("func_0025B878");
+extern "C" void X_func_0025B878_CD404(float *, const float *, const float *) asm("sceVu0AddVector");
 extern "C" void X_func_00144398_CD404(float *) asm("func_00144398");
 extern "C" void X_func_001443D8_CD404(float *) asm("func_001443D8");
 struct VecCopy_CD404 {
@@ -2852,7 +2852,7 @@ extern "C" float X_sinf_CD60C(float) asm("sinf");
 extern "C" float X_cosf_CD60C(float) asm("cosf");
 extern "C" float X_func_001DB9C4_CD60C(void *) asm("func_001DB9C4");
 extern "C" float X_func_001DBA00_CD60C(void *) asm("func_001DBA00");
-extern "C" void X_func_0025B878_CD60C(float *, float *, float *) asm("func_0025B878");
+extern "C" void X_func_0025B878_CD60C(float *, float *, float *) asm("sceVu0AddVector");
 extern "C" void X_func_001CD404_CD60C(GamMan *) asm("func_001CD404");
 extern "C" void func_001CD60C(GamMan *self)
 {

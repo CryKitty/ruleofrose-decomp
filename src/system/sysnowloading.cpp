@@ -871,12 +871,12 @@ extern "C" { float cosf(float angle); }
 extern "C" { float sqrtf(float value); }
 extern "C" float loading7A_atan(float, float) asm("func_0026CB00");
 extern "C" float loading7A_mod(float, float) asm("func_0026CB18");
-extern "C" void loading7A_add(Loading7AVec *, Loading7AVec *, Loading7AVec *) asm("func_0025B878");
-extern "C" void loading7A_sub(Loading7AVec *, Loading7AVec *, Loading7AVec *) asm("func_0025B890");
+extern "C" void loading7A_add(Loading7AVec *, Loading7AVec *, Loading7AVec *) asm("sceVu0AddVector");
+extern "C" void loading7A_sub(Loading7AVec *, Loading7AVec *, Loading7AVec *) asm("sceVu0SubVector");
 extern "C" void loading7A_norm(Loading7AVec *, Loading7AVec *) asm("sceVu0Normalize");
 extern "C" float loading7A_dot(Loading7AVec *, Loading7AVec *) asm("sceVu0InnerProduct");
 extern "C" void loading7A_cross(Loading7AVec *, Loading7AVec *, Loading7AVec *) asm("sceVu0OuterProduct");
-extern "C" void loading7A_scale(Loading7AVec *, Loading7AVec *, float) asm("func_0025C1F0");
+extern "C" void loading7A_scale(Loading7AVec *, Loading7AVec *, float) asm("sceVu0ScaleVectorXYZ");
 extern "C" int loading7A_rand() asm("rand");
 extern "C" int func_00207AE8(unsigned int arg0, int arg1, float *param2, float *param3, float *arg4)
 {

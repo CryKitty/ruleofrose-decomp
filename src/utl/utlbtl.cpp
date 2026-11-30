@@ -37,7 +37,7 @@ void func_00235608(float *target, float *v, float *origin, float *q);
 void func_00234DC0(float *target, float *origin, float *q);
 void func_00234ED0(float *origin, float *target, float *v);
 void func_00234D40(float *origin, float *target);
-void func_0025B890(float *dst, float *a, float *b);
+void sceVu0SubVector(float *dst, float *a, float *b);
 float func_0026CAD0(float x);
 }
 extern char D_007B2140[];
@@ -288,12 +288,12 @@ extern "C" int func_001046B4(UtlHitCone *theHitCheck)
     ASSERT(theHitCheck->m_pos_self);
     ASSERT(theHitCheck->m_pos_aim);
     float aim[4];
-    func_0025B890(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
+    sceVu0SubVector(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
     sceVu0Normalize(aim, aim);
     float tgt[4];
 #line 153
     ASSERT(theHitCheck->m_pos_target);
-    func_0025B890(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
+    sceVu0SubVector(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
     float dist = sqrtf(tgt[0] * tgt[0] + tgt[1] * tgt[1] + tgt[2] * tgt[2]);
     sceVu0Normalize(tgt, tgt);
     float dot = sceVu0InnerProduct(aim, tgt);
@@ -335,10 +335,10 @@ extern "C" int func_00104970(UtlHitCone *theHitCheck)
 {
     int ret = 0;
     float aim[4];
-    func_0025B890(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
+    sceVu0SubVector(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
     sceVu0Normalize(aim, aim);
     float tgt[4];
-    func_0025B890(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
+    sceVu0SubVector(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
     float dist = sqrtf(tgt[0] * tgt[0] + tgt[1] * tgt[1] + tgt[2] * tgt[2]);
     sceVu0Normalize(tgt, tgt);
     float dot = sceVu0InnerProduct(aim, tgt);
@@ -364,10 +364,10 @@ extern "C" int func_00104AD0(UtlHitCone *theHitCheck)
 {
     int ret = 0;
     float aim[4];
-    func_0025B890(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
+    sceVu0SubVector(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
     sceVu0Normalize(aim, aim);
     float tgt[4];
-    func_0025B890(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
+    sceVu0SubVector(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
     float dist = sqrtf(tgt[0] * tgt[0] + tgt[1] * tgt[1] + tgt[2] * tgt[2]);
     sceVu0Normalize(tgt, tgt);
     float dot = sceVu0InnerProduct(aim, tgt);
@@ -393,10 +393,10 @@ extern "C" int func_00104C44(UtlHitCone *theHitCheck)
 {
     int ret = 0;
     float aim[4];
-    func_0025B890(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
+    sceVu0SubVector(aim, theHitCheck->m_pos_aim, theHitCheck->m_pos_self);
     sceVu0Normalize(aim, aim);
     float tgt[4];
-    func_0025B890(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
+    sceVu0SubVector(tgt, theHitCheck->m_pos_target, theHitCheck->m_pos_self);
     float dist = sqrtf(tgt[0] * tgt[0] + tgt[1] * tgt[1] + tgt[2] * tgt[2]);
     sceVu0Normalize(tgt, tgt);
     float dot = sceVu0InnerProduct(aim, tgt);

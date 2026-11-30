@@ -50,7 +50,7 @@ struct S_16957C {
     void *m_arr[0x28];
     int m_max;
 }; // S_16957C
-extern "C" int X_func_0025B890(...) asm("func_0025B890");
+extern "C" int X_func_0025B890(...) asm("sceVu0SubVector");
 extern "C" int Xii_func_00169A14(int) asm("func_00169A14");
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 extern "C" int X_func_0010423C(...) asm("func_0010423C");

@@ -24,7 +24,7 @@ extern "C" int func_001E5250(void *, int, int, int, int, int);
 extern "C" int func_001DC48C(void *, int, int, int *);
 extern "C" void func_001801C8(void *, int);
 extern "C" int func_00279C98(char *, const char *, ...);
-extern "C" long long func_0027BBA8(const char *, int, int);
+extern "C" long long strtol(const char *, int, int);
 extern "C" int func_00183BB8(MsgWin *);
 extern "C" int func_00184A94(MsgWin *);
 extern "C" int func_00184F2C(MsgWin *, const char *);
@@ -1186,7 +1186,7 @@ extern "C" int func_00184600(MsgWin *self, const char *theStr, int *theOut)
     if (n == 0) return 0;
     {
         memcpy(buf, theStr, n < 16 ? n : 15);
-        *theOut = (int)func_0027BBA8(buf, 0, 16);
+        *theOut = (int)strtol(buf, 0, 16);
     }
     return n;
 }

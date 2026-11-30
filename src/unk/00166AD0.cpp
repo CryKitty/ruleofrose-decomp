@@ -30,7 +30,7 @@ extern "C" int cLookup(GamMan *,unsigned int) asm("func_001D046C");
 extern "C" int cIndex(GamMan *,unsigned int) asm("func_001CBE38");
 extern "C" void cStop(ACHRstat *) asm("func_001DA07C");
 extern "C" void cPos(EmyOutView *,float*) asm("func_00166B74");
-extern "C" void cSub(float*,float*,float*) asm("func_0025B890");
+extern "C" void cSub(float*,float*,float*) asm("sceVu0SubVector");
 extern "C" float cAtan(float,float) asm("func_0026CB00");
 extern "C" float cYaw(int) asm("func_0010A650__8DogActor");
 extern "C" int cBone(int,const char*) asm("func_0022B3D8");
