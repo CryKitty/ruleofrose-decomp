@@ -24,6 +24,13 @@
 #include "game/gamman.h"
 #include "msg/msgman.h"
 
+struct TskPathWaypoint {
+    unsigned char m_unk00[0x10];
+    float m_x;
+    float m_unk14;
+    float m_z;
+};
+
 // sizeof 0xC0 (__builtin_new in unk/GrgMain, unk/MrtMain, unk/TskMsgMan)
 class TskMoveTypeGen : public CmnITask {
 public:
@@ -130,7 +137,7 @@ public:
     ObjStat *m_obj;                         // +0x004
     unsigned int m_oid;                     // +0x008
     int m_chrID;                            // +0x00C
-    unsigned char m_pathBuf[0x1FC];         // +0x010
+    TskPathWaypoint *m_waypoints[0x7F];       // +0x010
     int m_unk20C;                           // +0x20C
     unsigned char m_pad210[0x8];
     int m_unk218;                           // +0x218

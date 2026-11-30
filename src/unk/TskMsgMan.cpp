@@ -1,9 +1,79 @@
 #include "include_asm.h"
+#include "utl/utlbtl.h"
+#include "unk/0020ED9C.h"
+#include "unk/TskMtnMove.h"
+#include "game/gamflags.h"
+#include "sdk/stddef.h"
+#include "mag/magsystem.h"
 #include "ror.h"
 #include "unk/TskMsgMan.h"
 #include "sdk/string.h"
 #include "game/gamsnd.h"
 #include "sdk/math.h"
+struct SndMan;
+struct S2dMan;
+extern "C" int func_001EAF00(TskMoveTypeGen *);
+extern "C" int func_001EE7F0(unsigned int, unsigned short, float, float, int *, int, float);
+extern "C" void func_001F1298(unsigned int, float, int, float);
+extern "C" int func_001CBDB8(GamMan *, unsigned int);
+extern "C" void *func_001F59B4(int, int, int, int, const char *, float, float);
+extern "C" int func_0010456C(UtlHitLine *);
+extern "C" void func_00183B24(MsgWin *, int);
+extern "C" void func_001311F4(MagScene *, int *);
+extern "C" void func_00192834(S2dMan *, const char *);
+extern "C" void func_001CB57C(GamMan *, const float *);
+extern "C" void func_001CFE78(GamMan *, unsigned int, float *);
+extern "C" void func_001DA228(ACHRstat *, int, void *);
+extern "C" int func_001EAFB0(int, float);
+extern "C" float func_001EA5EC(int);
+extern "C" void func_001ED1D0(TskMoveSectaFindPath *);
+extern "C" float func_001E9CB4(TskMoveTypeGen *);
+extern "C" void func_001F0434(int, unsigned int, int, int, float, float, float, int, int);
+extern "C" void func_001C6A40(GamMan *, unsigned int);
+extern "C" void func_001C65E8(GamMan *, int);
+extern "C" int func_001A074C(MnuSub104 *);
+extern "C" void func_001A0684(MnuSub104 *, int);
+extern "C" void func_0017F5E8(SndMan *, int);
+extern "C" int func_0017F8FC(SndMan *, int);
+extern "C" void func_00211BE4(ScrMan *, unsigned int, int, int, int);
+extern "C" int func_00213D00(ScrMan *, unsigned int, int);
+extern "C" int func_001D046C(GamMan *, unsigned int);
+extern "C" void func_001CD044(GamMan *, int, int, int, int, int);
+extern "C" void func_001C5D08(GamMan *, int);
+extern "C" int func_001D19A8(GamMan *, unsigned int);
+extern "C" int func_001A0BA0(MnuSub104 *);
+extern "C" int func_001A06D4(MnuSub104 *, int);
+extern "C" void func_001CF95C(GamMan *);
+extern "C" int func_00192920(S2dMan *);
+extern "C" int func_001CBE38(GamMan *, unsigned int);
+extern "C" ACHRstat *func_001D2B8C(GamMan *, unsigned int);
+extern "C" int func_001D05F4(GamMan *, unsigned int, float *);
+extern "C" void func_001D06B8(GamMan *, unsigned int, float *);
+extern "C" void sceVu0AddVector(float *, float *, const float *);
+extern "C" int rand();
+extern "C" void func_001F11A0(int, float, float, float);
+extern "C" void func_001F0F9C(unsigned int, float, float);
+extern "C" void func_001EC834(TskMovePointPath *);
+extern "C" int func_00191F98(S2dMes *, int);
+extern "C" int func_00191F44(S2dMes *, int);
+extern "C" int func_00191E58(S2dMes *, int, int);
+extern "C" float func_001F6C14(int, float);
+extern "C" int func_001F6B8C(float, float);
+extern "C" void func_001F6308(int, int, int, int, unsigned int, int, float);
+extern "C" float func_001D4A3C(GamMan *, unsigned int, int *);
+extern "C" int func_001D2BA8(int, unsigned int);
+extern "C" void func_00135494(MagScene *, int, int);
+extern "C" void func_00135418(MagScene *, int, int);
+extern "C" void func_001351B0(MagScene *, int, int);
+extern "C" void func_00134CD0(MagScene *, int, int, int, int, int);
+extern "C" void func_001348B0(MagScene *, int);
+extern "C" int func_00134730(MagScene *, int, int, int, int);
+extern "C" float func_001333E4(MagScene *, int, int);
+extern "C" void func_001331F4(MagScene *, int, int, int, int, int, float);
+extern "C" int func_001D8B5C(ObjStat *, float *);
+extern "C" int func_001D8ADC(ObjStat *, float *);
+extern "C" void func_001D89C4(ObjStat *, float *);
+extern "C" void func_001D890C(ObjStat *, float *);
 extern "C" void func_001D8964(ObjStat *, float *);
 extern "C" void func_001D8B9C(ObjStat *, float *);
 extern "C" float func_00217F10(float, float);
@@ -16,104 +86,65 @@ extern "C" void func_0018761C(MsgWin *, int);
 extern "C" void TskMsgMan__vfunc_05(TskMsgMan *);
 extern "C" const char D_002FDBF0[];
 extern "C" float func_002180E4(float *outLen, float x, float y);
-extern "C" int rotGet(int, int) asm("func_001E79C0");
 struct Ecbe0Targets { char pad[0x10]; int targets[128]; };
-extern "C" void ecbe0Move(int, int, int, int, int, int, float) asm("func_001F6308");
-extern "C" void ecbe0Yaw(int, float, float) asm("func_001F0F9C");
-struct TskVec4_f1670 {
-    float f[4];
-} __attribute__((aligned(16)));
-extern "C" int X_func_001D2B8C_f1670(int, unsigned int) asm("func_001D2B8C");
-extern "C" void X_func_001D06B8_f1670(void *, unsigned int, TskVec4_f1670 *) asm("func_001D06B8");
-extern "C" int X___builtin_new_f1670(int) asm("__builtin_new");
-extern "C" void X_func_001F0434_f1670(int, unsigned int, int, int, float, float, float, int, int) asm("func_001F0434");
-extern "C" void X_func_00191F44_v2(int, int) asm("func_00191F44");
-extern "C" void X_func_00191F98_v2(int, int) asm("func_00191F98");
-extern "C" void X_func_001351B0_v2(int, unsigned int, int) asm("func_001351B0");
 static inline void pause_v2(unsigned int no, char *base)
 {
-    X_func_001351B0_v2((int)(base + 0x12540), no, 1);
+    func_001351B0((MagScene *)(int)(base + 0x12540), no, 1);
     int s = (int)(base + 0x550F0);
-    X_func_00191F44_v2(s, 0);
-    X_func_00191F44_v2(s, 2);
-    X_func_00191F44_v2(s, 1);
-    X_func_00191F44_v2(s, 3);
-    X_func_00191F44_v2(s, 5);
-    X_func_00191F44_v2(s, 4);
-    X_func_00191F44_v2(s, 6);
-    X_func_00191F44_v2(s, 7);
-    X_func_00191F44_v2(s, 8);
-    X_func_00191F44_v2(s, 9);
-    X_func_00191F44_v2(s, 0xA);
-    X_func_00191F44_v2(s, 0xB);
-    X_func_00191F44_v2(s, 0xC);
-    X_func_00191F44_v2(s, 0xD);
+    func_00191F44((S2dMes *)s, 0);
+    func_00191F44((S2dMes *)s, 2);
+    func_00191F44((S2dMes *)s, 1);
+    func_00191F44((S2dMes *)s, 3);
+    func_00191F44((S2dMes *)s, 5);
+    func_00191F44((S2dMes *)s, 4);
+    func_00191F44((S2dMes *)s, 6);
+    func_00191F44((S2dMes *)s, 7);
+    func_00191F44((S2dMes *)s, 8);
+    func_00191F44((S2dMes *)s, 9);
+    func_00191F44((S2dMes *)s, 0xA);
+    func_00191F44((S2dMes *)s, 0xB);
+    func_00191F44((S2dMes *)s, 0xC);
+    func_00191F44((S2dMes *)s, 0xD);
 }
 static inline void resume_v2(unsigned int no, char *base)
 {
-    X_func_001351B0_v2((int)(base + 0x12540), no, 0);
+    func_001351B0((MagScene *)(int)(base + 0x12540), no, 0);
     int s = (int)(base + 0x550F0);
-    X_func_00191F98_v2(s, 0);
-    X_func_00191F98_v2(s, 2);
-    X_func_00191F98_v2(s, 1);
-    X_func_00191F98_v2(s, 3);
-    X_func_00191F98_v2(s, 5);
-    X_func_00191F98_v2(s, 4);
-    X_func_00191F98_v2(s, 6);
-    X_func_00191F98_v2(s, 7);
-    X_func_00191F98_v2(s, 8);
-    X_func_00191F98_v2(s, 9);
-    X_func_00191F98_v2(s, 0xA);
-    X_func_00191F98_v2(s, 0xB);
-    X_func_00191F98_v2(s, 0xC);
-    X_func_00191F98_v2(s, 0xD);
+    func_00191F98((S2dMes *)s, 0);
+    func_00191F98((S2dMes *)s, 2);
+    func_00191F98((S2dMes *)s, 1);
+    func_00191F98((S2dMes *)s, 3);
+    func_00191F98((S2dMes *)s, 5);
+    func_00191F98((S2dMes *)s, 4);
+    func_00191F98((S2dMes *)s, 6);
+    func_00191F98((S2dMes *)s, 7);
+    func_00191F98((S2dMes *)s, 8);
+    func_00191F98((S2dMes *)s, 9);
+    func_00191F98((S2dMes *)s, 0xA);
+    func_00191F98((S2dMes *)s, 0xB);
+    func_00191F98((S2dMes *)s, 0xC);
+    func_00191F98((S2dMes *)s, 0xD);
 }
-extern "C" void X_func_001F11A0_ecf3c(int, float, float, float) asm("func_001F11A0");
-extern "C" int X_func_001EE7F0_ecf3c(unsigned int, unsigned short, float, float, int *, int, float) asm("func_001EE7F0");
-extern "C" void X_func_001F11A0_eacb8(int, float, float, float) asm("func_001F11A0");
-extern "C" int X_func_001EE7F0_eacb8(unsigned int, unsigned short, float, float, int *, int, float) asm("func_001EE7F0");
 struct TskVec4_ee954 {
     float f[4];
 };
-extern "C" float X_func_001333E4_ee954(int, int, int) asm("func_001333E4");
-extern "C" void X_func_001331F4_ee954(int, int, int, int, int, int, float) asm("func_001331F4");
 extern "C" int X_func_00118E6C_ee954(void *, int, float, float, TskVec4_ee954 *, float *, TskVec4_ee954 *) asm("func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector");
-extern "C" float X_func_001F6C14_ee954(int, float) asm("func_001F6C14");
-extern "C" int X_func_001F59B4_ee954(unsigned int, int, int, int, int, float, float) asm("func_001F59B4");
 extern "C" void X_func_001874F4_50b8(int, int, int, int) asm("func_001874F4");
-extern "C" char *X_strncpy_50b8(char *, const char *, int) asm("strncpy");
-extern "C" int X_func_00134730_50b8(int, int, int, int, int) asm("func_00134730");
-extern "C" void X_func_00118980__9MagSystemiiiiii(void *, int, int, int, int, int, int) asm("func_00118980__9MagSystemiiiiii");
-extern "C" int X_func_001348B0_50b8(int, unsigned int) asm("func_001348B0");
 extern "C" int X_func_00135594_50b8(int, unsigned int) asm("func_00135594");
-extern "C" int X_func_001351B0_50b8(int, unsigned int, int) asm("func_001351B0");
-extern "C" void X_func_00135418_50b8(int, unsigned int, int) asm("func_00135418");
-extern "C" void X_func_00135494_50b8(int, unsigned int, int) asm("func_00135494");
-extern "C" void X_func_00134CD0_50b8(int, unsigned int, int, int, int, int) asm("func_00134CD0");
-extern "C" int X_func_001F59B4_ee7f0(unsigned int, int, int, int, int, float, float) asm("func_001F59B4");
-extern "C" float Xf_func_001333E4_ee7f0(int, int, int) asm("func_001333E4");
 extern "C" int X_func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector(
     void *, int, float, float, TskVec4 *, float *, TskVec4 *) asm("func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector");
 extern "C" int Xiii_func_00143D7C(int, float *, int) asm("func_00143D7C");
 extern int D_006FE6A0;
-extern "C" int Xiiu_func_001CBE38(void *, unsigned int) asm("func_001CBE38");
-extern "C" int X_func_001311F4_loc(int, int *) asm("func_001311F4");
 extern "C" int Xiiiii_func_001311BC_loc(int, int, int, int) asm("func_001311BC");
 struct DogVtblEntry {
     short delta;
     short unk2;
     void (*fn)(void *, float *, int);
 };
-extern "C" int Xipu_func_001CBDB8(void *, unsigned int) asm("func_001CBDB8");
-extern "C" int Xiii_func_0022B3D8(int, int) asm("func_0022B3D8");
 extern const char D_002FE698[];
 extern const char D_002FE6A8[];
 extern const char D_002FE6B8[];
-extern "C" int Xiiu_func_001D2BA8(int, unsigned int) asm("func_001D2BA8");
 extern int D_002FDFB0;
-extern "C" float Xfi_func_001E9CB4(int) asm("func_001E9CB4");
-extern "C" int Xiiff_func_001F0F9C(int, float, float) asm("func_001F0F9C");
-extern "C" int Xiifff_func_001F11A0(int, float, float, float) asm("func_001F11A0");
 struct DogActorStub {
     char pad0[0x40];
     float unk40[3];
@@ -138,21 +169,7 @@ static inline struct DogActorStub *getDogActor(void *base, int idx)
 {
     return (struct DogActorStub *)(((char *)base + idx * 0x4D0) + 0x2920);
 }
-extern "C" int Xiii_func_001D8ADC_mpp(int, int) asm("func_001D8ADC");
-extern "C" void Xv_func_001EC834_mpp(TskMovePointPath *) asm("func_001EC834");
-extern "C" void Xv_func_001F59B4_mpp(int, int, int, int, int, float, float) asm("func_001F59B4");
-extern "C" int Xii___builtin_new(int) asm("__builtin_new");
-extern "C" int Xfunc_001F0434(int, unsigned int, int, int, float, float, float, int, int) asm("func_001F0434");
-extern "C" void Xv_func_001CFE78(int, unsigned int, int) asm("func_001CFE78");
-extern "C" int Xiu_func_001EE7F0(unsigned int, unsigned short, int, float, float, int, float) asm("func_001EE7F0");
-extern "C" void Xv_setActorRot__9MagSystemiPCf(int, int, int) asm("setActorRot__9MagSystemiPCf");
 extern "C" void Xv_func_001E6734(int, int, int, int, int, int) asm("func_001E6734");
-extern "C" void Xv_func_0017F5E8(int, int) asm("func_0017F5E8");
-extern "C" void Xv_strncpy(char *, const char *, int) asm("strncpy");
-extern "C" void Xv_func_00191E58(int, int, int) asm("func_00191E58");
-extern "C" void Xv_func_00192834(int, char *) asm("func_00192834");
-extern "C" int Xiff_func_001F6B8C(float, float) asm("func_001F6B8C");
-extern "C" void Xv_func_001F1298(int, float, int, float) asm("func_001F1298");
 struct GamHitInfo {
     int unk00;
     int unk04;
@@ -164,47 +181,11 @@ struct GamHitInfo {
     int unk1C;
     GamHitInfo() { unk10 = 0; }
 };
-extern "C" void Xvp_func_001D890C(int, int) asm("func_001D890C");
-extern "C" int Xiii_func_001D8B5C(int, int) asm("func_001D8B5C");
-extern "C" void Xvp_func_001D89C4(int, int) asm("func_001D89C4");
-extern "C" int X_func_001ED1D0(TskMoveSectaFindPath *) asm("func_001ED1D0");
-struct TskHitCheck {
-    void *m_origin_pos;
-    int m_rotate;
-    float m_angle;
-    void *m_target_pos;
-    float m_scale;
-};
-extern "C" void Xv_func_001D05F4(void *, unsigned int, TskVec4 *) asm("func_001D05F4");
-extern "C" void Xv_func_001D06B8(void *, unsigned int, TskVec4 *) asm("func_001D06B8");
-extern "C" float Xf_func_001D4A3C(void *, unsigned int, int) asm("func_001D4A3C");
-extern "C" int Xi_func_0010456C(TskHitCheck *) asm("func_0010456C");
-extern "C" float Xfi_func_001EA5EC(int) asm("func_001EA5EC");
-extern "C" int Xiif_func_001EAFB0(int, float) asm("func_001EAFB0");
-extern "C" void Xvii_func_00183B24(void *, int) asm("func_00183B24");
 extern "C" char vtbl_TskMsgMan[] asm("_vt$9TskMsgMan");
-extern "C" void Xv_func_001EAF00(void *) asm("func_001EAF00");
-extern "C" void Xv_func_0025B878(...) asm("sceVu0AddVector");
-extern "C" int Xiiu_func_001348B0(int, unsigned int) asm("func_001348B0");
 extern "C" int Xiiu_func_00135594(int, unsigned int) asm("func_00135594");
-extern "C" int Xiiui_func_001351B0(int, unsigned int, int) asm("func_001351B0");
 extern int D_002FE590;
-extern "C" int Xi_rand() asm("rand");
-struct MagGameFlags2 {
-    int m_unk00;
-    int m_flags;
-};
-extern MagGameFlags2 *D_007B2060;
-extern "C" int Xii_func_00192920(int) asm("func_00192920");
-extern "C" int Xii_func_001CF95C(int) asm("func_001CF95C");
-extern int _9MagSystem$m_v_rate;
 extern "C" char vtbl_TskMovie[] asm("_vt$8TskMovie");
 extern "C" void TskMovie__vfunc_05();
-extern "C" int Xii_func_001A06D4(void *, int) asm("func_001A06D4");
-extern "C" int Xii_func_001A0BA0(void *) asm("func_001A0BA0");
-extern int D_007B205C;
-extern int _9MagSystem$m_current_system;
-extern "C" int Xiiu_func_001D19A8(void *, unsigned int) asm("func_001D19A8");
 // u_long128: include/target.h
 extern "C" char vtbl_TskSysFunc[] asm("_vt$10TskSysFunc");
 extern "C" char vtbl_TskRotAdj[] asm("_vt$9TskRotAdj");
@@ -222,42 +203,23 @@ extern "C" char vtbl_TskAttach[] asm("_vt$9TskAttach");
 struct m2c_block8 { int w[2]; };
 struct m2c_ulong { long v; } __attribute__((packed));
 #define M2C_ULONG(expr, offset) (((m2c_ulong *)((char *)(expr) + (offset)))->v)
-extern "C" ObjStat *Xiiu_func_001D2B8C(void *, unsigned int) asm("func_001D2B8C");
 extern int D_002FE588;
 extern int D_002FE5E0;
 extern int D_002FE5E8;
 extern "C" char vtbl_TskSeqEvent[] asm("_vt$11TskSeqEvent");
 extern "C" char vtbl_TskGenFrameFunc[] asm("_vt$15TskGenFrameFunc");
-extern "C" float Xfi_func_0010A650__8DogActor(int) asm("func_0010A650__8DogActor");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int Xiii_func_001C5D08(int, int) asm("func_001C5D08");
-extern "C" int Xiii_func_001CB57C(int, int) asm("func_001CB57C");
-extern "C" int Xiiiii_getActorNodeMatrix__9MagSystemiP19tag_I3dMatrixF4x4_sPCc(int, int, int, int) asm("getActorNodeMatrix__9MagSystemiP19tag_I3dMatrixF4x4_sPCc");
-extern "C" int Xiiiiiii_func_0013F980__8MagSceneiiiPfi(int, int, int, int, int, int) asm("func_0013F980__8MagSceneiiiPfi");
-extern "C" int Xiiiiiii_func_001CD044(int, int, int, int, int, int) asm("func_001CD044");
-extern "C" int Xiiu_func_001D046C(int, unsigned int) asm("func_001D046C");
-extern "C" int Xiiui_func_00213D00(int, unsigned int, int) asm("func_00213D00");
-extern "C" int Xiiuiii_func_00211BE4(int, unsigned int, int, int, int) asm("func_00211BE4");
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 extern "C" int X_func_00131184(...) asm("func_00131184");
-extern "C" int X_func_0017F8FC(...) asm("func_0017F8FC");
-extern "C" int X_func_00191F98(...) asm("func_00191F98");
-extern "C" int X_func_001A0684(...) asm("func_001A0684");
-extern "C" int X_func_001A074C(...) asm("func_001A074C");
-extern "C" int X_func_001C65E8(...) asm("func_001C65E8");
-extern "C" int X_func_001C6A40(...) asm("func_001C6A40");
-extern "C" int X_rand(...) asm("rand");
-extern int D_006E9840;
-extern int D_006FBD80;
+extern MagSystem D_006E9840;
+extern MagScene D_006FBD80;
 extern int D_0073E91C;
 extern GamTaskMan D_007A3D80;
-extern int D_007A4440;
+extern ScrMan D_007A4440;
 extern int D_007B2580;
 
 // declarations from the code that moved to unk/TskMtnMove:
 
-extern "C" int genGet(int, int, int) asm("func_001DA228");
-extern "C" int genFinish(int, float) asm("func_001EAFB0");
 extern "C" void func_001E9A3C(TskMoveTypeGen *param0, unsigned int arg1, int param2, int param3, int param4, float fparg0)
 {
     register TskMoveTypeGen *arg0 PS2_REG("$20") = param0;
@@ -267,7 +229,7 @@ extern "C" void func_001E9A3C(TskMoveTypeGen *param0, unsigned int arg1, int par
     float *rate = &arg0->m_unk74;
     arg0->m_oid = arg1;
     *(void **)arg0 = vtbl_TskMoveTypeGen;
-    ObjStat *actor = Xiiu_func_001D2B8C(&D_007812C0, arg1);
+    ObjStat *actor = func_001D2B8C(&D_007812C0, arg1);
     arg0->m_obj = actor;
     int no = actor->getChrID();
     arg0->m_type = arg2;
@@ -279,12 +241,12 @@ extern "C" void func_001E9A3C(TskMoveTypeGen *param0, unsigned int arg1, int par
     memset(&arg0->m_func, 0, 8);
     arg0->m_flg = 0;
     arg0->m_unk68 = 0;
-    genGet((int)arg0->m_obj, 0x1100, (int)&arg0->m_unk70);
-    genGet((int)arg0->m_obj, 0x1103, (int)rate);
-    genGet((int)arg0->m_obj, 0x1101, (int)&arg0->m_unkAC);
-    genGet((int)arg0->m_obj, 0x1102, (int)&arg0->m_unkB0);
-    genGet((int)arg0->m_obj, 0x1105, (int)&arg0->m_unkB4);
-    genGet((int)arg0->m_obj, 0x1104, (int)&arg0->m_unk78);
+    func_001DA228(static_cast<ACHRstat *>(arg0->m_obj), 0x1100, &arg0->m_unk70);
+    func_001DA228(static_cast<ACHRstat *>(arg0->m_obj), 0x1103, rate);
+    func_001DA228(static_cast<ACHRstat *>(arg0->m_obj), 0x1101, &arg0->m_unkAC);
+    func_001DA228(static_cast<ACHRstat *>(arg0->m_obj), 0x1102, &arg0->m_unkB0);
+    func_001DA228(static_cast<ACHRstat *>(arg0->m_obj), 0x1105, &arg0->m_unkB4);
+    func_001DA228(static_cast<ACHRstat *>(arg0->m_obj), 0x1104, &arg0->m_unk78);
     float r = *rate * (1.0f/60.0f);
     *rate = r;
     register int threshold PS2_REG("$3") = 5;
@@ -300,10 +262,10 @@ extern "C" void func_001E9A3C(TskMoveTypeGen *param0, unsigned int arg1, int par
     pos[0] = d->unk40[0]; pos[1] = d->unk40[1]; pos[2] = d->unk40[2];
     d = getDogActor(&D_006FBD80, arg0->m_chrID);
     *(int *)rot = 0;
-    float yaw = Xfi_func_0010A650__8DogActor((int)d);
+    float yaw = ((DogActor *)d)->func_0010A650();
     arg0->m_rot.f[2] = 0.0f;
     arg0->m_rot.f[1] = yaw;
-    genFinish((int)arg0, Xfi_func_001E9CB4((int)arg0));
+    func_001EAFB0((int)arg0, func_001E9CB4((TskMoveTypeGen *)arg0));
 }
 
 extern "C" void TskMoveTypeGen__vfunc_06(TskMoveTypeGen *arg0, int arg1)
@@ -331,10 +293,6 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001E9CB4);
 
 // NON_MATCHING: 219/266 differ, 40 relocs differ (size 0x428, game 0x44C), 92 edits
 #ifdef NON_MATCHING
-extern "C" int taskA5ec(int, int) asm("func_001E79C0");
-extern "C" void posA5ec(int, unsigned int, float *) asm("func_001D05F4");
-extern "C" int moveA5ec(unsigned int, unsigned short, float, float, int *, int, float) asm("func_001EE7F0");
-extern "C" void startA5ec(int, int, int, int, int, int, float) asm("func_001F6308");
 struct CopyA5ec { int words[2]; };
 extern const CopyA5ec cbA5ec0 asm("D_002FDAC0");
 extern const CopyA5ec cbA5ec1 asm("D_002FDAC8");
@@ -368,7 +326,7 @@ extern "C" float func_001EA5EC(int arg0) {
         rot[1] = M2C_FIELD(actor, float *, 0x54);
         rot[2] = M2C_FIELD(actor, float *, 0x58);
     } else {
-        M2C_FIELD(arg0, float *, 0x44) = M2C_FIELD(taskA5ec(taskman, slot), float *, 0x6C);
+        M2C_FIELD(arg0, float *, 0x44) = M2C_FIELD(func_001E79C0((GamTaskMan *)taskman, slot), float *, 0x6C);
     }
     *saved = *(u_long128 *)pos;
     int mode = M2C_FIELD(arg0, int *, 0x1C);
@@ -376,7 +334,7 @@ extern "C" float func_001EA5EC(int arg0) {
         unsigned int id = M2C_FIELD(arg0, unsigned int *, 0x6C);
         M2C_FIELD(arg0, unsigned int *, 0x10) = id;
         M2C_FIELD(arg0, float *, 0x14) = M2C_FIELD(arg0, float *, 0xA0);
-        posA5ec((int)&D_007812C0, id, (float *)(arg0 + 0x20));
+        func_001D05F4(&D_007812C0, id, (float *)(arg0 + 0x20));
         angle = func_002180E4(&distance, M2C_FIELD(arg0, float *, 0x20) - pos[0], M2C_FIELD(arg0, float *, 0x28) - M2C_FIELD(arg0, float *, 0x38));
         float speed = M2C_FIELD(arg0, float *, 0x14);
         if (speed < 0.0f) angle += cA5ec_2FDBA8;
@@ -385,7 +343,7 @@ extern "C" float func_001EA5EC(int arg0) {
         M2C_FIELD(arg0, int *, 0x84) = 0;
         bool specialMode = M2C_FIELD(arg0, int *, 0x1C) >= 8;
         if (specialMode) {
-            int count = moveA5ec(M2C_FIELD(arg0, unsigned int *, 8), M2C_FIELD(arg0, unsigned short *, 0xC), 32769.0f, distance, (int *)(arg0 + 0x84), M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, float *, 0x74));
+            int count = func_001EE7F0(M2C_FIELD(arg0, unsigned int *, 8), M2C_FIELD(arg0, unsigned short *, 0xC), 32769.0f, distance, (int *)(arg0 + 0x84), M2C_FIELD(arg0, int *, 0x70), M2C_FIELD(arg0, float *, 0x74));
             M2C_FIELD(arg0, int *, 0x60) = count;
             M2C_FIELD(arg0, int *, 0x64) = count / 2;
         } else {
@@ -398,7 +356,7 @@ extern "C" float func_001EA5EC(int arg0) {
             M2C_FIELD(arg0, float *, 0x54) = zero;
             M2C_FIELD(arg0, float *, 0x50) = x * M2C_FIELD(arg0, float *, 0x14);
             M2C_FIELD(arg0, float *, 0x58) = cosf(angle) * M2C_FIELD(arg0, float *, 0x14);
-            startA5ec(M2C_FIELD(arg0, int *, 0xC), M2C_FIELD(arg0, int *, 0x70), 0, 0x100, M2C_FIELD(arg0, int *, 8), 0, M2C_FIELD(arg0, float *, 0x74));
+            func_001F6308(M2C_FIELD(arg0, int *, 0xC), M2C_FIELD(arg0, int *, 0x70), 0, 0x100, M2C_FIELD(arg0, int *, 8), 0, M2C_FIELD(arg0, float *, 0x74));
         }
         int m = M2C_FIELD(arg0, int *, 0x1C);
         if (m == 4 || m == 12) M2C_FIELD(arg0, int *, 0x60) = M2C_FIELD(arg0, int *, 0x68);
@@ -440,12 +398,12 @@ extern "C" int func_001EAA38(TskMoveTypeGen *arg0)
         p40[1] = d->unk50[1];
         p40[2] = d->unk50[2];
     }
-    arg0->m_rot.f[1] = Xfi_func_0010A650__8DogActor((int)getDogActor(&D_006FBD80, arg0->m_chrID));
-    float f = Xfi_func_001E9CB4((int)arg0);
+    arg0->m_rot.f[1] = ((DogActor *)getDogActor(&D_006FBD80, arg0->m_chrID))->func_0010A650();
+    float f = func_001E9CB4((TskMoveTypeGen *)arg0);
     if (arg0->m_type < 8) {
-        Xiiff_func_001F0F9C(arg0->m_oid, f, arg0->m_unk78);
+        func_001F0F9C(arg0->m_oid, f, arg0->m_unk78);
     } else {
-        Xiifff_func_001F11A0(arg0->m_oid, arg0->m_rot.f[1], f, arg0->m_unk78);
+        func_001F11A0(arg0->m_oid, arg0->m_rot.f[1], f, arg0->m_unk78);
     }
     return 0;
 }
@@ -453,8 +411,6 @@ extern "C" int func_001EAA38(TskMoveTypeGen *arg0)
 // NON_MATCHING: 33/55 differ, 5 relocs differ (size 0xDC, game 0xE4), 16 edits
 #ifdef NON_MATCHING
 extern "C" int X_func_00260110(const char *, ...) asm("scePrintf");
-extern "C" int Xii_func_001EAF00(int) asm("func_001EAF00");
-extern "C" int Xiii_func_001D8ADC(int, int) asm("func_001D8ADC");
 extern "C" int Xiiuii_func_001D544C(int, unsigned int, int, int) asm("func_001D544C");
 
 extern "C" int func_001EAB54(int arg0)
@@ -473,13 +429,13 @@ extern "C" int func_001EAB54(int arg0)
         X_func_00260110(D_002FDBF0, out[4]);
         return 0;
     }
-    Xv_func_0025B878(temp_s1, temp_s1, arg0 + 0x50);
-    if (Xiii_func_001D8ADC(M2C_FIELD(arg0, int *, 4), temp_s1) != 0) {
+    sceVu0AddVector((float *)temp_s1, (float *)temp_s1, (const float *)(arg0 + 0x50));
+    if (func_001D8ADC((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)temp_s1) != 0) {
         M2C_FIELD(arg0, int *, 0x60)--;
         *(u_long128 *)(arg0 + 0x90) = *(u_long128 *)temp_s1;
         return 0;
     }
-    return Xii_func_001EAF00(arg0);
+    return func_001EAF00((TskMoveTypeGen *)arg0);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001EAB54);
@@ -494,7 +450,7 @@ extern "C" int func_001EAC38(TskMoveTypeGen *arg0)
             return 0;
         }
     }
-    Xv_func_0025B878(pos, pos, &arg0->m_vel);
+    sceVu0AddVector((float *)pos, (float *)pos, (const float *)&arg0->m_vel);
     func_001D8B9C(arg0->m_obj, pos->f);
     arg0->m_cnt = arg0->m_cnt - 1;
     return 0;
@@ -511,12 +467,12 @@ extern "C" int func_001EACB8(TskMoveTypeGen *arg0)
             if (func_001E7D7C(&D_007A3D80, static_cast<ACHRstat *>(arg0->m_obj)->m_rotTaskID) == 0) {
                 int a = arg0->m_unk84;
                 arg0->m_flg &= ~2;
-                M2C_FIELD(a, int *, 4) &= ~1;
+                ((TskMtnMove *)a)->m_flags &= ~1;
             }
         } else if (func_001E7D7C(&D_007A3D80, static_cast<ACHRstat *>(arg0->m_obj)->m_rotTaskID) != 0) {
             int b = arg0->m_unk84;
             arg0->m_flg |= 2;
-            M2C_FIELD(b, int *, 4) |= 1;
+            ((TskMtnMove *)b)->m_flags |= 1;
         }
     }
     if (arg0->m_cnt < arg0->m_halfCnt) {
@@ -528,7 +484,7 @@ extern "C" int func_001EACB8(TskMoveTypeGen *arg0)
             p30[2] = d->unk40[2];
         }
         ang = func_002180E4(&dist, arg0->m_targetPos.f[0] - arg0->m_pos.f[0], arg0->m_targetPos.f[2] - arg0->m_pos.f[2]);
-        arg0->m_cnt = X_func_001EE7F0_eacb8(
+        arg0->m_cnt = func_001EE7F0(
             arg0->m_oid,
             (unsigned short)arg0->m_chrID,
             ang,
@@ -543,7 +499,7 @@ extern "C" int func_001EACB8(TskMoveTypeGen *arg0)
             p40[1] = d->unk50[1];
             p40[2] = d->unk50[2];
         }
-        X_func_001F11A0_eacb8(arg0->m_oid, arg0->m_rot.f[1], ang, 1.0f);
+        func_001F11A0(arg0->m_oid, arg0->m_rot.f[1], ang, 1.0f);
         cnt = arg0->m_cnt;
         if (cnt >= 6) {
             arg0->m_halfCnt = cnt / 2;
@@ -560,7 +516,8 @@ extern "C" void TskMoveTypeGen__vfunc_04(TskMoveTypeGen *arg0)
     if (arg0->m_cnt > 0) {
         (arg0->*(arg0->m_func))();
     } else {
-        return Xv_func_001EAF00(arg0);
+        func_001EAF00((TskMoveTypeGen *)arg0);
+        return;
     }
 }
 
@@ -584,7 +541,7 @@ extern "C" int func_001EAF00(TskMoveTypeGen *arg0)
     if ((unsigned int)arg0->m_chrID >= 0x201U) {
         arg0->m_chrID = arg0->m_obj->getChrID();
     }
-    Xiif_func_001EAFB0((int)arg0, Xfi_func_001EA5EC((int)arg0));
+    func_001EAFB0((int)arg0, func_001EA5EC((int)arg0));
     temp_v0 = arg0->m_unk68;
     if (temp_v0 > 0) {
         arg0->m_cnt = temp_v0;
@@ -609,12 +566,11 @@ struct RoundFnB63 { int w[2]; };
 extern const RoundFnB63 roundFn0B63 asm("D_002FDCB8");
 extern const RoundFnB63 roundFn1B63 asm("D_002FDCC0");
 extern const RoundFnB63 roundFn2B63 asm("D_002FDCC8");
-extern "C" int roundMoveB63(int, int, int, int, int, int, float) asm("func_001F6308");
 extern "C" void func_001EB63C(int arg0, int arg1, int arg2, int arg3, int arg4, float f0, float f1, float f2) {
     M2C_FIELD(arg0, void **, 0) = vtbl_TskMoveTypeRound;
     M2C_FIELD(arg0, int *, 8) = arg1;
     register int man PS2_REG("$21") = (int)&D_006FBD80;
-    int obj = X_func_001D2B8C_f1670((int)&D_007812C0, arg1);
+    int obj = (int)func_001D2B8C(&D_007812C0, arg1);
     float one = 1.0f;
     M2C_FIELD(arg0, int *, 4) = obj;
     register int stride PS2_REG("$22") = 0x4D0;
@@ -641,7 +597,7 @@ extern "C" void func_001EB63C(int arg0, int arg1, int arg2, int arg3, int arg4, 
     switch(arg2) {
     case 0:
         M2C_FIELD(arg0, int *, 0x10) = arg3;
-        n = Xiiu_func_001CBE38(&D_007812C0, arg3);
+        n = func_001CBE38(&D_007812C0, arg3);
         p = (float *)(arg0 + 0x30);
         M2C_FIELD(arg0, int *, 0x14) = n;
         actor = n * stride + man;
@@ -657,11 +613,11 @@ extern "C" void func_001EB63C(int arg0, int arg1, int arg2, int arg3, int arg4, 
         M2C_FIELD(arg0, float *, 0x38) = M2C_FIELD(arg3, float *, 8);
         M2C_FIELD(arg0, RoundFnB63 *, 0x60) = roundFn1B63;
 move:
-        roundMoveB63(M2C_FIELD(arg0, int *, 0xC), arg4, 0, 0x100, arg1, 0, f2);
+        func_001F6308(M2C_FIELD(arg0, int *, 0xC), arg4, 0, 0x100, arg1, 0, f2);
         break;
     case 2:
         M2C_FIELD(arg0, int *, 0x10) = arg3;
-        n = Xiiu_func_001CBE38(&D_007812C0, arg3);
+        n = func_001CBE38(&D_007812C0, arg3);
         p = (float *)(arg0 + 0x30);
         M2C_FIELD(arg0, int *, 0x14) = n;
         actor = n * stride + man;
@@ -677,7 +633,7 @@ move:
         M2C_FIELD(arg0, float *, 0x38) = M2C_FIELD(arg3, float *, 8);
         M2C_FIELD(arg0, RoundFnB63 *, 0x60) = roundFn1B63;
 follow:
-        M2C_FIELD(arg0, int *, 0x68) = X_func_001F59B4_ee954(arg1, arg4, -1, 0x100, 0, f2, 32769.0f);
+        M2C_FIELD(arg0, int *, 0x68) = (int)func_001F59B4(arg1, arg4, -1, 0x100, 0, f2, 32769.0f);
         break;
     }
 }
@@ -700,7 +656,6 @@ extern "C" void TskMoveTypeRound__vfunc_05(void) {
 #ifdef NON_MATCHING
 
 extern "C" int roundCheck(int, unsigned int, int *, int) asm("func_001D544C");
-extern "C" int roundHit(int, int) asm("func_001D8ADC");
 extern "C" void roundSet(int, int) asm("func_001D8A8C");
 extern "C" void roundPrint(const char *, int) asm("scePrintf");
 extern "C" int TskMoveTypeRound__vfunc_04(TskMoveTypeRound *obj)
@@ -714,7 +669,7 @@ extern "C" int TskMoveTypeRound__vfunc_04(TskMoveTypeRound *obj)
     int ok = roundCheck(base, M2C_FIELD(arg0, unsigned int *, 8), out, 0);
     int actor = M2C_FIELD(arg0, int *, 4);
     int rot = arg0+0x50;
-    if (((ok != 0) && (M2C_FIELD(actor, int *, 0x120) & 0x40)) || roundHit(actor, (int)pos) == 0) {
+    if (((ok != 0) && (M2C_FIELD(actor, int *, 0x120) & 0x40)) || func_001D8ADC((ObjStat *)actor, (float *)pos) == 0) {
         roundPrint(D_002FDBF0, out[4]);
         if ((M2C_FIELD(arg0, volatile int *, 0x18) ^ 1) & 1) {
             int a = M2C_FIELD(arg0, int *, 4);
@@ -872,7 +827,7 @@ extern "C" void func_001EBB80(TskMoveTypeRound *arg0) {
     arg0->m_rot.f[1] = angle;
     if (arg0->m_mode == 3) {
         float *pos = arg0->m_pos.f;
-        M2C_FIELD(arg0->m_unk68, float *, 0x6C) = angle;
+        ((TskMtnMove *)arg0->m_unk68)->m_unk6C = angle;
         DogActorStub *actor = (DogActorStub *)((char *)&D_006FE6A0 + arg0->m_chrID * 0x4D0);
         pos[0] = actor->unk40[0];
         pos[1] = actor->unk40[1];
@@ -1032,7 +987,7 @@ extern "C" void func_001EC344(TskMovePointPath *arg0, int arg1, unsigned int arg
 
     *(void **)arg0 = vtbl_TskMovePointPath;
     arg0->m_oid = arg1;
-    temp_v0 = Xiiu_func_001D2B8C(&D_007812C0, arg1);
+    temp_v0 = func_001D2B8C(&D_007812C0, arg1);
     p40 = arg0->m_pos.f;
     arg0->m_obj = temp_v0;
     p50 = arg0->m_rot.f;
@@ -1068,19 +1023,19 @@ extern "C" void func_001EC344(TskMovePointPath *arg0, int arg1, unsigned int arg
         break;
     case 2:
     case 6:
-        arg0->m_points = (float *)(arg0->m_chrID + ((Xi_rand() % arg0->m_unk18) * 8));
+        arg0->m_points = (float *)(arg0->m_chrID + ((rand() % arg0->m_unk18) * 8));
         *(PathFnCopy *)&arg0->m_func = D_002FDD70;
         break;
     case 3:
     case 7:
-        arg0->m_points = (float *)(arg0->m_chrID + ((Xi_rand() % arg0->m_unk18) * 8));
+        arg0->m_points = (float *)(arg0->m_chrID + ((rand() % arg0->m_unk18) * 8));
         *(PathFnCopy *)&arg0->m_func = D_002FDD78;
         break;
     }
     if (arg0->m_unk30 < 4) {
-        ecbe0Move(arg0->m_unk14, arg0->m_unk7C, 0, 0x100, arg1, 0, arg0->m_unk80);
+        func_001F6308(arg0->m_unk14, arg0->m_unk7C, 0, 0x100, arg1, 0, arg0->m_unk80);
     }
-    return Xv_func_001EC834_mpp(arg0);
+    return func_001EC834((TskMovePointPath *)arg0);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001EC344);
@@ -1101,20 +1056,20 @@ extern "C" int TskMovePointPath__vfunc_04(TskMovePointPath *arg0)
 {
     if (arg0->m_unk20 > 0) {
         if (arg0->m_unk30 < 4) {
-            Xv_func_0025B878(arg0->m_pos.f, arg0->m_pos.f, arg0->m_vel.f);
+            sceVu0AddVector((float *)arg0->m_pos.f, (float *)arg0->m_pos.f, (const float *)arg0->m_vel.f);
         } else {
-            Xvp_func_001D890C((int)arg0->m_obj, (int)arg0->m_pos.f);
+            func_001D890C((ObjStat *)arg0->m_obj, (float *)arg0->m_pos.f);
         }
-        if (Xiii_func_001D8ADC_mpp((int)arg0->m_obj, (int)arg0->m_pos.f) != 0) {
+        if (func_001D8ADC((ObjStat *)arg0->m_obj, (float *)arg0->m_pos.f) != 0) {
             arg0->m_unk20--;
         }
         return 0;
     }
     if ((arg0->*(arg0->m_func))() != 0) {
-        Xv_func_001F59B4_mpp(arg0->m_oid, 1, -1, 0x100, 0, arg0->m_unk80, 32769.0f);
+        func_001F59B4(arg0->m_oid, 1, -1, 0x100, 0, arg0->m_unk80, 32769.0f);
         return 1;
     }
-    Xv_func_001EC834_mpp(arg0);
+    func_001EC834((TskMovePointPath *)arg0);
     return 0;
 }
 
@@ -1145,7 +1100,7 @@ extern "C" int func_001EC774(TskMovePointPath *arg0)
     int old = arg0->m_unk1C++;
 
     if (old < arg0->m_unk18) {
-        arg0->m_points = (float *)(arg0->m_chrID + ((Xi_rand() % arg0->m_unk18) * 8));
+        arg0->m_points = (float *)(arg0->m_chrID + ((rand() % arg0->m_unk18) * 8));
         return 0;
     }
     return 1;
@@ -1153,7 +1108,7 @@ extern "C" int func_001EC774(TskMovePointPath *arg0)
 
 extern "C" int func_001EC7E8(TskMovePointPath *arg0)
 {
-    arg0->m_points = (float *)(arg0->m_chrID + ((X_rand() % arg0->m_unk18) * 8));
+    arg0->m_points = (float *)(arg0->m_chrID + ((rand() % arg0->m_unk18) * 8));
     return 0;
 }
 
@@ -1165,7 +1120,7 @@ extern "C" void func_001EC834(TskMovePointPath *arg0)
     float *p;
     TskVec4 *pos = &arg0->m_pos;
 
-    Xv_func_001D05F4(&D_007812C0, arg0->m_oid, pos);
+    func_001D05F4(&D_007812C0, arg0->m_oid, (float *)pos);
     p = arg0->m_points;
     angle = func_002180E4(&dist, p[0] - pos->f[0], p[1] - arg0->m_pos.f[2]);
     if (arg0->m_unk30 < 4) {
@@ -1177,14 +1132,14 @@ extern "C" void func_001EC834(TskMovePointPath *arg0)
         arg0->m_rot.f[1] = angle;
         arg0->m_vel.f[2] = c;
         arg0->m_unk20 = steps;
-        Xv_func_001CFE78((int)&D_007812C0, arg0->m_oid, (int)&arg0->m_rot);
+        func_001CFE78(&D_007812C0, arg0->m_oid, arg0->m_rot.f);
     } else {
-        arg0->m_unk20 = Xiu_func_001EE7F0(
+        arg0->m_unk20 = func_001EE7F0(
             arg0->m_oid,
             (unsigned short)arg0->m_unk14,
-            (int)&arg0->m_unk78,
             angle,
             dist,
+            &arg0->m_unk78,
             arg0->m_unk7C,
             arg0->m_unk80);
     }
@@ -1194,8 +1149,6 @@ extern "C" void func_001EC834(TskMovePointPath *arg0)
 #ifdef NON_MATCHING
 extern "C" int X_func_001D7B08(...) asm("func_001D7B08");
 extern "C" int X_func_001D81F0(...) asm("func_001D81F0");
-extern "C" int X_func_001DA228(...) asm("func_001DA228");
-extern "C" int pathInit940(int) asm("func_001ED1D0");
 extern "C" int X_func_001F6878(...) asm("func_001F6878");
 extern int D_002FDDA0;
 extern int D_002FDDA8;
@@ -1212,15 +1165,15 @@ extern "C" void func_001EC940(int arg0, int arg1, int arg2, int arg3, int arg4, 
 
     M2C_FIELD(arg0, void **, 0) = vtbl_TskMoveSectaFindPath;
     M2C_FIELD(arg0, int *, 8) = arg1;
-    temp_v0 = X_func_001D2B8C_f1670((int)&D_007812C0, arg1);
+    temp_v0 = (int)func_001D2B8C(&D_007812C0, arg1);
     M2C_FIELD(arg0, int *, 4) = temp_v0;
     M2C_FIELD(arg0, int *, 0xC) = (int) M2C_FIELD(temp_v0, int *, 0x108);
-    X_func_001DA228(temp_v0, 0x1100, arg0 + 0x29C);
-    X_func_001DA228(M2C_FIELD(arg0, int *, 4), 0x1103, arg0 + 0x2A0);
-    X_func_001DA228(M2C_FIELD(arg0, int *, 4), 0x1101, arg0 + 0x2AC);
-    X_func_001DA228(M2C_FIELD(arg0, int *, 4), 0x1102, arg0 + 0x2B0);
-    X_func_001DA228(M2C_FIELD(arg0, int *, 4), 0x1105, arg0 + 0x2B4);
-    X_func_001DA228(M2C_FIELD(arg0, int *, 4), 0x1104, arg0 + 0x2A4);
+    func_001DA228((ACHRstat *)temp_v0, 0x1100, (void *)(arg0 + 0x29C));
+    func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 4), 0x1103, (void *)(arg0 + 0x2A0));
+    func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 4), 0x1101, (void *)(arg0 + 0x2AC));
+    func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 4), 0x1102, (void *)(arg0 + 0x2B0));
+    func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 4), 0x1105, (void *)(arg0 + 0x2B4));
+    func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 4), 0x1104, (void *)(arg0 + 0x2A4));
     temp_v0_2 = X_func_001F6878(M2C_FIELD(arg0, int *, 8));
     if (temp_v0_2 != 0) {
         M2C_FIELD(arg0, int *, 0x224) = X_func_001D7B08((int)&D_007812C0, M2C_FIELD(arg0, int *, 8), temp_v0_2);
@@ -1246,7 +1199,7 @@ extern "C" void func_001EC940(int arg0, int arg1, int arg2, int arg3, int arg4, 
     }
     X_func_001D81F0((int)&D_007812C0, X_func_001F6878(arg1), M2C_FIELD(arg0, int *, 0x224), M2C_FIELD(arg0, int *, 0x228), arg0 + 0x10);
     if (M2C_FIELD(arg0, int *, 0x20C) > 0) {
-        pathInit940(arg0);
+        func_001ED1D0((TskMoveSectaFindPath *)arg0);
     } else {
         temp_v1 = M2C_FIELD(arg0, int *, 0x290);
         if (temp_v1 != 0) *(int *)temp_v1 = 4;
@@ -1291,12 +1244,12 @@ extern "C" int func_001ECBE0(TskMoveSectaFindPath *arg0)
         float *pos = arg0->m_pos.f;
         pos[0] = d->unk40[0]; pos[1] = d->unk40[1]; pos[2] = d->unk40[2];
         arg0->m_rot.f[0] = 0.0f;
-        arg0->m_rot.f[1] = Xfi_func_0010A650__8DogActor((int)getDogActor(&D_006FBD80, arg0->m_chrID));
+        arg0->m_rot.f[1] = ((DogActor *)getDogActor(&D_006FBD80, arg0->m_chrID))->func_0010A650();
         arg0->m_rot.f[2] = 0.0f;
-        register int target PS2_REG("$2") = (int)arg0;
-        target += arg0->m_unk218*4;
-        target = M2C_FIELD(target, int *, 0x10);
-        angle = func_002180E4(&dist, M2C_FIELD(target, float *, 0x10) - pos[0], M2C_FIELD(target, float *, 0x18) - arg0->m_pos.f[2]);
+        register int slot PS2_REG("$2") = (int)arg0;
+        slot += arg0->m_unk218 * sizeof(TskPathWaypoint *);
+        TskPathWaypoint *target = *(TskPathWaypoint **)(slot + offsetof(TskMoveSectaFindPath, m_waypoints));
+        angle = func_002180E4(&dist, target->m_x - pos[0], target->m_z - arg0->m_pos.f[2]);
         if (arg0->m_unk298 <= 0) {
             float speed0 = arg0->m_unk230.f[0];
             float zero = 0.0f;
@@ -1308,14 +1261,14 @@ extern "C" int func_001ECBE0(TskMoveSectaFindPath *arg0)
             float frames = dist / arg0->m_unk230.f[0];
             arg0->m_vel.f[2] = cs;
             arg0->m_cnt = (int)frames;
-            ecbe0Move(arg0->m_chrID, arg0->m_unk29C, 0, 0x100, arg0->m_oid, 0, arg0->m_unk2A0);
+            func_001F6308(arg0->m_chrID, arg0->m_unk29C, 0, 0x100, arg0->m_oid, 0, arg0->m_unk2A0);
         } else {
-            arg0->m_cnt = X_func_001EE7F0_ecf3c(arg0->m_oid, (unsigned short)arg0->m_chrID, angle, dist, &arg0->m_unk294, arg0->m_unk29C, arg0->m_unk2A0);
+            arg0->m_cnt = func_001EE7F0(arg0->m_oid, (unsigned short)arg0->m_chrID, angle, dist, &arg0->m_unk294, arg0->m_unk29C, arg0->m_unk2A0);
         }
         int actor = arg0->m_oid;
         float speed = arg0->m_unk2A4;
-        if (arg0->m_unk298 <= 0) { ecbe0Yaw(actor, angle, speed); return 0; }
-        else X_func_001F11A0_ecf3c(actor, arg0->m_rot.f[1], angle, speed);
+        if (arg0->m_unk298 <= 0) { func_001F0F9C(actor, angle, speed); return 0; }
+        else func_001F11A0(actor, arg0->m_rot.f[1], angle, speed);
     }
     return 0;
 }
@@ -1323,7 +1276,6 @@ extern "C" int func_001ECBE0(TskMoveSectaFindPath *arg0)
 // NON_MATCHING: 39/60 differ, 5 relocs differ (size 0xF0, game 0xE8)
 #ifdef NON_MATCHING
 extern "C" int X_func_00260110(const char *fmt, ...) asm("scePrintf");
-extern "C" int Xiii_func_001D8ADC(int a, int b) asm("func_001D8ADC");
 extern "C" int Xiiuii_func_001D544C(int a, unsigned int b, int c, int d) asm("func_001D544C");
 extern "C" int func_001ECDD4(TskMoveSectaFindPath *arg0)
 {
@@ -1341,13 +1293,13 @@ extern "C" int func_001ECDD4(TskMoveSectaFindPath *arg0)
         X_func_00260110(D_002FDBF0, out[4]);
         return 0;
     }
-    Xv_func_0025B878((int)pos, (int)pos, (int)&arg0->m_vel);
-    if (Xiii_func_001D8ADC((int)arg0->m_obj, (int)pos) != 0) {
+    sceVu0AddVector((float *)pos, (float *)pos, (const float *)&arg0->m_vel);
+    if (func_001D8ADC((ObjStat *)arg0->m_obj, (float *)pos) != 0) {
         arg0->m_cnt--;
         arg0->m_prevPos = *pos;
         return 0;
     }
-    X_func_001ED1D0(arg0);
+    func_001ED1D0((TskMoveSectaFindPath *)arg0);
     return 0;
 }
 #else
@@ -1363,7 +1315,7 @@ extern "C" int func_001ECEBC(TskMoveSectaFindPath *arg0)
             return 0;
         }
     }
-    Xv_func_0025B878(pos, pos, &arg0->m_vel);
+    sceVu0AddVector((float *)pos, (float *)pos, (const float *)&arg0->m_vel);
     func_001D8B9C(arg0->m_obj, pos->f);
     arg0->m_cnt = arg0->m_cnt - 1;
     return 0;
@@ -1380,12 +1332,12 @@ extern "C" int func_001ECF3C(TskMoveSectaFindPath *arg0)
             if (func_001E7D7C(&D_007A3D80, static_cast<ACHRstat *>(arg0->m_obj)->m_rotTaskID) == 0) {
                 int a = arg0->m_unk294;
                 arg0->m_unk2A8 &= ~2;
-                M2C_FIELD(a, int *, 4) &= ~1;
+                ((TskMtnMove *)a)->m_flags &= ~1;
             }
         } else if (func_001E7D7C(&D_007A3D80, static_cast<ACHRstat *>(arg0->m_obj)->m_rotTaskID) != 0) {
             int b = arg0->m_unk294;
             arg0->m_unk2A8 |= 2;
-            M2C_FIELD(b, int *, 4) |= 1;
+            ((TskMtnMove *)b)->m_flags |= 1;
         }
     }
     if (arg0->m_cnt < arg0->m_halfCnt) {
@@ -1397,7 +1349,7 @@ extern "C" int func_001ECF3C(TskMoveSectaFindPath *arg0)
             p[2] = d->unk40[2];
         }
         ang = func_002180E4(&dist, arg0->m_targetPos.f[0] - arg0->m_pos.f[0], arg0->m_targetPos.f[2] - arg0->m_pos.f[2]);
-        arg0->m_cnt = X_func_001EE7F0_ecf3c(
+        arg0->m_cnt = func_001EE7F0(
             arg0->m_oid,
             (unsigned short)arg0->m_chrID,
             ang,
@@ -1412,7 +1364,7 @@ extern "C" int func_001ECF3C(TskMoveSectaFindPath *arg0)
             p[1] = d->unk50[1];
             p[2] = d->unk50[2];
         }
-        X_func_001F11A0_ecf3c(arg0->m_oid, arg0->m_rot.f[1], ang, 1.0f);
+        func_001F11A0(arg0->m_oid, arg0->m_rot.f[1], ang, 1.0f);
         cnt = arg0->m_cnt;
         if (cnt >= 6) {
             arg0->m_halfCnt = cnt / 2;
@@ -1435,7 +1387,7 @@ extern "C" int TskMoveSectaFindPath__vfunc_04(TskMoveSectaFindPath *arg0)
         }
         return 1;
     }
-    X_func_001ED1D0(arg0);
+    func_001ED1D0((TskMoveSectaFindPath *)arg0);
     return 0;
 }
 
@@ -1493,7 +1445,6 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskMsgMan", D_002FDE58);
 #ifdef NON_MATCHING
 extern "C" void sectaCreateEd998(int, int, int, int, int, int, int, float, float) asm("func_001EC940");
 extern "C" void moveCreateEd998(int, int, int, int, int, float, float) asm("func_001E9A3C");
-extern "C" int randEd998() asm("rand");
 extern "C" int sectaFindEd998(int, int, int) asm("func_001D7B08");
 extern "C" int sectaGetEd998(int) asm("func_001F6878");
 extern "C" void func_001ED998(int arg0, int arg1, int arg2, int arg3, int a4, int a5, float fparg0, float fparg1) {
@@ -1517,7 +1468,7 @@ extern "C" void func_001ED998(int arg0, int arg1, int arg2, int arg3, int a4, in
     M2C_FIELD(arg0, int *, 8) = arg1;
     temp_s4 = temp_s6 == 0;
     M2C_FIELD(arg0, void **, 0) = vtbl_TskMoveSecta;
-    temp_v0 = X_func_001D2B8C_f1670((int)&D_007812C0, arg1);
+    temp_v0 = (int)func_001D2B8C(&D_007812C0, arg1);
     M2C_FIELD(arg0, int *, 4) = temp_v0;
     M2C_FIELD(arg0, int *, 0x3C) = arg3;
     M2C_FIELD(arg0, int *, 0x14) = (int) M2C_FIELD(temp_v0, int *, 0x108);
@@ -1535,7 +1486,7 @@ extern "C" void func_001ED998(int arg0, int arg1, int arg2, int arg3, int a4, in
     case 6:
     case 7:
         M2C_FIELD(arg0, int *, 0x1C) = (int ) M2C_FIELD(arg0, int *, 0x18);
-        var_s0 = X___builtin_new_f1670(0x2C0);
+        var_s0 = (int)operator new(0x2C0);
         var_a2 = M2C_FIELD(M2C_FIELD(arg0, int *, 0x18), int *, 0);
         var_a0 = var_s0;
         var_a3 = arg0 + 0xC;
@@ -1548,9 +1499,9 @@ extern "C" void func_001ED998(int arg0, int arg1, int arg2, int arg3, int a4, in
     case 8:
     case 9:
         M2C_FIELD(arg0, int *, 0x1C) = (int ) M2C_FIELD(arg0, int *, 0x18);
-        var_s0 = X___builtin_new_f1670(0x2C0);
+        var_s0 = (int)operator new(0x2C0);
         var_a0 = var_s0;
-        var_a2 = *(int *)(((randEd998() % M2C_FIELD(arg0, int *, 0x38)) * 4) + M2C_FIELD(arg0, int *, 0x18));
+        var_a2 = *(int *)(((rand() % M2C_FIELD(arg0, int *, 0x38)) * 4) + M2C_FIELD(arg0, int *, 0x18));
         var_a3 = arg0 + 0xC;
         sectaCreateEd998(var_a0, M2C_FIELD(arg0, int *, 8), var_a2, var_a3, M2C_FIELD(arg0, int *, 0x40), temp_s4, 0x20, M2C_FIELD(arg0, float *, 0x2C), M2C_FIELD(arg0, float *, 0x44));
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(var_s0), 0, reinterpret_cast<int *>(M2C_FIELD(arg0, int *, 0x10)), 0x11);
@@ -1564,15 +1515,15 @@ extern "C" void func_001ED998(int arg0, int arg1, int arg2, int arg3, int a4, in
         if (temp_v0_2 != -1) {
             if (sectaFindEd998(temp_s0, M2C_FIELD(arg0, int *, 8), sectaGetEd998(M2C_FIELD(arg0, int *, 8))) == temp_v0_2) {
                 if (temp_s6 != 0) {
-                    var_s0_2 = X___builtin_new_f1670(0xC0);
+                    var_s0_2 = (int)operator new(0xC0);
                     moveCreateEd998(var_s0_2, M2C_FIELD(arg0, int *, 8), 3, M2C_FIELD(arg0, int *, 0x18), 0, 1.0f, 0.016666667f);
                 } else {
-                    var_s0_2 = X___builtin_new_f1670(0xC0);
+                    var_s0_2 = (int)operator new(0xC0);
                     moveCreateEd998(var_s0_2, M2C_FIELD(arg0, int *, 8), 11, M2C_FIELD(arg0, int *, 0x18), 0, 1.0f, 0.016666667f);
                 }
                 func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(var_s0_2), 0, reinterpret_cast<int *>(M2C_FIELD(arg0, int *, 0x10)), 0x11);
             } else {
-                temp_v0_3 = X___builtin_new_f1670(0x2C0);
+                temp_v0_3 = (int)operator new(0x2C0);
                 sectaCreateEd998(temp_v0_3, M2C_FIELD(arg0, int *, 8), temp_v0_2, arg0 + 0xC, M2C_FIELD(arg0, int *, 0x40), temp_s4, 0x20, M2C_FIELD(arg0, float *, 0x2C), M2C_FIELD(arg0, float *, 0x44));
                 func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_3), 0, reinterpret_cast<int *>(M2C_FIELD(arg0, int *, 0x10)), 0x11);
             }
@@ -1612,10 +1563,8 @@ extern "C" void TskMoveSecta__vfunc_05(TskMoveSecta *arg0)
 #ifdef NON_MATCHING
 extern "C" void sCreate(int,int,int,int,int,int,int,float,float) asm("func_001EC940");
 extern "C" void sMove(int,int,int,int,int,float,float) asm("func_001E9A3C");
-extern "C" void sFinish(int,int,int,int,int,float,float) asm("func_001F59B4");
 extern "C" int sFind(int,int,int) asm("func_001D7B08");
 extern "C" int sGet(int) asm("func_001F6878");
-extern "C" int sRand() asm("rand");
 extern "C" int TskMoveSecta__vfunc_04(int arg0) {
     float var_f12;
     int temp_v0_3;
@@ -1664,7 +1613,7 @@ extern "C" int TskMoveSecta__vfunc_04(int arg0) {
             M2C_FIELD(arg0, int *, 0x3C) = temp_v0_2;
             if (temp_v0_2 > 0) {
                 M2C_FIELD(arg0, int *, 0xC) = 0;
-                var_s0 = X___builtin_new_f1670(0x2C0);
+                var_s0 = (int)operator new(0x2C0);
                 temp_v0_3 = M2C_FIELD(arg0, int *, 0x1C);
                 M2C_FIELD(arg0, int *, 0x1C) = (int) (temp_v0_3 + 4);
                 var_a0 = var_s0;
@@ -1676,7 +1625,7 @@ block_21:
                 goto block_44;
             }
 block_17:
-            sFinish(M2C_FIELD(arg0, int *, 8), 1, -1, 0x100, 0, M2C_FIELD(arg0, float *, 0x44) * 0.016666666f, 32769.0f);
+            func_001F59B4(M2C_FIELD(arg0, int *, 8), 1, -1, 0x100, 0, M2C_FIELD(arg0, float *, 0x44) * 0.016666666f, 32769.0f);
             return 1;
         case 1:
         case 7:
@@ -1689,7 +1638,7 @@ block_17:
                 M2C_FIELD(arg0, int *, 0x1C) = (int) M2C_FIELD(arg0, int *, 0x18);
             }
             M2C_FIELD(arg0, int *, 0xC) = 0;
-            var_s0 = X___builtin_new_f1670(0x2C0);
+            var_s0 = (int)operator new(0x2C0);
             var_a2 = M2C_FIELD(M2C_FIELD(arg0, int *, 0x1C), int *, 0);
             var_a0 = var_s0;
             var_a3 = arg0 + 0xC;
@@ -1703,10 +1652,10 @@ block_17:
             }
 block_20:
             M2C_FIELD(arg0, int *, 0xC) = 0;
-            var_s0 = X___builtin_new_f1670(0x2C0);
+            var_s0 = (int)operator new(0x2C0);
             var_a0 = var_s0;
             var_a3 = arg0 + 0xC;
-            var_a2 = *(int *)(((sRand() % (int) M2C_FIELD(arg0, int *, 0x38)) * 4) + M2C_FIELD(arg0, int *, 0x18));
+            var_a2 = *(int *)(((rand() % (int) M2C_FIELD(arg0, int *, 0x38)) * 4) + M2C_FIELD(arg0, int *, 0x18));
             goto block_21;
         case 3:
         case 9:
@@ -1732,19 +1681,19 @@ block_20:
                 if (sFind((int)&D_007812C0, M2C_FIELD(arg0, int *, 8), sGet(M2C_FIELD(arg0, int *, 8))) == temp_v0_7) {
                     if (sFind((int)&D_007812C0, M2C_FIELD(arg0, int *, 8), sGet(M2C_FIELD(arg0, int *, 8))) == temp_v0_7) {
                         if (M2C_FIELD(arg0, int *, 0x30) < 6) {
-                            var_s0_2 = X___builtin_new_f1670(0xC0);
+                            var_s0_2 = (int)operator new(0xC0);
                             sMove(var_s0_2, M2C_FIELD(arg0, int *, 8), 3, M2C_FIELD(arg0, int *, 0x18), M2C_FIELD(arg0, int *, 0x40), 1.0f, M2C_FIELD(arg0, float *, 0x44));
                         } else {
-                            var_s0_2 = X___builtin_new_f1670(0xC0);
+                            var_s0_2 = (int)operator new(0xC0);
                             sMove(var_s0_2, M2C_FIELD(arg0, int *, 8), 0xB, M2C_FIELD(arg0, int *, 0x18), M2C_FIELD(arg0, int *, 0x40), 1.0f, M2C_FIELD(arg0, float *, 0x44));
                         }
                     } else {
-                        var_s0_2 = X___builtin_new_f1670(0x2C0);
+                        var_s0_2 = (int)operator new(0x2C0);
                         sCreate(var_s0_2, M2C_FIELD(arg0, int *, 8), temp_v0_7, arg0 + 0xC, M2C_FIELD(arg0, int *, 0x40), temp_s4, 0x20, M2C_FIELD(arg0, float *, 0x2C), M2C_FIELD(arg0, float *, 0x44));
                     }
                     func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(var_s0_2), 0, reinterpret_cast<int *>(M2C_FIELD(arg0, int *, 0x10)), 0x11);
                 } else {
-                    temp_v0_8 = X___builtin_new_f1670(0x2C0);
+                    temp_v0_8 = (int)operator new(0x2C0);
                     sCreate(temp_v0_8, M2C_FIELD(arg0, int *, 8), temp_v0_7, arg0 + 0xC, M2C_FIELD(arg0, int *, 0x40), temp_s4, 0x20, M2C_FIELD(arg0, float *, 0x2C), M2C_FIELD(arg0, float *, 0x44));
                     func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_8), 0, reinterpret_cast<int *>(M2C_FIELD(arg0, int *, 0x10)), 0x11);
                 }
@@ -1752,7 +1701,7 @@ block_20:
             } else {
                 var_f12 = M2C_FIELD(arg0, float *, 0x44) * 0.016666666f;
 block_28:
-                sFinish(M2C_FIELD(arg0, int *, 8), 1, -1, 0x100, 0, var_f12, 32769.0f);
+                func_001F59B4(M2C_FIELD(arg0, int *, 8), 1, -1, 0x100, 0, var_f12, 32769.0f);
                 M2C_FIELD(arg0, int *, 0x3C) = 0x3C;
                 M2C_FIELD(arg0, int *, 0x38) = 0x3C;
                 M2C_FIELD(arg0, int *, 0xC) = (int) ((M2C_FIELD(arg0, int *, 0xC) & ~4) | 8);
@@ -1816,12 +1765,12 @@ extern "C" int TskMoveAdj__vfunc_04(TskMoveAdj *arg0)
     int steps = arg0->m_unk30;
     if (steps >= 0) {
         sp[0] = 0.0f;
-        int val = M2C_FIELD(getDogBase(&D_006FBD80, arg0->m_unk20), int *, 0x2AF8);
+        int val = ((DogActor *)((char *)getDogBase(&D_006FBD80, arg0->m_unk20) + offsetof(MagScene, m_actor)))->m_interpolation;
         arg0->m_unk2C = val;
         float h = arg0->m_unk28[2];
         sp[2] = 0.0f;
         sp[1] = h * ((float)steps / (float)val) - 7.5f;
-        Xv_func_0025B878(sp, sp, p10);
+        sceVu0AddVector((float *)sp, (float *)sp, (const float *)p10);
         struct DogActorStub *d = getDogActor(&D_006FBD80, arg0->m_unk20);
         d->unk40[0] = sp[0];
         d->unk40[1] = sp[1];
@@ -1830,7 +1779,7 @@ extern "C" int TskMoveAdj__vfunc_04(TskMoveAdj *arg0)
         arg0->m_unk30--;
         return 0;
     }
-    Xv_func_0025B878(sp, sp, p10);
+    sceVu0AddVector((float *)sp, (float *)sp, (const float *)p10);
     int idx = arg0->m_unk20;
     struct DogActorStub *d = getDogActor(&D_006FBD80, idx);
     d->unk40[0] = p10[0];
@@ -1882,7 +1831,7 @@ extern "C" void func_001EE4A8(TskRotAdj *arg0, int arg1, int arg2, float fparg0)
             var_f20_2 = (float)(temp_v0_4 - 6.28318530717958647692);
         }
         arg0->m_rot.f[1] = var_f20_2;
-        Xv_setActorRot__9MagSystemiPCf((int)&D_006E9840, arg0->m_chrID, (int)rot);
+        D_006E9840.setActorRot(arg0->m_chrID, rot);
         arg0->m_unk0C = 0.0f;
         arg0->m_unk10 = 0;
         arg0->m_unk14 = 0;
@@ -1918,13 +1867,13 @@ extern "C" int TskRotAdj__vfunc_04(TskRotAdj *arg0)
             var_f20 -= 2.0 * 3.14159265358979323846;
         }
         arg0->m_rot.f[1] = var_f20;
-        Xv_setActorRot__9MagSystemiPCf((int)&D_006E9840, arg0->m_chrID, (int)arg0->m_rot.f);
+        D_006E9840.setActorRot(arg0->m_chrID, arg0->m_rot.f);
         return 0;
     }
     return 1;
 }
 
-extern "C" int func_001EE7F0(unsigned int arg0, unsigned short arg1, int *arg2, float f0, float f1, int arg3, float f2)
+extern "C" int func_001EE7F0(unsigned int arg0, unsigned short arg1, float f0, float f1, int *arg2, int arg3, float f2)
 {
     TskVec4 vec;
     float time;
@@ -1934,10 +1883,10 @@ extern "C" int func_001EE7F0(unsigned int arg0, unsigned short arg1, int *arg2, 
     char *sys;
 
     if (*arg2 == 0) {
-        *arg2 = X_func_001F59B4_ee7f0(arg0, arg3, -1, 0x100, 0, f2, f0);
+        *arg2 = (int)func_001F59B4(arg0, arg3, -1, 0x100, 0, f2, f0);
     }
     sys = (char *)&D_006E9840;
-    time = Xf_func_001333E4_ee7f0((int)(sys + 0x12540), arg1, arg3);
+    time = func_001333E4((MagScene *)(int)(sys + 0x12540), arg1, arg3);
     X_func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector(sys, arg1, 0.0f, time * 50.0f, &vec, &f0, 0);
     dist = sqrtf(vec.f[0] * vec.f[0] + vec.f[2] * vec.f[2]);
     speed = dist * (f2 / 0.016666666f);
@@ -1959,17 +1908,17 @@ extern "C" void func_001EE954(unsigned int arg0, unsigned short arg1, int *arg2,
     float dist;
     float ratio;
 
-    time = X_func_001333E4_ee954(scene, arg1, arg3);
-    X_func_001331F4_ee954(scene, arg1, arg3, 0, 0x100, 0, 0.016666694f);
+    time = func_001333E4((MagScene *)scene, arg1, arg3);
+    func_001331F4((MagScene *)scene, arg1, arg3, 0, 0x100, 0, 0.016666694f);
     X_func_00118E6C_ee954(sys, arg1, 0.0f, time * 50.0f, &vec, &f0, 0);
     dist = sqrtf(vec.f[0] * vec.f[0] + vec.f[2] * vec.f[2]);
     if (dist <= 0.0f || arg4 == 0) {
         dist = 0.0f;
     } else {
-        dist = X_func_001F6C14_ee954(arg4, f1 / dist);
+        dist = func_001F6C14(arg4, f1 / dist);
     }
     if (*arg2 == 0) {
-        *arg2 = X_func_001F59B4_ee954(arg0, arg3, -1, 0x100, 0, dist, 32769.0f);
+        *arg2 = (int)func_001F59B4(arg0, arg3, -1, 0x100, 0, dist, 32769.0f);
     }
 }
 
@@ -1983,7 +1932,7 @@ extern "C" void func_001EEAEC(TskMovePhysic *arg0, unsigned int arg1)
     case 1:
         break;
     case 2:
-        arg0->m_obj = (ObjStat *)Xiiu_func_001D2BA8((int)&D_007812C0, arg1);
+        arg0->m_obj = (ObjStat *)func_001D2BA8((int)&D_007812C0, arg1);
         *(m2c_block8 *)&arg0->m_func = *(m2c_block8 *)&D_002FDFB0;
         arg0->m_chrID = arg0->m_obj->getChrID();
         break;
@@ -2035,8 +1984,6 @@ extern "C" void ee_001DB7CC(int, float *) asm("func_001DB7CC");
 extern "C" int ee_001F5350(int, unsigned int, float) asm("func_001F5350");
 extern "C" void ee_001FAC60(int,int,int,int,int,int,int) asm("func_001FAC60");
 extern "C" int ee_001D7F48(void *, float *, int) asm("func_001D7F48");
-extern "C" void ee_001D05F4(void *, int, float *) asm("func_001D05F4");
-extern "C" void ee_0025B878(float *, float *, float *) asm("sceVu0AddVector");
 extern "C" int func_001EEC4C(int arg0) {
     float sp[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
@@ -2076,7 +2023,7 @@ extern "C" int func_001EEC4C(int arg0) {
     } while (var_a0 != -1);
     temp_s2 = (float *)(arg0 + 0x20);
     M2C_FIELD(arg0, int *, 0x64) = (int) (M2C_FIELD(arg0, int *, 0x64) + 1);
-    ee_001D05F4(&D_007812C0, M2C_FIELD(arg0, int *, 0xC), temp_s2);
+    func_001D05F4(&D_007812C0, M2C_FIELD(arg0, int *, 0xC), (float *)temp_s2);
     temp_f21 = (float) M2C_FIELD(arg0, int *, 0x64) / 30.0f;
     if (temp_f21 > 0.5f) {
         temp_f20 = ee_001EF0D8(arg0, temp_f21);
@@ -2098,7 +2045,7 @@ extern "C" int func_001EEC4C(int arg0) {
     sp[0] = M2C_FIELD(arg0, float *, 0x40) * var_f20;
     sp[1] = M2C_FIELD(arg0, float *, 0x44) * temp_f22;
     sp[2] = M2C_FIELD(arg0, float *, 0x48) * var_f20;
-    ee_0025B878(&out[0], temp_s2, sp);
+    sceVu0AddVector((float *)&out[0], (float *)temp_s2, (const float *)sp);
     pos[0] = out[0];
     temp_s6 = (int)&D_006E9840 + 0x12540;
     pos[2] = out[2];
@@ -2114,7 +2061,7 @@ extern "C" int func_001EEC4C(int arg0) {
     } else {
         sp[0] *= temp_f0;
         sp[2] *= temp_f0;
-        ee_0025B878(&out[0], temp_s2, sp);
+        sceVu0AddVector((float *)&out[0], (float *)temp_s2, (const float *)sp);
         M2C_FIELD(arg0, u_long128 *, 0x20) = *(u_long128 *)out;
         temp_f1 = -(M2C_FIELD(arg0, float *, 0x40) * 0.25f);
         temp_f2 = -(M2C_FIELD(arg0, float *, 0x48) * 0.25f);
@@ -2123,7 +2070,7 @@ extern "C" int func_001EEC4C(int arg0) {
         M2C_FIELD(arg0, float *, 0x48) = temp_f2;
         sp[0] = temp_f1 * var_f20;
         sp[2] = temp_f2 * var_f20;
-        ee_0025B878(&out[0], &out[0], sp);
+        sceVu0AddVector((float *)&out[0], (float *)&out[0], (const float *)sp);
         pos[0] = out[0];
         pos[1] = out[1];
         pos[2] = out[2];
@@ -2191,7 +2138,6 @@ extern "C" int TskMovePhysic__vfunc_04(TskMovePhysic *arg0)
 // NON_MATCHING: 151/163 differ, 19 relocs differ (size 0x28C, game 0x290), 20 edits
 #ifdef NON_MATCHING
 extern "C" int X_func_001D1720(...) asm("func_001D1720");
-extern "C" int X_func_001D890C(...) asm("func_001D890C");
 extern "C" int X_func_001EFAB8(...) asm("func_001EFAB8");
 extern "C" int X_func_001EFEB8(...) asm("func_001EFEB8");
 extern "C" int X_func_001F0288(...) asm("func_001F0288");
@@ -2227,7 +2173,7 @@ extern "C" void func_001EF184(int arg0, unsigned int arg1, int arg2, int arg3, i
         return;
     }
     if (((arg1 >> 0x1C) & 3) == 1) {
-        temp_v0 = X_func_001D2B8C_f1670((int)&D_007812C0, arg1);
+        temp_v0 = (int)func_001D2B8C(&D_007812C0, arg1);
         M2C_FIELD(arg0, int *, 4) = temp_v0;
         M2C_FIELD(arg0, int *, 0x14) = (int) M2C_FIELD(temp_v0, int *, 0x108);
     }
@@ -2237,7 +2183,7 @@ extern "C" void func_001EF184(int arg0, unsigned int arg1, int arg2, int arg3, i
         return;
     }
     if (X_func_001F5558(M2C_FIELD(arg0, unsigned int *, 0xC), temp_s2, (int) avoidSpine184) == 0) {
-        X_func_001D890C(M2C_FIELD(arg0, int *, 4), temp_s2);
+        func_001D890C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)temp_s2);
     }
     if (arg2 != 0) {
         if ((arg6 != 0) && ((unsigned int) ((((unsigned int) M2C_FIELD(arg2, unsigned int *, 0x10) >> 0x17) & 0x1F) - 1) < 2U)) {
@@ -2282,7 +2228,7 @@ extern "C" void TskAvoidMove__vfunc_05(TskAvoidMove *arg0)
 {
     ObjStat *obj;
 
-    if (Xiiu_func_001D046C((int)&D_007812C0, arg0->m_oid) != 0) {
+    if (func_001D046C(&D_007812C0, arg0->m_oid) != 0) {
         obj = arg0->m_obj;
         if (obj != 0) {
             obj->unsetFlg(0x4000);
@@ -2292,12 +2238,7 @@ extern "C" void TskAvoidMove__vfunc_05(TskAvoidMove *arg0)
 
 // NON_MATCHING: 197/254 differ, 50 relocs differ (size 0x3F8, game 0x3F0), 96 edits
 #ifdef NON_MATCHING
-extern "C" void readPosF498(int, float *) asm("func_001D890C");
-extern "C" void addVecF498(float *, float *, float *) asm("sceVu0AddVector");
-extern "C" int testF498(int, float *) asm("func_001D8B5C");
-extern "C" void setPosF498(int, float *) asm("func_001D89C4");
 extern "C" int queryF498(int, float *, unsigned int, int, int, void *) asm("func_001D5A0C");
-extern "C" float radiusF498(int, unsigned int, int) asm("func_001D4A3C");
 struct HitF498 { char pad[16]; int flag; } ALIGNED(16);
 extern const double cF498_2FE008 asm("D_002FE008");
 extern const double cF498_2FE010 asm("D_002FE010");
@@ -2318,10 +2259,10 @@ extern "C" int func_001EF498(int arg0) {
     register float *pos PS2_REG("$18") = (float *)(arg0 + 0x20);
     register float *offset PS2_REG("$21") = (float *)(arg0 + 0x40);
     hit.flag = 0;
-    readPosF498(M2C_FIELD(arg0, int *, 4), pos);
-    addVecF498(next, pos, (float *)(arg0 + 0x30));
-    addVecF498(probe, pos, offset);
-    if (!testF498(M2C_FIELD(arg0, int *, 4), probe)) {
+    func_001D890C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)pos);
+    sceVu0AddVector((float *)next, (float *)pos, (const float *)(float *)(arg0 + 0x30));
+    sceVu0AddVector((float *)probe, (float *)pos, (const float *)offset);
+    if (!func_001D8B5C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)probe)) {
         register int i PS2_REG("$19") = 0;
         float angle = M2C_FIELD(arg0, float *, 0x74) + cF498_2FE008;
         float a, x;
@@ -2332,25 +2273,25 @@ extern "C" int func_001EF498(int arg0) {
             M2C_FIELD(arg0, int *, 0x44) = 0;
             M2C_FIELD(arg0, float *, 0x40) = x * 1.25f;
             M2C_FIELD(arg0, float *, 0x48) = cosf(angle) * M2C_FIELD(arg0, float *, 0x78) * 1.25f;
-            addVecF498(probe, pos, offset);
+            sceVu0AddVector((float *)probe, (float *)pos, (const float *)offset);
             a = angle + cF498_2FE010;
             if (a < cF498_2FE018) a += cF498_2FE020;
             angle = a;
             if (a > cF498_2FE028) angle = a - cF498_2FE030;
 checkFirst:
             if (i < 16) {
-                if (testF498(M2C_FIELD(arg0, int *, 4), probe)) goto found;
+                if (func_001D8B5C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)probe)) goto found;
             } else break;
         } while (1);
         i = 0;
-        M2C_FIELD(arg0, float *, 0x78) = radiusF498((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
-        while (i < 16 && !testF498(M2C_FIELD(arg0, int *, 4), probe)) {
+        M2C_FIELD(arg0, float *, 0x78) = func_001D4A3C(&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
+        while (i < 16 && !func_001D8B5C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)probe)) {
             ++i;
             x = sinf(angle) * M2C_FIELD(arg0, float *, 0x78);
             M2C_FIELD(arg0, int *, 0x44) = 0;
             M2C_FIELD(arg0, float *, 0x40) = x * 1.25f;
             M2C_FIELD(arg0, float *, 0x48) = cosf(angle) * M2C_FIELD(arg0, float *, 0x78) * 1.25f;
-            addVecF498(probe, (float *)(arg0 + 0x20), (float *)(arg0 + 0x40));
+            sceVu0AddVector((float *)probe, (float *)(arg0 + 0x20), (const float *)(float *)(arg0 + 0x40));
             a = angle + cF498_2FE038;
             if (a < cF498_2FE040) a += cF498_2FE048;
             angle = a;
@@ -2365,7 +2306,7 @@ found:
         if (i >= 16) return 1;
         M2C_FIELD(arg0, float *, 0x74) = angle;
     } else {
-        setPosF498(M2C_FIELD(arg0, int *, 4), next);
+        func_001D89C4((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)next);
         if (M2C_FIELD(arg0, int *, 0x50) < M2C_FIELD(arg0, int *, 0x60)++) {
             if (!queryF498((int)&D_007812C0, next, M2C_FIELD(arg0, unsigned int *, 0xC), 0, 0, &hit)) return 1;
         }
@@ -2379,7 +2320,6 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001EF498);
 // NON_MATCHING: 78/82 differ, 8 relocs differ (size 0x148, game 0x144), 44 edits
 #ifdef NON_MATCHING
 extern "C" int Xiiiiii_func_001D5A0C(void *, void *, unsigned int, int, int, void *) asm("func_001D5A0C");
-extern "C" void Xviii_func_0025B878(void *, void *, void *) asm("sceVu0AddVector");
 extern "C" int Xiuii_func_001F5558(unsigned int, int, int) asm("func_001F5558");
 extern const char D_002FDFE0[];
 extern "C" int func_001EF888(int arg0)
@@ -2395,17 +2335,17 @@ extern "C" int func_001EF888(int arg0)
 
     temp_s3 = arg0 + 0x20;
     sp20.sp30 = 0;
-    Xvp_func_001D890C(M2C_FIELD(arg0, int *, 4), temp_s3);
+    func_001D890C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)temp_s3);
     p10 = &sp10;
     if (Xiuii_func_001F5558(M2C_FIELD(arg0, unsigned int *, 0xC), (int)p10, (int)D_002FDFE0) == 0) {
         *p10 = M2C_FIELD(arg0, u_long128 *, 0x20);
     }
-    Xviii_func_0025B878(&sp0, p10, (void *)(arg0 + 0x30));
+    sceVu0AddVector((float *)&sp0, (float *)p10, (const float *)(void *)(arg0 + 0x30));
     if (Xiiiiii_func_001D5A0C(&D_007812C0, &sp0, M2C_FIELD(arg0, unsigned int *, 0xC), 0, 0, &sp20) == 0) {
         return 1;
     }
-    Xviii_func_0025B878(&sp0, (void *)temp_s3, (void *)(arg0 + 0x30));
-    Xvp_func_001D89C4(M2C_FIELD(arg0, int *, 4), (int)&sp0);
+    sceVu0AddVector((float *)&sp0, (float *)temp_s3, (const float *)(void *)(arg0 + 0x30));
+    func_001D89C4((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)&sp0);
     M2C_FIELD(arg0, int *, 0x64) = 0;
     if (M2C_FIELD(arg0, int *, 0x60)++ > M2C_FIELD(arg0, int *, 0x50)) {
         if (Xiiiiii_func_001D5A0C(&D_007812C0, &sp0, M2C_FIELD(arg0, unsigned int *, 0xC), 0, 0, &sp20) == 0) {
@@ -2425,10 +2365,10 @@ extern "C" int func_001EF9CC(TskAvoidMove *arg0)
     TskVec4 *p20;
 
     p20 = &arg0->m_unk20;
-    Xvp_func_001D890C((int)arg0->m_obj, (int)p20);
-    Xv_func_0025B878(&pos, p20, &arg0->m_unk30);
-    if (Xiii_func_001D8B5C((int)arg0->m_obj, (int)&pos) != 0) {
-        Xvp_func_001D89C4((int)arg0->m_obj, (int)&pos);
+    func_001D890C((ObjStat *)arg0->m_obj, (float *)p20);
+    sceVu0AddVector((float *)&pos, (float *)p20, (const float *)&arg0->m_unk30);
+    if (func_001D8B5C((ObjStat *)arg0->m_obj, (float *)&pos) != 0) {
+        func_001D89C4((ObjStat *)arg0->m_obj, (float *)&pos);
         if (arg0->m_unk64++ >= 9) {
             return 1;
         }
@@ -2457,10 +2397,7 @@ extern "C" int func_001EFAB0()
 
 // NON_MATCHING: 96/256 differ, 26 relocs differ, 66 edits
 #ifdef NON_MATCHING
-extern "C" float radiusFab8(int, unsigned int, int) asm("func_001D4A3C");
 extern "C" int spineFab8(unsigned int, float *, const char *) asm("func_001F5558");
-extern "C" void posFab8(int, unsigned int, float *) asm("func_001D05F4");
-extern "C" int testFab8(int, float *) asm("func_001D8B5C");
 extern const char spineNameFab8[] asm("D_002FDFE0");
 extern const double cFab8_2FE060 asm("D_002FE060");
 extern const double cFab8_2FE068 asm("D_002FE068");
@@ -2477,9 +2414,9 @@ extern "C" void func_001EFAB8(int arg0, unsigned int arg1, float *arg2, int arg3
     float distance;
     float point[4] ALIGNED(16);
     M2C_FIELD(arg0, unsigned int *, 0x10) = arg1;
-    radiusFab8((int)&D_007812C0, arg1, 0);
-    radiusFab8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
-    if (!spineFab8(arg1, point, spineNameFab8)) posFab8((int)&D_007812C0, arg1, point);
+    func_001D4A3C(&D_007812C0, arg1, 0);
+    func_001D4A3C(&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
+    if (!spineFab8(arg1, point, spineNameFab8)) func_001D05F4(&D_007812C0, arg1, (float *)point);
     float angle = func_002180E4(&distance, arg2[0] - point[0], arg2[2] - point[2]);
     float length = distance;
     M2C_FIELD(arg0, float *, 0x74) = angle;
@@ -2488,7 +2425,7 @@ extern "C" void func_001EFAB8(int arg0, unsigned int arg1, float *arg2, int arg3
     point[1] = arg2[1];
     point[0] = arg2[0] + x;
     point[2] = arg2[2] + cosf(angle) * length;
-    if (!testFab8(M2C_FIELD(arg0, int *, 4), point)) {
+    if (!func_001D8B5C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)point)) {
         int i = 0;
         double next = angle + cFab8_2FE060;
         bool more;
@@ -2508,12 +2445,12 @@ convertFirst:
         more = i < 16;
         ++i;
         if (more) {
-            if (!testFab8(M2C_FIELD(arg0, int *, 4), point)) goto bodyFirst;
+            if (!func_001D8B5C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)point)) goto bodyFirst;
             goto done;
         }
-        M2C_FIELD(arg0, float *, 0x78) = radiusFab8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
+        M2C_FIELD(arg0, float *, 0x78) = func_001D4A3C(&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
         i = 0;
-        while (i++ < 16 && !testFab8(M2C_FIELD(arg0, int *, 4), point)) {
+        while (i++ < 16 && !func_001D8B5C((ObjStat *)(M2C_FIELD(arg0, int *, 4)), (float *)point)) {
             float x = sinf(angle) * M2C_FIELD(arg0, float *, 0x78);
             point[1] = arg2[1];
             point[0] = arg2[0] + x;
@@ -2542,10 +2479,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001EFAB8);
 
 // NON_MATCHING: 169/242 differ, 40 relocs differ (size 0x3C8, game 0x3D0), 89 edits
 #ifdef NON_MATCHING
-extern "C" float radiusEfeb8(int, unsigned int, int) asm("func_001D4A3C");
 extern "C" int spineEfeb8(unsigned int, float *, const char *) asm("func_001F5558");
-extern "C" void posEfeb8(int, unsigned int, float *) asm("func_001D05F4");
-extern "C" int testEfeb8(int, float *) ASM_NOTHROW asm("func_001D8B5C");
 extern "C" float sinf(float);
 extern "C" float cosf(float);
 extern const char spineNameEfeb8[] asm("D_002FDFE0");
@@ -2564,22 +2498,22 @@ extern "C" void func_001EFEB8(int arg0, unsigned int arg1, float *arg2, int arg3
     float distance;
     float point[4] ALIGNED(16);
     M2C_FIELD(arg0, unsigned int *, 0x10) = arg1;
-    radiusEfeb8((int)&D_007812C0, arg1, 0);
-    radiusEfeb8((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
-    if (!spineEfeb8(arg1, point, spineNameEfeb8)) posEfeb8((int)&D_007812C0, arg1, point);
+    func_001D4A3C(&D_007812C0, arg1, 0);
+    func_001D4A3C(&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0xC), 0);
+    if (!spineEfeb8(arg1, point, spineNameEfeb8)) func_001D05F4(&D_007812C0, arg1, (float *)point);
     float angle = func_002180E4(&distance, arg2[0] - point[0], arg2[2] - point[2]);
     float used = distance;
-    float radius = radiusEfeb8((int)&D_007812C0, arg1, 0);
+    float radius = func_001D4A3C(&D_007812C0, arg1, 0);
     float x = sinf(angle) * radius;
     point[1] = arg2[1];
     point[0] = arg2[0] + x;
     point[2] = arg2[2] + cosf(angle) * radius;
-    if (!testEfeb8(M2C_FIELD(arg0, int *, 4), point)) {
+    if (!func_001D8B5C(M2C_FIELD(arg0, ObjStat **, 4), point)) {
         int i = 0;
         double next = angle + c2FE0B8;
         goto convert;
         while (i++ < 16) {
-            if (testEfeb8(M2C_FIELD(arg0, int *, 4), point)) goto done;
+            if (func_001D8B5C(M2C_FIELD(arg0, ObjStat **, 4), point)) goto done;
             used = distance;
             x = sinf(angle) * used;
             point[1] = arg2[1];
@@ -2595,7 +2529,7 @@ convert:
         }
         used = radius;
         i = 0;
-        while (i++ < 16 && !testEfeb8(M2C_FIELD(arg0, int *, 4), point)) {
+        while (i++ < 16 && !func_001D8B5C(M2C_FIELD(arg0, ObjStat **, 4), point)) {
             float x = sinf(angle) * radius;
             point[1] = arg2[1];
             point[0] = arg2[0] + x;
@@ -2653,7 +2587,7 @@ extern "C" void func_001F0358(TskAvoidMove *arg0, int arg1, float *arg2, int arg
 
 extern "C" int TskAvoidMove__vfunc_04(TskAvoidMove *arg0)
 {
-    if (Xiiu_func_001D046C((int)&D_007812C0, arg0->m_oid) == 0) {
+    if (func_001D046C(&D_007812C0, arg0->m_oid) == 0) {
         return 1;
     }
     return (arg0->*(arg0->m_func))();
@@ -2661,11 +2595,7 @@ extern "C" int TskAvoidMove__vfunc_04(TskAvoidMove *arg0)
 
 // NON_MATCHING: 193/267 differ, 42 relocs differ (size 0x42C, game 0x434), 107 edits
 #ifdef NON_MATCHING
-extern "C" int idF0434(int, unsigned int) asm("func_001CBE38");
-extern "C" float yawF0434(int) asm("func_0010A650__8DogActor");
-extern "C" void eventF0434(int, int, int *) asm("func_001DA228");
 extern "C" int moveF0434(unsigned int, int, int, int, int, float, float) asm("func_001F5BDC");
-extern "C" void rotF0434(int, int, float *) asm("setActorRot__9MagSystemiPCf");
 struct CopyF0434 { int words[2]; };
 extern const CopyF0434 cbF0434a asm("D_002FE130");
 extern const CopyF0434 cbF0434b asm("D_002FE140");
@@ -2688,14 +2618,14 @@ extern "C" void func_001F0434(int arg0, unsigned int arg1, int arg2, int arg3, f
     float angle = f0;
     M2C_FIELD(arg0, void **, 0) = vtbl_TskChrRot;
     M2C_FIELD(arg0, unsigned int *, 0x20) = arg1;
-    M2C_FIELD(arg0, int *, 0x24) = idF0434(manager, arg1);
+    M2C_FIELD(arg0, int *, 0x24) = func_001CBE38((GamMan *)manager, arg1);
     unsigned int actorId = M2C_FIELD(arg0, unsigned int *, 0x20);
     if (angle < cF0434_2FE148) angle += cF0434_2FE150;
     register double maxAngle PS2_REG("$23") = cF0434_2FE158;
     if (angle > maxAngle) angle -= cF0434_2FE160;
     M2C_FIELD(arg0, float *, 0x30) = angle;
     M2C_FIELD(arg0, int *, 0x40) = arg4;
-    int obj = X_func_001D2B8C_f1670(manager, actorId);
+    int obj = (int)func_001D2B8C((GamMan *)manager, actorId);
     M2C_FIELD(arg0, int *, 0x44) = arg3;
     M2C_FIELD(arg0, int *, 0x54) = obj;
     M2C_FIELD(arg0, int *, 0x4C) = 0;
@@ -2712,14 +2642,14 @@ extern "C" void func_001F0434(int arg0, unsigned int arg1, int arg2, int arg3, f
         M2C_FIELD(arg0, int *, 0x18) = 0;
     } else {
         M2C_FIELD(arg0, int *, 0x10) = 0;
-        float y = yawF0434(M2C_FIELD(arg0, int *, 0x50));
+        float y = ((DogActor *)M2C_FIELD(arg0, int *, 0x50))->func_0010A650();
         M2C_FIELD(arg0, int *, 0x18) = 0;
         M2C_FIELD(arg0, float *, 0x14) = y;
     }
     M2C_FIELD(arg0, int *, 0x1C) = 0;
     if (special) {
-        if (f0 < 0.0f) eventF0434(M2C_FIELD(arg0, int *, 0x54), 0x1102, (int *)(arg0 + 0x44));
-        else eventF0434(M2C_FIELD(arg0, int *, 0x54), 0x1101, (int *)(arg0 + 0x44));
+        if (f0 < 0.0f) func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 0x54), 0x1102, (void *)(arg0 + 0x44));
+        else func_001DA228((ACHRstat *)M2C_FIELD(arg0, int *, 0x54), 0x1101, (void *)(arg0 + 0x44));
     }
     int mode = M2C_FIELD(arg0, int *, 0x44);
     float delta = M2C_FIELD(arg0, float *, 0x30);
@@ -2741,7 +2671,7 @@ extern "C" void func_001F0434(int arg0, unsigned int arg1, int arg2, int arg3, f
         if (angle < cF0434_2FE190) angle += cF0434_2FE198;
         if (angle > cF0434_2FE1A0) angle -= cF0434_2FE1A8;
         M2C_FIELD(arg0, float *, 0x14) = angle;
-        rotF0434((int)&D_006E9840, M2C_FIELD(arg0, int *, 0x24), (float *)(arg0 + 0x10));
+        D_006E9840.setActorRot(M2C_FIELD(arg0, int *, 0x24), (float *)(arg0 + 0x10));
         M2C_FIELD(arg0, float *, 0x34) = 0.0f;
         M2C_FIELD(arg0, int *, 0x3C) = 0;
         M2C_FIELD(arg0, int *, 0x38) = 0;
@@ -2916,10 +2846,10 @@ extern "C" int func_001F090C(TskChrRot *arg0) {
         if (angle < -3.14159265358979323846) angle += 6.28318530717958647692;
         if (angle > 3.14159265358979323846) angle -= 6.28318530717958647692;
         arg0->m_rot.f[1] = angle;
-        Xv_func_001CFE78((int)&D_007812C0, arg0->m_oid, (int)&arg0->m_rot);
+        func_001CFE78(&D_007812C0, arg0->m_oid, arg0->m_rot.f);
         int *id = (int *)(arg0->m_unk54 + 0x3DC);
         if (func_001E7D7C(&D_007A3D80, *id)) {
-        arg0->m_unk4C = rotGet((int)&D_007A3D80, *id);
+        arg0->m_unk4C = (int)func_001E79C0(&D_007A3D80, *id);
         if (arg0->m_rot.f[1] < -3.14159265358979323846 || arg0->m_rot.f[1] > 3.14159265358979323846) {
             float a = arg0->m_rot.f[1];
             if (a < -3.14159265358979323846) a += 6.28318530717958647692;
@@ -2927,7 +2857,7 @@ extern "C" int func_001F090C(TskChrRot *arg0) {
             arg0->m_rot.f[1] = a;
             if (a < -3.14159265358979323846 || a > 3.14159265358979323846) arg0->m_rot.f[1] = 0.0f;
         }
-        M2C_FIELD(arg0->m_unk4C, float *, 0x6C) = arg0->m_rot.f[1];
+        ((TskMtnMove *)arg0->m_unk4C)->m_unk6C = arg0->m_rot.f[1];
         }
         return 0;
     }
@@ -2939,7 +2869,7 @@ extern "C" int func_001F090C(TskChrRot *arg0) {
 static inline float wrap0B50(float a) { if(a < -3.14159265358979323846) a += 6.28318530717958647692; if(a > 3.14159265358979323846) a -= 6.28318530717958647692; return a; }
 extern "C" int stop0B50(unsigned int, int, int, int, int, float, float) asm("func_001F5BDC");
 extern "C" int func_001F0B50(int arg0) {
-    float yaw = Xfi_func_0010A650__8DogActor(M2C_FIELD(arg0, int *, 0x50));
+    float yaw = ((DogActor *)M2C_FIELD(arg0, int *, 0x50))->func_0010A650();
     float diff = yaw - M2C_FIELD(arg0, float *, 0x30);
     if(wrap0B50(diff) < 0.0f) {
         if(!(wrap0B50(diff) >= -0.1f)) return 0;
@@ -2957,7 +2887,7 @@ ready:
         M2C_FIELD(arg0, float *, 0x1C) = 1.0f;
         M2C_FIELD(arg0, int *, 0x10) = 0;
         M2C_FIELD(arg0, int *, 0x18) = 0;
-        Xv_func_001CFE78((int)&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x20), arg0 + 0x10);
+        func_001CFE78(&D_007812C0, M2C_FIELD(arg0, unsigned int *, 0x20), (float *)(arg0 + 0x10));
         return 1;
     }
     return 0;
@@ -2971,7 +2901,7 @@ extern "C" int func_001F0E14(TskChrRot *arg0)
     float temp_f1;
     int var_v0;
 
-    temp_f1 = Xfi_func_0010A650__8DogActor(arg0->m_unk50) - arg0->m_unk30;
+    temp_f1 = ((DogActor *)arg0->m_unk50)->func_0010A650() - arg0->m_unk30;
     var_v0 = 0;
     if (temp_f1 < 0.0f) {
         if (!(temp_f1 >= -0.09999999590218067f)) {
@@ -2991,14 +2921,14 @@ extern "C" void func_001F0E90(unsigned int arg0, float fparg0, int arg1)
     int *slot;
     int temp_v0_2;
 
-    slot = (int *)((char *)Xiiu_func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
+    slot = (int *)((char *)func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
     if (func_001E7D7C(&D_007A3D80, *slot) != 0) {
         func_001E7724(&D_007A3D80, *slot);
         *slot = -1;
     }
     if (fparg0 != 0.0f) {
-        temp_v0_2 = Xii___builtin_new(0x80);
-        Xfunc_001F0434(temp_v0_2, arg0, arg1, -1, fparg0, 32769.0f, 1.0f, 1, 1);
+        temp_v0_2 = (int)operator new(0x80);
+        func_001F0434(temp_v0_2, arg0, arg1, -1, fparg0, 32769.0f, 1.0f, 1, 1);
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_2), 0, slot, 0x11);
     }
 }
@@ -3024,7 +2954,7 @@ extern "C" void func_001F0F9C(unsigned int arg0, float fparg0, float fparg1)
     TskVec4 rot;
     float diff;
 
-    Xv_func_001D06B8(&D_007812C0, arg0, &rot);
+    func_001D06B8(&D_007812C0, arg0, (float *)&rot);
     if (rot.f[1] != fparg0) {
         diff = fparg0 - rot.f[1];
         if (diff < -3.14159265358979323846) {
@@ -3033,7 +2963,7 @@ extern "C" void func_001F0F9C(unsigned int arg0, float fparg0, float fparg1)
         if (diff > 3.14159265358979323846) {
             diff -= 2.0 * 3.14159265358979323846;
         }
-        func_001F0E90(arg0, diff, Xiff_func_001F6B8C(diff, fparg1));
+        func_001F0E90(arg0, diff, func_001F6B8C(diff, fparg1));
     }
 }
 
@@ -3042,7 +2972,7 @@ extern "C" void func_001F10A4(unsigned int arg0, float fparg0, int arg1)
     TskVec4 rot;
     float diff;
 
-    Xv_func_001D06B8(&D_007812C0, arg0, &rot);
+    func_001D06B8(&D_007812C0, arg0, (float *)&rot);
     if (rot.f[1] != fparg0) {
         diff = fparg0 - rot.f[1];
         if (diff < -3.14159265358979323846) {
@@ -3067,23 +2997,23 @@ extern "C" void func_001F11A0(int arg0, float fparg0, float fparg1, float fparg2
         if (diff > 3.14159265358979323846) {
             diff -= 2.0 * 3.14159265358979323846;
         }
-        Xv_func_001F1298(arg0, diff, Xiff_func_001F6B8C(diff, fparg2), fparg0);
+        func_001F1298(arg0, diff, func_001F6B8C(diff, fparg2), fparg0);
     }
 }
 
-extern "C" void func_001F1298(unsigned int arg0, int arg1, float fparg0, float fparg1)
+extern "C" void func_001F1298(unsigned int arg0, float fparg0, int arg1, float fparg1)
 {
     int *slot;
     int temp_v0_2;
 
-    slot = (int *)((char *)Xiiu_func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
+    slot = (int *)((char *)func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
     if (func_001E7D7C(&D_007A3D80, *slot) != 0) {
         func_001E7724(&D_007A3D80, *slot);
         *slot = -1;
     }
     if (fparg0 != 0.0f) {
-        temp_v0_2 = Xii___builtin_new(0x80);
-        Xfunc_001F0434(temp_v0_2, arg0, arg1, -1, fparg0, fparg1, 1.0f, 1, 1);
+        temp_v0_2 = (int)operator new(0x80);
+        func_001F0434(temp_v0_2, arg0, arg1, -1, fparg0, fparg1, 1.0f, 1, 1);
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_2), 0, slot, 0x11);
     }
 }
@@ -3093,26 +3023,23 @@ extern "C" void func_001F13A8(unsigned int arg0, int arg1, int arg2, float fparg
     int *slot;
     int temp_v0_2;
 
-    slot = (int *)((char *)Xiiu_func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
+    slot = (int *)((char *)func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
     if (func_001E7D7C(&D_007A3D80, *slot) != 0) {
         func_001E7724(&D_007A3D80, *slot);
         *slot = -1;
     }
     if (fparg0 != 0.0f) {
-        temp_v0_2 = Xii___builtin_new(0x80);
-        Xfunc_001F0434(temp_v0_2, arg0, 0, arg1, fparg0, fparg2, fparg1, arg2, 1);
+        temp_v0_2 = (int)operator new(0x80);
+        func_001F0434(temp_v0_2, arg0, 0, arg1, fparg0, fparg2, fparg1, arg2, 1);
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_2), 0, slot, 0x11);
     }
 }
 
 // NON_MATCHING: 5/105 differ, 5 edits
 #ifdef NON_MATCHING
-extern "C" int X___builtin_new_f14cc(int) asm("__builtin_new");
-extern "C" int X_func_001F0434_f14cc(int, unsigned int, int, int, float, float, float, int, int) asm("func_001F0434");
-extern "C" int X_func_001D2B8C_f14cc(int, unsigned int) asm("func_001D2B8C");
 extern "C" void func_001F14CC(unsigned int arg0, int arg1, int arg2, int arg3, float fparg0, float fparg1, float fparg2)
 {
-    int *slot = (int *)(X_func_001D2B8C_f14cc((int)&D_007812C0, arg0) + 0x3D8);
+    int *slot = (int *)((char *)func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
     int task;
 
     if (func_001E7D7C(&D_007A3D80, *slot) != 0) {
@@ -3121,12 +3048,12 @@ extern "C" void func_001F14CC(unsigned int arg0, int arg1, int arg2, int arg3, f
     }
     if (fparg0 != 0.0f) {
         if (fparg0 < 0.0f) {
-            task = X___builtin_new_f14cc(0x80);
-            X_func_001F0434_f14cc(task, arg0, 0, arg1, fparg0, fparg2, fparg1, arg3, 1);
+            task = (int)operator new(0x80);
+            func_001F0434(task, arg0, 0, arg1, fparg0, fparg2, fparg1, arg3, 1);
             func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(task), 0, slot, 0x11);
         } else {
-            task = X___builtin_new_f14cc(0x80);
-            X_func_001F0434_f14cc(task, arg0, 0, arg2, fparg0, fparg2, fparg1, arg3, 1);
+            task = (int)operator new(0x80);
+            func_001F0434(task, arg0, 0, arg2, fparg0, fparg2, fparg1, arg3, 1);
             func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(task), 0, slot, 0x11);
         }
     }
@@ -3137,18 +3064,18 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001F14CC);
 
 extern "C" void func_001F1670(unsigned int arg0, int arg1, int arg2, float fparg0, float fparg1, float fparg2)
 {
-    TskVec4_f1670 rot;
+    TskVec4 rot;
     int *slot;
     float diff;
     int task;
 
-    slot = (int *)(X_func_001D2B8C_f1670((int)&D_007812C0, arg0) + 0x3D8);
+    slot = (int *)((char *)func_001D2B8C(&D_007812C0, arg0) + 0x3D8);
     if (func_001E7D7C(&D_007A3D80, *slot) != 0) {
         func_001E7724(&D_007A3D80, *slot);
         *slot = -1;
     }
     if (fparg2 >= 32769.0f) {
-        X_func_001D06B8_f1670(&D_007812C0, arg0, &rot);
+        func_001D06B8(&D_007812C0, arg0, (float *)&rot);
         fparg2 = rot.f[1];
     }
     diff = fparg0 - fparg2;
@@ -3159,8 +3086,8 @@ extern "C" void func_001F1670(unsigned int arg0, int arg1, int arg2, float fparg
         diff -= 2.0 * 3.14159265358979323846;
     }
     if (diff != 0.0f) {
-        task = X___builtin_new_f1670(0x80);
-        X_func_001F0434_f1670(task, arg0, 0, arg1, diff, fparg2, fparg1, arg2, 1);
+        task = (int)operator new(0x80);
+        func_001F0434(task, arg0, 0, arg1, diff, fparg2, fparg1, arg2, 1);
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(task), 0, slot, 0x11);
     }
 }
@@ -3195,10 +3122,10 @@ extern "C" void TskFrameFunc__vfunc_05(TskFrameFunc *arg0)
     if (arg0->m_type == 8) {
         temp_v0 = arg0->m_unk18;
         if (temp_v0 != 0) {
-            X_func_001A074C(temp_v0);
+            func_001A074C((MnuSub104 *)temp_v0);
             temp_v0_2 = arg0->m_unk18;
             if (temp_v0_2 != 0) {
-                X_func_001A0684(temp_v0_2, 3);
+                func_001A0684((MnuSub104 *)temp_v0_2, 3);
             }
             arg0->m_unk18 = 0;
         }
@@ -3211,7 +3138,6 @@ extern "C" int TskFrameFunc__vfunc_04(TskFrameFunc *arg0)
     return (arg0->*(arg0->m_func))();
 }
 
-extern "C" int X_func_001311F4(int, int *) asm("func_001311F4");
 extern "C" int Xiiiii_func_001311BC(int, int, int, int) asm("func_001311BC");
 extern "C" int func_001F27E0(TskFrameFunc *arg0)
 {
@@ -3239,7 +3165,7 @@ extern "C" int func_001F27E0(TskFrameFunc *arg0)
             arr[2] = t;
             arr[1] = 2;
             arg0->m_cnt = t;
-            X_func_001311F4(p, arr);
+            func_001311F4((MagScene *)p, (int *)arr);
             arg0->m_step = 0x63;
         }
         break;
@@ -3249,7 +3175,6 @@ extern "C" int func_001F27E0(TskFrameFunc *arg0)
     return 0;
 }
 
-extern "C" void X_func_001311F4_2920(int, int *) asm("func_001311F4");
 extern "C" void X_func_00131184_2920(int, int, int, int) asm("func_00131184");
 extern "C" int func_001F2920(TskFrameFunc *arg0)
 {
@@ -3263,7 +3188,7 @@ extern "C" int func_001F2920(TskFrameFunc *arg0)
         arr[0] = 1;
         arr[1] = 6;
         int p = (int)&D_006E9840 + off;
-        X_func_001311F4_2920(p, arr);
+        func_001311F4((MagScene *)p, (int *)arr);
         arg0->m_step++;
         arg0->m_cnt = arg0->m_param.i[0] / 2;
         break;
@@ -3278,7 +3203,7 @@ extern "C" int func_001F2920(TskFrameFunc *arg0)
             arr[0] = 1;
             arr[1] = 0;
             arr[2] = 0;
-            X_func_001311F4_2920(p, arr);
+            func_001311F4((MagScene *)p, (int *)arr);
             X_func_00131184_2920(p, arg0->m_cnt, 7, 0);
             arg0->m_step = 0x63;
         }
@@ -3314,7 +3239,7 @@ extern "C" int func_001F2A84(TskFrameFunc *arg0)
             arr[1] = 2;
             arg0->m_cnt = t;
             arr[2] = t;
-            X_func_001311F4_loc(p, arr);
+            func_001311F4((MagScene *)p, (int *)arr);
             arg0->m_step = 0x63;
         }
         break;
@@ -3326,7 +3251,6 @@ extern "C" int func_001F2A84(TskFrameFunc *arg0)
 
 // NON_MATCHING: 3/91 differ, 6 edits
 #ifdef NON_MATCHING
-extern "C" int X_func_001311F4_2bcc(int, int *) asm("func_001311F4");
 extern "C" int X_func_00131184_2bcc(int, int, int, int) asm("func_00131184");
 extern "C" int func_001F2BCC(TskFrameFunc *arg0)
 {
@@ -3335,11 +3259,10 @@ extern "C" int func_001F2BCC(TskFrameFunc *arg0)
     case 0:
     {
         int t = arg0->m_param.i[0] / 4;
-        int off = 0x12540;
         arr[0] = 2;
         arr[1] = 6;
         arr[2] = t;
-        X_func_001311F4_2bcc((int)&D_006E9840 + off, arr);
+        func_001311F4(&D_006E9840.m_scene, arr);
         arg0->m_step++;
         arg0->m_cnt = arg0->m_param.i[0] / 2;
         break;
@@ -3354,7 +3277,7 @@ extern "C" int func_001F2BCC(TskFrameFunc *arg0)
             arr[0] = 2;
             arr[1] = 0;
             arr[2] = 0;
-            X_func_001311F4_2bcc(p, arr);
+            func_001311F4((MagScene *)p, (int *)arr);
             X_func_00131184_2bcc(p, arg0->m_cnt, 7, 0);
             arg0->m_step = 0x63;
         }
@@ -3373,8 +3296,6 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001F2BCC);
 extern "C" void X_func_00131184_2d38(int, int, int, int) asm("func_00131184");
 extern "C" void X_func_001CFA5C_2d38(void *, int, int, int, int, int) asm("func_001CFA5C");
 extern "C" int X_func_001CF9D4_2d38(void *) asm("func_001CF9D4");
-extern "C" void X_func_001C65E8_2d38(void *, int) asm("func_001C65E8");
-extern "C" void X_func_001C6A40_2d38(void *, int) asm("func_001C6A40");
 extern "C" int func_001F2D38(TskFrameFunc *arg0)
 {
     int off = 0x12540;
@@ -3393,8 +3314,8 @@ extern "C" int func_001F2D38(TskFrameFunc *arg0)
         arg0->m_step++;
         break;
     case 0x66:
-        X_func_001C65E8_2d38(&D_007812C0, 0x100000);
-        X_func_001C6A40_2d38(&D_007812C0, 0x8000);
+        func_001C65E8(&D_007812C0, 0x100000);
+        func_001C6A40(&D_007812C0, 0x8000);
         return 1;
     case 0xC8:
         gm = &D_007812C0;
@@ -3408,7 +3329,7 @@ extern "C" int func_001F2D38(TskFrameFunc *arg0)
         }
         break;
     case 0xCA:
-        X_func_001C65E8_2d38(&D_007812C0, 0x100000);
+        func_001C65E8(&D_007812C0, 0x100000);
         return 1;
     }
     return 0;
@@ -3420,7 +3341,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001F2D38);
 extern "C" int func_001F2EC4(TskFrameFunc *arg0)
 {
     if (arg0->m_step == 0x64) {
-        return Xiiu_func_001D19A8(&D_007812C0, arg0->m_param.u[0]) != 0;
+        return func_001D19A8(&D_007812C0, arg0->m_param.u[0]) != 0;
     }
     arg0->m_cnt = arg0->m_cnt + 1;
     return 0;
@@ -3502,12 +3423,8 @@ extern double D_002FE548, D_002FE550, D_002FE558, D_002FE560;
 extern "C" void death001E7544(int,int) asm("func_001E7544");
 extern "C" void death0017762C(int) asm("func_0017762C");
 extern "C" void death001CB638(int) asm("func_001CB638");
-extern "C" void death001C6A40(int,int) asm("func_001C6A40");
 extern "C" void death001F5BDC(int,int,int,int,int,float,float) asm("func_001F5BDC");
-extern "C" int death001D8B5C(int,float *) asm("func_001D8B5C");
-extern "C" void death001F0F9C(int,float,float) asm("func_001F0F9C");
 extern "C" void death001311BC(int,int,int,int) asm("func_001311BC");
-extern "C" void death001CD044(int,int,int,int,int,unsigned int) asm("func_001CD044");
 extern "C" void death00140B20(int,int) asm("func_00140B20");
 extern "C" void death00131184(int,int,int,int) asm("func_00131184");
 extern "C" void death001F438C(int,char *) asm("func_001F438C");
@@ -3547,7 +3464,7 @@ extern "C" int func_001F2F0C(int input) {
 
 switch (M2C_FIELD(arg0, int *, 0x10)) {
 case 100: var_s0 = 101;
-                death001C6A40((int)&D_007812C0, 0x100000);
+                func_001C6A40(&D_007812C0, 0x100000);
                 M2C_FIELD(arg0, int *, 0x14) = 1;
                 var_a0 = (int)&D_006E9840 + sceneOffset;
                 var_a1 = 0x78;
@@ -3570,11 +3487,11 @@ case 101:
                 sp20[0] = sp10[0] + (sinf(var_f22) * 50.0f);
                 sp20[2] = sp10[2] + (cosf(var_f22) * 50.0f);
                 var_v0 = 0;
-                if (death001D8B5C(temp_s1, sp20) == 0) {
+                if (func_001D8B5C((ObjStat *)temp_s1, (float *)sp20) == 0) {
                     sp20[0] = sp10[0] + (sinf(var_f22) * 140.0f);
                     sp20[2] = sp10[2] + (cosf(var_f22) * 140.0f);
                     var_v0 = 0;
-                    if (death001D8B5C(temp_s1, sp20) == 0) {
+                    if (func_001D8B5C((ObjStat *)temp_s1, (float *)sp20) == 0) {
                         var_s2 = 0;
 loop_22:
                         var_f21 = var_f22 + 0.39269908169872414f;
@@ -3589,15 +3506,15 @@ loop_22:
                         var_f22 = var_f21;
                         sp20[0] = sp10[0] + (sinf(var_f21) * 50.0f);
                         sp20[2] = sp10[2] + (cosf(var_f21) * 50.0f);
-                        if (death001D8B5C(temp_s1, sp20) != 0) {
+                        if (func_001D8B5C((ObjStat *)temp_s1, (float *)sp20) != 0) {
                             sp20[0] = sp10[0] + (sinf(var_f21) * 140.0f);
                             sp20[2] = sp10[2] + (cosf(var_f21) * 140.0f);
-                            if (death001D8B5C(temp_s1, sp20) != 0) {
+                            if (func_001D8B5C((ObjStat *)temp_s1, (float *)sp20) != 0) {
                                 var_a0_3 = 0;
                                 if (M2C_FIELD((int)&D_007812C0, int *, 0x22090) != 0) {
                                     var_a0_3 = M2C_FIELD(M2C_FIELD((int)&D_007812C0, int *, 0x22090), int *, 0x100);
                                 }
-                                death001F0F9C(var_a0_3, var_f21, 1.0f);
+                                func_001F0F9C(var_a0_3, var_f21, 1.0f);
                                 goto block_43;
                             }
                         }
@@ -3632,7 +3549,7 @@ case 103:
         temp_s0 = (int)&D_006E9840 + sceneOffset;
         death00140B20(temp_s0, 0);
         death00131184(temp_s0, M2C_FIELD(arg0, int *, 0x14), 7, 0);
-        temp_v0_7 = X___builtin_new_f1670(0x80);
+        temp_v0_7 = (int)operator new(0x80);
         death001F438C(temp_v0_7, sp40);
         func_001E71FC(&D_007A3D80, 1, -1, 1, 0, reinterpret_cast<CmnITask *>(temp_v0_7), 0, reinterpret_cast<int *>(arg0 + 0x20), 0x11);
         var_v0_2 = 0x68;
@@ -3654,7 +3571,7 @@ return 0;
 case 105:
 temp_a0_2 = M2C_FIELD(arg0, int *, 0x14)--;
 if (temp_a0_2 > 0) {
- death001CD044((int)&D_007812C0, 1, -1, -1, 0x63, 0xCCCCCCCC);
+ func_001CD044(&D_007812C0, 1, -1, -1, 0x63, 0xCCCCCCCC);
  var_v0_2 = 0x3E7; goto block_42;
 }
 return 0;
@@ -3724,9 +3641,9 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001F34C8);
 
 extern "C" int func_001F370C(TskFrameFunc *arg0)
 {
-    if (Xii_func_001A06D4(arg0->m_unk18,
-                          (int)_9MagSystem$m_current_system + 0x40) != 0) {
-        M2C_FIELD(D_007B205C, int *, 0xB4) = Xii_func_001A0BA0(arg0->m_unk18);
+    if (func_001A06D4((MnuSub104 *)arg0->m_unk18,
+                          (int)MagSystem::m_current_system + 0x40) != 0) {
+        D_007B205C->m_unkB4 = func_001A0BA0((MnuSub104 *)arg0->m_unk18);
         return 1;
     }
     return 0;
@@ -3734,7 +3651,7 @@ extern "C" int func_001F370C(TskFrameFunc *arg0)
 
 extern "C" int func_001F3760()
 {
-    Xiii_func_001C5D08((int)&D_007812C0, 1);
+    func_001C5D08(&D_007812C0, 1);
     return 1;
 }
 
@@ -3771,7 +3688,6 @@ extern "C" int X_func_00191D74(...) asm("func_00191D74");
 extern "C" int X_func_00191DC8(...) asm("func_00191DC8");
 extern "C" int X_func_00191ED0(...) asm("func_00191ED0");
 extern "C" int X_func_001C574C(...) asm("func_001C574C");
-extern "C" int X_func_001CF95C(...) asm("func_001CF95C");
 extern "C" int X_func_001F5BDC(...) asm("func_001F5BDC");
 extern "C" int func_001F3824(int arg0)
 {
@@ -3802,7 +3718,7 @@ block_9:
             if ((unsigned int) (X_func_00118FEC__9MagSystem((int)&D_006E9840) - 5) >= 3U) {
                 goto block_9;
             }
-            X_func_001C6A40((int)&D_007812C0, 0x100000);
+            func_001C6A40(&D_007812C0, 0x100000);
             var_v0 = 0;
             if (M2C_FIELD((int)&D_007812C0, int *, 0x22090) != 0) {
                 var_v0 = M2C_FIELD(M2C_FIELD((int)&D_007812C0, int *, 0x22090), int *, 0x100);
@@ -3831,7 +3747,7 @@ block_9:
         M2C_FIELD(arg0, int *, 0x14) = (int) (temp_v1_2 - 1);
         if (temp_v1_2 > 0) {
             temp_s0 = (int)&D_006FBD80 + 0x42BB0;
-            X_func_00191F98(temp_s0, 2);
+            func_00191F98((S2dMes *)temp_s0, 2);
             X_func_00191ED0(temp_s0, 2);
             X_func_00191D20(temp_s0, 2, 1);
             X_func_00191D74(temp_s0, 2, 1);
@@ -3844,8 +3760,8 @@ block_9:
         return 0;
     case 4:
         if (!(M2C_FIELD((int)&D_007812C0, int *, 0x21F4C) & 8)) {
-            X_func_001CF95C((int)&D_007812C0);
-            X_func_001C65E8((int)&D_007812C0, 0x100000);
+            func_001CF95C(&D_007812C0);
+            func_001C65E8(&D_007812C0, 0x100000);
             return 1;
         }
         goto block_24;
@@ -3857,9 +3773,9 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMsgMan", func_001F3824);
 
 extern "C" int func_001F3B3C()
 {
-    struct { char pad0[16]; } stack;
-    memset(&stack, 0, 0x10);
-    Xiii_func_001CB57C((int)&D_007812C0, (int)&stack);
+    float rotation[4];
+    memset(rotation, 0, sizeof(rotation));
+    func_001CB57C(&D_007812C0, rotation);
     return 1;
 }
 
@@ -3870,13 +3786,13 @@ extern "C" int func_001F3B74(TskFrameFunc *arg0)
     temp_v1 = arg0->m_step;
     switch (temp_v1) {                              
     case 0:
-        Xiiuiii_func_00211BE4((int)&D_007A4440, arg0->m_param.u[0], arg0->m_param.i[1], 0, 0);
+        func_00211BE4(&D_007A4440, arg0->m_param.u[0], arg0->m_param.i[1], 0, 0);
         arg0->m_step = arg0->m_step + 1;
 block_6:
         return 0;
     case 1:
-        if (Xiiui_func_00213D00((int)&D_007A4440, arg0->m_param.u[0], 0) == 0) {
-            Xiiiiiii_func_001CD044((int)&D_007812C0, 2, arg0->m_param.i[2], 0, -1, arg0->m_param.i[3]);
+        if (func_00213D00(&D_007A4440, arg0->m_param.u[0], 0) == 0) {
+            func_001CD044(&D_007812C0, 2, arg0->m_param.i[2], 0, -1, arg0->m_param.i[3]);
             D_007812C0.m_jumpAreaAct[1] = 0;
             D_007812C0.m_jumpAreaAct[0] = 0;
             return 1;
@@ -4025,7 +3941,7 @@ extern "C" int TskGenFrameFunc__vfunc_04(TskGenFrameFunc *arg0)
 
 extern "C" int func_001F415C(TskGenFrameFunc *arg0)
 {
-    X_func_0017F8FC((int)&D_007B2580, arg0->m_param);
+    func_0017F8FC((SndMan *)&D_007B2580, arg0->m_param);
     return 1;
 }
 
@@ -4062,12 +3978,12 @@ extern "C" void TskSysFunc__vfunc_05(TskSysFunc *arg0)
     int temp_a0 = arg0->m_type;
 
     if (temp_a0 == 1) {
-        char *base = (char *)&D_006FBD80;
-        char *p = base + 0x42BB0;
+        MagScene *base = &D_006FBD80;
+        S2dMes *p = &base->m_s2dMes;
 
-        if (M2C_FIELD(p, int *, 0x944) == temp_a0) {
-            M2C_FIELD(p, int *, 0x94C) = 0;
-            M2C_FIELD(p, int *, 0x944) = 0;
+        if (p->m_unk944 == temp_a0) {
+            p->m_unk94C = 0;
+            p->m_unk944 = 0;
         }
     }
 }
@@ -4117,17 +4033,17 @@ extern "C" void func_001F438C(TskMovie *arg0, const char *arg1)
     int v = 1;
     *(void **)arg0 = vtbl_TskMovie;
     Xv_func_001E6734((int)&D_007812C0 + off, 0x1D, 1, 0x40, 0, -1);
-    Xv_func_0017F5E8((int)&D_007B2580, 8);
+    func_0017F5E8((SndMan *)&D_007B2580, 8);
     arg0->m_unk04 = 0;
     char *s = arg0->m_fileName;
-    Xv_strncpy(s, arg1, 0x40);
+    strncpy(s, arg1, 0x40);
     char *base = (char *)&D_006FBD80;
-    Xv_func_00191E58((int)(base + 0x42BB0), 3, 0x1E);
+    func_00191E58((S2dMes *)(int)(base + 0x42BB0), 3, 0x1E);
     arg0->m_step = 0x64;
     int *p = &D_007B2060->m_flags;
     *p |= 0x08000000;
-    Xv_func_00192834((int)(base + 0x84AA8), s);
-    _9MagSystem$m_v_rate = v;
+    func_00192834((S2dMan *)(int)(base + 0x84AA8), (const char *)s);
+    MagSystem::m_v_rate = v;
 }
 
 extern "C" void TskMovie__vfunc_06(TskMovie *arg0, int arg1)
@@ -4144,11 +4060,11 @@ extern "C" void TskMovie__vfunc_05()
     int *p = &D_007B2060->m_flags;
 
     *p &= 0xF7FFFFFF;
-    Xii_func_001CF95C((int)&D_007812C0);
+    func_001CF95C(&D_007812C0);
     char *base = (char *)&D_006FBD80;
-    Xii_func_00192920((int)(base + 0x84AA8));
+    func_00192920((S2dMan *)(int)(base + 0x84AA8));
     int v = 2;
-    _9MagSystem$m_v_rate = v;
+    MagSystem::m_v_rate = v;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskMsgMan", D_002FE588);
@@ -4160,7 +4076,6 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskMsgMan", D_002FE590);
 extern "C" int movieReady04(int) asm("func_001928B8");
 extern "C" int movieStatus04(int) asm("func_001928D4");
 extern "C" int movieEnd04(int) asm("func_00181780");
-extern "C" int movieStop04(int) asm("func_00192920");
 extern "C" int movieFade04(int, int, int, int) asm("func_00131184");
 extern "C" int movieSkip04(int, int, int, int) asm("func_001311BC");
 extern int D_0079A0C0;
@@ -4214,8 +4129,8 @@ extern "C" int TskMovie__vfunc_04(TskMovie *arg0) {
             else *flags &= 0x7FFFFFFF;
             int actor = (int)&D_007812C0 + actorOff;
             int rate = 2;
-            movieStop04((int)&D_006FBD80 + movieOff);
-            _9MagSystem$m_v_rate = rate;
+            func_00192920((S2dMan *)(&D_006FBD80 + movieOff));
+            MagSystem::m_v_rate = rate;
             arg0->m_step = 106;
             movieParam04(actor, 13, arg0->m_unk50, arg0->m_unk54, 10, -1);
             movieParam04(actor, 30, 1, 64, 0, -1);
@@ -4240,7 +4155,7 @@ extern "C" void func_001F47F0(TskSeqEvent *arg0, int arg1, int arg2, const TskSe
         arg0->m_frameCnt = 0;
         arg0->m_frameMax = params->m_frameMax;
         arg0->m_colScaleDist = params->m_colScaleDist;
-        arg0->m_obj = Xiiu_func_001D2B8C(&D_007812C0, (unsigned int)arg1);
+        arg0->m_obj = func_001D2B8C(&D_007812C0, (unsigned int)arg1);
         if (!(arg0->m_colScaleDist <= 1.0f)) {
             *(m2c_block8 *)&arg0->m_func = *(m2c_block8 *)&D_002FE5E8;
             return;
@@ -4281,7 +4196,7 @@ extern "C" int func_001F4918(TskSeqEvent *arg0)
 {
     int prev = arg0->m_frameCnt++;
     if (prev < arg0->m_frameMax) {
-        if (Xiiu_func_001D046C((int)&D_007812C0, arg0->m_obj->getOID()) != 0) {
+        if (func_001D046C(&D_007812C0, arg0->m_obj->getOID()) != 0) {
             float ratio = (float)arg0->m_frameCnt / (float)arg0->m_frameMax;
             arg0->m_unk4C = ratio;
             struct TskSeq48 s;
@@ -4305,7 +4220,6 @@ struct MsgCopy4a { int w[8]; };
 extern "C" void ctor4a(int) asm("func_0018330C");
 extern "C" void print4a(int, ...) asm("scePrintf");
 extern "C" char *strcpy(char *, const char *);
-extern "C" void X_strncpy(int, int, int) asm("strncpy");
 extern "C" void func_001F4A24(TskMsgMan *arg0, const char *arg1, int arg2, GamMsgRect *arg3, int arg4, int arg5, int arg6)
 {
     int temp_a1;
@@ -4332,26 +4246,26 @@ extern "C" void func_001F4A24(TskMsgMan *arg0, const char *arg1, int arg2, GamMs
     }
     text = arg0->m_text;
     __builtin_memcpy(text, "#C", 3);
-    X_strncpy((int)(arg0->m_text + strlen(text)), (int)arg1, 0x200);
+    strncpy(arg0->m_text + strlen(text), arg1, 0x200);
     arg0->m_rect = *arg3;
     arg0->m_msgPtr = text;
     temp_s0_2 = (int)&D_006E9840 + off;
     arg0->m_mode = arg5;
     arg0->m_cnt = 0;
-    temp_v0_2 = X_func_00134730_50b8(temp_s0_2, arg3->m_h, arg3->m_unk10, arg3->m_unk18, -1);
+    temp_v0_2 = func_00134730((MagScene *)temp_s0_2, arg3->m_h, arg3->m_unk10, arg3->m_unk18, -1);
     arg0->m_time = arg6;
     arg0->m_window_no = temp_v0_2;
     arg0->m_cnt = 0;
     arg3->m_w = 0x8001;
-    X_func_00118980__9MagSystemiiiiii(&D_006E9840, arg0->m_window_no, arg3->m_x, arg3->m_y, 0x8001, arg3->m_h, arg3->m_unk10);
-    X_func_00134CD0_50b8(temp_s0_2, arg0->m_window_no, 0, 0, arg3->m_h, arg3->m_unk10);
+    D_006E9840.func_00118980(arg0->m_window_no, arg3->m_x, arg3->m_y, 0x8001, arg3->m_h, arg3->m_unk10);
+    func_00134CD0((MagScene *)temp_s0_2, arg0->m_window_no, 0, 0, arg3->m_h, arg3->m_unk10);
     temp_a1 = arg0->m_window_no;
     if (arg4 != 0) {
-        X_func_00135494_50b8(temp_s0_2, temp_a1, 1);
-        X_func_00135418_50b8(temp_s0_2, arg0->m_window_no, 0);
+        func_00135494((MagScene *)temp_s0_2, temp_a1, 1);
+        func_00135418((MagScene *)temp_s0_2, arg0->m_window_no, 0);
     } else {
-        X_func_00135494_50b8(temp_s0_2, temp_a1, 0);
-        X_func_00135418_50b8(temp_s0_2, arg0->m_window_no, 1);
+        func_00135494((MagScene *)temp_s0_2, temp_a1, 0);
+        func_00135418((MagScene *)temp_s0_2, arg0->m_window_no, 1);
     }
     X_func_00135594_50b8((int)&D_006E9840 + off, arg0->m_window_no);
     func_0018741C(sub0);
@@ -4376,7 +4290,7 @@ extern "C" void TskMsgMan__vfunc_06(TskMsgMan *arg0, int arg1)
         end = begin + 2;
         while (begin != end) {
             end--;
-            Xvii_func_00183B24(end, 2);
+            func_00183B24((MsgWin *)end, 2);
         }
     }
     if (arg1 & 1) {
@@ -4390,9 +4304,9 @@ extern "C" void TskMsgMan__vfunc_05(TskMsgMan *arg0)
 
     func_00187464(arg0->m_sub);
     char *scene = base + 0x12540;
-    Xiiui_func_001351B0((int)scene, (unsigned int)arg0->m_window_no, 1);
+    func_001351B0((MagScene *)scene, (unsigned int)arg0->m_window_no, 1);
     Xiiu_func_00135594((int)scene, (unsigned int)arg0->m_window_no);
-    Xiiu_func_001348B0((int)scene, (unsigned int)arg0->m_window_no);
+    func_001348B0((MagScene *)scene, (unsigned int)arg0->m_window_no);
     arg0->m_mode = 0;
 }
 
@@ -4406,7 +4320,7 @@ extern "C" void TskMsgMan__vfunc_02(TskMsgMan *arg0, int arg1)
     resume_v2(no, (char *)&D_006E9840);
 }
 
-static inline unsigned int padTrigU_04(int p) { return *(unsigned short *)((char *)p + 0x7A); }
+static inline unsigned int padTrigU_04(int p) { return ((const BedPad *)p)->m_trigger; }
 extern "C" int TskMsgMan__vfunc_04(TskMsgMan *arg0)
 {
     int var_s1 = 0;
@@ -4457,25 +4371,25 @@ extern "C" void func_001F50B8(TskMsgMan *arg0, const char *arg1, int arg2, int a
     int scene;
     unsigned int no;
 
-    X_strncpy_50b8(arg0->m_text, arg1, 0x200);
+    strncpy(arg0->m_text, arg1, 0x200);
     arg0->m_msgPtr = arg1;
     arg0->m_unk208 = arg2;
     func_00187464(sub);
     scene = (int)&D_006E9840 + off;
-    X_func_001351B0_50b8(scene, (unsigned int)arg0->m_window_no, 1);
+    func_001351B0((MagScene *)scene, (unsigned int)arg0->m_window_no, 1);
     X_func_00135594_50b8(scene, (unsigned int)arg0->m_window_no);
-    X_func_001348B0_50b8(scene, (unsigned int)arg0->m_window_no);
+    func_001348B0((MagScene *)scene, (unsigned int)arg0->m_window_no);
     arg0->m_rect.m_w = 0x8001;
-    no = X_func_00134730_50b8(scene, arg0->m_rect.m_h, arg0->m_rect.m_unk10, arg0->m_rect.m_unk18, -1);
+    no = func_00134730((MagScene *)scene, arg0->m_rect.m_h, arg0->m_rect.m_unk10, arg0->m_rect.m_unk18, -1);
     arg0->m_window_no = no;
-    X_func_00118980__9MagSystemiiiiii(&D_006E9840, no, arg0->m_rect.m_x, arg0->m_rect.m_y, arg0->m_rect.m_w, arg0->m_rect.m_h, arg0->m_rect.m_unk10);
-    X_func_00134CD0_50b8(scene, (unsigned int)arg0->m_window_no, 0, 0, arg0->m_rect.m_h, arg0->m_rect.m_unk10);
+    D_006E9840.func_00118980(no, arg0->m_rect.m_x, arg0->m_rect.m_y, arg0->m_rect.m_w, arg0->m_rect.m_h, arg0->m_rect.m_unk10);
+    func_00134CD0((MagScene *)scene, (unsigned int)arg0->m_window_no, 0, 0, arg0->m_rect.m_h, arg0->m_rect.m_unk10);
     if (arg4 != 0) {
-        X_func_00135494_50b8(scene, (unsigned int)arg0->m_window_no, 1);
-        X_func_00135418_50b8(scene, (unsigned int)arg0->m_window_no, 0);
+        func_00135494((MagScene *)scene, (unsigned int)arg0->m_window_no, 1);
+        func_00135418((MagScene *)scene, (unsigned int)arg0->m_window_no, 0);
     } else {
-        X_func_00135494_50b8(scene, (unsigned int)arg0->m_window_no, 0);
-        X_func_00135418_50b8(scene, (unsigned int)arg0->m_window_no, 1);
+        func_00135494((MagScene *)scene, (unsigned int)arg0->m_window_no, 0);
+        func_00135418((MagScene *)scene, (unsigned int)arg0->m_window_no, 1);
     }
     X_func_00135594_50b8((int)&D_006E9840 + off, (unsigned int)arg0->m_window_no);
     func_0018741C(sub);
@@ -4495,7 +4409,7 @@ TskAttachCtor::TskAttachCtor(unsigned int arg1, int *arg2, const char *arg3)
     : m_oid(arg1)
 {
     vt = vtbl_TskAttach;
-    m_chrID = Xiiu_func_001CBE38(&D_007812C0, arg1);
+    m_chrID = func_001CBE38(&D_007812C0, arg1);
     m_nodeName = arg3;
     m_attachID = *arg2;
 }
@@ -4515,36 +4429,36 @@ extern "C" int TskAttach__vfunc_04(TskAttach *arg0)
 {
     struct { char pad0[48]; int sp30; } stack;
 
-    Xiiiii_getActorNodeMatrix__9MagSystemiP19tag_I3dMatrixF4x4_sPCc((int)&D_006E9840, arg0->m_chrID, (int)&stack, (int)arg0->m_nodeName);
-    Xiiiiiii_func_0013F980__8MagSceneiiiPfi((int)((int)&D_006E9840 + 0x12540), 2, arg0->m_attachID, 0, (int)&stack.sp30, 0);
+    D_006E9840.getActorNodeMatrix(arg0->m_chrID, (tag_I3dMatrixF4x4_s *)&stack, arg0->m_nodeName);
+    D_006E9840.m_scene.func_0013F980(2, arg0->m_attachID, 0, (float *)&stack.sp30, 0);
     return 0;
 }
 
 extern "C" int func_001F5350(unsigned int arg0, unsigned int arg1, float fparg0)
 {
-    TskHitCheck hit;
+    UtlHitLine hit;
     TskVec4 pos1;
     TskVec4 pos0;
     TskVec4 rot0;
 
-    Xv_func_001D05F4(&D_007812C0, arg1, &pos1);
-    Xv_func_001D06B8(&D_007812C0, arg0, &rot0);
-    Xv_func_001D05F4(&D_007812C0, arg0, &pos0);
-    pos1.f[3] = Xf_func_001D4A3C(&D_007812C0, arg1, 0);
+    func_001D05F4(&D_007812C0, arg1, (float *)&pos1);
+    func_001D06B8(&D_007812C0, arg0, (float *)&rot0);
+    func_001D05F4(&D_007812C0, arg0, (float *)&pos0);
+    pos1.f[3] = func_001D4A3C(&D_007812C0, arg1, 0);
     pos0.f[3] = fparg0;
-    hit.m_origin_pos = &pos0;
+    hit.m_origin_pos = pos0.f;
     hit.m_rotate = 0;
     hit.m_angle = fparg0;
-    hit.m_target_pos = &pos1;
-    return Xi_func_0010456C(&hit) != 0;
+    hit.m_target_pos = pos1.f;
+    return func_0010456C((UtlHitLine *)&hit) != 0;
 }
 
 extern "C" int func_001F5410(unsigned int arg0, unsigned int arg1, int arg2, float fparg0)
 {
     TskVec4 pos0;
     TskVec4 pos1;
-    TskHitCheck hit;
-    DogActorStub *actor = (DogActorStub *)((char *)&D_006FE6A0 + Xiiu_func_001CBE38(&D_007812C0, arg0) * 0x4D0);
+    UtlHitLine hit;
+    DogActorStub *actor = (DogActorStub *)((char *)&D_006FE6A0 + func_001CBE38(&D_007812C0, arg0) * 0x4D0);
 
     if (actor->unk11C == 0) {
         ror_assert(D_002FE698, 0x131, D_002FE6A8);
@@ -4552,25 +4466,25 @@ extern "C" int func_001F5410(unsigned int arg0, unsigned int arg1, int arg2, flo
     if (arg2 == 0) {
         ror_assert(D_002FE698, 0x131, D_002FE6B8);
     }
-    int idx = Xiii_func_0022B3D8(actor->unk11C, arg2);
+    int idx = func_0022B3D8((void *)actor->unk11C, (const char *)arg2);
     pos0.f[0] = pos0.f[1] = pos0.f[2] = 0.0f;
     pos0.f[3] = 1.0f;
     struct DogVtblEntry *vt = (struct DogVtblEntry *)(actor->vtbl94 + 0x90);
     vt->fn((void *)((char *)actor + vt->delta), pos0.f, idx);
-    Xv_func_001D05F4(&D_007812C0, arg1, &pos1);
+    func_001D05F4(&D_007812C0, arg1, (float *)&pos1);
     pos1.f[3] = 50.0f;
     pos0.f[3] = fparg0;
-    hit.m_origin_pos = &pos0;
+    hit.m_origin_pos = pos0.f;
     hit.m_rotate = 0;
     hit.m_angle = 0.0f;
-    hit.m_target_pos = &pos1;
+    hit.m_target_pos = pos1.f;
     hit.m_scale = 0.0f;
-    return Xi_func_0010456C(&hit) != 0;
+    return func_0010456C((UtlHitLine *)&hit) != 0;
 }
 
 extern "C" int func_001F5558(unsigned int arg0, float *arg1, int arg2)
 {
-    DogActorStub *actor = (DogActorStub *)Xipu_func_001CBDB8(&D_007812C0, arg0);
+    DogActorStub *actor = (DogActorStub *)func_001CBDB8(&D_007812C0, arg0);
     if (actor == 0) {
         return 0;
     }
@@ -4583,7 +4497,7 @@ extern "C" int func_001F5558(unsigned int arg0, float *arg1, int arg2)
     if (arg2 == 0) {
         ror_assert(D_002FE698, 0x131, D_002FE6B8);
     }
-    int idx = Xiii_func_0022B3D8(actor->unk11C, arg2);
+    int idx = func_0022B3D8((void *)actor->unk11C, (const char *)arg2);
     if (idx < 0) {
         return 0;
     }
@@ -4608,9 +4522,8 @@ INCLUDE_RODATA("asm/nonmatchings/unk/TskMsgMan", D_002FE6B8);
 // NON_MATCHING: 180/198 differ, 47 relocs differ (size 0x318, game 0x32C), 53 edits
 #ifdef NON_MATCHING
 extern "C" void X_func_0010EBA0__8DogActorif(int, int, float) asm("func_0010EBA0__8DogActorif");
-extern "C" int X_func_0022B3D8(...) asm("func_0022B3D8");
 extern "C" int func_001F5680(int arg0, unsigned int arg1) {
-    int obj = X_func_001D2B8C_f1670((int)&D_007812C0, arg0);
+    int obj = (int)func_001D2B8C(&D_007812C0, arg0);
     int id = M2C_FIELD(obj, int *, 0x108);
     int *flags = (int *)(obj + 0x3EC);
     int node = -1;
@@ -4621,7 +4534,7 @@ extern "C" int func_001F5680(int arg0, unsigned int arg1) {
         int actor = (int)&D_006FE6A0 + id * 0x4D0;
         if (!M2C_FIELD(actor, int *, 0x11C)) ror_assert(D_002FE698, 0x131, D_002FE6A8);
         if (!name) ror_assert(D_002FE698, 0x131, D_002FE6B8);
-        node = X_func_0022B3D8(M2C_FIELD(actor, int *, 0x11C), name);
+        node = func_0022B3D8((void *)(M2C_FIELD(actor, int *, 0x11C)), (const char *)name);
         *flags &= ~1;
         break;
     }
@@ -4631,7 +4544,7 @@ extern "C" int func_001F5680(int arg0, unsigned int arg1) {
         int actor = (int)&D_006FE6A0 + id * 0x4D0;
         if (!M2C_FIELD(actor, int *, 0x11C)) ror_assert(D_002FE698, 0x131, D_002FE6A8);
         if (!name) ror_assert(D_002FE698, 0x131, D_002FE6B8);
-        node = X_func_0022B3D8(M2C_FIELD(actor, int *, 0x11C), name);
+        node = func_0022B3D8((void *)(M2C_FIELD(actor, int *, 0x11C)), (const char *)name);
         *flags &= ~2;
         break;
     }
@@ -4641,7 +4554,7 @@ extern "C" int func_001F5680(int arg0, unsigned int arg1) {
         int actor = (int)&D_006FE6A0 + id * 0x4D0;
         if (!M2C_FIELD(actor, int *, 0x11C)) ror_assert(D_002FE698, 0x131, D_002FE6A8);
         if (!name) ror_assert(D_002FE698, 0x131, D_002FE6B8);
-        node = X_func_0022B3D8(M2C_FIELD(actor, int *, 0x11C), name);
+        node = func_0022B3D8((void *)(M2C_FIELD(actor, int *, 0x11C)), (const char *)name);
         *flags &= ~4;
         break;
     }
@@ -4651,7 +4564,7 @@ extern "C" int func_001F5680(int arg0, unsigned int arg1) {
         int actor = (int)&D_006FE6A0 + id * 0x4D0;
         if (!M2C_FIELD(actor, int *, 0x11C)) ror_assert(D_002FE698, 0x131, D_002FE6A8);
         if (!name) ror_assert(D_002FE698, 0x131, D_002FE6B8);
-        node = X_func_0022B3D8(M2C_FIELD(actor, int *, 0x11C), name);
+        node = func_0022B3D8((void *)(M2C_FIELD(actor, int *, 0x11C)), (const char *)name);
         *flags &= ~8;
         break;
     }
@@ -4661,7 +4574,7 @@ extern "C" int func_001F5680(int arg0, unsigned int arg1) {
         int actor = (int)&D_006FE6A0 + id * 0x4D0;
         if (!M2C_FIELD(actor, int *, 0x11C)) ror_assert(D_002FE698, 0x131, D_002FE6A8);
         if (!name) ror_assert(D_002FE698, 0x131, D_002FE6B8);
-        node = X_func_0022B3D8(M2C_FIELD(actor, int *, 0x11C), name);
+        node = func_0022B3D8((void *)(M2C_FIELD(actor, int *, 0x11C)), (const char *)name);
         *flags &= ~16;
         break;
     }
