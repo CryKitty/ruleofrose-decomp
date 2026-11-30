@@ -11,6 +11,7 @@
 
 #include "ror.h"
 #include "sdk/libmc.h"
+#include "sdk/string.h"
 
 struct McdMan {
     int m_cmdTbl[22];               // +0x000..+0x057: command IDs 1..22
@@ -82,6 +83,13 @@ struct McdMan {
     }
     inline int getSize(int idx) const {
         return (idx < m_dirCount) ? (int)m_dir[idx].FileSizeByte : 0;
+    }
+    inline void setPath(const char *name) {
+        if (!name) {
+            m_path[0] = 0;
+        } else {
+            strcpy(m_path, name);
+        }
     }
 };
 

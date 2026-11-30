@@ -29,7 +29,9 @@ struct MnuMcdBase1 {
     int m_subStep;                      // +0x0034
     int m_pad38[8];                     // +0x0038..0x0057
     int m_sys;                          // +0x0058
-    int m_pad5C[4];                     // +0x005C..0x006B
+    int m_pad5C[2];                     // +0x005C..0x0063
+    int m_unk64;                        // +0x0064
+    int m_unk68;                        // +0x0068
     int m_unk6C;                        // +0x006C
     int m_unk70;                        // +0x0070
     int m_port;                         // +0x0074

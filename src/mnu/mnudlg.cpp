@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "mnu/mnudlg.h"
+#include "bed/bedpad.h"
+#include "sdk/string.h"
+#include "snd/sndman.h"
 
 extern "C" void *X_alloc__9BedMemoryiPCciii(void *, int, const char *, int, int, int) asm("alloc__9BedMemoryiPCciii");
 extern "C" void X_func_001348B0(void *, int) asm("func_001348B0");
@@ -20,9 +23,12 @@ extern "C" void X_heapFree__FPv(void *) asm("heapFree__FPv");
 extern "C" char *X_strcpy(char *, const char *) asm("strcpy");
 extern int _9MagSystem$m_current_system;
 extern int D_006E9800;
+extern SndMan D_007B2580;
 
+extern "C" int func_0017F8FC(SndMan *, int);
 extern "C" int func_001A1430(MnuMcd *);
 extern "C" int func_001A1468(MnuMcd *);
+extern "C" int func_001A1574(MnuMcd *, unsigned char *) ASM_NOTHROW;
 extern "C" int func_001A1684(MnuMcd *, int);
 extern "C" int func_001A16B4(MnuMcd *, int, int);
 extern "C" void func_001A1714(MnuMcd *, int);
@@ -35,6 +41,8 @@ static inline bool checkPortValid(const int &port)
 {
     return port < 2;
 }
+
+static inline unsigned int padTriggerU(const BedPad *p) { return p->m_trigger; }
 
 extern "C" void func_001A0950(MnuSub104 *arg0)
 {
@@ -599,7 +607,118 @@ extern "C" int func_001A3B80(MnuMcd *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A3C4C);
 
-INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A44FC);
+extern "C" int func_001A44FC(MnuMcd *arg0, BedPad *arg1)
+{
+    int ret = 0;
+
+    switch (arg0->m_subStep) {
+    case 0:
+        arg0->m_statusFlags &= ~1;
+        arg0->m_statusFlags &= ~2;
+        arg0->m_subStep = 1;
+        func_001A177C(arg0, 0xC);
+        arg0->m_cursor[6] = 2;
+        /* fallthrough */
+    case 1:
+        if (func_001A171C(arg0, 0, 1) == 1) {
+            arg0->m_subStep = 2;
+        }
+        break;
+    case 2: {
+        int r = func_001A17DC(arg0);
+        if (r == 1) {
+            switch (func_001A1684(arg0, arg0->m_port)) {
+            case 1:
+            case 3:
+                switch (arg0->m_card.m_err) {
+                case 1:
+                    arg0->m_subStep = 0x1D;
+                    break;
+                case 0x15:
+                    arg0->m_result = 3;
+                    arg0->m_subStep = 0x2D;
+                    break;
+                }
+                break;
+            case 4:
+                arg0->m_result = 3;
+                arg0->m_subStep = 0x2D;
+                break;
+            default:
+                arg0->m_result = 3;
+                arg0->m_subStep = 0x2D;
+                break;
+            }
+        }
+        break;
+    }
+    case 0x1D: {
+        MnuMcdCard *card = &arg0->m_card;
+        card->setPath(arg0->m_dirName);
+        card->m_buf = (void *)arg0->m_saveBuf;
+        card->m_bufSize = arg0->m_saveSize;
+        if (func_001A171C(arg0, 0, 0xA) == 1) {
+            arg0->m_subStep = 0x23;
+        }
+        break;
+    }
+    case 0x23: {
+        int r = func_001A17DC(arg0);
+        if (r == 1) {
+            if (func_001A1684(arg0, arg0->m_port) != 1) {
+                arg0->m_result = 3;
+                arg0->m_subStep = 0x2D;
+            } else if (func_001A1574(arg0, (unsigned char *)arg0->m_saveBuf) == 1) {
+                arg0->m_subStep = 0x28;
+            } else {
+                arg0->m_result = 4;
+                arg0->m_subStep = 0x2B;
+            }
+        }
+        break;
+    }
+    case 0x28:
+        func_001A177C(arg0, 0x14);
+        arg0->m_subStep = 0x29;
+        arg0->m_unk68 = 0x3C;
+        /* fallthrough */
+    case 0x29:
+        if (arg0->m_unk68-- <= 0) {
+            arg0->m_subStep = 0x2A;
+        }
+        break;
+    case 0x2A:
+        func_001A177C(arg0, 0);
+        arg0->m_result = 1;
+        arg0->m_subStep = 0x32;
+        break;
+    case 0x2B:
+        func_001A177C(arg0, 0x10);
+        arg0->m_subStep = 0x2C;
+        goto wait_btn;
+    case 0x2D:
+        func_001A177C(arg0, 0x11);
+        arg0->m_subStep = 0x2E;
+    case 0x2C:
+    case 0x2E:
+    wait_btn:
+        if ((padTriggerU(arg1) >> BEDPAD_BIT_CROSS) & 1) {
+            arg0->m_subStep = 0x32;
+            func_0017F8FC(&D_007B2580, 4);
+        }
+        break;
+    case 0x32:
+        arg0->m_subStep = 0x33;
+        /* fallthrough */
+    case 0x33:
+        arg0->m_subStep = 0;
+        arg0->m_statusFlags = 2;
+        ret = 1;
+        break;
+    }
+    arg0->m_unk64++;
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A47F0);
 
