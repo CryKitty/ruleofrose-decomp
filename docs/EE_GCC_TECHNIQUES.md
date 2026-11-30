@@ -99,6 +99,13 @@ techniques that keep paying off get promoted into this list.
 - Blocks come out in source order; a body after unrelated code is a `goto`.
 - A shared `return K;` in the middle (a `b` to an epilogue with a `nop` slot)
   is `goto fail; ... fail: return K;`.
+- Two failure exits with the same value through one shared `return` turn a
+  `bnel` (the slot annulled) into a plain `bne` with the comparison in the
+  slot (unk/001BE2CC func_001BEDC0, GPT-6.2-Astra, 2026-11-29, after three
+  failed attempts by other models).
+- The store that fills a `jal`'s delay slot is the last of a group written
+  before the call: load the constants in the order of their registers, then
+  group the stores (mnu/mnuselect func_001A06E8, same day).
 - A jump table needs about 5 distinct cases; fewer give a compare tree.
   Write each case on its own (identical bodies merge later), cases in
   address order, explicit `default:` and empty low cases.

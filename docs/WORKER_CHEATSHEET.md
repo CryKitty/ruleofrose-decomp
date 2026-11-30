@@ -75,7 +75,14 @@ not), `align` (the function matches, only the `.rodata` alignment differs),
    a shared `return K;` reached by `b` is `goto fail; ... fail: return K;`.
 6. Branch-likely: a `bnel/beql` the source lacks often comes from a call
    that may throw: `ASM_NOTHROW` on the callee, a local `bool`, or inverting
-   the `if`.
+   the `if`. Two failure exits that return the same value should reach the
+   **same** `return` (one shared exit, or a `goto` to it): GCC then emits a
+   plain `bne` with the comparison in the delay slot (unk/001BE2CC
+   func_001BEDC0, after three models had failed it).
+   Delay slots of calls: the store that fills a `jal`'s delay slot is the
+   one written right before the call among a group of stores; load
+   constants in the order of the registers they end in, then group the
+   stores (mnu/mnuselect func_001A06E8).
 7. `addu` operand order: declare a global table with its real shape
    (`D_x[][3]`), use the named member and `sizeof`/`offsetof` for strides,
    or a pointer local to the owning object.
