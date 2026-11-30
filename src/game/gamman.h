@@ -246,7 +246,7 @@ public:
     unsigned int m_callBackMenu[2];                 // +0x222CC: regist_call_back_menu
     unsigned int m_callBackSeqEvt[2];               // +0x222D4: regist_call_back_seq_evt
     unsigned int m_jumpAreaAct[2];                  // +0x222DC: regist_jump_area_act, get_jump_area_act
-    unsigned char m_pad222E4[0x80];
+    int m_unk222E4[0x20];                           // +0x222E4
     unsigned int m_emyParam;                        // +0x22364: setEmyParam
     unsigned int m_unk22368;                        // +0x22368
     char m_unk2236C[4][0x40];                       // +0x2236C: four strings: func_001C143C clears the first byte of each

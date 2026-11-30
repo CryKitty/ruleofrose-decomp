@@ -306,7 +306,26 @@ public:
     {
         return (m_unk3EC[flag >> 24] & (flag & 0xFFFFFF)) != 0;
     }
+
+    inline ACHRstat(int theStat, int theOID, int theChrID, unsigned short theUID);
+    virtual ~ACHRstat();
 };
+
+extern "C" void func_001D9908(ACHRstat *, int);
+extern "C" void func_001D9B2C(ACHRstat *);
+
+inline ACHRstat::ACHRstat(int theStat, int theOID, int theChrID, unsigned short theUID)
+    : ObjStat(theStat, theOID, theChrID, theUID, 0x40)
+{
+    m_moveTaskID = -1;
+    m_rotTaskID = -1;
+    m_mtnTaskID = -1;
+    m_unk3E0 = -1;
+    m_unk3E4 = -1;
+    m_unk3E8 = -1;
+    func_001D9908(this, theUID);
+    func_001D9B2C(this);
+}
 
 // A field object / item / prop. sizeof 0x2C0 (from __builtin_new in game/gamman.s).
 class FCHRstat : public ObjStat {

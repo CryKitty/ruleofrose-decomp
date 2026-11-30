@@ -334,6 +334,8 @@ extern "C" void func_001634D4(void *, unsigned int);
 extern "C" int func_001C7494(GamMan *);
 extern "C" void func_00118880__9MagSystemii(void *, int, int, int *);
 extern "C" void func_0013D52C(void *, float);
+extern "C" void func_00162B68(void *, int, int, int, int, int, const float *, float);
+extern "C" unsigned int func_00162C2C(void *, unsigned short, unsigned short, ACHRstat *, unsigned int, int, const float *, unsigned int, int);
 extern "C" int func_001D890C(int, int);
 extern "C" int Xiii_func_001DB71C(int, int) asm("func_001DB71C");
 extern "C" int func_001D89C4(int, int);
@@ -3012,7 +3014,30 @@ extern "C" void func_001CC044(GamMan *arg0, int arg1, unsigned int arg2, int arg
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CC250);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CC560);
+extern "C" void func_001CC560(GamMan *arg0, unsigned short arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, float fparg0, int arg9, int arg10, const float *arg11, int arg12)
+{
+    unsigned short sp10 = arg1;
+    ACHRstat *chr;
+    int sp18;
+    unsigned short uid = arg10 & 0xFFFF;
+
+    func_001DC48C(arg0->m_unq, uid, 0x72, &sp18);
+    func_00162B68(&D_007B2140, arg3, arg4, arg5, arg6, arg7, arg11, fparg0);
+    if (arg6 > 0) {
+        int i = arg6;
+        do {
+            func_001DC48C(gamSub22220(), uid, 0xF, (int *)&sp10);
+            int chrID = func_001CA8E8((int)arg0, sp10, 0U, uid, (int)arg11, arg12, 0);
+            chr = new ACHRstat(0, 0, chrID, uid);
+            unsigned int oid = func_00162C2C(&D_007B2140, (unsigned short)sp18, uid, chr, arg0->m_emyParam, arg0->m_unk222E4[arg12], arg11, 0U, arg3);
+            if (arg11 != 0) {
+                func_001CFBE4((int)arg0, oid, (int)arg11);
+            }
+            arg0->m_achrList.push_back(chr);
+            i--;
+        } while (i != 0);
+    }
+}
 
 // Deletes the FCHRstat with this object id, if there is one.
 extern "C" void func_001CC7C8(GamMan *self, int theOID)
