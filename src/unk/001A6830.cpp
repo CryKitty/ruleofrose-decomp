@@ -1,11 +1,83 @@
-#include "include_asm.h"
 #include "001A6830.h"
-#include "game/gamman.h"
-extern "C" int func_00131550(void *) ASM_NOTHROW;
-extern "C" void func_00131184(void *, int, int, int) ASM_NOTHROW;
-extern "C" void func_001311BC(void *, int, int, int) ASM_NOTHROW;
+#include "include_asm.h"
 #include "bed/bedpad.h"
-extern "C" void func_001C6CCC(void *, int, void *);
+#include "game/gamflags.h"
+#include "game/gamman.h"
+#include "game/gamtrg.h"
+#include "mag/magsystem.h"
+#include "sdk/string.h"
+#include "unk/0020ED9C.h"
+
+extern "C" void func_00131184(MagScene *, int, int, int) ASM_NOTHROW;
+extern "C" void func_001311BC(MagScene *, int, int, int) ASM_NOTHROW;
+extern "C" int func_00131550(MagScene *) ASM_NOTHROW;
+extern "C" void func_001348B0(MagScene *, int);
+extern "C" void func_00135594(MagScene *, int);
+extern "C" void func_0018330C(MnuMsgWin *);
+extern "C" int func_00187464(MsgWin *);
+extern "C" int func_001874AC(MsgWin *);
+extern "C" void func_0018BB8C(MnuRpk *);
+extern "C" void func_0018BC18(MnuRpk *, int);
+extern "C" int func_0018BCC0(MnuRpk *, int);
+extern "C" int func_0018BD94(MnuRpk *);
+extern "C" int func_0018C068(MnuRpk *);
+extern "C" int func_0018C130(MnuRpk *);
+extern "C" int func_0018C2E4(MnuRpk *, const char *, int) ASM_NOTHROW;
+extern "C" void func_0018F744(SprTexture *, MnuRpkEntry *, const char *);
+extern "C" int func_0018F9CC(SprTexture *, int);
+extern "C" int func_0018FAB4(SprTexture *, int);
+extern "C" int func_0018FBB0(SprTexture *, int);
+extern "C" int func_0018FEBC(SprTexture *);
+extern "C" int func_001A066C(MnuSub104 *);
+extern "C" void func_001A0684(MnuSub104 *, int);
+extern "C" void func_001A1244();
+extern "C" void func_001A12A8(MnuMcd *, int);
+extern "C" void func_001A59B8(MnuSvld *);
+extern "C" void func_001A5A34(MnuSvld *, int);
+extern "C" void func_001A5AF4(MnuSvld *, int);
+extern "C" void func_001A5BF4(MnuSvld *);
+extern "C" int func_001A5CC4(MnuSvld *, const BedPad *);
+extern "C" void func_001A9258(MnuTitle *);
+extern "C" int func_001A97F4(MnuTitle *);
+extern "C" int func_001A9828(MnuTitle *);
+extern "C" int func_001A9844(MnuTitle *);
+extern "C" void func_001AB474(MnuOpt *);
+extern "C" void func_001AB4E0(MnuOpt *, int);
+extern "C" void func_001AB598(MnuOpt *, int);
+extern "C" void func_001AB5E4(MnuOpt *);
+extern "C" int func_001AB66C(MnuOpt *, const BedPad *);
+extern "C" int func_001AB6AC(MnuOpt *);
+extern "C" int func_001AB6F4(MnuOpt *);
+extern "C" int func_001AB720(MnuOpt *, const BedPad *);
+extern "C" int func_001ABA44(MnuOpt *);
+extern "C" void func_001AD870(MnuBoard *);
+extern "C" int func_001AD90C(MnuBoard *);
+extern "C" int func_001AD940(MnuBoard *);
+extern "C" int func_001AD96C(MnuBoard *, const BedPad *);
+extern "C" int func_001ADBD8(MnuBoard *);
+extern "C" void func_001ADFE4(MnuMovie *);
+extern "C" void func_001AE024(MnuMovie *);
+extern "C" int func_001AE188(MnuMovie *);
+extern "C" int func_001AE1BC(MnuMovie *);
+extern "C" int func_001AE1E8(MnuMovie *, const BedPad *);
+extern "C" int func_001AE2D8(MnuMovie *);
+extern "C" void func_001AE574(MnuNow *);
+extern "C" void func_001AE5BC(MnuNow *);
+extern "C" int func_001AE640(MnuNow *);
+extern "C" int func_001AE674(MnuNow *);
+extern "C" int func_001AE6A0(MnuNow *, int);
+extern "C" int func_001AE7F0(MnuNow *);
+extern "C" void func_001AEB7C(MnuItem *);
+extern "C" void func_001AEBC8(MnuItem *);
+extern "C" void func_001AEC50(MnuItem *);
+extern "C" int func_001AEE50(MnuItem *);
+extern "C" void func_001AF21C(MnuItem *, int);
+extern "C" int func_001AF3F0(MnuItem *, unsigned short);
+extern "C" void func_001AF44C(MnuItem *, int);
+extern "C" void func_001AF5E0(MnuItem *);
+extern "C" void func_001C8214(GamMan *, int);
+extern "C" int func_001DC48C(void *, unsigned short, int, void *);
+extern "C" void func_001C6CCC(GamMan *, int, void *);
 extern "C" void func_0018C190(MnuRpk *, MnuRpkInitEnt *);
 extern "C" void func_001AF928(MnuItem *);
 extern int D_002ACB10;
@@ -25,7 +97,6 @@ extern "C" int func_001816B0(int);
 extern "C" int func_0018173C(int);
 extern "C" int func_001814AC(int, int, int, int);
 extern int D_007B40C0;
-extern int _9MagSystem$m_v_rate;
 static inline unsigned int padTriggerU(const BedPad *p) { return p->m_trigger; }
 extern "C" int func_001B1CD4(MnuItem *);
 extern "C" void func_001B2F64(MnuItem *);
@@ -44,31 +115,22 @@ extern "C" int func_001BC370(MnuItem *);
 extern "C" void func_001CB460(GamMan *, int, void *);
 extern "C" void func_001CB490(GamMan *, int, void *);
 extern "C" void func_001AF024(MnuItem *);
-extern "C" int func_0018741C(MnuMsgWin *);
-extern "C" void Xvp_func_001AEBC8(void *) asm("func_001AEBC8");
-struct SprAE9F4 {
-    unsigned char m_unk[0x8EC];
-    ~SprAE9F4() asm("func_0018BC18");
-};
+extern "C" int func_0018741C(MsgWin *);
 struct Sub1B64_AE9F4 {
     unsigned char m_unk[0x104];
     ~Sub1B64_AE9F4() asm("func_001A0684");
 };
-struct MsgAE9F4 {
-    unsigned char m_unk[0x3BC];
-    ~MsgAE9F4() asm("func_00183B24");
-};
 struct Base1_AE9F4 {
     unsigned char m_pad00[0x98];
-    SprAE9F4 m_spr0;
-    SprAE9F4 m_spr1;
-    SprAE9F4 m_spr2;
+    MnuRpk m_spr0;
+    MnuRpk m_spr1;
+    MnuRpk m_spr2;
     unsigned char m_pad1B5C[8];
     Sub1B64_AE9F4 m_1B64;
     inline ~Base1_AE9F4() {}
 };
 struct Base2_AE9F4 {
-    MsgAE9F4 m_msg[2];
+    MnuMsgWin m_msg[2];
     inline ~Base2_AE9F4() {}
 };
 struct ObjAE9F4 : public Base1_AE9F4, public Base2_AE9F4 {
@@ -76,86 +138,40 @@ struct ObjAE9F4 : public Base1_AE9F4, public Base2_AE9F4 {
     int m_2480;
     ~ObjAE9F4() asm("func_001AE9F4");
 };
-extern "C" int Xvp_snprintf(void *, int, const char *, ...) asm("snprintf");
-extern "C" char *Xvp_strcpy(char *, const char *) asm("strcpy");
-extern "C" unsigned int Xvp_strlen(const char *) asm("strlen");
 extern int D_002F9428;
 extern int D_002F9430;
-static inline unsigned int padTrigU_F40(int p) { return *(unsigned short *)((char *)p + 0x7A); }
-extern MnuRpkEntry X_D_002ACA20[] asm("D_002ACA20");
-extern MnuBoardTblEnt X_D_002ABDB8[] asm("D_002ABDB8");
-extern "C" void Xvp_func_0018F744(void *, void *, const char *) asm("func_0018F744");
-extern "C" int Xvp_func_0018FEBC(void *) asm("func_0018FEBC");
-extern "C" void Xvp_func_001AB5E4(void *) asm("func_001AB5E4");
-extern "C" void Xvp_func_001AB6F4(void *) asm("func_001AB6F4");
-struct MsgAB4E0 {
-    unsigned char m_unk[0x3BC];
-    ~MsgAB4E0() asm("func_00183B24");
-};
-struct SprAB4E0 {
-    unsigned char m_unk[0x8FC];
-    ~SprAB4E0() asm("func_0018BC18");
-};
+static inline unsigned int padTrigU_F40(int p) { return ((BedPad *)p)->m_trigger; }
+extern MnuRpkEntry D_002ACA20[];
+extern MnuBoardTblEnt D_002ABDB8[];
 struct PadAB4E0 {
     unsigned char m_pad[0x58];
 };
 struct BaseAB4E0 {
-    MsgAB4E0 m_msg[2];
+    MnuMsgWin m_msg[2];
     inline ~BaseAB4E0() {}
 };
 struct ObjAB4E0 : public PadAB4E0, public BaseAB4E0 {
-    SprAB4E0 m_spr;
+    MnuRpk m_spr;
+    unsigned char m_pad10BC[0x10];
     int m_10CC;
     ~ObjAB4E0() asm("func_001AB4E0");
 };
-extern "C" void Xvp_func_0018BC18(void *, int) asm("func_0018BC18");
-extern "C" void Xvp_func_001AD870(void *) asm("func_001AD870");
-extern "C" void Xvp_func_001AD940(void *) asm("func_001AD940");
-struct MsgAD72C {
-    unsigned char m_unk[0x3BC];
-    ~MsgAD72C() asm("func_00183B24");
-};
 struct ObjAD72C {
-    MsgAD72C m_msg[2];
+    MnuMsgWin m_msg[2];
     unsigned char m_pad778[0x93C];
     int m_10B4;
     ~ObjAD72C() asm("func_001AD72C");
 };
 extern int D_007A3210;
-extern int D_007A4440;
+extern ScrMan D_007A4440;
 // declarations from the code that moved to mnu/mnusvld (0x1A6830-0x1A90EC):
 static inline int *sysFlags_F130()
 {
-    char *p = (char *)&D_007A4440;
-    return *(int **)(p + 0xDC20);
+    return (int *)D_007A4440.m_varBufB;
 }
-extern "C" void Xv___builtin_delete_9150(void *) asm("__builtin_delete");
-extern "C" int X_func_0018BC18(...) asm("func_0018BC18");
-extern "C" int X_func_001A0684(...) asm("func_001A0684");
-extern "C" int X_func_001A12A8(...) asm("func_001A12A8");
-extern "C" int X_func_001A5A34(...) asm("func_001A5A34");
-extern "C" int X_func_001A9258(...) asm("func_001A9258");
-extern "C" int X_func_001AB4E0(...) asm("func_001AB4E0");
-extern "C" int X_func_0018C190_1(int, int) asm("func_0018C190");
 extern int D_002A8848;
 extern int D_002AAD70;
-extern "C" int X_func_001AF3F0(...) asm("func_001AF3F0");
-extern "C" int X_func_001DC48C(...) asm("func_001DC48C");
-extern "C" void Xv_func_001AE574(int) asm("func_001AE574");
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int Xii_func_0018BC18(int, int) asm("func_0018BC18");
-extern "C" void Xv_func_001ADFE4(int) asm("func_001ADFE4");
-extern "C" int Xiiii_func_001A6C90(int, int, int) asm("func_001A6C90");
-extern "C" int Xii_func_0018741C(int) asm("func_0018741C");
-extern "C" int Xiii_func_001AF44C(int, int) asm("func_001AF44C");
-extern "C" int Xii_func_0018330C(int) asm("func_0018330C");
-extern "C" int Xii_func_0018BB8C(int) asm("func_0018BB8C");
-extern "C" int Xii_func_001A066C(int) asm("func_001A066C");
-extern "C" int Xii_func_001AEB7C(int) asm("func_001AEB7C");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int Xii_func_001A97F4(int) asm("func_001A97F4");
-extern "C" int Xiii_func_0018BCC0(int, int) asm("func_0018BCC0");
-extern "C" int Xiii_func_0018C190(int, int) asm("func_0018C190");
 extern int D_002A7858;
 extern int D_002A80C0;
 extern int D_002ABB08;
@@ -163,137 +179,8 @@ extern int D_002ABCE8;
 extern int D_002AC7B8;
 extern int D_002AC980;
 extern int D_006FE04C;
-extern int _9MagSystem$m_current_system;
-extern "C" int Xii_func_0018FEBC(int) asm("func_0018FEBC");
-extern "C" int Xiiii_func_0018F744(int, int, int) asm("func_0018F744");
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_00118980__9MagSystemiiiiii(...) asm("func_00118980__9MagSystemiiiiii");
-extern "C" int X_func_00131184(...) asm("func_00131184");
-extern "C" int X_func_001311BC(...) asm("func_001311BC");
-extern "C" int X_func_00131550(...) asm("func_00131550");
-extern "C" int X_func_00134730(...) asm("func_00134730");
-extern "C" int X_func_001348B0(...) asm("func_001348B0");
-extern "C" int X_func_00135088(...) asm("func_00135088");
-extern "C" int X_func_0013511C(...) asm("func_0013511C");
-extern "C" int X_func_001351B0(...) asm("func_001351B0");
-extern "C" int X_func_00135594(...) asm("func_00135594");
-extern "C" int X_func_0017F264(...) asm("func_0017F264");
-extern "C" int X_func_0017F308(...) asm("func_0017F308");
-extern "C" int X_func_0017F5E8(...) asm("func_0017F5E8");
-extern "C" int X_func_0017F8FC(...) asm("func_0017F8FC");
-extern "C" int X_func_001832E8(...) asm("func_001832E8");
-extern "C" int X_func_0018330C(...) asm("func_0018330C");
-extern "C" int X_func_0018741C(...) asm("func_0018741C");
-extern "C" int X_func_00187464(...) asm("func_00187464");
-extern "C" int X_func_001874AC(...) asm("func_001874AC");
-extern "C" int X_func_001874F4(...) asm("func_001874F4");
-extern "C" int X_func_0018BB8C(...) asm("func_0018BB8C");
-extern "C" int X_func_0018BCC0(...) asm("func_0018BCC0");
-extern "C" int X_func_0018BD94(...) asm("func_0018BD94");
-extern "C" int X_func_0018C068(...) asm("func_0018C068");
-extern "C" int X_func_0018C130(...) asm("func_0018C130");
-extern "C" int X_func_0018C2E4(...) asm("func_0018C2E4");
-extern "C" int X_func_0018C4D8(...) asm("func_0018C4D8");
-extern "C" int X_func_0018C6C4(...) asm("func_0018C6C4");
-extern "C" int X_func_0018D7EC(...) asm("func_0018D7EC");
-extern "C" int X_func_0018F060(...) asm("func_0018F060");
-extern "C" int X_func_0018F09C(...) asm("func_0018F09C");
-extern "C" int X_func_0018F0B4(...) asm("func_0018F0B4");
-extern "C" int X_func_0018F1F4(...) asm("func_0018F1F4");
-extern "C" int X_func_0018F41C(...) asm("func_0018F41C");
-extern "C" int X_func_0018F744(...) asm("func_0018F744");
-extern "C" int X_func_0018F808(...) asm("func_0018F808");
-extern "C" int X_func_0018F9CC(...) asm("func_0018F9CC");
-extern "C" int X_func_0018FAB4(...) asm("func_0018FAB4");
-extern "C" int X_func_0018FBB0(...) asm("func_0018FBB0");
-extern "C" int X_func_0018FEBC(...) asm("func_0018FEBC");
-extern "C" int X_func_001A066C(...) asm("func_001A066C");
-extern "C" int X_func_001A1244(...) asm("func_001A1244");
-extern "C" int X_func_001A1658(...) asm("func_001A1658");
-extern "C" int X_func_001A1C8C(...) asm("func_001A1C8C");
-extern "C" int X_func_001A59B8(...) asm("func_001A59B8");
-extern "C" int X_func_001A5AF4(...) asm("func_001A5AF4");
-extern "C" int X_func_001A5BF4(...) asm("func_001A5BF4");
-extern "C" int X_func_001A5CC4(...) asm("func_001A5CC4");
-extern "C" int X_func_001A5CD8(...) asm("func_001A5CD8");
-extern "C" int X_func_001A5DA0(...) asm("func_001A5DA0");
-extern "C" int X_func_001A6BF8(...) asm("func_001A6BF8");
-extern "C" int X_func_001A6C90(...) asm("func_001A6C90");
-extern "C" int X_func_001A6FE8(...) asm("func_001A6FE8");
-extern "C" int X_func_001A7088(...) asm("func_001A7088");
-extern "C" int X_func_001A7498(...) asm("func_001A7498");
-extern "C" int X_func_001A90DC(...) asm("func_001A90DC");
-extern "C" int X_func_001A90E4(...) asm("func_001A90E4");
-extern "C" int X_func_001A9828(...) asm("func_001A9828");
-extern "C" int X_func_001A9844(...) asm("func_001A9844");
-extern "C" int X_func_001AB474(...) asm("func_001AB474");
-extern "C" int X_func_001AB598(...) asm("func_001AB598");
-extern "C" int X_func_001AB5E4(...) asm("func_001AB5E4");
-extern "C" int X_func_001AB66C(...) asm("func_001AB66C");
-extern "C" int X_func_001AB680(...) asm("func_001AB680");
-extern "C" int X_func_001AB6AC(...) asm("func_001AB6AC");
-extern "C" int X_func_001AB6F4(...) asm("func_001AB6F4");
-extern "C" int X_func_001AB720(...) asm("func_001AB720");
-extern "C" int X_func_001ABA44(...) asm("func_001ABA44");
-extern "C" int X_func_001ABA98(...) asm("func_001ABA98");
-extern "C" int X_func_001ABB24(...) asm("func_001ABB24");
-extern "C" int X_func_001AC5B0(...) asm("func_001AC5B0");
-extern "C" int X_func_001AD7D4(...) asm("func_001AD7D4");
-extern "C" int X_func_001AD90C(...) asm("func_001AD90C");
-extern "C" int X_func_001AD940(...) asm("func_001AD940");
-extern "C" int X_func_001AD96C(...) asm("func_001AD96C");
-extern "C" int X_func_001ADBD8(...) asm("func_001ADBD8");
-extern "C" int X_func_001ADC0C(...) asm("func_001ADC0C");
-extern "C" int X_func_001ADC6C(...) asm("func_001ADC6C");
-extern "C" int X_func_001ADCD8(...) asm("func_001ADCD8");
-extern "C" int X_func_001ADDD0(...) asm("func_001ADDD0");
-extern "C" int X_func_001AE024(...) asm("func_001AE024");
-extern "C" int X_func_001AE188(...) asm("func_001AE188");
-extern "C" int X_func_001AE1BC(...) asm("func_001AE1BC");
-extern "C" int X_func_001AE1E8(...) asm("func_001AE1E8");
-extern "C" int X_func_001AE2D8(...) asm("func_001AE2D8");
-extern "C" int X_func_001AE318(...) asm("func_001AE318");
-extern "C" int X_func_001AE328(...) asm("func_001AE328");
-extern "C" int X_func_001AE330(...) asm("func_001AE330");
-extern "C" int X_func_001AE5BC(...) asm("func_001AE5BC");
-extern "C" int X_func_001AE640(...) asm("func_001AE640");
-extern "C" int X_func_001AE674(...) asm("func_001AE674");
-extern "C" int X_func_001AE6A0(...) asm("func_001AE6A0");
-extern "C" int X_func_001AE7F0(...) asm("func_001AE7F0");
-extern "C" int X_func_001AE7F8(...) asm("func_001AE7F8");
-extern "C" int X_func_001AE848(...) asm("func_001AE848");
-extern "C" int X_func_001AE868(...) asm("func_001AE868");
-extern "C" int X_func_001AEB7C(...) asm("func_001AEB7C");
-extern "C" int X_func_001AEC50(...) asm("func_001AEC50");
 extern "C" int func_001AED5C(MnuItem *);
-extern "C" int X_func_001AEE50(...) asm("func_001AEE50");
-extern "C" int X_func_001AF21C(...) asm("func_001AF21C");
-extern "C" int X_func_001AF44C(...) asm("func_001AF44C");
-extern "C" int X_func_001AF5E0(...) asm("func_001AF5E0");
-extern "C" int X_func_001B1CD4(...) asm("func_001B1CD4");
-extern "C" int X_func_001B2F64(...) asm("func_001B2F64");
-extern "C" int X_func_001B3534(...) asm("func_001B3534");
-extern "C" int X_func_001B3E20(...) asm("func_001B3E20");
-extern "C" int X_func_001B3E28(...) asm("func_001B3E28");
-extern "C" int X_func_001B4488(...) asm("func_001B4488");
-extern "C" int X_func_001B5C20(...) asm("func_001B5C20");
-extern "C" int X_func_001B64C4(...) asm("func_001B64C4");
-extern "C" int X_func_001BA3A0(...) asm("func_001BA3A0");
-extern "C" int X_func_001BA8E4(...) asm("func_001BA8E4");
-extern "C" int X_func_001BB12C(...) asm("func_001BB12C");
-extern "C" int X_func_001BB4F0(...) asm("func_001BB4F0");
-extern "C" int X_func_001BBCFC(...) asm("func_001BBCFC");
-extern "C" int X_func_001BC370(...) asm("func_001BC370");
-extern "C" int X_func_001C5094(...) asm("func_001C5094");
-extern "C" int X_func_001C5168(...) asm("func_001C5168");
-extern "C" int X_func_001C51E0(...) asm("func_001C51E0");
-extern "C" int X_func_001C5240(...) asm("func_001C5240");
-extern "C" int X_func_001C8214(...) asm("func_001C8214");
-extern "C" int X_func_001DD00C(...) asm("func_001DD00C");
-extern "C" int X_func_00279C98(...) asm("func_00279C98");
-extern "C" int X_setDisplay448__9MagSystem(...) asm("setDisplay448__9MagSystem");
-extern "C" int X_strcpy(...) asm("strcpy");
-extern "C" int X_strlen(...) asm("strlen");
 extern const char D_002F9248[];
 extern const char D_002F9268[];
 extern const char D_002F9278[];
@@ -304,62 +191,60 @@ extern int D_002AC4E0;
 extern int D_002AC788;
 extern int D_002B5F38;
 extern int D_002B60C0;
-extern int D_006E9840;
+extern MagSystem D_006E9840;
 extern int D_007812AC;
 extern int D_007A34CC;
 extern int D_007A34CE;
-extern int D_007B205C;
-extern int D_007B2060;
 extern int D_007B2580;
 
 extern "C" void func_001A90EC(MnuTitle *arg0)
 {
     MnuSvld *svld = &arg0->m_svld;
 
-    X_func_001A1244();
-    X_func_001A59B8(svld);
+    func_001A1244();
+    func_001A59B8((MnuSvld *)svld);
     svld->m_isLoad = 0;
-    X_func_001AB474(&arg0->m_opt);
-    X_func_001A066C(&arg0->m_sub4C68);
-    X_func_0018BB8C(&arg0->m_rpk);
+    func_001AB474((MnuOpt *)&arg0->m_opt);
+    func_001A066C((MnuSub104 *)&arg0->m_sub4C68);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk);
     arg0->m_open = 0;
-    X_func_001A9844(arg0);
+    func_001A9844((MnuTitle *)arg0);
     arg0->m_active = 0;
 }
 
 
 extern "C" void func_001A9150(MnuTitle *arg0, int arg1)
 {
-    X_func_001A9828();
+    func_001A9828((MnuTitle *)arg0);
     if (arg0->m_active == 1) {
-        X_func_001A9258(arg0);
+        func_001A9258((MnuTitle *)arg0);
     }
-    X_func_0018BC18(&arg0->m_rpk, 2);
-    X_func_001A0684(&arg0->m_sub4C68, 2);
-    X_func_001AB4E0(&arg0->m_opt, 2);
-    X_func_001A5A34(&arg0->m_svld, 2);
-    X_func_001A12A8(arg0, 2);
+    func_0018BC18((MnuRpk *)&arg0->m_rpk, 2);
+    func_001A0684((MnuSub104 *)&arg0->m_sub4C68, 2);
+    func_001AB4E0((MnuOpt *)&arg0->m_opt, 2);
+    func_001A5A34((MnuSvld *)&arg0->m_svld, 2);
+    func_001A12A8((MnuMcd *)arg0, 2);
     if (arg1 & 1) {
-        return Xv___builtin_delete_9150(arg0);
+        return operator delete(arg0);
     }
 }
 
 extern "C" void func_001A91F4(MnuTitle *arg0, int arg1)
 {
     (*(int *)&D_006FE04C) = 0;
-    Xiii_func_0018BCC0((int)&arg0->m_rpk, 0xF);
+    func_0018BCC0((MnuRpk *)&arg0->m_rpk, 0xF);
     arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     arg0->m_param = arg1;
-    arg0->m_sys = _9MagSystem$m_current_system;
-    Xii_func_001A97F4((int)arg0);
+    arg0->m_sys = (int)MagSystem::m_current_system;
+    func_001A97F4((MnuTitle *)arg0);
     arg0->m_active = 1;
 }
 
 extern "C" void func_001A9258(MnuTitle *arg0)
 {
     if (arg0->m_active != 0) {
-        X_func_0018C130(&arg0->m_rpk);
-        X_func_001A9828(arg0);
+        func_0018C130((MnuRpk *)&arg0->m_rpk);
+        func_001A9828((MnuTitle *)arg0);
         arg0->m_active = 0;
     }
 }
@@ -447,10 +332,10 @@ extern "C" void func_001A97B0(MnuTitle *arg0)
 {
     unsigned char *loader = (unsigned char *)&arg0->m_rpk.m_loader;
 
-    Xiiii_func_0018F744((int)loader, (int)&D_002A7798, (int) "data/mnurpk/mnutitle.rpk");
+    func_0018F744((SprTexture *)loader, (MnuRpkEntry *)&D_002A7798, (const char *)((int) "data/mnurpk/mnutitle.rpk"));
     do {
 
-    } while (Xii_func_0018FEBC((int)loader) == 0);
+    } while (func_0018FEBC((SprTexture *)loader) == 0);
 }
 
 extern "C" int func_001A97F4(MnuTitle *arg0)
@@ -495,15 +380,15 @@ extern "C" void func_001A988C(MnuTitle *arg0)
 {
     MnuRpk *rpk = &arg0->m_rpk;
 
-    arg0->m_sys = _9MagSystem$m_current_system;
+    arg0->m_sys = (int)MagSystem::m_current_system;
     rpk->m_tbl = &D_002A7858;
-    Xiii_func_0018C190((int)rpk, (int)&D_002A80C0);
+    func_0018C190((MnuRpk *)rpk, (MnuRpkInitEnt *)&D_002A80C0);
     rpk->m_unk04 = 1;
 }
 
 extern "C" int func_001A98DC(MnuTitle *arg0)
 {
-    X_func_0018C068(&arg0->m_rpk);
+    func_0018C068((MnuRpk *)&arg0->m_rpk);
     return 0;
 }
 
@@ -516,7 +401,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/001A6830", func_001AA7D0);
 
 INCLUDE_ASM("asm/nonmatchings/unk/001A6830", func_001AABB4);
 
-extern "C" int func_001AAED0(MnuTitle *arg0)
+extern "C" int func_001AAED0(MnuTitle *arg0, const BedPad *pad)
 {
     register MnuTitle *self PS2_REG("$16") = arg0;
     int ret = 0;
@@ -525,16 +410,16 @@ extern "C" int func_001AAED0(MnuTitle *arg0)
     case 0:
         self->m_cursor[3] = 0;
         self->m_unk4DB8 = 0;
-        X_func_001A5AF4(&self->m_svld, self->m_param);
+        func_001A5AF4((MnuSvld *)&self->m_svld, self->m_param);
         self->m_subStep = 1;
     case 1:
         self->m_subStep = 0xF;
         break;
     case 0xF: {
         MnuSvld *p = &self->m_svld;
-        if (X_func_001A5CC4(p) != 0) {
+        if (func_001A5CC4((MnuSvld *)p, (const BedPad *)pad) != 0) {
             ret = (p->m_result == 0) ? 1 : 2;
-            X_func_001A5BF4(p);
+            func_001A5BF4((MnuSvld *)p);
             self->m_subStep = 0;
         }
         break;
@@ -543,7 +428,7 @@ extern "C" int func_001AAED0(MnuTitle *arg0)
     return ret;
 }
 
-extern "C" int func_001AAF98(MnuTitle *arg0)
+extern "C" int func_001AAF98(MnuTitle *arg0, const BedPad *pad)
 {
     int ret = 0;
 
@@ -551,16 +436,16 @@ extern "C" int func_001AAF98(MnuTitle *arg0)
     case 0:
         arg0->m_cursor[4] = 0;
         arg0->m_unk4DB8 = 0;
-        X_func_001AB598(&arg0->m_opt, arg0->m_param);
+        func_001AB598((MnuOpt *)&arg0->m_opt, arg0->m_param);
         arg0->m_subStep = 1;
     case 1:
         arg0->m_subStep = 0xF;
         break;
     case 0xF: {
         MnuOpt *p = &arg0->m_opt;
-        if (X_func_001AB66C(p) != 0) {
+        if (func_001AB66C((MnuOpt *)p, (const BedPad *)pad) != 0) {
             ret = 1;
-            X_func_001AB5E4(p);
+            func_001AB5E4((MnuOpt *)p);
             arg0->m_subStep = 0;
         }
         break;
@@ -671,29 +556,29 @@ extern "C" void func_001AB474(MnuOpt *arg0)
     do {
         MnuMsgWin *cur = w;
         w += 1;
-        X_func_0018330C(cur);
+        func_0018330C((MnuMsgWin *)cur);
         i -= 1;
     } while (i != -1);
-    X_func_0018BB8C(&arg0->m_rpk);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk);
     arg0->m_open = 0;
-    X_func_001ABA44(arg0);
+    func_001ABA44((MnuOpt *)arg0);
     arg0->m_active = 0;
 }
 
 
 ObjAB4E0::~ObjAB4E0()
 {
-    Xvp_func_001AB6F4(this);
+    func_001AB6F4((MnuOpt *)this);
     if (m_10CC == 1) {
-        Xvp_func_001AB5E4(this);
+        func_001AB5E4((MnuOpt *)this);
     }
 }
 
 extern "C" void func_001AB598(MnuOpt *arg0, int arg1)
 {
-    X_func_0018BCC0(&arg0->m_rpk, 0x41);
+    func_0018BCC0((MnuRpk *)&arg0->m_rpk, 0x41);
     arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
-    X_func_001AB6AC(arg0);
+    func_001AB6AC((MnuOpt *)arg0);
     arg0->m_active = 1;
 }
 
@@ -703,13 +588,13 @@ extern "C" void func_001AB5E4(MnuOpt *arg0)
     int temp_s0;
 
     if (arg0->m_active != 0) {
-        X_func_0018C130(&arg0->m_rpk);
+        func_0018C130((MnuRpk *)&arg0->m_rpk);
         temp_s0 = (int)&D_006E9840;
         temp_s0 += 0x12540;
-        X_func_00135594(temp_s0, arg0->m_winId);
-        X_func_001348B0(temp_s0, arg0->m_winId);
-        X_func_00187464(&arg0->m_msgWin[0]);
-        X_func_001AB6F4(arg0);
+        func_00135594((MagScene *)temp_s0, arg0->m_winId);
+        func_001348B0((MagScene *)temp_s0, arg0->m_winId);
+        func_00187464((MsgWin *)&arg0->m_msgWin[0]);
+        func_001AB6F4((MnuOpt *)arg0);
         arg0->m_active = 0;
     }
 }
@@ -723,9 +608,9 @@ extern "C" int func_001AB65C(MnuOpt *arg0)
 extern "C" void func_001AB664(void) {
 }
 
-extern "C" int func_001AB66C()
+extern "C" int func_001AB66C(MnuOpt * arg0, const BedPad * arg1)
 {
-    return X_func_001AB720();
+    return func_001AB720((MnuOpt *)arg0, (const BedPad *)arg1);
 }
 
 
@@ -736,7 +621,7 @@ extern "C" void func_001AB680(MnuOpt *arg0, int arg1)
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
         rpk->m_renderCtx[0] = (void *)arg1;
-        X_func_0018BD94(rpk);
+        func_0018BD94((MnuRpk *)rpk);
     }
 }
 
@@ -751,7 +636,7 @@ extern "C" int func_001AB6AC(MnuOpt *arg0)
     arg0->m_step0 = 0;
     arg0->m_mode = 0;
     arg0->m_subStep = 0;
-    Xii_func_0018741C((int)&arg0->m_msgWin[0]);
+    func_0018741C((MsgWin *)&arg0->m_msgWin[0]);
     return 0;
 }
 
@@ -812,9 +697,9 @@ extern "C" void func_001ABA98(MnuOpt *arg0)
     int one = 1;
     int five = 5;
     MnuRpk *rpk = &arg0->m_rpk;
-    arg0->m_sys = _9MagSystem$m_current_system;
+    arg0->m_sys = (int)MagSystem::m_current_system;
     rpk->m_tbl = &D_002A8848;
-    X_func_0018C190_1((int)rpk, (int)&D_002AAD70);
+    func_0018C190((MnuRpk *)rpk, (MnuRpkInitEnt *)&D_002AAD70);
     arg0->m_cursor[0] = 0;
     arg0->m_cursor[2] = five;
     arg0->m_cursor[3] = five;
@@ -827,8 +712,8 @@ extern "C" void func_001ABA98(MnuOpt *arg0)
 
 extern "C" int func_001ABB24(MnuOpt *arg0)
 {
-    X_func_0018C068(&arg0->m_rpk);
-    X_func_001874AC(&arg0->m_msgWin[0]);
+    func_0018C068((MnuRpk *)&arg0->m_rpk);
+    func_001874AC((MsgWin *)&arg0->m_msgWin[0]);
     return 0;
 }
 
@@ -845,31 +730,31 @@ extern "C" void func_001AD6B4(MnuBoard *arg0)
     do {
         MnuMsgWin *cur = w;
         w += 1;
-        X_func_0018330C(cur);
+        func_0018330C((MnuMsgWin *)cur);
         i -= 1;
     } while (i != -1);
-    X_func_0018BB8C(&arg0->m_rpk);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk);
     arg0->m_open = 0;
     arg0->m_unk10B8 = 0x40001;
-    X_func_001ADBD8(arg0);
+    func_001ADBD8((MnuBoard *)arg0);
     arg0->m_active = 0;
 }
 
 
 ObjAD72C::~ObjAD72C()
 {
-    Xvp_func_001AD940(this);
+    func_001AD940((MnuBoard *)this);
     if (m_10B4 == 1) {
-        Xvp_func_001AD870(this);
+        func_001AD870((MnuBoard *)this);
     }
-    Xvp_func_0018BC18((char *)this + 0x7A4, 2);
+    func_0018BC18((MnuRpk *)(&((MnuBoard *)this)->m_rpk), 2);
 }
 
 extern "C" int func_001AD7D4(int arg0)
 {
-    for (int i = 0; X_D_002ABDB8[i].m_key != -1; i++) {
-        if (arg0 == X_D_002ABDB8[i].m_key) {
-            return X_D_002ABDB8[i].m_val;
+    for (int i = 0; D_002ABDB8[i].m_key != -1; i++) {
+        if (arg0 == D_002ABDB8[i].m_key) {
+            return D_002ABDB8[i].m_val;
         }
     }
     return 0;
@@ -877,9 +762,9 @@ extern "C" int func_001AD7D4(int arg0)
 
 extern "C" void func_001AD824(MnuBoard *arg0, int arg1)
 {
-    X_func_0018BCC0(&arg0->m_rpk, 3);
+    func_0018BCC0((MnuRpk *)&arg0->m_rpk, 3);
     arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
-    X_func_001AD90C(arg0);
+    func_001AD90C((MnuBoard *)arg0);
     arg0->m_active = 1;
 }
 
@@ -888,9 +773,9 @@ extern "C" void func_001AD870(MnuBoard *arg0)
 {
     if (arg0->m_active != 0) {
         if (arg0->m_skipClose == 0) {
-            X_func_0018C130(&arg0->m_rpk);
+            func_0018C130((MnuRpk *)&arg0->m_rpk);
         }
-        X_func_001AD940(arg0);
+        func_001AD940((MnuBoard *)arg0);
         arg0->m_active = 0;
     }
 }
@@ -905,9 +790,9 @@ extern "C" int func_001AD8BC(MnuBoard *arg0)
 extern "C" void func_001AD8C4(void) {
 }
 
-extern "C" int func_001AD8CC()
+extern "C" int func_001AD8CC(MnuBoard * arg0, const BedPad * arg1)
 {
-    return X_func_001AD96C();
+    return func_001AD96C((MnuBoard *)arg0, (const BedPad *)arg1);
 }
 
 
@@ -918,7 +803,7 @@ extern "C" void func_001AD8E0(MnuBoard *arg0, int arg1)
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
         rpk->m_renderCtx[0] = (void *)arg1;
-        X_func_0018BD94(rpk);
+        func_0018BD94((MnuRpk *)rpk);
     }
 }
 
@@ -1432,9 +1317,9 @@ extern "C" void func_001ADC0C(MnuBoard *arg0)
 {
     MnuRpk *rpk = &arg0->m_rpk;
 
-    arg0->m_sys = _9MagSystem$m_current_system;
+    arg0->m_sys = (int)MagSystem::m_current_system;
     rpk->m_tbl = &D_002ABB08;
-    Xiii_func_0018C190((int)rpk, (int)&D_002ABCE8);
+    func_0018C190((MnuRpk *)rpk, (MnuRpkInitEnt *)&D_002ABCE8);
     arg0->m_cursor[0] = 0;
     rpk->m_unk04 = 1;
 }
@@ -1444,10 +1329,10 @@ extern "C" int func_001ADC6C(MnuBoard *arg0)
     int *p;
     bool ok;
 
-    X_func_0018C068(&arg0->m_rpk);
-    ok = !(X_func_00131550(arg0->m_sys + 0x12540) < 5);
+    func_0018C068((MnuRpk *)&arg0->m_rpk);
+    ok = !(func_00131550((MagScene *)(arg0->m_sys + 0x12540)) < 5);
     if (ok == 1) {
-        p = (int *)(*(int *)&D_007B2060 + 4);
+        p = &D_007B2060->m_flags;
         *p = *p | 0x40000000;
     }
     return 0;
@@ -1455,7 +1340,6 @@ extern "C" int func_001ADC6C(MnuBoard *arg0)
 
 // NON_MATCHING: 19/62 differ, 4 relocs differ, 20 edits
 #ifdef NON_MATCHING
-extern "C" int func_00131550(void *);
 extern "C" int func_0017F8FC(void *, int);
 extern "C" int func_001ADCD8(MnuBoard *arg0)
 {
@@ -1468,7 +1352,7 @@ extern "C" int func_001ADCD8(MnuBoard *arg0)
         arg0->m_subStep = 3;
         break;
     case 4: {
-        bool ok = !(func_00131550((char *)arg0->m_sys + 0x12540) < 5);
+        bool ok = !(func_00131550((MagScene *)((char *)arg0->m_sys + 0x12540)) < 5);
         if (ok == 1) {
             arg0->m_subStep = 0;
             ret = arg0->m_unk1098;
@@ -1479,7 +1363,7 @@ extern "C" int func_001ADCD8(MnuBoard *arg0)
     default:
         break;
     }
-    if (!(*(int *)(*(char **)&D_007B2060 + 4) & 0x80)) {
+    if (!(D_007B2060->m_flags & 0x80)) {
         arg0->m_subStep = 4;
         arg0->m_unk1098 = 1;
         func_0017F8FC(&D_007B2580, 4);
@@ -1499,14 +1383,14 @@ extern "C" int func_001ADDD0(MnuBoard *arg0, int arg1)
     switch (arg0->m_subStep) {
     case 0:
         arg0->m_subStep = step;
-        func_00131184((char *)arg0->m_sys + 0x12540, 0xF, 7, 0);
+        func_00131184((MagScene *)((char *)arg0->m_sys + 0x12540), 0xF, 7, 0);
     case 1:
         arg0->m_subStep = 3;
         break;
     case 4: {
-        bool ok = !(func_00131550((char *)arg0->m_sys + 0x12540) < 5);
+        bool ok = !(func_00131550((MagScene *)((char *)arg0->m_sys + 0x12540)) < 5);
         if (ok == 1) {
-            func_00131184((char *)arg0->m_sys + 0x12540, 0xF, 7, 0);
+            func_00131184((MagScene *)((char *)arg0->m_sys + 0x12540), 0xF, 7, 0);
             ret = 1;
         }
         return ret;
@@ -1517,7 +1401,7 @@ extern "C" int func_001ADDD0(MnuBoard *arg0, int arg1)
     }
     if ((padTrigU_F40(arg1) >> 13) & 1) {
         step = 4;
-        func_001311BC((char *)arg0->m_sys + 0x12540, 0xF, 7, 0);
+        func_001311BC((MagScene *)((char *)arg0->m_sys + 0x12540), 0xF, 7, 0);
         arg0->m_subStep = step;
     }
     return 0;
@@ -1528,29 +1412,29 @@ INCLUDE_ASM("asm/nonmatchings/unk/001A6830", func_001ADDD0);
 
 extern "C" void func_001ADF04(MnuMovie *arg0)
 {
-    X_func_0018BB8C(&arg0->m_rpk);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk);
     arg0->m_open = 0;
-    X_func_001AE2D8(arg0);
+    func_001AE2D8((MnuMovie *)arg0);
     arg0->m_active = 0;
 }
 
 
 extern "C" void func_001ADF3C(MnuMovie *arg0, int arg1)
 {
-    X_func_001AE1BC(arg0);
+    func_001AE1BC((MnuMovie *)arg0);
     if (arg0->m_active == 1) {
-        Xv_func_001ADFE4((int)arg0);
+        func_001ADFE4((MnuMovie *)arg0);
     }
-    Xii_func_0018BC18((int)&arg0->m_rpk, 2);
+    func_0018BC18((MnuRpk *)&arg0->m_rpk, 2);
     if (arg1 & 1) {
-        return Xv___builtin_delete(arg0);
+        return operator delete(arg0);
     }
 }
 
 extern "C" void func_001ADFB0(MnuMovie *arg0)
 {
-    X_func_001AE188();
-    X_func_001AE024(arg0);
+    func_001AE188((MnuMovie *)arg0);
+    func_001AE024((MnuMovie *)arg0);
     arg0->m_active = 1;
 }
 
@@ -1558,7 +1442,7 @@ extern "C" void func_001ADFB0(MnuMovie *arg0)
 extern "C" void func_001ADFE4(MnuMovie *arg0)
 {
     if (arg0->m_active != 0) {
-        X_func_001AE1BC();
+        func_001AE1BC((MnuMovie *)arg0);
         arg0->m_active = 0;
     }
 }
@@ -1570,12 +1454,12 @@ extern "C" int func_001AE01C(MnuMovie *arg0)
 }
 
 
-extern "C" void func_001AE024(void) {
+extern "C" void func_001AE024(MnuMovie *) {
 }
 
-extern "C" int func_001AE02C()
+extern "C" int func_001AE02C(MnuMovie * arg0, const BedPad * arg1)
 {
-    return X_func_001AE1E8();
+    return func_001AE1E8((MnuMovie *)arg0, (const BedPad *)arg1);
 }
 
 
@@ -1657,7 +1541,7 @@ extern "C" int func_001AE2D8(MnuMovie *arg0)
 
 extern "C" void func_001AE318(MnuMovie *arg0)
 {
-    arg0->m_sys = _9MagSystem$m_current_system;
+    arg0->m_sys = (int)MagSystem::m_current_system;
 }
 
 extern "C" int func_001AE328()
@@ -1679,7 +1563,7 @@ extern "C" int func_001AE330(MnuMovie *arg0, const BedPad *arg1)
         arg0->m_subStep = 3;
         {
             int v = 1;
-            _9MagSystem$m_v_rate = v;
+            MagSystem::m_v_rate = v;
         }
         break;
     case 3:
@@ -1702,7 +1586,7 @@ extern "C" int func_001AE330(MnuMovie *arg0, const BedPad *arg1)
         func_001816B0((int)&D_007B40C0);
         {
             int v = 2;
-            _9MagSystem$m_v_rate = v;
+            MagSystem::m_v_rate = v;
         }
         ret = arg0->m_unk96C;
         break;
@@ -1712,31 +1596,31 @@ extern "C" int func_001AE330(MnuMovie *arg0, const BedPad *arg1)
 
 extern "C" void func_001AE474(MnuNow *arg0)
 {
-    X_func_0018BB8C(&arg0->m_rpk);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk);
     arg0->m_open = 0;
-    X_func_001AE7F0(arg0);
+    func_001AE7F0((MnuNow *)arg0);
     arg0->m_active = 0;
 }
 
 
 extern "C" void func_001AE4AC(MnuNow *arg0, int arg1)
 {
-    X_func_001AE674(arg0);
+    func_001AE674((MnuNow *)arg0);
     if (arg0->m_active == 1) {
-        Xv_func_001AE574((int)arg0);
+        func_001AE574((MnuNow *)arg0);
     }
-    Xii_func_0018BC18((int)&arg0->m_rpk, 2);
+    func_0018BC18((MnuRpk *)&arg0->m_rpk, 2);
     if (arg1 & 1) {
-        return Xv___builtin_delete(arg0);
+        return operator delete(arg0);
     }
 }
 
 extern "C" void func_001AE520(MnuNow *arg0, int arg1)
 {
-    X_func_0018BCC0(&arg0->m_rpk, 2);
+    func_0018BCC0((MnuRpk *)&arg0->m_rpk, 2);
     arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
-    X_func_001AE640(arg0);
-    X_func_001AE5BC(arg0);
+    func_001AE640((MnuNow *)arg0);
+    func_001AE5BC((MnuNow *)arg0);
     arg0->m_active = 1;
 }
 
@@ -1744,8 +1628,8 @@ extern "C" void func_001AE520(MnuNow *arg0, int arg1)
 extern "C" void func_001AE574(MnuNow *arg0)
 {
     if (arg0->m_active != 0) {
-        X_func_0018C130(&arg0->m_rpk);
-        X_func_001AE674(arg0);
+        func_0018C130((MnuRpk *)&arg0->m_rpk);
+        func_001AE674((MnuNow *)arg0);
         arg0->m_active = 0;
     }
 }
@@ -1769,15 +1653,15 @@ extern "C" void func_001AE5BC(MnuNow *arg0)
 {
     unsigned char *loader = (unsigned char *)&arg0->m_rpk.m_loader;
 
-    Xiiii_func_0018F744((int)loader, (int)&D_002AC788, (int) "data/mnurpk/mnunow.rpk");
+    func_0018F744((SprTexture *)loader, (MnuRpkEntry *)&D_002AC788, (const char *)((int) "data/mnurpk/mnunow.rpk"));
     do {
 
-    } while (Xii_func_0018FEBC((int)loader) == 0);
+    } while (func_0018FEBC((SprTexture *)loader) == 0);
 }
 
-extern "C" int func_001AE600()
+extern "C" int func_001AE600(MnuNow * arg0, int arg1)
 {
-    return X_func_001AE6A0();
+    return func_001AE6A0((MnuNow *)arg0, arg1);
 }
 
 
@@ -1788,7 +1672,7 @@ extern "C" void func_001AE614(MnuNow *arg0, int arg1)
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
         rpk->m_renderCtx[0] = (void *)arg1;
-        X_func_0018BD94(rpk);
+        func_0018BD94((MnuRpk *)rpk);
     }
 }
 
@@ -1841,7 +1725,7 @@ extern "C" int func_001AE6A0(MnuNow *arg0, int arg1)
     case 3:
         arg0->m_step0 = 4;
         func_001AE7F8(arg0);
-        func_00131184(((MnuSysScene *)arg0->m_sys)->m_scene, 4, 7, 0);
+        func_00131184(&((MagSystem *)arg0->m_sys)->m_scene, 4, 7, 0);
         break;
     case 4:
         if (arg0->m_mode == 0) {
@@ -1856,12 +1740,12 @@ extern "C" int func_001AE6A0(MnuNow *arg0, int arg1)
         break;
     case 6: {
         int step = 7;
-        func_001311BC(((MnuSysScene *)arg0->m_sys)->m_scene, 4, 7, 0);
+        func_001311BC(&((MagSystem *)arg0->m_sys)->m_scene, 4, 7, 0);
         arg0->m_step0 = step;
     }
     case 7:
     default: {
-        bool ok = !(func_00131550(((MnuSysScene *)arg0->m_sys)->m_scene) < 5);
+        bool ok = !(func_00131550(&((MagSystem *)arg0->m_sys)->m_scene) < 5);
         if (ok == 1) {
             arg0->m_step0 = 0;
             ret = 1;
@@ -1873,7 +1757,7 @@ extern "C" int func_001AE6A0(MnuNow *arg0, int arg1)
     return ret;
 }
 
-extern "C" int func_001AE7F0()
+extern "C" int func_001AE7F0(MnuNow *)
 {
     return 0;
 }
@@ -1883,15 +1767,15 @@ extern "C" void func_001AE7F8(MnuNow *arg0)
 {
     MnuRpk *rpk = &arg0->m_rpk;
 
-    arg0->m_sys = _9MagSystem$m_current_system;
+    arg0->m_sys = (int)MagSystem::m_current_system;
     rpk->m_tbl = &D_002AC7B8;
-    Xiii_func_0018C190((int)rpk, (int)&D_002AC980);
+    func_0018C190((MnuRpk *)rpk, (MnuRpkInitEnt *)&D_002AC980);
     rpk->m_unk04 = 1;
 }
 
 extern "C" int func_001AE848(MnuNow *arg0, int)
 {
-    X_func_0018C068(&arg0->m_rpk);
+    func_0018C068((MnuRpk *)&arg0->m_rpk);
     return 0;
 }
 
@@ -1903,19 +1787,19 @@ extern "C" void func_001AE954(MnuItem *arg0)
     int i = 1;
     MnuMsgWin *w;
 
-    Xii_func_0018BB8C((int)&arg0->m_rpk[0]);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk[0]);
     w = arg0->m_msgWin;
-    Xii_func_0018BB8C((int)&arg0->m_rpk[1]);
-    Xii_func_0018BB8C((int)&arg0->m_rpk[2]);
-    Xii_func_001A066C((int)&arg0->m_sub1B64);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk[1]);
+    func_0018BB8C((MnuRpk *)&arg0->m_rpk[2]);
+    func_001A066C((MnuSub104 *)&arg0->m_sub1B64);
     do {
         MnuMsgWin *cur = w;
         w += 1;
-        Xii_func_0018330C((int)cur);
+        func_0018330C((MnuMsgWin *)cur);
         i -= 1;
     } while (i != -1);
     arg0->m_open = 0;
-    Xii_func_001AEB7C((int)arg0);
+    func_001AEB7C((MnuItem *)arg0);
     arg0->m_active = 0;
     arg0->m_weaponId = 0xA00;
     arg0->m_subItemId = 0xA23;
@@ -1927,7 +1811,7 @@ extern "C" void func_001AE954(MnuItem *arg0)
 ObjAE9F4::~ObjAE9F4()
 {
     if (m_2480 == 1) {
-        Xvp_func_001AEBC8(this);
+        func_001AEBC8((MnuItem *)this);
     }
 }
 
@@ -1985,15 +1869,15 @@ extern "C" void func_001AEACC(MnuItem *arg0, int arg1)
         arg0->m_unk24A0 = 0;
         arg0->m_unk2490 = 0;
         arg0->m_unk249C = 0;
-        X_func_0018BCC0(rpk, 0x78);
+        func_0018BCC0((MnuRpk *)rpk, 0x78);
         rpk->m_unk8E8 = 1;
         arg0->m_rpk[0].m_loader.m_texInfo = (DogTexInfo *)arg1;
         font = "fnt16US.bin";
         func_001AED5C(arg0);
-        X_func_001AEC50(arg0);
+        func_001AEC50((MnuItem *)arg0);
         rpk->m_unk8E8 = 1;
-        X_func_0018C2E4(rpk, font, 0);
-        X_func_0018C2E4(rpk, font, 1);
+        func_0018C2E4((MnuRpk *)rpk, (const char *)font, 0);
+        func_0018C2E4((MnuRpk *)rpk, (const char *)font, 1);
         arg0->m_active = 1;
     }
 }
@@ -2019,13 +1903,13 @@ extern "C" void func_001AEBC8(MnuItem *arg0)
     if (arg0->m_active != 0) {
         arg0->m_unk2490 = 0;
         arg0->m_unk249C = 0;
-        X_func_0018C130(&arg0->m_rpk[0]);
+        func_0018C130((MnuRpk *)&arg0->m_rpk[0]);
         char *base = (char *)&D_006E9840;
         temp_s0 = (int)(base + 0x12540);
-        X_func_00135594(temp_s0, arg0->m_winId);
-        X_func_001348B0(temp_s0, arg0->m_winId);
-        X_func_00187464(&arg0->m_msgWin[0]);
-        X_func_001AEE50(arg0);
+        func_00135594((MagScene *)temp_s0, arg0->m_winId);
+        func_001348B0((MagScene *)temp_s0, arg0->m_winId);
+        func_00187464((MsgWin *)&arg0->m_msgWin[0]);
+        func_001AEE50((MnuItem *)arg0);
         arg0->m_active = 0;
     }
 }
@@ -2042,12 +1926,12 @@ extern "C" void func_001AEC50(MnuItem *arg0)
     int i;
     void *p;
 
-    for (i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        if (X_D_002ACA20[i].m_id == 1) {
+    for (i = 0; D_002ACA20[i].m_id != -1; i++) {
+        if (D_002ACA20[i].m_id == 1) {
             if (lang != 0) {
                 if (lang >= 0) {
                     if (lang < 5) {
-                        X_D_002ACA20[i].m_name = "tex01_eu.tm2";
+                        D_002ACA20[i].m_name = "tex01_eu.tm2";
                     }
                 }
             }
@@ -2055,8 +1939,8 @@ extern "C" void func_001AEC50(MnuItem *arg0)
         }
     }
     p = &arg0->m_rpk[0].m_loader;
-    Xvp_func_0018F744(p, X_D_002ACA20, "data/mnurpk/mnuitem.rpk");
-    while (Xvp_func_0018FEBC(p) == 0) {
+    func_0018F744((SprTexture *)p, (MnuRpkEntry *)D_002ACA20, (const char *)("data/mnurpk/mnuitem.rpk"));
+    while (func_0018FEBC((SprTexture *)p) == 0) {
     }
 }
 
@@ -2066,13 +1950,13 @@ extern "C" void func_001AED08(MnuItem *arg0, int arg1)
 
     if (arg1 != 0) {
         rpk2->m_renderCtx[0] = (void *)arg1;
-        X_func_0018BD94(rpk2);
+        func_0018BD94((MnuRpk *)rpk2);
         MnuRpk *rpk1 = &arg0->m_rpk[1];
         rpk1->m_renderCtx[0] = (void *)arg1;
-        X_func_0018BD94(rpk1);
+        func_0018BD94((MnuRpk *)rpk1);
         MnuRpk *rpk0 = &arg0->m_rpk[0];
         rpk0->m_renderCtx[0] = (void *)arg1;
-        X_func_0018BD94(rpk0);
+        func_0018BD94((MnuRpk *)rpk0);
     }
 }
 
@@ -2110,7 +1994,7 @@ extern "C" int func_001AED5C(MnuItem *arg0)
     arg0->m_unk2470 = 0;
     arg0->m_unk2474 = 0;
     arg0->m_unk2420 = 0;
-    func_0018741C(&arg0->m_msgWin[0]);
+    func_0018741C((MsgWin *)&arg0->m_msgWin[0]);
     return 0;
 }
 
@@ -2119,29 +2003,29 @@ extern "C" int func_001AEE50(MnuItem *arg0)
     if (arg0->m_open == 0) {
         return -1;
     }
-    Xiii_func_001AF44C((int)arg0, 1);
+    func_001AF44C((MnuItem *)arg0, 1);
     arg0->m_open = 0;
     return 0;
 }
 
 extern "C" void func_001AEE8C(MnuItem *arg0)
 {
-    for (int i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        X_func_0018FBB0(&arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
+    for (int i = 0; D_002ACA20[i].m_id != -1; i++) {
+        func_0018FBB0((SprTexture *)(&arg0->m_rpk[0].m_loader), D_002ACA20[i].m_id);
     }
 }
 
 extern "C" void func_001AEF14(MnuItem *arg0)
 {
-    for (int i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        X_func_0018F9CC(&arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
+    for (int i = 0; D_002ACA20[i].m_id != -1; i++) {
+        func_0018F9CC((SprTexture *)(&arg0->m_rpk[0].m_loader), D_002ACA20[i].m_id);
     }
 }
 
 extern "C" void func_001AEF9C(MnuItem *arg0)
 {
-    for (int i = 0; X_D_002ACA20[i].m_id != -1; i++) {
-        X_func_0018FAB4(&arg0->m_rpk[0].m_loader, X_D_002ACA20[i].m_id);
+    for (int i = 0; D_002ACA20[i].m_id != -1; i++) {
+        func_0018FAB4((SprTexture *)(&arg0->m_rpk[0].m_loader), D_002ACA20[i].m_id);
     }
 }
 
@@ -2195,20 +2079,20 @@ extern "C" void func_001AF130(MnuItem *arg0)
 
 extern "C" int func_001AF1D4()
 {
-    char *base = (char *)&D_007812C0;
-    int temp_a2;
+    GamMan *base = &D_007812C0;
+    GamItem *temp_a2;
     int var_a1;
     unsigned short temp_v0;
-    int var_a0;
+    GamItem *var_a0;
 
-    int *p = (int *)(base + 0x1A6C0);
-    var_a0 = p[0];
-    temp_a2 = p[1];
+    GamItemHave *p = &base->m_itemHave;
+    var_a0 = p->m_begin;
+    temp_a2 = p->m_end;
     var_a1 = 0;
     if (var_a0 != temp_a2) {
         do {
-            temp_v0 = M2C_FIELD(var_a0, unsigned short *, 8);
-            var_a0 += 0x10;
+            temp_v0 = var_a0->m_uid;
+            ++var_a0;
             if ((temp_v0 ^ 0xA00) != 0) {
                 var_a1 += 1;
             }
@@ -2233,7 +2117,7 @@ extern "C" void func_001AF21C(MnuItem *arg0, int arg1)
     if (arg1 < 0) {
         int i = 0;
         while (it != end) {
-            arg0->m_slots[i] = (MnuItemStockEnt *)it;
+            arg0->m_slots[i] = (GamItem *)it;
             it++;
             i++;
         }
@@ -2242,7 +2126,7 @@ extern "C" void func_001AF21C(MnuItem *arg0, int arg1)
 
     for (int i = 0; it != end; it++, i++) {
         if (i == arg1) {
-            arg0->m_slots[arg1] = (MnuItemStockEnt *)it;
+            arg0->m_slots[arg1] = (GamItem *)it;
             break;
         }
     }
@@ -2273,11 +2157,11 @@ extern "C" void func_001AF44C(MnuItem *arg0, int arg1)
 {
     if (arg1 == 0) {
         func_001AF024(arg0);
-        X_func_001AF21C(arg0, -1);
-        char *base = (char *)&D_007812C0;
-        arg0->m_equipIdx = X_func_001AF3F0(arg0, M2C_FIELD(base, unsigned short *, 0x2220C));
-        arg0->m_weaponId = (int) M2C_FIELD(base, unsigned short *, 0x2220E);
-        arg0->m_weaponIdx = X_func_001AF3F0(arg0, M2C_FIELD(base, unsigned short *, 0x2220E));
+        func_001AF21C((MnuItem *)arg0, -1);
+        GamMan *base = &D_007812C0;
+        arg0->m_equipIdx = func_001AF3F0((MnuItem *)arg0, base->m_pcEquipItem);
+        arg0->m_weaponId = (int) base->m_findTargetItem;
+        arg0->m_weaponIdx = func_001AF3F0((MnuItem *)arg0, base->m_findTargetItem);
     }
 }
 
@@ -2303,7 +2187,7 @@ extern "C" int func_001AF4FC(int arg0, int arg1)
         return 0;
     }
     char *base = (char *)&D_007812C0;
-    X_func_001DC48C((int)(base + 0x22220), arg1 & 0xFFFF, 0xD, (int)&stack);
+    func_001DC48C((void *)(int)(base + 0x22220), arg1 & 0xFFFF, 0xD, (void *)&stack);
     if (stack.sp0 != 0) {
         stack.sp0 += 0xFFFF;
     }
@@ -2313,14 +2197,14 @@ extern "C" int func_001AF4FC(int arg0, int arg1)
 
 extern "C" void func_001AF578(MnuItem *arg0, int arg1)
 {
-    MnuItemStockEnt *ent = arg0->m_slots[arg1];
-    if (ent->m_count > 1) {
-        ent->m_count--;
+    GamItem *ent = arg0->m_slots[arg1];
+    if (ent->m_num > 1) {
+        ent->m_num--;
     } else {
-        X_func_001C8214(&D_007812C0, arg1);
+        func_001C8214((GamMan *)&D_007812C0, arg1);
     }
-    X_func_001AF21C(arg0, -1);
-    X_func_001AF5E0(arg0);
+    func_001AF21C((MnuItem *)arg0, -1);
+    func_001AF5E0((MnuItem *)arg0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/001A6830", func_001AF5E0);
@@ -2334,8 +2218,8 @@ INCLUDE_ASM("asm/nonmatchings/unk/001A6830", func_001AFF5C);
 extern "C" void func_001B05EC(MnuItem *arg0, int arg1)
 {
     for (int i = 0; i < 12; i++) {
-        MnuItemStockEnt *ent = arg0->m_slots[i];
-        if (ent->m_itemId != 0xA00) {
+        GamItem *ent = arg0->m_slots[i];
+        if (ent->m_uid != 0xA00) {
             int idx = i + 0x30;
             MnuRpk *rpk = &arg0->m_rpk[0];
             if (arg1 == 0x10008) {
@@ -2343,7 +2227,7 @@ extern "C" void func_001B05EC(MnuItem *arg0, int arg1)
                 rpk->m_sprTbl[idx].m_rgba[1] = 0x80;
                 rpk->m_sprTbl[idx].m_rgba[2] = 0x80;
                 rpk->m_sprTbl[idx].m_rgba[3] = 0x80;
-            } else if (arg1 & ent->m_unq->m_flags) {
+            } else if (arg1 & ((GamUnqC0_B0 *)ent->m_unq)->m_flg) {
                 rpk->m_sprTbl[idx].m_rgba[0] = 0x80;
                 rpk->m_sprTbl[idx].m_rgba[1] = 0x80;
                 rpk->m_sprTbl[idx].m_rgba[2] = 0x80;
@@ -2392,9 +2276,9 @@ extern "C" void func_001B0784(MnuItem *arg0)
             break;
         }
     }
-    func_0018C190(rpk, D_002B6F40);
+    func_0018C190((MnuRpk *)rpk, (MnuRpkInitEnt *)D_002B6F40);
     func_001AF928(arg0);
-    arg0->m_unk1B5C = _9MagSystem$m_current_system;
+    arg0->m_unk1B5C = (int)MagSystem::m_current_system;
     rpk->m_unk04 = 1;
 }
 
@@ -2403,7 +2287,7 @@ extern "C" int func_001B0908(MnuItem *arg0, int arg1)
     if (arg1 >= 12) {
         return 0;
     }
-    unsigned short id = arg0->m_slots[arg1]->m_itemId;
+    unsigned short id = arg0->m_slots[arg1]->m_uid;
     if (id == 0xA00) {
         return 0;
     }
@@ -2417,7 +2301,7 @@ extern "C" int func_001B0948(MnuItem *arg0, int arg1)
     if (arg1 == 0xD) {
         return arg0->m_weaponId == (*(unsigned short *)&D_007A34CE);
     }
-    temp_v1 = arg0->m_slots[arg1]->m_itemId;
+    temp_v1 = arg0->m_slots[arg1]->m_uid;
     if (temp_v1 == 0xA00) {
         return 0;
     }
@@ -2434,7 +2318,7 @@ extern "C" int func_001B1B34(MnuItem *arg0, int arg1)
         return 0xA00;
     }
     if (arg1 < 0xC) {
-        return arg0->m_slots[arg1]->m_itemId;
+        return arg0->m_slots[arg1]->m_uid;
     }
     if (arg1 == 0xC) {
         return arg0->m_subItemId;
@@ -2447,7 +2331,7 @@ extern "C" int func_001B1B34(MnuItem *arg0, int arg1)
 
 extern "C" int func_001B1B80()
 {
-    int bit = M2C_FIELD((*(int *)&D_007B2060), int *, 4) & 0x20;
+    int bit = D_007B2060->m_flags & 0x20;
 
     return bit != 0;
 }

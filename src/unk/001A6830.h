@@ -11,28 +11,12 @@
 
 #include "mnu/mnusvld.h"
 
-struct MnuSysScene {
-    unsigned char m_pad00[0x12540];
-    unsigned char m_scene[4];
-};
+struct GamItem;
 
 struct MnuBoardTblEnt {
     int m_key;
     int m_val;
 }; // size 0x08
-
-struct MnuItemUnq {
-    unsigned char m_pad00[0xB0];
-    int m_flags;                        // +0xB0
-};
-
-struct MnuItemStockEnt {
-    MnuItemUnq *m_unq;                  // +0x00
-    unsigned char m_pad04[0x04];
-    unsigned short m_itemId;            // +0x08
-    unsigned short m_count;             // +0x0A
-    unsigned char m_pad0C[0x04];
-}; // size 0x10
 
 // Option menu (MagLifeMenuOpt + 0x40, size 0x10E8)
 struct MnuOpt {
@@ -176,7 +160,7 @@ struct MnuItem {
     int m_weaponIdx;                    // +0x2428
     int m_weaponId;                     // +0x242C
     int m_subItemId;                    // +0x2430
-    MnuItemStockEnt *m_slots[12];       // +0x2434..0x2463
+    GamItem *m_slots[12];       // +0x2434..0x2463
     unsigned char m_pad2464[0x08];      // +0x2464
     int m_unk246C;                      // +0x246C
     int m_unk2470;                      // +0x2470
