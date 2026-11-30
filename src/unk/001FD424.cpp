@@ -128,8 +128,6 @@ extern "C" int func_001FD6BC(TskEnemyAct *arg0)
     return 0;
 }
 
-// NON_MATCHING: 0 text diffs (MATCH in .text); blocked by TU merge with TskEnemyMove (0x0020067C) — ee-gcc deduplicates DogModel::getNodeIndexByName ASSERT strings ("dog/dogmodel.h", "m_i3r_root", "p") against func_0020313C
-#ifdef NON_MATCHING
 struct TskEnemyThrowParam {
     float m_v[8];
 };
@@ -199,17 +197,6 @@ extern "C" int func_001FD9BC(TskEnemyAct *arg0)
     arg0->m_timer++;
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/001FD424", func_001FD9BC);
-#endif
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001FD424", D_002FF0A0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001FD424", D_002FF0A8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001FD424", D_002FF0B8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001FD424", D_002FF0C8);
 
 extern "C" int func_001FDDB8(TskEnemyAct *arg0)
 {
