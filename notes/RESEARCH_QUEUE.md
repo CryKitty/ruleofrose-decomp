@@ -88,6 +88,12 @@ judgement and go to Sonnet.
   types; (3) which runtime parts the PC/Vita port could reuse (MIT allows
   it with attribution) and what they assume. Names and facts only, no
   code copied. Output notes/research/R29-recomp.md.
+  Update 2026-11-29: since 0.1.5 (2026-11-28) it also runs our USA disc and
+  gives three USA addresses, found by masked-byte search from the European
+  ones (recomp/games.py, NOTES.md "USA disc"): camera builder 0x226C58, VU1
+  micro-program upload 0x21F0D8 (both in mw/i3d), guard-band floats
+  0x3035D4. USA vs PAL: same program, every address 0x1F28-0x1F40 lower;
+  VU1 program and the ten IOP modules byte-identical; 30 vs 25 pictures/s.
 - [ ] R30 Check RozuRecomp's SDK/libgcc name leads (2026-11-24; [flash]).
   RozuRecomp (github.com/RibhuNoodleBoodle/RozuRecomp, GPL, PS2Recomp on
   our NTSC SLUS_214.48) names ~29 functions we leave unnamed; the list is
