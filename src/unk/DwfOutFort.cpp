@@ -1,5 +1,12 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+struct DwfOutIrritate;
+struct EmyOut;
+extern int D_002F11A8[];
+extern "C" float func_00161DA8(void);
+extern "C" int func_00161F28(DwfOutIrritate *self);
+extern "C" int func_001679B4(EmyOut *self, unsigned int, int, float, float);
+extern "C" int func_001D19A8(void *world, unsigned int oid);
 
 struct EmyMainVtbl3 {
     unsigned char m_pad[0x200];
@@ -19,6 +26,12 @@ struct DwfOutFort : public EmyOut {
 struct DwfOutIrritate : public EmyOut {
     int m_unk38;                        // +0x38: dwarf variant (0..2)
     int m_unk3C;                        // +0x3C
+    int m_unk40;                        // +0x40
+};
+
+struct DwfObjStatView : public EmyObjStatView {
+    unsigned char m_pad128[0x2C4];      // +0x128
+    int m_partsFlags;                   // +0x3EC
 };
 
 extern float D_002F1148[];
@@ -102,7 +115,63 @@ extern "C" void DwfOutIrritate__vfunc_02(DwfOutIrritate *self)
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", DwfOutIrritate__vfunc_02);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", DwfOutIrritate__vfunc_03);
+static inline int DwfAnimDone(void *world, EmyOut *obj)
+{
+    int r = func_001D19A8(world, obj->m_unk00);
+    if (r) {
+        obj->m_owner->m_unk2C = 1;
+    }
+    return r;
+}
+
+extern "C" int DwfOutIrritate__vfunc_03(DwfOutIrritate *self)
+{
+    int flags = ((DwfObjStatView *)self->m_unk08)->m_partsFlags;
+    if (flags & 8) {
+        return D_002F11A8[self->m_unk38];
+    }
+    if (flags & 0x10) {
+        return D_002F11A8[self->m_unk38];
+    }
+    switch (self->m_unk04) {
+    case 0:
+        if (self->m_unk28 != 0) {
+            ((EmyOut *)self->m_owner->m_unk1F8)->m_unk04 = 0;
+            if (func_00161F28(self) == 0) {
+                return D_002F11A8[self->m_unk38];
+            }
+        }
+        break;
+    case 1:
+        {
+            int hit = func_001679B4(self, self->m_unk14, 1, func_00161DA8() + 50.0f, 0.7853981405496597f);
+            if (hit != 0) {
+                ((EmyOut *)self->m_owner->m_unk1F8)->m_unk04 = 0;
+                if (hit != 1 || func_00161F28(self) == 0) {
+                    return D_002F11A8[self->m_unk38];
+                }
+            }
+        }
+        break;
+    case 2:
+        if (DwfAnimDone(&D_007812C0, self)) {
+            if (--self->m_unk40 != 0) {
+                X_func_001687BC(self, self->m_unk3C, 0);
+            } else {
+                X_func_00167230(self, 0, 0.31415925174951553f);
+                self->m_unk04 = 0;
+            }
+        }
+        break;
+    case 3:
+        if (DwfAnimDone(&D_007812C0, self)) {
+            X_func_00167230(self, 0, 0.31415925174951553f);
+            self->m_unk04 = 0;
+        }
+        break;
+    }
+    return -1;
+}
 
 extern "C" void DwfOutIrritate__vfunc_04()
 {
