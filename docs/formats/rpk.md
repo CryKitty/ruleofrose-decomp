@@ -40,8 +40,21 @@ looks a name up (-1 if absent).
 Flags seen on the disc: 0x8003 (16 packs; names with extensions, e.g.
 `base.tm2`, `fnt16US.bin`), 0xC003 (31), 0xC002 (`CMNTEX.RPK`, no size table)
 and 0x0003 (`MOTIONPK.RPK`, no names). Nothing in `bed/bedpfh` reads 0x4000;
-the packs with it have names without extension. No pack on the disc has user
-data tables, but `dog/dogactor` reads them (`m_user_data[n] & 0xFFF`).
+the packs with it have names without extension. None of those 49 top-level
+packs has a user data table. Nested US motion banks use flags `0xC013`:
+ten banks under `DATA/CH/CHARA.RPK` and fourteen under
+`DATA/CH/PC/PC/MOTIONPK.RPK` contain 1,354 per-member 16-bit words in all.
+`dog/dogactor` reads the low twelve bits (`m_user_data[n] & 0xFFF`).
+The high bits and the meaning of individual values still need investigation.
+
+The [standalone host test](../../tests/nested_motion_bank.cpp) exercises two
+invented members, including the placement of the name table immediately after
+the user words. Build and run it from the repository root:
+
+```sh
+c++ -std=c++17 -DTARGET_PC -Isrc -Iinclude src/bed/bedpfh.cpp tests/nested_motion_bank.cpp -o /tmp/test-nested-motion-bank
+/tmp/test-nested-motion-bank
+```
 
 All 49 packs were checked against this layout: signature, `m_size`, the
 first offset and every following one.
