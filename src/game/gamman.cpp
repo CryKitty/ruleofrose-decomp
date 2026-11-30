@@ -4,6 +4,7 @@
 #include "game/gamman.h"
 #include "spr/sprtexture.h"
 #include "unk/Eff0.h"
+#include "dog/dogcamera.h"
 extern "C" void func_001C3D38(GamMan *);
 extern "C" void func_001E15D0(void *, void *);
 extern "C" void func_001E1920(void *, int, int, int);
@@ -330,6 +331,9 @@ extern "C" int func_001E0D70(void *, unsigned int);
 extern "C" void func_001E7910(void *, const void *, int);
 extern "C" int func_001D9F10(ACHRstat *, int);
 extern "C" void func_001634D4(void *, unsigned int);
+extern "C" int func_001C7494(GamMan *);
+extern "C" void func_00118880__9MagSystemii(void *, int, int, int *);
+extern "C" void func_0013D52C(void *, float);
 extern "C" int func_001D890C(int, int);
 extern "C" int Xiii_func_001DB71C(int, int) asm("func_001DB71C");
 extern "C" int func_001D89C4(int, int);
@@ -1148,7 +1152,60 @@ extern "C" void func_001C5FFC(GamMan *arg0)
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C5FFC);
 #endif
 
+// NON_MATCHING: 142/146 differ, 9 relocs differ (size 0x248, game 0x254), 30 edits
+#ifdef NON_MATCHING
+extern "C" void func_001C621C(GamMan *arg0)
+{
+    if (arg0->m_unk22530 == 0) {
+        return;
+    }
+
+    arg0->m_unk22530--;
+    int kind = arg0->m_unk22470[arg0->m_unk22530].m_unk00;
+    switch (kind) {
+    case 0:
+    case 1:
+    case 2:
+        func_00118880__9MagSystemii(&D_006E9840, kind, arg0->m_unk22470[arg0->m_unk22530].m_unk08, 0);
+        break;
+    case 3:
+    case 4:
+    case 5:
+        {
+            func_001C7494((GamMan *)&D_007812C0);
+            int idx = arg0->m_unk22530;
+            int sp[3];
+            sp[1] = -1;
+            sp[0] = -1;
+            sp[2] = arg0->m_unk22470[idx].m_unk04;
+            func_00118880__9MagSystemii(&D_006E9840, arg0->m_unk22470[idx].m_unk00, arg0->m_unk22470[idx].m_unk08, sp);
+            func_0013D52C((char *)&D_006E9840 + 0x12540, arg0->m_unk22470[arg0->m_unk22530].m_unk28);
+        }
+        break;
+    default:
+        func_00118880__9MagSystemii(&D_006E9840, 1, 0, 0);
+        break;
+    }
+
+    unsigned int off = 0x2AB70;
+    DogCamera *cam = (DogCamera *)(D_006FBD80 + off);
+    float *pos = arg0->m_unk22470[arg0->m_unk22530].m_unk0C;
+    cam->m_unk40.m_x = pos[0];
+    cam->m_unk40.m_y = pos[1];
+    cam->m_unk40.m_z = pos[2];
+    cam->m_unk90 = 1;
+
+    float *rot = arg0->m_unk22470[arg0->m_unk22530].m_unk18;
+    cam->m_unk50.m_x = rot[0];
+    cam->m_unk50.m_y = rot[1];
+    cam->m_unk50.m_z = rot[2];
+    cam->normalizeRot();
+    cam->m_unk90 = 1;
+    cam->m_fov = arg0->m_unk22470[arg0->m_unk22530].m_unk24;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001C621C);
+#endif
 
 extern "C" void func_001C6470(GamMan *arg0)
 {
