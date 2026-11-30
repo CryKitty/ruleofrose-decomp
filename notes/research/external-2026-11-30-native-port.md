@@ -1,8 +1,8 @@
 # Rule of Rose native Mac port (ignusloki/rule-of-rose-native-port), checked 2026-11-30
 
 Private repository shared with the owner; zip of main at its 2026-11-29 01:18 commit.
-**No licence file** (their own docs say an outbound contribution needs their owner's
-approval): nothing of theirs goes into this repository without written permission.
+**No licence file**, but on 2026-11-30 the owner reported their **permission** to use their two
+patches and their routine tables here (under our MIT licence, with credit). Applied: both patches.
 
 ## News since the first look (2026-11-24)
 

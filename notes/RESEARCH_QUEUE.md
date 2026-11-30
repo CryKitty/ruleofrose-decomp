@@ -150,6 +150,15 @@ judgement and go to Sonnet.
   471 stubs). Checked: the worked example reproduces with tools/seqdis.py.
   Side finding: system/sysnowloading (0x204BF8..0x20D624) is the script
   native library, a misnamed split (rename when evidence gives the path).
+- [ ] R33 Names from the native Mac port's routine tables (2026-11-30; permission
+  given by its team, see notes/research/external-2026-11-30-native-port.md). Their
+  reverse/symbols/*.csv (owner's zip of ignusloki/rule-of-rose-native-port) describe
+  ~590 routines with US addresses (behaviour, fields, evidence, confidence); ~480 are
+  unnamed here. For each: check the description against our asm (tools/ctxcard.py),
+  propose a name in our style only where the behaviour is clear, and the fields it
+  names (offset -> meaning) for the class headers. Output a TSV (address, proposed
+  name, their description, our evidence, confidence) and notes/research/R33-*.md;
+  nothing applied. Names land as a new provenance (inferred), never as originals.
 - [x] R28 Which near misses Smoke can close (2026-11-23). Smoke
   (tools/cpp_perm.py + tools/cpp_perm_queue.py, log
   build/workers/cpp-perm.log, runs in build/cpp_perm/) has 3 matches in
