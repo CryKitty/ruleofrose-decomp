@@ -327,6 +327,9 @@ extern "C" int func_001D2ADC(int, unsigned int);
 extern "C" int func_001D2B10(int, unsigned int);
 extern "C" int func_001D046C(int, unsigned int);
 extern "C" int func_001E0D70(void *, unsigned int);
+extern "C" void func_001E7910(void *, const void *, int);
+extern "C" int func_001D9F10(ACHRstat *, int);
+extern "C" void func_001634D4(void *, unsigned int);
 extern "C" int func_001D890C(int, int);
 extern "C" int Xiii_func_001DB71C(int, int) asm("func_001DB71C");
 extern "C" int func_001D89C4(int, int);
@@ -3222,7 +3225,36 @@ extern "C" void func_001CEBF8(GamMan *self)
 
 INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CED18);
 
-INCLUDE_ASM("asm/nonmatchings/game/gamman", func_001CF2E8);
+extern "C" void func_001CF2E8(GamMan *self)
+{
+    GamList<ACHRstat *>::iterator it;
+    GamList<ACHRstat *>::iterator last;
+    struct Tbl3 { int a, b, c; };
+    extern const int D_002FBFD0[];
+    Tbl3 tbl = *(const Tbl3 *)D_002FBFD0;
+
+    func_001E7910(&D_007A3D80, &tbl, 2);
+
+    it = self->m_achrList.begin();
+    last = self->m_achrList.end();
+    while (it != last) {
+        int kind = ((unsigned int)(*it)->getOID() >> 23) & 0x1F;
+        if (kind != 2) {
+            ++it;
+        } else {
+            func_001D9F10(*it, 1);
+            ACHRstat *chr = *it;
+            int oid = chr->getOID();
+            if ((((unsigned int)oid >> 23) & 0x1F) == kind) {
+                func_001634D4(&D_007B2140, oid);
+            }
+            func_001D966C((int)chr);
+            self->m_achrTbl[oid & 0x1FF] = 0;
+            delete *it;
+            it = self->m_achrList.erase(it);
+        }
+    }
+}
 
 extern "C" void func_001CF518(GamMan *self, int arg1)
 {
