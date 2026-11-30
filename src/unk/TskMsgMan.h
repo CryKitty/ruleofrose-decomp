@@ -22,6 +22,7 @@
 #include "task/cmnitask.h"
 #include "game/gamtrg.h"
 #include "game/gamman.h"
+#include "msg/msgman.h"
 
 // sizeof 0xC0 (__builtin_new in unk/GrgMain, unk/MrtMain, unk/TskMsgMan)
 class TskMoveTypeGen : public CmnITask {
@@ -398,6 +399,11 @@ public:
 // sizeof 0x80 (__builtin_new)
 class TskSeqEvent : public CmnITask {
 public:
+    struct Params {
+        int m_frameMax;
+        float m_colScaleDist;
+    };
+
     int (TskSeqEvent::*m_func)();       // +0x04
     int m_type;                         // +0x0C
     unsigned char m_pad10[0xC];
@@ -418,12 +424,6 @@ public:
     void set_col_scale_dist(float theDist) { m_colScaleDist = theDist; }
 };
 
-// Embedded message-window sub-object in TskMsgMan (ctor func_0018330C,
-// dtor func_00183B24 in msg/msgman).
-struct TskMsgSub {
-    unsigned char m_data[0x3BC];
-};
-
 // sizeof 0x9C0 (__builtin_new in game/gamman)
 class TskMsgMan : public CmnITask {
 public:
@@ -436,7 +436,7 @@ public:
     unsigned char m_pad218[0x4];
     int m_cnt;                          // +0x21C
     const char *m_msgPtr;               // +0x220
-    TskMsgSub m_sub[2];                 // +0x224..+0x99B
+    MsgWin m_sub[2];                    // +0x224..+0x99B
     GamMsgRect m_rect;                  // +0x99C..+0x9BB
     unsigned char m_pad9BC[0x4];
 
