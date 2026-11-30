@@ -1,5 +1,9 @@
 #include "include_asm.h"
 #include "sdk/string.h"
+#include "game/gamman.h"
+extern "C" void func_001CF7D0(GamMan *, const GamMsgRect *);
+extern "C" void func_001CF854(GamMan *, const char *, int, int);
+extern "C" void func_001CF95C(GamMan *);
 struct BgIter {
     char *m_top;
     int m_unk04;
@@ -35,7 +39,6 @@ extern "C" int Xii_func_001CF95C(int) asm("func_001CF95C");
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 extern "C" int X_func_001CF95C(...) asm("func_001CF95C");
 extern "C" int X_strlen(...) asm("strlen");
-extern int D_007812C0;
 
 extern "C" void func_001F6CB8(int arg0)
 {
@@ -103,7 +106,32 @@ extern "C" void func_001F6D8C(SeManager *self, int arg1)
     func_001FCAAC(&iter, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/SeManager", func_001F6DFC);
+extern "C" void func_001F6DFC(SeManager *self, int idx, int timer)
+{
+    if (idx < -1) {
+        idx = -1;
+    }
+    if (self->m_unk84 != idx) {
+        func_001CF95C(&D_007812C0);
+        if (idx >= 0 && idx < self->m_unk80) {
+            GamMsgRect rect;
+            rect.m_x = 0x20;
+            rect.m_y = 0x140;
+            rect.m_w = 0xFFFF;
+            rect.m_h = 0x1C0;
+            rect.m_unk10 = 0x50;
+            rect.m_unk14 = 0;
+            rect.m_unk18 = 0;
+            rect.m_unk1C = 0;
+            func_001CF7D0(&D_007812C0, &rect);
+            func_001CF854(&D_007812C0, self->m_unk00[idx], 0, 0xB4);
+            self->m_unk88 = timer;
+        } else {
+            idx = -1;
+        }
+        self->m_unk84 = idx;
+    }
+}
 
 extern "C" void func_001F6EDC(int arg0)
 {
