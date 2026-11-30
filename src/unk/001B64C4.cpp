@@ -915,7 +915,50 @@ extern "C" int func_001BC760()
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001B64C4", func_001BC790);
+static inline void *gamUnq_BC790(char *p) { return (void *)(p + 0x22220); }
+extern "C" int func_0018C4D8(MnuRpk *, int, int);
+extern "C" int func_0018EC58(MnuRpk *, char *);
+extern "C" int func_001B1B34(MnuItemView *, int) ASM_NOTHROW;
+extern int D_002B8848;
+extern int D_002B8850;
+extern "C" void func_001BC790(MnuItemView *self, int arg1)
+{
+    char *str;
+    MnuRpk *rpk = &self->m_rpk0;
+    int item = 0xA00;
+    str = 0;
+    rpk->m_sprTbl[0x12].m_color = &D_002B8850;
+    if (arg1 >= 0) {
+        if (arg1 < 12) {
+            item = func_001B1B34(self, arg1);
+        } else if (arg1 == 12) {
+            item = self->m_item12;
+        } else if (arg1 == 13) {
+            item = self->m_item13;
+        }
+        if (item != 0xA00) {
+            int id = item & 0xFFFF;
+            void *unq = gamUnq_BC790((char *)&D_007812C0);
+            func_001DC48C(unq, id, 0xB, (int *)&str);
+            if (str == 0) {
+                str = *(char **)&D_002B8848;
+            }
+            func_0018EC58(rpk, str);
+            func_001DC48C(unq, id, 0xC, (int *)&str);
+            if (str == 0) {
+                str = *(char **)&D_002B8848;
+            }
+            int w = func_0018EC58(rpk, str);
+            char *value = str;
+            rpk->m_sprTbl[0x12].m_unk144 = 0;
+            rpk->m_sprTbl[0x12].m_unk148 = 0;
+            rpk->m_sprTbl[0x12].m_text = value;
+            rpk->m_sprTbl[0x12].m_basePos[0] = (0x100 - (w >> 1)) * 0x10;
+            func_0018C4D8(rpk, 0x12, 0);
+            rpk->setSprVis0C(0x12, 1);
+        }
+    }
+}
 
 static inline int BC8F8_game(char *p) { return (int)(p + 0x22220); }
 extern "C" int X_func_0018C4D8(...) asm("func_0018C4D8");
