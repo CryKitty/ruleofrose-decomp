@@ -16,7 +16,6 @@ extern "C" void func_0012AB18(void *theCtrl);
 extern "C" int Xiii_func_001388E8(int, int) asm("func_001388E8");
 extern "C" int Xiii_func_00142B18(int, int) asm("func_00142B18");
 extern "C" int Xiii_func_00142C88(int, int) asm("func_00142C88");
-extern "C" int Xiiiiii_func_00138CE8(int, int, int, int, int) asm("func_00138CE8");
 extern "C" int Xiiu_func_00138AC8(int, unsigned int) asm("func_00138AC8");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern "C" int Xiii_func_00142FD0(int, int) asm("func_00142FD0");
@@ -409,7 +408,47 @@ void MagScene::func_00138BC4(I3dDraw *theDraw, int theCharaName, int theB, const
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscene2", D_002EDF50);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene2", func_00138CE8);
+extern "C" int func_00138CE8(MagScene *self, I3dDraw *theDraw, int theID, void *thePtr, int theA)
+{
+    int no = func_0013884C(self);
+    if (no < 0) {
+        return -1;
+    }
+    DogActor *actor = &self->m_actor[no];
+    actor->reset();
+    self->m_unk29120[no] = 0;
+    self->m_unk29120[no + 0x80] = 0;
+    if (theID >= 0) {
+        int src = func_001388E8(self, theID);
+        if (src >= 0) {
+            if (actor->vfunc21(&self->m_actor[src]) != 0) {
+                return -2;
+            }
+            if (theA == 0 && thePtr != 0) {
+                D_006E9800.free(thePtr);
+            }
+            return no;
+        }
+    }
+    int mode = theA ? 2 : 1;
+#line 1222
+    ASSERT(thePtr);
+    BedPfh pfh(thePtr);
+    if (actor->func_0010CD5C(&pfh, &self->m_tex_info, mode, self->m_unk022CC) != 0) {
+        return -4;
+    }
+    self->m_unk29120[no] = 0;
+    self->m_unk29120[no + 0x80] = 0;
+    actor->m_id = theID;
+    actor->func_0010BF00(5);
+    DogSubMode *sm = actor->getSubMode();
+    sm->m_mode = 0;
+    sm->m_step = -1;
+    if (theDraw) {
+        self->m_tex_info.func_0011756C(theDraw);
+    }
+    return no;
+}
 
 int MagScene::func_00138ED0(I3dDraw *theDraw, int theID, const char *thePack)
 {
