@@ -403,7 +403,56 @@ INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A2B14);
 
 INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A30CC);
 
+// NON_MATCHING: 8/87 differ, 8 edits
+#ifdef NON_MATCHING
+extern "C" int atoi(const char *);
+extern "C" int func_001A3568(MnuMcd *arg0)
+{
+    int values[5];
+    char digits[3];
+    int i = 0;
+
+    if (func_001A1C8C(arg0) <= 0) {
+        return 0;
+    }
+    while (i < func_001A1C8C(arg0)) {
+        const char *name = ((const MnuMcd *)arg0)->m_card.getName(i);
+        if (name[0] == 'd' && name[1] == 't') {
+            const char *p = name;
+            int error = 0;
+            int n = 0;
+            int *out = values;
+            do {
+                unsigned char a = p[2];
+                digits[0] = a;
+                unsigned char b = p[3];
+                p += 2;
+                digits[2] = 0;
+                digits[1] = b;
+                if ((signed char)a == '_' || (signed char)b == '_') {
+                    error = 1;
+                } else {
+                    int value = atoi(digits);
+                    if (value < 0) {
+                        error = 1;
+                        break;
+                    }
+                    *out = value;
+                }
+                n++;
+                out++;
+            } while (n < 5);
+            if (error != 1 && values[0] >= 0 && values[1] / 10 == 0) {
+                return 1;
+            }
+        }
+        i++;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A3568);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A36C4);
 
