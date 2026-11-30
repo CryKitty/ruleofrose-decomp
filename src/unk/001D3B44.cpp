@@ -129,8 +129,8 @@ struct Obj2B10 {
     iterator begin() { return iterator(m_head.m_next); }
     iterator end() { return iterator(&m_head); }
 };
-extern "C" void X_func_001D1C80(void *, unsigned int, int, void *) asm("func_001D1C80");
-extern "C" void X_func_001D1D5C(void *, unsigned int, int, void *) asm("func_001D1D5C");
+extern "C" int func_001D1C80(GamMan *, unsigned int, int, void *) ASM_NOTHROW;
+extern "C" int func_001D1D5C(GamMan *, unsigned int, int, void *) ASM_NOTHROW;
 extern "C" void Xv_func_001DAC8C(int, int, int) asm("func_001DAC8C");
 extern "C" float Xf_func_001D8C50(int) asm("func_001D8C50");
 extern "C" void Xvp_func_001D10D0(int, int, int) asm("func_001D10D0");
@@ -155,7 +155,6 @@ extern "C" int X_func_001D2B8C(...) asm("func_001D2B8C");
 extern "C" int X_func_001D2BA8(...) asm("func_001D2BA8");
 extern "C" int X_func_001D2D00(...) asm("func_001D2D00");
 extern "C" int X_func_001D3A38(...) asm("func_001D3A38");
-extern "C" int X_func_001D4A3C(...) asm("func_001D4A3C");
 extern "C" int X_func_001D9F08(...) asm("func_001D9F08");
 extern "C" int X_func_001DA228(...) asm("func_001DA228");
 extern "C" int X_func_001DA740(...) asm("func_001DA740");
@@ -217,7 +216,7 @@ extern "C" int func_001D44E4(int arg0)
 
 INCLUDE_ASM("asm/nonmatchings/unk/001D3B44", func_001D4540);
 
-extern "C" void func_001D4730(int arg0, Vec2_4730 *arg1)
+extern "C" void func_001D4730(GamMan *arg0, Vec2_4730 *arg1)
 {
     int i;
     int j;
@@ -236,12 +235,8 @@ extern "C" void func_001D4730(int arg0, Vec2_4730 *arg1)
     arg1[2] = tmp;
 }
 
-// NON_MATCHING: 1/113 differ, 1 edits
-#ifdef NON_MATCHING
 extern "C" int func_001D05F4(GamMan *, unsigned int, float *);
-extern "C" void func_001D1C80(GamMan *, unsigned int, int, void *);
-extern "C" void func_001D1D5C(GamMan *, unsigned int, int, void *);
-extern "C" int func_001CFBE4(GamMan *, unsigned int, float *);
+extern "C" int func_001CFBE4(GamMan *, unsigned int, float *) ASM_NOTHROW;
 extern "C" void func_001D480C(GamMan *arg0, unsigned int arg1)
 {
     float pos[4];
@@ -267,7 +262,7 @@ extern "C" void func_001D480C(GamMan *arg0, unsigned int arg1)
     minY = 10000.0f;
     func_001D1C80(arg0, arg1, 0x1003, pts);
     maxY = -10000.0f;
-    func_001D4730((int)arg0, pts);
+    func_001D4730(arg0, pts);
     minX = 10000.0f;
     func_001D1D5C(arg0, arg1, 0x1003, pts);
     maxX = -10000.0f;
@@ -275,7 +270,7 @@ extern "C" void func_001D480C(GamMan *arg0, unsigned int arg1)
     pos[2] = (pts[0].y + pts[1].y + pts[2].y + pts[3].y) * 0.25f;
     func_001CFBE4(arg0, arg1, pos);
     i = 0;
-    while (i < 4) {
+    do {
         if (pts[i].x < minX) {
             minX = pts[i].x;
         }
@@ -288,8 +283,7 @@ extern "C" void func_001D480C(GamMan *arg0, unsigned int arg1)
         if (maxY < pts[i].y) {
             maxY = pts[i].y;
         }
-        i++;
-    }
+    } while (++i < 4);
     dx = maxX - minX;
     dy = maxY - minY;
     size = (dy < dx) ? dx : dy;
@@ -298,9 +292,6 @@ extern "C" void func_001D480C(GamMan *arg0, unsigned int arg1)
     stack.f10 = size;
     func_001D1D5C(&D_007812C0, arg1, 0x18, &stack);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/001D3B44", func_001D480C);
-#endif
 
 extern "C" void func_001D49D0(int arg0, unsigned int arg1, float fparg0)
 {
@@ -312,15 +303,15 @@ extern "C" void func_001D49D0(int arg0, unsigned int arg1, float fparg0)
         float f10;
         char pad[0x1C];
     } stack;
-    X_func_001D1C80(&D_007812C0, arg1, 0x18, &stack);
+    func_001D1C80(&D_007812C0, arg1, 0x18, &stack);
     stack.f4 = 4;
     stack.f10 = fparg0;
-    X_func_001D1D5C(&D_007812C0, arg1, 0x18, &stack);
+    func_001D1D5C(&D_007812C0, arg1, 0x18, &stack);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/001D3B44", D_002FC130);
 
-extern "C" float func_001D4A3C(void *arg0, unsigned int arg1, int *arg2)
+extern "C" float func_001D4A3C(GamMan *arg0, unsigned int arg1, int *arg2)
 {
     struct {
         int f0;
@@ -332,7 +323,7 @@ extern "C" float func_001D4A3C(void *arg0, unsigned int arg1, int *arg2)
     } stack;
     float ret = 0.0f;
 
-    X_func_001D1C80(arg0, arg1, 0x18, &stack);
+    func_001D1C80(arg0, arg1, 0x18, &stack);
     switch (stack.f4) {
     case 0:
         ret = 0.0f;
@@ -358,7 +349,7 @@ extern "C" float func_001D4A3C(void *arg0, unsigned int arg1, int *arg2)
     return ret;
 }
 
-extern "C" float func_001D4AEC(void *arg0, unsigned int arg1, int *arg2)
+extern "C" float func_001D4AEC(GamMan *arg0, unsigned int arg1, int *arg2)
 {
     struct {
         int f0;
@@ -370,7 +361,7 @@ extern "C" float func_001D4AEC(void *arg0, unsigned int arg1, int *arg2)
     } stack;
     float ret = 0.0f;
 
-    X_func_001D1C80(arg0, arg1, 0x1005, &stack);
+    func_001D1C80(arg0, arg1, 0x1005, &stack);
     switch (stack.f4) {
     case 0:
         ret = 0.0f;
