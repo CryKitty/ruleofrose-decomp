@@ -541,11 +541,32 @@ extern "C" int func_0020DE34(int arg0, int arg1, int arg2)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020DEA8);
+extern "C" int func_0020DEA8(int arg0, int *arg1, int *arg2)
+{
+    if ((unsigned int)arg0 >= 50) {
+        return -1;
+    }
+    const signed char tbl[50][2] = {
+        { -1, 0 }, { 0x12, 1 }, { 0x2D, 1 }, { 0x0E, 1 },
+        { 0x0F, 1 }, { 0x14, 1 }, { 0x17, 1 }, { 0x1D, 0 },
+        { 0x31, 0 }, { 0x05, 1 }, { 0x28, 1 }, { 0x26, 0 },
+        { 0x09, 0 }, { -1, 0 }, { 0x01, 0 }, { 0x02, 0 },
+        { 0x03, 1 }, { 0x04, 1 }, { 0x07, 1 }, { 0x0D, 0 },
+        { 0x11, 0 }, { -1, 0 }, { 0x16, 1 }, { 0x18, 1 },
+        { -1, 0 }, { 0x29, 1 }, { 0x2B, 1 }, { 0x2F, 1 },
+        { 0x30, 1 }, { 0x33, 1 }, { 0x21, 1 }, { 0x22, 1 },
+        { 0x23, 1 }, { 0x24, 1 }, { 0x25, 1 }, { 0x32, 1 },
+        { 0x08, 0 }, { 0x34, 1 }, { 0x15, 1 }, { 0x1A, 0 },
+        { 0x1B, 0 }, { 0x1C, 0 }, { -1, 0 }, { -1, 0 },
+        { -1, 0 }, { -1, 0 }, { -1, 0 }, { -1, 0 },
+        { -1, 0 }, { -1, 0 },
+    };
+    *arg1 = tbl[arg0][0];
+    *arg2 = tbl[arg0][1];
+    return *arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sequence/sequence", func_0020DF98);
-
-INCLUDE_RODATA("asm/nonmatchings/sequence/sequence", D_003015E0);
 
 extern "C" int func_0020E3D8(int arg0, int arg1)
 {
