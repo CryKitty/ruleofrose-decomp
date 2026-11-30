@@ -214,7 +214,64 @@ extern "C" void func_001F627C(unsigned int arg0, int arg1, int arg2, int arg3, f
     X_func_001F6308(Xiiu_func_001CBE38((int)&D_007812C0, arg0), arg1, arg2, arg3, arg0, fparg0, arg4);
 }
 
+// NON_MATCHING: 143/164 differ, 24 relocs differ (size 0x290, game 0x268), 162 edits
+#ifdef NON_MATCHING
+extern "C" int X_func_001331F4(...) asm("func_001331F4");
+extern "C" int X_setActorRot__9MagSystemiPCf(...) asm("setActorRot__9MagSystemiPCf");
+extern "C" int Xiii_func_0010AA9C__8DogActorPCc(int, int) asm("func_0010AA9C__8DogActorPCc");
+extern "C" int Xiii_func_001E7724(int, int) asm("func_001E7724");
+extern int D_006FBD80;
+extern "C" void func_001F6308(int arg0, int arg1, int arg2, int arg3, unsigned int arg4, int arg5, float fparg0)
+{
+    struct { char pad0[16]; } stack;
+    float var_f20;
+    int temp_s0;
+    int var_s0;
+    int var_s4;
+    int var_v0;
+    int temp_s3;
+    int temp_v0;
+    int temp_v0_2;
+
+    var_f20 = fparg0;
+    var_s4 = arg1;
+    var_s0 = arg2;
+    if (!(var_f20 >= 9.999999929277692e-05f) || (var_v0 = var_s0 < -1, !(var_f20 <= 100.0f))) {
+        var_f20 = 0.016666666138917208f;
+        var_s0 = 1;
+        var_v0 = 1 < -1;
+    }
+    if ((var_v0 != 0) || !((float) var_s0 <= 300.0f)) {
+        var_s0 = 1;
+    }
+    if (arg5 != 0) {
+        var_s4 = Xiii_func_0010AA9C__8DogActorPCc((int) ((arg0 * 0x4D0) + (int)&D_006FBD80 + 0x2920), arg5);
+    }
+    if (((arg4 >> 0x1C) & 3) != 1) {
+        temp_v0 = (arg0 * 0x4D0) + (int)&D_006FBD80 + 0x2920;
+        X_func_001331F4((int) (int)&D_006FBD80, arg0, var_s4, (var_s0 != 0) ? var_s0 : 1, arg3, var_f20,  M2C_FIELD(temp_v0, float *, 0x50),  M2C_FIELD(temp_v0, float *, 0x54),  M2C_FIELD(temp_v0, float *, 0x58));
+        X_setActorRot__9MagSystemiPCf((int) (int)&D_006E9840, arg0, (int) (int)&stack,  0,  0,  0);
+        return;
+    }
+    temp_s3 = Xiiu_func_001D2B8C((int) (int)&D_007812C0, arg4);
+    temp_s0 = temp_s3 + 0x3DC;
+    temp_v0_2 = (arg0 * 0x4D0) + (int)&D_006FBD80 + 0x2920;
+    X_func_001331F4((int) (int)&D_006FBD80, arg0, var_s4, var_s0, arg3, var_f20,  M2C_FIELD(temp_v0_2, float *, 0x50),  M2C_FIELD(temp_v0_2, float *, 0x54),  M2C_FIELD(temp_v0_2, float *, 0x58));
+    if (Xiii_func_001E7D7C((int)&D_007A3D80, (*(int *)(temp_s0))) != 0) {
+        Xiii_func_001E79C0((int)&D_007A3D80, (*(int *)(temp_s0)));
+    }
+    X_setActorRot__9MagSystemiPCf((int) (int)&D_006E9840, arg0, (int) (int)&stack);
+    if (Xiii_func_001E7D7C((int)&D_007A3D80, (*(int *)(temp_s0))) == 0) {
+        M2C_FIELD(temp_s3, int *, 0x13C) = var_s4;
+        return;
+    }
+    Xiii_func_001E7724((int)&D_007A3D80, (*(int *)(temp_s0)));
+    (*(int *)(temp_s0)) = -1;
+    M2C_FIELD(temp_s3, int *, 0x13C) = var_s4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F6308);
+#endif
 
 extern "C" void func_001F6570(void) {
 }
