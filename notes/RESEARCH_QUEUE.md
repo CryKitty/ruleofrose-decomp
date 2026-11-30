@@ -101,6 +101,18 @@ judgement and go to Sonnet.
   our donors (tools/donor_symbols.py). Output a list of confirmed names
   with their evidence, for config/symbol_addrs_manual.txt. main was
   confirmed and applied (crt0's last call).
+- [ ] R31 SDK file split from Suikoden Tactics' linker map (2026-11-29).
+  disc/suikot_sym/MAIN.MAP (owner's copy of the unstripped 2005-08-08 build,
+  next to MAIN.ALL) lists 938 object files with paths, e.g.
+  /usr/local/sce/ee/lib/libgraph.a(graph001.o), libkernl.a, libc.a, libm.a,
+  libgcc.a. tools/donor_symbols.py matches 569 of our functions to
+  MAIN.ALL's (symbols/donor_symbols.tsv, donor suikot). Find, for each of
+  our sdk/ runs (config/splits.tsv), which original objects it holds: map
+  each matched function to its object in MAIN.MAP, then propose file
+  boundaries and names (sdk/libgraph/graph001 or the like) with the
+  evidence per boundary, in the format of config/splits_manual.tsv; also
+  which of our still-unnamed SDK functions sit inside a known object.
+  Output notes/research/R31-sdk-split.md; nothing applied.
 - [x] R28 Which near misses Smoke can close (2026-11-23). Smoke
   (tools/cpp_perm.py + tools/cpp_perm_queue.py, log
   build/workers/cpp-perm.log, runs in build/cpp_perm/) has 3 matches in

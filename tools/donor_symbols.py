@@ -55,6 +55,10 @@ DONORS = [
     # disc/suikot_sym/) names the 2005 SDK and GCC runtime.
     ("suikot", "disc/suikot_sym/MAIN.ALL",
      "06b6a953943a5f537ffd62614d9a92f37b13bcb78be3484631cd7dd549c53dc7", ".text", None),
+    # Tried 2026-11-29 and left out: Sakura Taisen 3 (SLPM-65900) and Steamboy
+    # (SLPS-25502, demo SLPM-60265) keep DWARF 1 names (tools/dwarf1.py reads
+    # them) but are Metrowerks builds: 0 and 3 matches, and those 3 are the
+    # games' own copies of libvu0 code under other names.
 ]
 # I-type opcodes whose immediate can be the %lo of an address: addiu, ori
 # and the loads/stores (lb..sw, lwc1/swc1, ld/sd, lq/sq, ldl/ldr/sdl/sdr...)
@@ -89,8 +93,14 @@ def donor_functions(path, sha, code, relsec):
     if hashlib.sha256(data).hexdigest() != sha:
         raise SystemExit(f"{path}: not the expected build (sha256 differs)")
     e = ELFFile(open(ROOT / path, "rb"))
-    sec = e.get_section_by_name(code)
-    idx = next(i for i, s in enumerate(e.iter_sections()) if s.name == code)
+    secs = list(e.iter_sections())
+    idx = next((i for i, s in enumerate(secs) if s.name == code), None)
+    if idx is None:
+        # unnamed sections (Sakura Taisen 3, Steamboy: Metrowerks-style
+        # headers): the largest executable one holds the code
+        idx = max((i for i, s in enumerate(secs) if s["sh_flags"] & 0x4 and s["sh_size"]),
+                  key=lambda i: secs[i]["sh_size"])
+    sec = secs[idx]
     base = sec["sh_addr"]
     body = sec.data()
     masks = {}
@@ -99,16 +109,25 @@ def donor_functions(path, sha, code, relsec):
             m = RELOC_MASK.get(r["r_info_type"])
             if m is not None:
                 masks[r["r_offset"]] = m
-    for s in e.get_section_by_name(".symtab").iter_symbols():
-        if s["st_info"]["type"] != "STT_FUNC" or s["st_shndx"] != idx or s["st_size"] < 32:
+    symtab = e.get_section_by_name(".symtab")
+    if symtab is not None and symtab.num_symbols():
+        funcs = [(s.name, s["st_value"], s["st_size"], s["st_info"]["bind"]) for s in symtab.iter_symbols()
+                 if s["st_info"]["type"] == "STT_FUNC" and s["st_shndx"] == idx]
+    else:
+        # no .symtab: the DWARF 1 .debug names every function and its range
+        # (Sakura Taisen 3, Steamboy: tools/dwarf1.py)
+        import dwarf1
+        funcs = [(n, lo, hi - lo, "STB_GLOBAL" if g else "STB_LOCAL") for n, lo, hi, g in dwarf1.functions(ROOT / path)
+                 if base <= lo and hi <= base + len(body)]
+    for name, a, size, bind in funcs:
+        if size < 32:
             continue
-        a, size = s["st_value"], s["st_size"]
         if not relsec:
             masks = heuristic_masks(body[a - base:a - base + size], a)
         mk = [(o - a, m) for o in range(a, a + size, 4) if (m := masks.get(o)) is not None]
         if 32 * (size // 4) - sum(FREE_BITS[m] for _, m in mk) < 256:
             continue
-        yield (s.name, s["st_info"]["bind"], body[a - base:a - base + size], mk)
+        yield (name, bind, body[a - base:a - base + size], mk)
 
 
 def main():
