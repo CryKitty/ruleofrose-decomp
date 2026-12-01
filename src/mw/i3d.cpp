@@ -3090,7 +3090,12 @@ void func_002379A0(I3dMatrix theOut, I3dMatrix theIn, const I3dVector theAngles)
     return func_00237848(theOut, theOut, theAngles[2]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002379F0);
+void func_002379F0(I3dMatrix theOut, I3dMatrix theIn, const I3dVector theAngles)
+{
+    func_00237830(theOut, theIn, theAngles[1]);
+    func_00237848(theOut, theOut, theAngles[2]);
+    return func_00237818(theOut, theOut, theAngles[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237A40);
 
