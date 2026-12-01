@@ -2452,7 +2452,13 @@ int func_00232558(I3cQuery *theQuery, float *theShape, I3dMatrix *theMat)
     return func_00232120(theQuery, theShape, theMat, func_00234CE8, D_00231E70, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00232580);
+extern int func_00234C30(const float *, const float *, const float *);
+extern int func_00231E90(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, I3dMatrix *);
+
+int func_00232580(I3cQuery *theQuery, float *theShape, I3dMatrix *theMat)
+{
+    return func_00232120(theQuery, theShape, theMat, func_00234C30, func_00231E90, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002325A8);
 
