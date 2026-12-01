@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+extern int func_0022C1F8(I3rItemData *, const char *);
 extern int func_00228970(I3dViewport *);
 extern int func_00223D18(I3dPacketState *, void *);
 extern int func_00223C78(I3dPacketState *, void *);
@@ -1042,7 +1043,10 @@ unsigned int func_0022AEC0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m
 
 I3rItemEntry *func_0022AED8(I3rItem *theItem, int theN) { return &theItem->m_data->m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AEF0);
+int func_0022AEF0(I3rItem *theItem, const char *theName)
+{
+    return func_0022C1F8(theItem->m_data, theName);
+}
 
 int func_0022AF08(I3rItem *theItem, int theN) { return theItem->m_data[0].m_entries[theN].m_unkC; }
 
