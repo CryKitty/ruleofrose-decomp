@@ -1399,7 +1399,18 @@ void func_0022C5C0(void) {
 void func_0022C5C8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C5D0);
+void func_0022C5D0(I3rItemFixupData *theData)
+{
+    if (theData->m_unk20 != 0) {
+        theData->m_unk20 -= (__SIZE_TYPE__)theData;
+    }
+    if (theData->m_unk24 != 0) {
+        theData->m_unk24 -= (__SIZE_TYPE__)theData;
+    }
+    if (theData->m_unk28 != 0) {
+        theData->m_unk28 -= (__SIZE_TYPE__)theData;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C608);
 

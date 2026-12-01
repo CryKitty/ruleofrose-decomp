@@ -27,6 +27,13 @@ typedef struct I3rItem {
     I3rItemData *m_data;            /* +0x08 */
 } I3rItem;
 
+typedef struct I3rItemFixupData {
+    unsigned char m_pad00[0x20];
+    unsigned int m_unk20;
+    unsigned int m_unk24;
+    unsigned int m_unk28;
+} I3rItemFixupData;
+
 typedef float I3dVector[4];
 typedef float I3dMatrix[4][4];
 
