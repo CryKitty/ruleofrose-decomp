@@ -45,6 +45,7 @@ typedef struct tag_I3rRoot_s {
 } I3rRoot;
 
 typedef struct I3dClut I3dClut;
+typedef struct I3dTextureResource I3dTextureResource;
 
 typedef struct I3dPacketState I3dPacketState;
 
