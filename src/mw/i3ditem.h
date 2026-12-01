@@ -42,6 +42,8 @@ typedef struct tag_I3rRoot_s {
     I3rItemData *m_unk18;
 } I3rRoot;
 
+typedef struct I3dClut I3dClut;
+
 /* The low 24 bits of a word, as the library extracts them (shifts). */
 #define I3D_U24(x) (((unsigned int)(x) << 8) >> 8)
 

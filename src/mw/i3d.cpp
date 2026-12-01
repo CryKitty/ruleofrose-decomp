@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+void *func_00219D10(I3dClut *, void *, int);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218500);
 
@@ -65,7 +66,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D10);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D40);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D68);
+void *func_00219D68(I3dClut *theClut, void *thePacket, int theUnused, int theSize)
+{
+    return func_00219D10(theClut, thePacket, theSize);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D80);
 
