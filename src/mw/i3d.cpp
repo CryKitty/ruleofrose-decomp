@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+extern int func_0022B280(I3rRoot *, int);
 extern int func_00227C60(I3dTextureResource *);
 extern void *func_0021C960(void *, const I3dMatrix *, int, const I3dVector *,
                           const I3dVector *, const I3dVector *, const I3dVector *,
@@ -1154,7 +1155,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", I3rRoot__CheckIdString);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B280);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B330);
+int func_0022B330(I3rRoot *theRoot)
+{
+    func_0022B280(theRoot, 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B350);
 
