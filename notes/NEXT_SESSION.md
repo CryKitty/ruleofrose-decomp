@@ -7,10 +7,25 @@ de ellas está aquí. Léelo después de `CLAUDE.md`, `notes/PROJECT_STATE.md`
 
 ## Al abrir
 
-**Pausa del 30 nov, 13:20, a 49.76 % (middleware 2.52 %).** El dueño pausó
-todo mientras espera la respuesta de wagrenier (autor de RosePan/YamiPan;
-correo en `Downloads/CORREO_WAGRENIER_2026-11-30.md`: licencia MIT de su
-capa de PC y su reimplementación de RX). Todo integrado; main limpio.
+**Pausa del 30 nov, 23:15, a 49.76 % del juego y 6.14 % del middleware.**
+Codex agotó su cuota de 5 h (y le queda ~15 % de la semanal, que se renueva
+el 6 dic a las 13:49); Antigravity sigue sin cuota hasta el 6 dic. Todo
+integrado; main limpio y sin subir desde 975a937b (push del 30 nov).
+
+Hecho en la tarde del 30 nov: `mw/i3d` pasó de 108 a ~470 funciones (lotes
+generados por forma: listas de 16 bytes; y Codex en ciclo con
+`--file mw/i3d --max 80`); `configure.py` alinea a 8 el final del .text de
+los archivos de gcc 3.2; `send_brief.sh` reenvía Enter si el brief queda
+como borrador; `merge_worker` cuenta bytes de todo el código (middleware
+incluido); objdiff (`tools/objdiff_report.sh`, `report.json`; decomp.dev ya
+no admite proyectos nuevos); parches del port de Mac (dogactor PC, formato
+RPK); R33 (`symbols/inferred_names.tsv`, 142 nombres deducidos);
+`docs/briefs/files/mw/i3d.txt` (nota y técnicas para los lotes de i3d).
+
+Para retomar Codex en i3d: quitar la pausa en `codex.env` y `nohup sh
+tools/orca/next_batch.sh codex --file mw/i3d --max 80 --names 10 --budget 500
+--tries 8 --loop >> build/workers/codex-loop.log 2>&1 &` (vaciar antes
+`DROPPED` si contiene mw/i3d).
 
 Al reanudar:
 
