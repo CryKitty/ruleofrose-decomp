@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
+#include "mw/i3dpicture.h"
 extern unsigned long long *func_0021B4D0(unsigned long long *, int, int, int);
 extern void func_00236D78(I3dMatrix, I3dMatrix, float);
 extern void func_00236E00(I3dMatrix, I3dMatrix, float);
@@ -106,7 +107,13 @@ void *func_00219D68(I3dClut *theClut, void *thePacket, int theUnused, int theSiz
     return func_00219D10(theClut, thePacket, theSize);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D80);
+void func_00219D80(void *thePicture, int theTcc)
+{
+    struct I3dPicture *picture = (struct I3dPicture *)thePicture;
+    register unsigned long long tcc PS2_REG("$5") = (unsigned long long)theTcc << 34;
+
+    picture->m_tex0 = (picture->m_tex0 & ~(1ULL << 34)) | tcc;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DA8);
 
