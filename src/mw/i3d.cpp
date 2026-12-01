@@ -129,7 +129,12 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DF0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E10);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E30);
+void func_00219E30(struct I3dPicture *thePicture, int theLodBias)
+{
+    register unsigned long long lodBias PS2_REG("$5") = (unsigned long long)theLodBias << 32;
+
+    thePicture->m_tex1 = (thePicture->m_tex1 & ~(0xFFFULL << 32)) | lodBias;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E58);
 

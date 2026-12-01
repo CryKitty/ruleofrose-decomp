@@ -5,7 +5,8 @@
 struct I3dPicture {
     unsigned char m_pad00[0x18];
     unsigned long long m_tex0;      // +0x18: GS TEX0 register
-    unsigned char m_pad20[0x30];
+    unsigned long long m_tex1;      // +0x20: GS TEX1 register
+    unsigned char m_pad28[0x28];
     void *m_pixels;                 // +0x50: the picture's pixel data (asserted non-null in MagScene::func_00131A28)
     unsigned char m_pad54[0xDC];
 }; // size 0x130
