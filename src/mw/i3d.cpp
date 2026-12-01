@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
+extern int rxSndChangeThread(int);
 typedef struct I3dPacketList I3dPacketList;
 extern I3dPacketList *func_00224368(I3dPacketList *, int, int, unsigned int);
 typedef struct I3cQuery I3cQuery;
@@ -3031,6 +3032,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C68);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237CC8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237CE8);
+int func_00237CE8(int theThread)
+{
+    return rxSndChangeThread(theThread);
+}
+
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303C60);
