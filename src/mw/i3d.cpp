@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+#include "sdk/libvu0.h"
 typedef struct I3dPacketList I3dPacketList;
 extern I3dPacketList *func_00224368(I3dPacketList *, int, int, unsigned int);
 typedef struct I3cQuery I3cQuery;
@@ -2987,7 +2988,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237788);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002377D0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237818);
+void func_00237818(I3dMatrix theOut, I3dMatrix theIn, float theRot)
+{
+    return sceVu0RotMatrixX(theOut, theIn, theRot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237830);
 
