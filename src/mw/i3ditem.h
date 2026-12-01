@@ -44,6 +44,15 @@ typedef struct tag_I3rRoot_s {
 
 typedef struct I3dClut I3dClut;
 
+typedef struct I3dPacketState I3dPacketState;
+
+/* Render-stage prefix used by the packet wrappers. */
+typedef struct tag_I3dRenderStage_s {
+    unsigned char m_pad00[0x818];
+    I3dPacketState *m_unk818;
+    I3dPacketState *m_unk81C;
+} I3dRenderStage;
+
 /* The low 24 bits of a word, as the library extracts them (shifts). */
 #define I3D_U24(x) (((unsigned int)(x) << 8) >> 8)
 
