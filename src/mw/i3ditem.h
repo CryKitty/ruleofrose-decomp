@@ -33,6 +33,7 @@ typedef struct I3rRootInfo {
     unsigned char m_pad00[0x10];
     I3dMatrix *m_unk10;
     I3dMatrix *m_unk14;
+    const char **m_unk18;
 } I3rRootInfo;
 
 typedef struct tag_I3rRoot_s {
