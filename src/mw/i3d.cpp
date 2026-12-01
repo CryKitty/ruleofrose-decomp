@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
+extern void func_00236D78(I3dMatrix, I3dMatrix, float);
+extern void func_00236E00(I3dMatrix, I3dMatrix, float);
+extern void func_00236E88(I3dMatrix, I3dMatrix, float);
 extern int rxSndChangeThread(int);
 typedef struct I3dPacketList I3dPacketList;
 extern I3dPacketList *func_00224368(I3dPacketList *, int, int, unsigned int);
@@ -2890,7 +2893,12 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E00);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E88);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236F10);
+void func_00236F10(I3dMatrix theOut, I3dMatrix theIn, const I3dVector theAngles)
+{
+    func_00236E88(theOut, theIn, theAngles[2]);
+    func_00236E00(theOut, theOut, theAngles[1]);
+    return func_00236D78(theOut, theOut, theAngles[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236F60);
 
