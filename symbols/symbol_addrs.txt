@@ -721,6 +721,7 @@ DisplayMessage__vfunc_01 = 0x001F6C84; // type:func // provenance=vtable-slot
 SeManager__vfunc_01 = 0x001F6EF0; // type:func // provenance=vtable-slot
 VoiceManager__vfunc_01 = 0x001F73E8; // type:func // provenance=vtable-slot
 ScenePlaySingle__vfunc_01 = 0x001F767C; // type:func // provenance=vtable-slot
+sfaoap_OutputServer = 0x001F76B0; // type:func size:0x30 // provenance=donor-re4review
 ScenePlay__vfunc_06 = 0x001F7DC8; // type:func // provenance=vtable-slot
 ScenePlay__vfunc_03 = 0x001F7E48; // type:func // provenance=vtable-slot
 ScenePlay__vfunc_05 = 0x001F7E50; // type:func // provenance=vtable-slot
@@ -752,7 +753,6 @@ TskEnemyTurn__vfunc_03 = 0x00203494; // type:func // provenance=vtable-slot
 TskEnemyTurn__vfunc_06 = 0x002034D8; // type:func // provenance=vtable-slot
 TskEnemyTurn__vfunc_04 = 0x002035D8; // type:func // provenance=vtable-slot
 TskEnemyTurn__vfunc_02 = 0x0020395C; // type:func // provenance=vtable-slot
-release__11PS2Renderer = 0x002049D4; // type:func size:0x2C // provenance=donor-drivereu
 EventTestTask__vfunc_06 = 0x002168BC; // type:func // provenance=vtable-slot
 EventTestTask__vfunc_03 = 0x002168F0; // type:func // provenance=vtable-slot
 EventTestTask__vfunc_04 = 0x002168F8; // type:func // provenance=vtable-slot
@@ -1882,7 +1882,7 @@ _strtod_r = 0x0027AA08; // type:func size:0xF14 // provenance=sce-sdb
 strtod = 0x0027B920; // type:func size:0x24 // provenance=donor-suikot-layout
 strtodf = 0x0027B948; // type:func size:0x28 // provenance=sce-sdb
 _strtol_r = 0x0027B970; // type:func size:0x238 // provenance=sce-sdb
-strtol = 0x0027BBA8; // type:func size:0x2C // provenance=donor-uo
+strtol = 0x0027BBA8; // type:func size:0x2C // provenance=donor-suikot-layout
 __sprint = 0x0027BBD8; // type:func size:0x48 // provenance=sce-sdb
 __sbprintf = 0x0027BC20; // type:func size:0xB4 // provenance=sce-sdb
 _vfprintf_r = 0x0027BD50; // type:func size:0x1670 // provenance=sce-sdb

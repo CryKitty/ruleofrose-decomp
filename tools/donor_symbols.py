@@ -101,6 +101,10 @@ DONORS = [
      "95ebb46b079f3f0c3ba1ece75397188cda26c7b23db4133e5c9b7ff935f897c8", ".text", None),
     ("ff2kr", "disc/ff2_kr/SCKA_200.23",
      "44b0e7e947f0f17452f64281d3fb5e05e1d7929ba611995b9a27386a0ae560d7", ".text", None),
+    # Resident Evil 4 review debug build (SLPS_000.00 on the "RE4 Review" disc,
+    # mastered 2005-06-30; Capcom, SN ProDG GCC, .symtab + .mdebug): SDK 3.0.
+    ("re4review", "disc/re4review/SLPS_000.00",
+     "8dd10fbdcc506ee9534dbfd3ab1376a766e4db6fe052b793f13693e73e7b58f7", ".text", None),
     # Tried 2026-11-29 and left out: Sakura Taisen 3 (SLPM-65900) and Steamboy
     # (SLPS-25502, demo SLPM-60265) keep DWARF 1 names (tools/dwarf1.py reads
     # them) but are Metrowerks builds: 0 and 3 matches, and those 3 are the

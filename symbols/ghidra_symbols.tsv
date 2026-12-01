@@ -718,6 +718,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 001f6ef0	method	SeManager	vfunc_01	0	vtable-slot			
 001f73e8	method	VoiceManager	vfunc_01	0	vtable-slot			
 001f767c	method	ScenePlaySingle	vfunc_01	0	vtable-slot			
+001f76b0	function		sfaoap_OutputServer	30	donor-re4review	sfaoap_OutputServer		
 001f7dc8	method	ScenePlay	vfunc_06	0	vtable-slot			
 001f7e48	method	ScenePlay	vfunc_03	0	vtable-slot			
 001f7e50	method	ScenePlay	vfunc_05	0	vtable-slot			
@@ -749,7 +750,6 @@ addr	kind	class	name	size	source	mangled	signature	params
 002034d8	method	TskEnemyTurn	vfunc_06	0	vtable-slot			
 002035d8	method	TskEnemyTurn	vfunc_04	0	vtable-slot			
 0020395c	method	TskEnemyTurn	vfunc_02	0	vtable-slot			
-002049d4	function		release__11PS2Renderer	2c	donor-drivereu	release__11PS2Renderer		
 002168bc	method	EventTestTask	vfunc_06	0	vtable-slot			
 002168f0	method	EventTestTask	vfunc_03	0	vtable-slot			
 002168f8	method	EventTestTask	vfunc_04	0	vtable-slot			
@@ -1879,7 +1879,7 @@ addr	kind	class	name	size	source	mangled	signature	params
 0027b920	function		strtod	24	donor-suikot-layout	strtod		
 0027b948	function		strtodf	28	sce-sdb	strtodf		
 0027b970	function		_strtol_r	238	sce-sdb	_strtol_r		
-0027bba8	function		strtol	2c	donor-uo	strtol		
+0027bba8	function		strtol	2c	donor-suikot-layout	strtol		
 0027bbd8	function		__sprint	48	sce-sdb	__sprint		
 0027bc20	function		__sbprintf	b4	sce-sdb	__sbprintf		
 0027bd50	function		_vfprintf_r	1670	sce-sdb	_vfprintf_r		
