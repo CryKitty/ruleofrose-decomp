@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+typedef struct I3dPacketList I3dPacketList;
+extern I3dPacketList *func_00224368(I3dPacketList *, int, int, unsigned int);
 typedef struct I3cQuery I3cQuery;
 typedef int (*I3cBoundsTest)(const float *, const float *, const float *);
 typedef int (*I3cTriangleTest)(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, I3dMatrix *);
@@ -626,7 +628,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223E20);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224050);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002242E8);
+I3dPacketList *func_002242E8(I3dPacketList *theList, int theMode, int theUnk, unsigned int theCount)
+{
+    return func_00224368(theList, theMode, theUnk, theCount);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224300);
 
