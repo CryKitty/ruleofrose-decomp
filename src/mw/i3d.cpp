@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+extern float D_002DB340[4];
 extern void func_002372D0(float *, const float *);
 extern float D_002DB330[4];
 extern int func_00219C70(I3dClut *);
@@ -241,7 +242,10 @@ void func_0021C100(const float *theVector)
     func_002372D0(D_002DB330, theVector);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C120);
+void func_0021C120(const float *theVector)
+{
+    func_002372D0(D_002DB340, theVector);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C140);
 
