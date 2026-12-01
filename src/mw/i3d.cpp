@@ -831,7 +831,14 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C38);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C78);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228CD0);
+void func_00228CD0(I3dRenderList *theList)
+{
+    theList->m_unk00 = 0;
+    theList->m_unk04 = 0;
+    theList->m_unk08 = 0;
+    theList->m_unk0C = 0;
+    theList->m_unk10 = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303600);
 

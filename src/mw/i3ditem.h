@@ -52,6 +52,14 @@ typedef struct I3dViewport {
     int m_unk04;
 } I3dViewport;
 
+typedef struct I3dRenderList {
+    int m_unk00;
+    int m_unk04;
+    int m_unk08;
+    void *m_unk0C;
+    int m_unk10;
+} I3dRenderList;
+
 /* Render-stage prefix used by the packet wrappers. */
 typedef struct tag_I3dRenderStage_s {
     unsigned char m_pad00[0x818];
