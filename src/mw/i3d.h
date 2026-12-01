@@ -98,7 +98,7 @@ int func_0021F250(I3dDraw *theDraw);                     // trash overrun
 void func_0021F760(I3dDraw *theDraw);
 void *func_0021F1F8(I3dDraw *theDraw);                   // DMA tag of the packet
 int func_00237C68(const char *theFormat, ...);           // printf
-void func_002325A8(I3cQuery *theQuery, float *theCapsule, float (*theMat)[4][4]);
+int func_002325A8(I3cQuery *theQuery, float *theCapsule, float (*theMat)[4][4]);
 
 int func_0022B518(void *theRoot);                        // unpack a motion; 0 = ok
 int func_0022B6F8(void *theRoot);                        // number of nodes
