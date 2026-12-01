@@ -1141,7 +1141,10 @@ int func_0022B020(I3rItem *theItem, int theN) { return theItem->m_data[2].m_entr
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B038);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B078);
+int func_0022B078(I3rItem *theItem, const char *theName)
+{
+    return func_0022C1F8(&theItem->m_data[2], theName) != -1;
+}
 
 I3rItemEntry *func_0022B0A0(I3rItem *theItem) { return theItem->m_data[2].m_entries; }
 
