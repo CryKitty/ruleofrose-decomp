@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+extern void *func_0021C960(void *, const I3dMatrix *, int, const I3dVector *,
+                          const I3dVector *, const I3dVector *, const I3dVector *,
+                          const unsigned char *);
 struct I3dPicture;
 extern int func_00219A98(struct I3dPicture *);
 extern float D_002DB340[4];
@@ -339,7 +342,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D378);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB18);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB40);
+void *func_0021DB40(void *thePacket, const I3dMatrix *theMatrix, int theCount,
+                   const I3dVector *theTexCoords, const I3dVector *theColor,
+                   const I3dVector *thePositions, const unsigned char *theFlags)
+{
+    return func_0021C960(thePacket, theMatrix, theCount, theTexCoords,
+                         theColor, 0, thePositions, theFlags);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB60);
 

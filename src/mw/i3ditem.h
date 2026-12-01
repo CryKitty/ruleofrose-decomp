@@ -27,6 +27,7 @@ typedef struct I3rItem {
     I3rItemData *m_data;            /* +0x08 */
 } I3rItem;
 
+typedef float I3dVector[4];
 typedef float I3dMatrix[4][4];
 
 typedef struct I3rRootInfo {
