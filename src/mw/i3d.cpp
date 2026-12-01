@@ -1817,7 +1817,12 @@ I3rItemData *func_0022D500(I3rItem *theItem) { return &theItem->m_data[1]; }
 
 int func_0022D510(I3rItem *theItem) { return theItem->m_data[1].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D520);
+void func_0022D520(I3rItemData *theData)
+{
+    if (theData->m_unk4 != 0) {
+        theData->m_unk4 = theData->m_unk4 - (__SIZE_TYPE__)theData;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D538);
 
