@@ -75,7 +75,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002193F0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002197C8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219A98);
+int func_00219A98(struct I3dPicture *thePicture)
+{
+    return func_00227C60((I3dTextureResource *)thePicture);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219AB0);
 
