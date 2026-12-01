@@ -46,6 +46,12 @@ typedef struct I3dClut I3dClut;
 
 typedef struct I3dPacketState I3dPacketState;
 
+/* Viewport prefix used when rebuilding its packet state. */
+typedef struct I3dViewport {
+    int m_unk00;
+    int m_unk04;
+} I3dViewport;
+
 /* Render-stage prefix used by the packet wrappers. */
 typedef struct tag_I3dRenderStage_s {
     unsigned char m_pad00[0x818];

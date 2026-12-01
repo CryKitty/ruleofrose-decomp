@@ -1,11 +1,8 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
-int func_00223D18(I3dPacketState *, void *);
-int func_00223C78(I3dPacketState *, void *);
-int func_00223D18(I3dPacketState *, void *);
-int func_00223C78(I3dPacketState *, void *);
-int func_00223D18(I3dPacketState *, void *);
-int func_00223C78(I3dPacketState *, void *);
+extern int func_00228970(I3dViewport *);
+extern int func_00223D18(I3dPacketState *, void *);
+extern int func_00223C78(I3dPacketState *, void *);
 void *func_00219D10(I3dClut *, void *, int);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218500);
@@ -806,7 +803,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228820);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228920);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228940);
+int func_00228940(I3dViewport *theViewport, int theX)
+{
+    theViewport->m_unk00 = theX;
+    return func_00228970(theViewport);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228958);
 
