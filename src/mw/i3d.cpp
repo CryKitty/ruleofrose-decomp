@@ -1102,7 +1102,10 @@ I3dMatrix *func_0022B488(I3rRoot *theRoot, int theNode)
     return &theRoot->m_unk10->m_unk10[theNode];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4A0);
+I3dMatrix *func_0022B4A0(I3rRoot *theRoot, int theNode)
+{
+    return &theRoot->m_unk10->m_unk14[theNode];
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4B8);
 
