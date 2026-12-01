@@ -2,6 +2,7 @@
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
+extern int func_00236168(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern float func_00233650(const I3dVector, const I3dVector, const I3dVector, float *);
 extern unsigned long long *func_0021B4D0(unsigned long long *, int, int, int);
 extern void func_00236D78(I3dMatrix, I3dMatrix, float);
@@ -2946,7 +2947,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235440);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002354B8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002355C8);
+int func_002355C8(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theLinePoint, const I3dVector theLineDir)
+{
+    return func_00236168(theLinePoint, theLineDir, theCapsule, theAxis, 0, 0) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235608);
 
