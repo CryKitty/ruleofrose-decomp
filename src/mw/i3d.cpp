@@ -115,7 +115,13 @@ void func_00219D80(void *thePicture, int theTcc)
     picture->m_tex0 = (picture->m_tex0 & ~(1ULL << 34)) | tcc;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DA8);
+void func_00219DA8(void *thePicture, int theTfx)
+{
+    struct I3dPicture *picture = (struct I3dPicture *)thePicture;
+    register unsigned long long tfx PS2_REG("$5") = (unsigned long long)theTfx << 35;
+
+    picture->m_tex0 = (picture->m_tex0 & ~(3ULL << 35)) | tfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DD0);
 
