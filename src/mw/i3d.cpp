@@ -3034,7 +3034,22 @@ void func_00236A80(I3dVector theOut, const I3dVector theLeft, const I3dVector th
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A80);
 #endif
 
+// NON_MATCHING: 16/16 differ, 19 edits
+#ifdef NON_MATCHING
+void func_00236A98(I3dVector theOut, const I3dVector theLeft, const I3dVector theRight, float theWeight)
+{
+    float rightWeight = 1.0f - theWeight;
+    const float *end = theRight + 4;
+
+    do {
+        float left = *theLeft++ * theWeight;
+        float right = *theRight++ * rightWeight;
+        *theOut++ = left + right;
+    } while (theRight != end);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A98);
+#endif
 
 // NON_MATCHING: 14/14 differ, 17 edits
 #ifdef NON_MATCHING
