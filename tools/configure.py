@@ -70,11 +70,16 @@ def compile_cmd(name, src, out, extra=""):
     by the game's own assembler (ee-gcc 2.96's binutils 2.10-ee): the
     3.2 assembler pads our INCLUDE_ASM pieces (a `.set reorder` after a
     piece, or a `.align`, leaves extra zero words; measured 2026-11-30),
-    and the compiled code is the same instructions either way."""
+    and the compiled code is the same instructions either way. The 3.2
+    assembler also pads the end of .text to its 8-byte alignment (mw/i3d's
+    last function, func_00237CE8, ends at 0x237CFC and the game has a nop
+    up to 0x237D00); the old one does not, so a `.p2align 3` is appended to
+    the compiler's output before assembling."""
     comp, flags = toolchain(name)
     if comp == COMPILER:
         return f"ee-cc {comp} {flags} {extra} -c {src} -o {out}"
     return (f"ee-cc {comp} {flags} {extra} -S {src} -o {out}.s"
+            f" && printf '\\t.section .text\\n\\t.p2align 3\\n' >> {out}.s"
             f" && ee-cc {COMPILER} -G0 -I. -I../include -Wa,-I.. -c {out}.s -o {out}")
 C_PREAMBLE = '#include "ror.h"\n#include "include_asm.h"'  # of a --new file
 ASFLAGS = "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -Iinclude"
