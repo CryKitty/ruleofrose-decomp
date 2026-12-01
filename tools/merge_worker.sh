@@ -73,7 +73,8 @@ fi
 BRANCH="$(git branch --show-current)"
 [ "$CHECK" = "--check" ] || ! dirty || { echo "$MAIN has uncommitted changes"; exit 1; }
 
-progress() { "$PY" tools/progress.py | sed -n 2p | awk '{print $5, "B,", $8}'; }
+# matched bytes of all code (game + middleware + sdk: mw/i3d counts too), and the game's %
+progress() { "$PY" tools/progress.py | sed -n 2,4p | awk '{b = $5; gsub(",", "", b); s += b; if (NR == 1) p = $8} END {print s, "B,", p}'; }
 
 # Unmerged commits, oldest first.
 COMMITS="$(git cherry "$BRANCH" "wt/$NAME" | sed -n 's/^+ //p')"
