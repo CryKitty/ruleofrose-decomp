@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+extern void func_002372D0(float *, const float *);
+extern float D_002DB330[4];
 extern int func_00219C70(I3dClut *);
 extern int func_0022C1F8(I3rItemData *, const char *);
 extern int func_00228970(I3dViewport *);
@@ -234,7 +236,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BFE8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C068);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C100);
+void func_0021C100(const float *theVector)
+{
+    func_002372D0(D_002DB330, theVector);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C120);
 
