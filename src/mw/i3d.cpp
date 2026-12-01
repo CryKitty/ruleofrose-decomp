@@ -2993,7 +2993,10 @@ void func_00237818(I3dMatrix theOut, I3dMatrix theIn, float theRot)
     return sceVu0RotMatrixX(theOut, theIn, theRot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237830);
+void func_00237830(I3dMatrix theOut, I3dMatrix theIn, float theRot)
+{
+    return sceVu0RotMatrixY(theOut, theIn, theRot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237848);
 
