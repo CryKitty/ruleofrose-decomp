@@ -1222,7 +1222,12 @@ I3dMatrix *func_0022B4A0(I3rRoot *theRoot, int theNode)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4B8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4E8);
+void func_0022B4E8(unsigned int *theOffset, const void *theBase)
+{
+    if (*theOffset != 0) {
+        *theOffset += (__SIZE_TYPE__)theBase;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B500);
 
