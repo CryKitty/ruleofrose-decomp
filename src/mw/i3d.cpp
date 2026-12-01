@@ -2687,7 +2687,11 @@ int func_002314E8(const float *theRay, unsigned short *theTriangle, I3dVector *t
     return func_002312E0(theRay, theTriangle, theVertices, theQuery, theNode, theTwoSided, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231508);
+int func_00231508(const float *theRay, unsigned short *theTriangle, I3dVector *theVertices,
+                  I3cQuery *theQuery, int theNode, unsigned char theTwoSided)
+{
+    return func_002312E0(theRay, theTriangle, theVertices, theQuery, theNode, theTwoSided, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231528);
 
