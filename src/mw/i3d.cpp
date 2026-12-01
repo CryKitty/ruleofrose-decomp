@@ -1,5 +1,11 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+typedef struct I3cQuery I3cQuery;
+typedef int (*I3cBoundsTest)(const float *, const float *, const float *);
+typedef int (*I3cTriangleTest)(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, I3dMatrix *);
+extern int func_00232120(I3cQuery *, float *, I3dMatrix *, I3cBoundsTest, I3cTriangleTest, unsigned char);
+extern int D_002348F8(const float *, const float *, const float *);
+extern int func_00231528(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, I3dMatrix *);
 extern int func_0022B280(I3rRoot *, int);
 extern int func_00227C60(I3dTextureResource *);
 extern void *func_0021C960(void *, const I3dMatrix *, int, const I3dVector *,
@@ -2427,7 +2433,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231EB0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231ED0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002324B8);
+int func_002324B8(I3cQuery *theQuery, float *theSphere, I3dMatrix *theMat)
+{
+    return func_00232120(theQuery, theSphere, theMat, D_002348F8, func_00231528, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002324E0);
 

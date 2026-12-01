@@ -85,7 +85,7 @@ const char *func_0022BFE0(void *theColli, unsigned short theNode);  // node name
 int func_0022C010(void *theColli);                       // number of groups
 const char *func_0022C018(void *theColli, unsigned short theGroup);  // group name
 void func_0022C1D8(void *theColli, int);
-void func_002324B8(I3cQuery *theQuery, float *theSphere, float (*theMat)[4][4]);
+int func_002324B8(I3cQuery *theQuery, float *theSphere, float (*theMat)[4][4]);
 void func_00232508(I3cQuery *theQuery, float *theSegment, float (*theMat)[4][4]);
 int func_0021EB28();                                     // 0 if not set up yet
 int func_0021F1A8(int theType);                          // sizeof of an i3d type
