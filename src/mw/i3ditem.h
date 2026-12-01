@@ -27,6 +27,21 @@ typedef struct I3rItem {
     I3rItemData *m_data;            /* +0x08 */
 } I3rItem;
 
+typedef float I3dMatrix[4][4];
+
+typedef struct I3rRootInfo {
+    unsigned char m_pad00[0x10];
+    I3dMatrix *m_unk10;
+    I3dMatrix *m_unk14;
+} I3rRootInfo;
+
+typedef struct tag_I3rRoot_s {
+    unsigned char m_pad00[0x10];
+    I3rRootInfo *m_unk10;
+    unsigned char m_pad14[4];
+    I3rItemData *m_unk18;
+} I3rRoot;
+
 /* The low 24 bits of a word, as the library extracts them (shifts). */
 #define I3D_U24(x) (((unsigned int)(x) << 8) >> 8)
 

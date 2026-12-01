@@ -1080,7 +1080,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B330);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B350);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B370);
+int func_0022B370(I3rRoot *theRoot)
+{
+    return I3D_U24(theRoot->m_unk18[3].m_unk4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B388);
 
