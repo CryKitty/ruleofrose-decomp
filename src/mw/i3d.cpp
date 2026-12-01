@@ -280,7 +280,6 @@ void func_0021C120(const float *theVector)
 
 // NON_MATCHING: 4/23 differ, 4 edits
 #ifdef NON_MATCHING
-#include "target.h"
 unsigned long long *func_0021C140(unsigned long long *thePacket, unsigned long long theVertex0,
                                   unsigned long long theVertex1, unsigned long long theColor)
 {
@@ -2943,7 +2942,23 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369F0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A08);
 
+// NON_MATCHING: 16/17 differ, 28 edits
+#ifdef NON_MATCHING
+void func_00236A38(I3dVector theOut, const I3dVector theLeft, const I3dVector theRight)
+{
+    float x = theLeft[0] + theRight[0];
+    float y = theLeft[1] + theRight[1];
+    float z = theLeft[2] + theRight[2];
+    float w = theLeft[3] + theRight[3];
+
+    theOut[0] = x;
+    theOut[1] = y;
+    theOut[2] = z;
+    theOut[3] = w;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A38);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A50);
 
