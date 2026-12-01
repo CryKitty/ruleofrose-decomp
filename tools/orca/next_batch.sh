@@ -276,6 +276,9 @@ brief() {   # $1: section heading in WORKER_BRIEF.md
 if [ -n "$NEW" ]; then text=$(brief "## First brief (fresh session)"); else text=$(brief "## Follow-up brief (same session)"); fi
 [ -n "$text" ] || { echo "no brief text found in docs/WORKER_BRIEF.md"; exit 1; }
 text=$(printf '%s' "$text" | sed -e "s|<STATE>|$STATE|g" -e "s|<NAME>|$NAME|g" -e "s|<FILE>|$FILE|g" -e "s|<FUNCS>|$funcs|g" -e "s|<TRIES>|$TRIES|g")
+# a file's own notes (docs/briefs/files/<file>.txt), e.g. mw/i3d is C on ee-gcc 3.2
+[ -f "docs/briefs/files/$FILE.txt" ] && text="$text $(tr '
+' ' ' < "docs/briefs/files/$FILE.txt")"
 
 echo "$NAME -> $FILE: $funcs"
 if [ -n "$DRY" ]; then echo "$text"; exit 0; fi
