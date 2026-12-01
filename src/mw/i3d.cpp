@@ -1769,7 +1769,12 @@ void func_0022D428(I3rItemData *theData)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D440);
+void func_0022D440(I3rItemData *theData)
+{
+    if (theData->m_unk0 != 0) {
+        theData->m_unk0 = theData->m_unk0 - (__SIZE_TYPE__)theData;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D458);
 
