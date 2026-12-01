@@ -1375,7 +1375,12 @@ void func_0022C7E0(I3rItemData *theData)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C7F8);
+void func_0022C7F8(I3rItemData *theData)
+{
+    if (theData->m_unk0 != 0) {
+        theData->m_unk0 = theData->m_unk0 + (__SIZE_TYPE__)theData;
+    }
+}
 
 unsigned int func_0022C810(I3rItem *theItem) { return I3D_U24(theItem->m_data->m_unk4); }
 
