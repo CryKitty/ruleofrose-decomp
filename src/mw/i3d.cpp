@@ -2470,7 +2470,12 @@ int func_002325A8(I3cQuery *theQuery, float *theCapsule, I3dMatrix *theMat)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002325D0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002331F0);
+extern int D_00232BE8(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, I3dMatrix *);
+
+int func_002331F0(I3cQuery *theQuery, float *theShape, I3dMatrix *theMat)
+{
+    return func_00232120(theQuery, theShape, theMat, func_00234C30, D_00232BE8, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233218);
 
