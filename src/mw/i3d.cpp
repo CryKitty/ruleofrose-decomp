@@ -2979,7 +2979,22 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A50);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A68);
 
+// NON_MATCHING: 11/11 differ, 15 edits
+#ifdef NON_MATCHING
+void func_00236A80(I3dVector theOut, const I3dVector theLeft, const I3dVector theRight)
+{
+    float *end = theOut + 4;
+
+    do {
+        *theOut = *theLeft * *theRight;
+        ++theOut;
+        ++theLeft;
+        ++theRight;
+    } while (theOut != end);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A80);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A98);
 
