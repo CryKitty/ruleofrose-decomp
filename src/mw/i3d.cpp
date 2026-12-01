@@ -2476,7 +2476,10 @@ unsigned int func_0022E720(I3rItem *theItem) { return I3D_U24(theItem->m_data[3]
 
 I3rItemEntry *func_0022E738(I3rItem *theItem, int theN) { return &theItem->m_data[3].m_entries[theN]; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E750);
+int func_0022E750(I3rItem *theItem, const char *theName)
+{
+    return func_0022C1F8(&theItem->m_data[3], theName);
+}
 
 int func_0022E770(I3rItem *theItem, int theN) { return theItem->m_data[3].m_entries[theN].m_unkC; }
 
