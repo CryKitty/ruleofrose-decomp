@@ -3030,7 +3030,24 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A80);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A98);
 
+// NON_MATCHING: 14/14 differ, 17 edits
+#ifdef NON_MATCHING
+void func_00236AC8(I3dVector theOut, const I3dVector theIn, float theMin, float theMax)
+{
+    const float *end = theIn + 4;
+
+    do {
+        float value = *theIn++;
+        if (value < theMin)
+            value = theMin;
+        if (value > theMax)
+            value = theMax;
+        *theOut++ = value;
+    } while (theIn != end);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AC8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AF0);
 
