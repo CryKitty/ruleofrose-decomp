@@ -809,7 +809,11 @@ int func_00228940(I3dViewport *theViewport, int theX)
     return func_00228970(theViewport);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228958);
+int func_00228958(I3dViewport *theViewport, int theY)
+{
+    theViewport->m_unk04 = theY;
+    return func_00228970(theViewport);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228970);
 
