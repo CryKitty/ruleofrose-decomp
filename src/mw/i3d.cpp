@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+int func_00223C78(I3dPacketState *, void *);
 int func_00223D18(I3dPacketState *, void *);
 int func_00223C78(I3dPacketState *, void *);
 void *func_00219D10(I3dClut *, void *, int);
@@ -503,7 +504,10 @@ int func_00223360(I3dRenderStage *theStage, void *thePacketEnd)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223378);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223398);
+int func_00223398(I3dRenderStage *theStage, void *thePacketEnd)
+{
+    return func_00223C78(theStage->m_unk81C, thePacketEnd);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002233B0);
 
