@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "mw/i3ditem.h"
+extern int func_00219C70(I3dClut *);
 extern int func_0022C1F8(I3rItemData *, const char *);
 extern int func_00228970(I3dViewport *);
 extern int func_00223D18(I3dPacketState *, void *);
@@ -93,7 +94,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E98);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219EB8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219EF8);
+int func_00219EF8(I3dClut *theClut)
+{
+    func_00219C70(theClut);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219F18);
 
