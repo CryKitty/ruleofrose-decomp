@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern void func_00227C58(I3dTextureResource *, I3dTextureCacheNode *);
 extern unsigned long long *func_0021B5A0(unsigned long long *, const I3dRenderStage *);
 extern unsigned long long *func_0021B5D0(unsigned long long *, const I3dRenderStage *);
 extern I3dViewState *func_00223290(I3dRenderStage *);
@@ -1915,7 +1916,12 @@ void func_00227AC8(I3dTextureCacheNode *theNode, int theList, I3dTextureCacheNod
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227AF0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227B38);
+void func_00227B38(I3dTextureCacheNode *theNode, I3dTextureResource *theResource)
+{
+    theNode->m_unk40 = theResource;
+    theNode->m_unk30 = (theNode->m_unk30 & ~1U) | 0x10;
+    func_00227C58(theResource, theNode);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227B70);
 
