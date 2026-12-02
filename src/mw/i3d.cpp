@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern int func_00237C68(const char *, ...);
 extern int func_002246C8(I3dPacketContext *, I3dPacketState *);
 extern I3dTextureCacheNode *func_00227CC8(I3dTextureCache *, int, I3dTextureCacheNode *);
 extern const I3dMatrix D_00303C60;
@@ -1335,7 +1336,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002244F0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224620);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224670);
+int func_00224670(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    I3dPacketPrint *print = (I3dPacketPrint *)theCommand;
+
+    func_00237C68(print->m_format);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224698);
 

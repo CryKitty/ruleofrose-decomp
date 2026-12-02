@@ -170,6 +170,11 @@ typedef struct I3dPacketCall {
     unsigned char m_pad14[0xC];
 } I3dPacketCall;
 
+typedef struct I3dPacketPrint {
+    I3dPacketCommand m_command;
+    const char *m_format;
+} I3dPacketPrint;
+
 typedef struct I3dPacketState {
     unsigned int m_unk00;
     I3dPacketCommand *m_unk04;
