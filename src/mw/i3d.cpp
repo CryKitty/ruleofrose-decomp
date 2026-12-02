@@ -4232,7 +4232,14 @@ void func_00237180(I3dVector theVector)
 #endif
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237188);
+void func_00237188(I3dVector theVector)
+{
+#ifdef TARGET_PS2
+    *(u_long128 *)theVector = i3dZeroQuadword;
+#else
+    __builtin_memset(theVector, 0, sizeof(I3dVector));
+#endif
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237190);
 
