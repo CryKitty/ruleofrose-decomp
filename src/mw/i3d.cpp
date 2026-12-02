@@ -1927,7 +1927,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BBA0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BDB0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BFD8);
+int func_0022BFD8(void *theColli)
+{
+    const I3cRoot *root = (const I3cRoot *)theColli;
+    return root->m_nodeCount;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BFE0);
 
