@@ -2110,7 +2110,27 @@ void func_00227AC8(I3dTextureCacheNode *theNode, int theList, I3dTextureCacheNod
     nodeLink->m_prev = theAnchor;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227AF0);
+void func_00227AF0(I3dTextureCacheNode *theNode, int theList, I3dTextureCacheNode *theAnchor)
+{
+    __SIZE_TYPE__ offset = theList * sizeof(I3dTextureCacheLink);
+    I3dTextureCacheLink *nodeLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)theNode->m_links);
+    I3dTextureCacheLink *anchorLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)theAnchor->m_links);
+    I3dTextureCacheNode *prev = nodeLink->m_prev;
+    I3dTextureCacheLink *prevLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)prev->m_links);
+    I3dTextureCacheLink *nextLink;
+    I3dTextureCacheNode *next;
+
+    prevLink->m_next = nodeLink->m_next;
+    nextLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)nodeLink->m_next->m_links);
+    nodeLink->m_next = theNode;
+    nextLink->m_prev = prev;
+
+    next = anchorLink->m_next;
+    nodeLink->m_next = next;
+    next->m_links[theList].m_prev = theNode;
+    anchorLink->m_next = theNode;
+    nodeLink->m_prev = theAnchor;
+}
 
 void func_00227B38(I3dTextureCacheNode *theNode, I3dTextureResource *theResource)
 {
