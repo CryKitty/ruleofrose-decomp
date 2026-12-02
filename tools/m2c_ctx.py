@@ -148,7 +148,7 @@ def build(name):
     kept = [method.sub("", it) if re.match(r"\s*(?:typedef\s+)?(?:struct|union)\b[^;]*\{", it) else it
             for it in kept]
     text = "\n".join(kept) + "\n"
-    text = fix_incomplete(text, po.class_sizes(pre))
+    text = fix_incomplete(po.fill_incomplete(text), po.class_sizes(pre))
     declared =set(re.findall(r"\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:__attribute__\s*\(\(.*?\)\)\s*)?;", text))
     structs = set(re.findall(r"\btypedef\s+(?:struct|union)\s+\w+\s+([A-Za-z_]\w*)\s*;", text))
     sigs = auto.signatures(1) if auto.SIGS.exists() else {}

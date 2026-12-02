@@ -93,6 +93,21 @@ def m2c_ctx_method_class_and_incomplete():
 
 
 @case
+def fill_incomplete_uses_header_offsets():
+    # a by-value member of a class the converter could not lay out becomes
+    # bytes of its exact slot (MagScene::m_actor, from magscene.h's comments)
+    import perm_official as po
+    t = "typedef struct DogActor DogActor;
+struct MagScene {
+    int a;
+    DogActor m_actor[8];
+    int b;
+};"
+    out = po.fill_incomplete(t)
+    assert "unsigned char m_actor[0x26800];" in out and "int b;" in out, out
+
+
+@case
 def attempt_normalizes_code():
     import attempt
     a = "// ---- declarations\nint f(void) { return 1; } // note"

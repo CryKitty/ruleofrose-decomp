@@ -698,6 +698,78 @@ def unwrap_extern_c(text):
         text = text[:m.start()] + text[m.end():i] + text[i + 1:]
 
 
+_OFFSETS = None
+
+
+def member_offsets():
+    """{class: [(member, offset)]} from the headers' `// +0x..` comments (and
+    m_unkXXXX names), in declaration order: the raw headers, since the
+    preprocessed text has no comments."""
+    global _OFFSETS
+    if _OFFSETS is not None:
+        return _OFFSETS
+    _OFFSETS = {}
+    for d in ("src", "include"):
+        for h in (ROOT / d).rglob("*.h"):
+            text = h.read_text(encoding="utf8", errors="replace")
+            for m in re.finditer(r"^(?:class|struct)\s+(?:__attribute__\s*\(\(.*?\)\)\s*)?([A-Za-z_]\w*)[^;{]*\{", text, re.M):
+                depth, i = 1, m.end()
+                while i < len(text) and depth:
+                    depth += {"{": 1, "}": -1}.get(text[i], 0)
+                    i += 1
+                rows = []
+                for ln in text[m.end():i].split("\n"):
+                    g = re.match(r"^\s*[^/(){};]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*"
+                                 r"(?:__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)\s*)?;\s*//\s*\+0x([0-9A-Fa-f]+)", ln)
+                    if not g:
+                        g = re.match(r"^\s*[^/(){};]*?\b(m_unk([0-9A-Fa-f]+))\s*(?:\[[^\]]*\]\s*)*;", ln)
+                        if g:
+                            rows.append((g.group(1), int(g.group(2), 16)))
+                        continue
+                    rows.append((g.group(1), int(g.group(2), 16)))
+                if rows:
+                    _OFFSETS.setdefault(m.group(1), rows)
+    return _OFFSETS
+
+
+def fill_incomplete(text):
+    """A by-value member whose struct has no definition here (a class the
+    converter could not lay out) made the whole containing struct fail to
+    compile, and everything using it (R35: m_model, m_scene, m_actor;
+    "undefined type struct MagScene"). Such a member becomes bytes of exactly
+    its slot: from its own offset to the next member's, both from the
+    headers' offset comments. Unknown offsets leave it as it was."""
+    offs = member_offsets()
+    defined = set(re.findall(r"\bstruct\s+([A-Za-z_]\w*)\s*(?:__attribute__\s*\(\(.*?\)\)\s*)?\{", text))
+    basic = {"char", "short", "int", "long", "float", "double", "unsigned", "signed", "void", "u8", "s8", "u16",
+             "s16", "u32", "s32", "u64", "s64", "f32", "size_t", "u_long128", "u_int", "u_char", "u_short", "u_long"}
+    member = re.compile(r"^([ \t]+)(?:struct\s+)?([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*);", re.M)
+    typedefs = dict(re.findall(r"\btypedef\s+(?:struct|union)\s+(\w+)\s+(\w+)\s*;", text))
+    other = set(re.findall(r"\btypedef\s+(?!struct|union)[^;]*?\b([A-Za-z_]\w*)\s*;", text))
+
+    def body(m):
+        name, inner = m.group(1), m.group(2)
+        rows = offs.get(name, [])
+        for base in BASES.get(name, []):
+            rows = rows + offs.get(base, [])
+        where = {n: o for n, o in rows}
+
+        def one(mm):
+            typ, field = mm.group(2), mm.group(3)
+            tag = {v: k for k, v in typedefs.items()}.get(typ, typ)
+            if typ in basic or typ in other or tag in defined or "*" in mm.group(0):
+                return mm.group(0)
+            if field not in where:
+                return mm.group(0)
+            o = where[field]
+            later = sorted(v for v in where.values() if v > o)
+            if not later:
+                return mm.group(0)
+            return f"{mm.group(1)}unsigned char {field}[{later[0] - o:#x}];  /* {typ}, not laid out */"
+        return f"struct {name} {{" + member.sub(one, inner) + "\n};"
+    return re.sub(r"\bstruct\s+([A-Za-z_]\w*)\s*\{(.*?)\n\}\s*;", body, text, flags=re.S)
+
+
 def keep_parsable(pre, fn):
     """The preprocessed text with each top-level item kept only when the
     parser accepts it after the ones already kept; the function must stay.
@@ -900,6 +972,7 @@ def prepare(name, fn):
     base = keep_parsable((d / "pre.c").read_text(encoding="utf8", errors="replace"), fn)
     if base is None:
         return None, "the parser rejects the function"
+    base = fill_incomplete(base)
     (d / "base.c").write_text(base, encoding="utf8", newline="\n")
     (d / "helpers.tsv").write_text("".join(f"{c}\t{m}\n" for c, m in sorted(HELPERS.items())),
                                    encoding="utf8", newline="\n")
