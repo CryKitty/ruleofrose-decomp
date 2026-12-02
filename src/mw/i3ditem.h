@@ -291,7 +291,9 @@ typedef struct I3dPacketState {
     unsigned int m_unk08;
     I3dPacketCommand *m_tail;
     I3dDraw *m_unk10;
-    unsigned char m_pad14[0xC];
+    int m_unk14;
+    int m_unk18;
+    int m_unk1C;
     I3dPacketEntry *m_unk20;
     unsigned int m_unk24;
     unsigned int m_unk28;

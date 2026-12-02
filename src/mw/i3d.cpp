@@ -5,6 +5,7 @@
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
+extern struct I3dPacketList *(*const D_003031F0[])(struct I3dPacketList *, int, int, unsigned int);
 extern int func_00237CC8(void);
 extern int func_00224798(I3dDraw *);
 #ifdef TARGET_PS2
@@ -2160,7 +2161,20 @@ I3dPacketList *func_002242E8(I3dPacketList *theList, int theMode, int theUnk, un
     return func_00224368(theList, theMode, theUnk, theCount);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224300);
+int func_00224300(I3dPacketState *theState)
+{
+    if (theState->m_unk24 != 0) {
+        I3dPacketCommand *const next = 0;
+        I3dPacketList *list;
+
+        __builtin_memcpy(&theState->m_tail->m_next, &next, sizeof(next));
+        list = D_003031F0[theState->m_unk14]((I3dPacketList *)theState->m_unk04,
+                                            theState->m_unk18, theState->m_unk1C,
+                                            theState->m_unk24);
+        theState->m_unk04 = (I3dPacketCommand *)list;
+    }
+    return 0;
+}
 
 I3dPacketList *func_00224368(I3dPacketList *theList, int theMode, int theUnk, unsigned int theCount)
 {
