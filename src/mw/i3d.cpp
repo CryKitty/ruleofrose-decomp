@@ -892,7 +892,14 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F228);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F250);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F280);
+void *func_0021F280(I3dDraw *theDraw, unsigned int theCount)
+{
+    unsigned char *end = theDraw->m_unkF8 - theCount * 16;
+
+    end = (unsigned char *)((__SIZE_TYPE__)end & ~(__SIZE_TYPE__)15);
+    theDraw->m_unkF8 = end;
+    return end;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2A0);
 
