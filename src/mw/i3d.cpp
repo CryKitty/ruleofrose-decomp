@@ -1164,7 +1164,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002243A0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224418);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224438);
+int func_00224438(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224440);
 
