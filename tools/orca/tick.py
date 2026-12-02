@@ -127,6 +127,21 @@ def nightly(dry):
         subprocess.Popen([SH, "-c", "nohup sh tools/nightly_check.sh >/dev/null 2>&1 &"], cwd=MAIN)
 
 
+def panel(dry):
+    """The progress panel (tools/orca/status.py, http://127.0.0.1:8765): started
+    again when it does not answer or its collector stopped (checked every
+    minute by the loop, so a dead panel is back within a minute)."""
+    py = os.path.join(MAIN, "tools", ".venv", "Scripts", "python.exe")
+    py = py if os.path.exists(py) else PY
+    script = os.path.join(MAIN, "tools", "orca", "status.py")
+    if subprocess.run([py, script, "--check"], capture_output=True).returncode == 0:
+        return
+    log(f"panel: not answering, started again{' (dry run)' if dry else ''}")
+    if not dry:
+        logf = os.path.join(ST, "status-panel.log").replace("\\", "/")
+        subprocess.Popen([SH, "-c", f'nohup "{py}" "{script}" >> "{logf}" 2>&1 &'], cwd=MAIN)
+
+
 def tick(dry):
     nightly(dry)
     if os.path.exists(os.path.join(ST, "BUILD_FAILED")):
@@ -215,8 +230,14 @@ def main():
         every = int(sys.argv[sys.argv.index("--loop") + 1])
         while True:
             tick(dry)
-            time.sleep(every)
+            for _ in range(max(1, every // 60)):
+                try:
+                    panel(dry)
+                except Exception as e:          # the panel must never stop the workers' ticks
+                    log(f"panel check failed: {e}")
+                time.sleep(60)
     tick(dry)
+    panel(dry)
 
 
 if __name__ == "__main__":
