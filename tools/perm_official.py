@@ -796,6 +796,39 @@ FAKE = re.compile(r"\bvolatile\b|[+\-|^]\s*0\b(?!\.|x)|\*\s*1\b(?!\.)|&\s*-1\b")
 LEADS = ROOT / "build/workers/sektor-leads.tsv"
 
 
+GPRS = [f"${n}" for n in range(2, 26)]            # v0-v1, a0-a3, t0-t7, s0-s7, t8-t9
+FPRS = [f"$f{n}" for n in range(0, 32)]
+
+
+def pin_perms(base, fn):
+    """Register pins (PS2_REG, expanded to asm("$N")) in the target function
+    become choices: the same register, none, or another of its class
+    (PERM_GENERAL), with the usual random passes around them
+    (PERM_RANDOMIZE). Moving or dropping a pin closed several "regs" near
+    misses by hand (R23); decomp-permuter has no pass for it. Unchanged
+    when the function has no pin."""
+    m = re.search(rf"^[^\n;{{}}]*\b{re.escape(fn)}\s*\([^;{{]*\)\s*\{{", base, re.M)
+    if not m:
+        return base
+    depth, i = 0, base.index("{", m.end() - 1)
+    while i < len(base):
+        depth += {"{": 1, "}": -1}.get(base[i], 0)
+        if depth == 0:
+            break
+        i += 1
+    func = base[m.start():i + 1]
+    pins = re.compile(r'\b(?:__asm__|asm)\s*\(\s*"(\$f?\d+|\$[a-z]\w*)"\s*\)')
+    if not pins.search(func):
+        return base
+
+    def choices(g):
+        reg = g.group(1)
+        pool = FPRS if reg.startswith("$f") else GPRS
+        alts = [reg, ""] + [r for r in pool if r != reg]
+        return "PERM_GENERAL(" + ", ".join(f'asm("{r}")' if r else "" for r in alts) + ")"
+    return base[:m.start()] + "PERM_RANDOMIZE(" + pins.sub(choices, func) + ")" + base[i + 1:]
+
+
 def weights_toml():
     return "\n[weight_overrides]\n" + "".join(f"{k} = {v}\n" for k, v in WEIGHTS.items())
 
@@ -852,6 +885,9 @@ def prepare(name, fn):
     code, out = dock(f"cd /work/{rel} && sh compile.sh base.c -o base.o && echo COMPILED")
     if "COMPILED" not in out:
         return None, f"base.c does not compile as {'C' if is_c(name) else 'C++'}: " + out[-300:]
+    pinned = pin_perms(base, fn)
+    if pinned != base:              # after the compile check: the macros are the permuter's
+        (d / "base.c").write_text(pinned, encoding="utf8", newline="\n")
     return d, None
 
 
