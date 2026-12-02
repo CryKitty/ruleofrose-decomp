@@ -1856,7 +1856,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224ED0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224F58);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224FB0);
+int func_00224FB0(const struct Tm2Picture *thePicture)
+{
+    unsigned char imageType = thePicture->ImageType;
+
+    if (imageType == 4) {
+        return (thePicture->ClutColors + 15) >> 4;
+    }
+    if (imageType == 5) {
+        return (thePicture->ClutColors + 255) >> 8;
+    }
+    return 0;
+}
 
 unsigned char *func_00224FF0(struct Tm2Picture *thePicture)
 {
