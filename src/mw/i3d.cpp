@@ -3837,7 +3837,21 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236678);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002367A0);
 
+// NON_MATCHING: 3/3 differ, 3 edits
+#ifdef NON_MATCHING
+void func_00236960(I3dVector theVector)
+{
+#ifdef TARGET_PS2
+    const u_long128 zero = 0;
+#else
+    const u_long128 zero = {{0, 0, 0, 0}};
+#endif
+
+    *(u_long128 *)theVector = zero;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236960);
+#endif
 
 // NON_MATCHING: 6/6 differ, 6 edits
 #ifdef NON_MATCHING
