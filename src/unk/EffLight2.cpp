@@ -88,6 +88,8 @@ extern const EffVec4A8 D_002F2760;
 extern const EffVec4A8 D_002F2770;
 extern "C" const EffVec4A8 D_002F27E0;
 extern const EffVec4A8 D_002F28C0;
+extern const EffVec4A8 D_002F2A60;
+extern const EffVec4A8 D_002F2A70;
 
 extern int D_00298E08;
 extern int D_006E9800;
@@ -1080,7 +1082,35 @@ extern "C" void render__12EffFindItem1PQ24Eff011RENDERPARAM(EffFindItem1 *self)
     }
 }
 
+// NON_MATCHING: 105/165 differ, 12 relocs differ (size 0x294, game 0x298), 21 edits
+#ifdef NON_MATCHING
+extern "C" int EffFindItem1__vfunc_08(EffFindItem1 *self, EffRenderParam *arg1, int arg2, int arg3)
+{
+    int i;
+    const unsigned int tbl1[8] = { 2, 3, 4, 8, 10, 12, 14, 0 };
+    const int tbl2[8] = { 0, 1, 2, 3, 2, 1, 0, -1 };
+    for (i = 0; tbl2[i] != -1; i++) {
+        if (tbl1[i] >= self->m_phase) {
+            break;
+        }
+    }
+    int s3 = func_0021B5A0(func_0021B550(arg3, 0x42, 0x48), arg1->m_unk08);
+    s3 = func_0021B4F8(s3, func_0021B260(arg2, tbl2[i]));
+    int q = arg1->m_unk08;
+    EffVec4A8 vec = D_002F28C0;
+    s3 = func_0021E488(func_0021E5A0(s3, q, 1), &vec);
+    EffCamView *cam = (EffCamView *)(D_00298E08 + 0x2AB70);
+    cam->transform();
+    EffMat4 mat = cam->m_mat;
+    EffVec4A8 scale = D_002F2A60;
+    func_0016FF78(&vec, &self->m_pos, mat.m[3], self->m_zBias);
+    func_00237A40(&mat, &mat, &scale);
+    EffVec4A8 color = D_002F2A70;
+    return func_0021E688(func_0021E690(func_0021E428(s3, &mat), &vec, &color));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", EffFindItem1__vfunc_08);
+#endif
 
 extern "C" void updateZDepth__12EffFindItem1(EffFindItem1 *self)
 {
