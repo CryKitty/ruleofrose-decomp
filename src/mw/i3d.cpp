@@ -3624,7 +3624,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F070);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F160);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F220);
+void *func_0022F220(I3dVector (*theTransforms)[3], int theCount)
+{
+    return __builtin_memset(theTransforms, 0, theCount * sizeof(*theTransforms));
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F240);
 
