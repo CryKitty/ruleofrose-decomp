@@ -70,11 +70,18 @@ typedef struct I3dRenderList {
     int m_unk10;
 } I3dRenderList;
 
+typedef struct I3dRenderStageEntry {
+    unsigned long long m_unk0;
+    unsigned long long m_unk8;
+} I3dRenderStageEntry;
+
 /* Render-stage prefix used by the packet wrappers. */
 typedef struct tag_I3dRenderStage_s {
     unsigned char m_pad00[0x818];
     I3dPacketState *m_unk818;
     I3dPacketState *m_unk81C;
+    unsigned char m_pad820[0x18];
+    I3dRenderStageEntry m_unk838[0x62];
 } I3dRenderStage;
 
 /* The low 24 bits of a word, as the library extracts them (shifts). */
