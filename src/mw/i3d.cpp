@@ -4052,7 +4052,17 @@ void func_00236D78(I3dMatrix theOut, I3dMatrix theIn, float theAngle)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E00);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E88);
+void func_00236E88(I3dMatrix theOut, I3dMatrix theIn, float theAngle)
+{
+    I3dMatrix rotation;
+
+    func_002369B8(rotation);
+    rotation[0][0] = __builtin_cosf(theAngle);
+    rotation[0][1] = -__builtin_sinf(theAngle);
+    rotation[1][0] = __builtin_sinf(theAngle);
+    rotation[1][1] = __builtin_cosf(theAngle);
+    func_00236D30(theOut, rotation, theIn);
+}
 
 void func_00236F10(I3dMatrix theOut, I3dMatrix theIn, const I3dVector theAngles)
 {
