@@ -936,7 +936,11 @@ int func_00223240(I3dRenderStage *theStage, I3dLightState *theLight)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223250);
+int func_00223250(I3dRenderStage *theStage, I3dFogState *theFog)
+{
+    theStage->m_unk830 = theFog;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223260);
 
