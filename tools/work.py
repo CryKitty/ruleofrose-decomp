@@ -330,6 +330,11 @@ def main():
         (ROOT / f"src/{name}.cpp").write_text(assemble(name, a.function, path), encoding="utf8", newline="\n")
         path.rename(path.with_suffix(".done.cpp"))
         if (ROOT / ".git").is_file():   # a worker's worktree: the coordinator builds
+            # a header changed on the way: every file including it must
+            # still match, or the merge refuses the whole batch
+            import includers_check
+            if includers_check.changed_headers() and includers_check.main() != 0:
+                sys.exit("not ready to commit: fix the files above first (tools/includers_check.py)")
             print(f'src/{name}.cpp updated. Commit it: git commit -am "{name}: {a.function}"')
         else:
             print(f"src/{name}.cpp updated. Before committing: tools/dock ninja (build/ok)")
