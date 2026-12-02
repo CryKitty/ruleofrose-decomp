@@ -1550,7 +1550,37 @@ int func_00223A20(I3dPacketState *theState, unsigned char *thePacketEnd)
     return 0;
 }
 
+// NON_MATCHING: 2/16 differ, 2 edits
+#ifdef NON_MATCHING
+unsigned long long *func_00223A68(I3dPacketState *theState, unsigned int theSortKey)
+{
+    register I3dDraw *draw PS2_REG("$15") = theState->m_unk10;
+    register unsigned char *end PS2_REG("$14") = draw->m_unkF8;
+    unsigned char *newEnd;
+    I3dPacketEntry *entry;
+    I3dPacketCommand *command;
+    register I3dPacketState *state PS2_REG("$4") = theState;
+    register I3dPacketCommand *tail PS2_REG("$12");
+    unsigned int start;
+
+    end -= sizeof(*entry);
+    newEnd = end;
+    entry = (I3dPacketEntry *)end;
+    command = (I3dPacketCommand *)entry;
+    __builtin_memcpy(&draw->m_unkF8, &newEnd, sizeof(newEnd));
+    __builtin_memcpy(&theState->m_unk20, &entry, sizeof(entry));
+    tail = theState->m_tail;
+    start = draw->m_unkF4;
+    __builtin_memcpy(&entry->m_sortKey, &theSortKey, sizeof(theSortKey));
+    __builtin_memcpy(&tail->m_next, &command, sizeof(command));
+    __builtin_memcpy(&entry->m_unk08, &start, sizeof(start));
+    state->m_tail = command;
+    ++theState->m_unk24;
+    return (unsigned long long *)(__SIZE_TYPE__)start;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A68);
+#endif
 
 // NON_MATCHING: 6/12 differ, 5 edits
 #ifdef NON_MATCHING

@@ -174,7 +174,8 @@ typedef struct I3dTextureCache {
 } I3dTextureCache;
 
 typedef struct I3dPacketEntry {
-    unsigned char m_pad00[0x8];
+    unsigned int m_sortKey;
+    struct I3dPacketCommand *m_next;
     unsigned int m_unk08;
     unsigned int m_unk0C;
 } I3dPacketEntry;
