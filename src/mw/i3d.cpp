@@ -249,7 +249,19 @@ void *func_0021AA70(I3rItem *theTexture)
     return (void *)(__SIZE_TYPE__)func_0022A8A8(item)->m_unk0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AAD0);
+void *func_0021AAD0(I3rItem *theTexture)
+{
+    I3rItem *item;
+
+    if (!func_0022A988(theTexture)) {
+        return 0;
+    }
+    item = (I3rItem *)func_0022A978(theTexture);
+    if (!func_0022A8D8(item)) {
+        return 0;
+    }
+    return (void *)(__SIZE_TYPE__)func_0022A8C8(item)->m_unk0;
+}
 
 int func_0021AB30(I3rItem *theTexture, float *theRect)
 {
