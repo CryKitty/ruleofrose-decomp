@@ -73,6 +73,11 @@ typedef struct I3mRoot {
     I3mNode *m_nodes;
 } I3mRoot;
 
+typedef struct I3mTrack {
+    unsigned char m_pad00[6];
+    unsigned short m_unk06; /* Keyframe count. */
+} I3mTrack;
+
 typedef struct I3cNode {
     const char *m_name;
     unsigned char m_pad04[8];

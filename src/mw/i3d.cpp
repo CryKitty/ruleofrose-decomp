@@ -3471,7 +3471,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230160);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230258);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230378);
+unsigned short func_00230378(const I3mTrack *theTrack)
+{
+    return theTrack->m_unk06;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230380);
 
