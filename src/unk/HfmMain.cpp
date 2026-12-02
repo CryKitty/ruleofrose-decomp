@@ -2,6 +2,16 @@
 #include "game/gamtrg.h"
 #include "game/gamman.h"
 #include "emy/emy.h"
+extern ACHRstat *D_007A3354;
+extern "C" int func_00118FEC__9MagSystem(void *sys);
+extern "C" int func_00119090__9MagSystem(void *sys);
+extern "C" int func_00169F94(unsigned int oid, int hitType, unsigned int targetOid, float range);
+static inline unsigned int HfmInRange(int n, int lo, int hi)
+{
+    if (n < lo) return 0;
+    if (n > hi) return 0;
+    return 1;
+}
 void *operator new(unsigned int size);
 extern "C" void func_00166A1C(EmyOut *out, int id, void *objStat, EmyMain *parent);
 extern "C" int func_001DA228(void *objStat, int kind, void *param);
@@ -1763,7 +1773,57 @@ extern "C" void HfmOutCounter__vfunc_02(HfmOutCounter *self)
     X_func_00166DA4(self, 0x64);
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", HfmOutCounter__vfunc_03);
+extern "C" int HfmOutCounter__vfunc_03(HfmOutCounter *self)
+{
+    int ret = -1;
+
+    switch (self->m_unk04) {
+    case 0:
+        self->m_unk38++;
+        func_0016649C(self->m_owner, 0);
+        func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+        if ((float)HfmInRange(self->m_unk38, 8, 0x17) != 0.0f) {
+            if (self->m_unk3C == 0 && func_00118FEC__9MagSystem(&D_006E9840) != 9) {
+                self->m_unk3C = 1;
+                register unsigned int pcOid PS2_REG("$6") = (D_007812C0.m_pc != 0) ? D_007812C0.m_pc->m_oid : 0;
+                unsigned int targetPc = pcOid;
+                if (func_00169F94((unsigned int)self->m_unk00, 1, pcOid, 126.4999924f) != 0) {
+                    func_001694CC(self, 0x10);
+                    func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x2C, targetPc, 0);
+                }
+            }
+            if (self->m_unk40 == 0 && func_00119090__9MagSystem(&D_006E9840) != 0xA && func_00119090__9MagSystem(&D_006E9840) != 0xD) {
+                self->m_unk40 = 1;
+                unsigned int targetDog = (D_007A3354 != 0) ? D_007A3354->m_oid : 0;
+                if (func_00169F94((unsigned int)self->m_unk00, 1, targetDog, 126.4999924f) != 0) {
+                    func_001694CC(self, 0x10);
+                    func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x2C, targetDog, 0);
+                }
+            }
+        }
+        if (self->m_unk38 == 0x17) {
+            self->m_unk38 = 0;
+            self->m_unk04 = 2;
+        }
+        break;
+    case 2:
+        if ((unsigned int)self->m_unk38 < 0x1CU) {
+            func_0016649C(self->m_owner, 0);
+            func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+        } else {
+            func_0016649C(self->m_owner, 1);
+            func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+        }
+        if (HfmAnimDone(self, &D_007812C0) != 0) {
+            ret = 7;
+            func_0016649C(self->m_owner, 1);
+            func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+            func_0016649C(self->m_owner, 1);
+        }
+        break;
+    }
+    return ret;
+}
 
 extern "C" void HfmOutCounter__vfunc_04(void)
 {
