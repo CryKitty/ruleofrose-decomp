@@ -117,6 +117,9 @@ def main():
     exclude = {e.strip() for e in args.exclude.split(",") if e.strip()}
     by = skipped_by()
     skip = set() if args.skipped else set(by)
+    # hand-written VU0/COP0 code is never handed out, --skipped or not
+    # (2026-12-02: a whole Codex batch of VU0 functions came back empty)
+    skip |= skipped() - set(by)
 
     files = [args.file] if args.file else sorted(
         str(p.relative_to(ROOT / "src").with_suffix("")).replace("\\", "/") for p in (ROOT / "src").rglob("*.cpp"))
