@@ -18,12 +18,12 @@ findings and the roadmap.
 | | |
 |---|---|
 | Matching build | ✅ SHA-1 `fa157dc8…1997` of the load image, with C++ linked in |
-| Decompiled | 571,044 of 1,147,560 bytes of game code (49.76%), byte for byte, in 128 of 135 game files (the rest of their functions still asm); 115 of them also pass a modern 32-bit g++ and clang++ (`tools/host_check.py`) for the ports; `tools/progress.py` |
+| Decompiled | 578,480 of 1,147,560 bytes of game code (50.41%), byte for byte, in 128 of 135 game files (the rest of their functions still asm); 115 of them also pass a modern 32-bit g++ and clang++ (`tools/host_check.py`) for the ports; `tools/progress.py` |
 | File split | 341 files ([config/splits.tsv](config/splits.tsv)): 135 game files, the engine middleware (`mw/i3d`, SCE Japan's i3d graphics package; Sony's RX library as its 25 original files in `rx/`, names from a debug build hidden on Arc the Lad's disc) and the SDK split into 180 of its original objects from Suikoden Tactics' linker map (`sdk/<lib>/<object>`); `.text`, `.rodata`, `.data` and `.bss` each split per file |
-| Compiler | **ee-gcc 2.96 (SCE), `-Os -G0 -fno-exceptions -fno-strict-aliasing`** for the game ([details](matching/compiler_id/README.md)); the `mw/i3d` library is C built with **ee-gcc 3.2 `-O2`** (`FILE_TOOLCHAIN` in `tools/configure.py`): 2.52 % of the middleware matched so far |
+| Compiler | **ee-gcc 2.96 (SCE), `-Os -G0 -fno-exceptions -fno-strict-aliasing`** for the game ([details](matching/compiler_id/README.md)); the `mw/i3d` library is C built with **ee-gcc 3.2 `-O2`** and that toolchain's own assembler, its asm pieces as raw words (`FILE_TOOLCHAIN` in `tools/configure.py`, `tools/asm_words.py`): 8.75 % of the middleware matched so far (10.69 % without the VU0/COP0 code no C produces, `notes/IMPOSSIBLE.md`) |
 | Functions found by Ghidra | 7,230 |
 | Functions with their original name | 1,733 exact (`.gnu.linkonce`) + 111 inferred from vtable overrides + 648 SDK/libc/libgcc functions by signature + 512 from other games' symbol tables, matched byte for byte (`tools/donor_symbols.py`): PoPoLoCrois, Arc the Lad's 2002 debug build (Sony's RX library), Suikoden Tactics, Uo, Ka 2, Driver: Parallel Lines, Chicken Little, Fatal Frame II, Full Spectrum Warrior and TOCA 3 (SN `.sndata`, `tools/sndata.py`), Arc the Lad: End of Darkness; `tools/disc_scan.py` checks a disc |
-| Readability debt | matched code still has 587 raw-offset field accesses and 2,339 alias declarations; `tools/rules_check.py` lets them only go down, `tools/retype.py` pays offsets down where the header has the member |
+| Readability debt | matched code still has 541 raw-offset field accesses and 1,915 alias declarations (a free model pays aliases down file by file: `tools/orca/debt_loop.sh`); `tools/rules_check.py` lets them only go down, `tools/retype.py` pays offsets down where the header has the member |
 | Virtual methods tied to a class only | 651 (`Class::vfunc_NN`) |
 | Parameter types applied | 1,267 functions (demangler validated against Ghidra's GCC2 one: 1,160/1,160 equivalent) |
 | C++ classes / vtables | 289 / 284, hierarchy in [notes/class_hierarchy.txt](notes/class_hierarchy.txt) |
@@ -111,7 +111,14 @@ tags functions with their source files (about a minute). Open the project with
 | `tools/dock` | Runs a command inside the `ror-build` image |
 | `tools/first_diff.py` | Where the built image differs from the original, by symbol |
 | `tools/match.py` | Compiles one `src/` file and compares each function and data section with the game |
-| `tools/progress.py` | Decompilation progress by files and bytes |
+| `tools/progress.py` | Decompilation progress by files and bytes (also without hand-written VU0/COP0 code) |
+| `tools/attempt.py` | One compact try at a function for agents: a try budget, repeated code refused, a short diff |
+| `tools/impossible.py` | Functions no C produces (VU0 macro, COP0): `notes/IMPOSSIBLE.md`, skipped by the queues |
+| `tools/hard.py` | `notes/HARD.md`: functions that stopped workers, closest first |
+| `tools/health.py` | Per-file health of the tools (m2c drafts, auto_m2c builds, Sektor preparation), in the panel |
+| `tools/m2c_ctx.py` | A typed m2c context per file from its headers: drafts with `p->m_field` instead of offsets |
+| `tools/includers_check.py` | Before a commit: every file including a changed header still matches |
+| `tools/orca/status.py` | The progress panel at `http://127.0.0.1:8765` (restarted by `tools/orca/tick.py`) |
 | `src/`, `include/ror.h` | Decompiled C++ (compiled from `src/` so `__FILE__` matches) and shared definitions |
 | `tools/split_files.py` | Infers where each original file starts in `.text`/`.rodata` → `config/splits.tsv` |
 | `tools/sce_symbols.py` | Names SDK functions with PS2Recomp's signature database (downloaded to `build/cache`, GPL, not committed) |
