@@ -10,7 +10,68 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE5D0);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE5E8);
 
+// NON_MATCHING: 29/177 differ, 29 edits
+#ifdef NON_MATCHING
+void vecLerp(float *theOut, const float *a, const float *b, float t);
+extern const char D_002EE5E8[];
+extern "C" void func_0013C664(MagScene *self, MagCamWork &theWork, MagUnk29890Sub *ppath)
+{
+    int numpos = ppath->m_pos_num;
+    if (!(numpos > 0 && numpos < 256)) {
+        ror_assert(D_002EE5D0, 0x42, D_002EE5E8);
+    }
+    if (numpos >= 2) {
+        int pa = ppath->m_unk20;
+        if (pa < 0 || pa > numpos - 1) {
+            ror_assert(D_002EE5D0, 0x47, "pa >= 0 && pa <= numpos-1");
+        }
+        float pb = ppath->m_unk28;
+        if (!(pb >= 0.0f && pb < 1.0f)) {
+            ror_assert(D_002EE5D0, 0x4A, "pb >= 0.0f && pb < 1.0f");
+        }
+        DogVector *ppos = ppath->m_pos;
+        int pa1 = pa;
+        int pa2;
+        if (ppath->m_unk01 == 0) {
+            if (pa == numpos - 1) {
+                if (pb != 0.0f) {
+                    ror_assert(D_002EE5D0, 0x55, "pb == 0.0f");
+                }
+                pa1 = numpos - 2;
+            }
+            pa2 = pa1 + 1;
+        } else {
+            pa2 = (pa + 1) % numpos;
+        }
+        DogVector p1((ppos + pa1)->m_x, (ppos + pa1)->m_y, (ppos + pa1)->m_z, 0.0f);
+        DogVector p2((ppos + pa2)->m_x, (ppos + pa2)->m_y, (ppos + pa2)->m_z, 0.0f);
+        theWork.m_distance = (ppos + pa2)->m_w;
+        if (!(theWork.m_distance > 0.0f)) {
+            ror_assert(D_002EE5D0, 0x6B, "theWork.m_distance > 0.0f");
+        }
+        if (pb == 0.0f) {
+            theWork.m_pos.m_x = (ppos + pa)->m_x;
+            theWork.m_pos.m_y = (ppos + pa)->m_y;
+            theWork.m_pos.m_z = (ppos + pa)->m_z;
+            theWork.m_pos.m_w = 1.0f;
+        } else {
+            if (pa != pa1) {
+                ror_assert(D_002EE5D0, 0x77, "pa == pa1");
+            }
+            vecLerp(&theWork.m_pos.m_x, &p1.m_x, &p2.m_x, pb);
+        }
+        DogVector *pdir = &theWork.m_dir;
+        *pdir = p2;
+        pdir->set(pdir->m_x - p1.m_x, pdir->m_y - p1.m_y, pdir->m_z - p1.m_z);
+        pdir->m_x /= theWork.m_distance;
+        theWork.m_dir.m_w = 0.0f;
+        theWork.m_dir.m_y /= theWork.m_distance;
+        theWork.m_dir.m_z /= theWork.m_distance;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013C664);
+#endif
 
 extern "C" void func_0013C928(void) {
 }
