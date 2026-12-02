@@ -2909,7 +2909,23 @@ int func_0022B370(I3rRoot *theRoot)
     return I3D_U24(theRoot->m_unk18[3].m_unk4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B388);
+const char *func_0022B388(const I3rRoot *theRoot, int theId)
+{
+    const I3rRootInfo *info = theRoot->m_unk10;
+    const unsigned short *ids;
+    unsigned int count = info->m_unk2E;
+    unsigned int index = 0;
+
+    if (index < count) {
+        ids = info->m_unk1C;
+        do {
+            if (*ids++ == theId) {
+                return info->m_unk20[index];
+            }
+        } while (++index < count);
+    }
+    return 0;
+}
 
 int func_0022B3D8(const I3rRoot *theRoot, const char *theName)
 {
