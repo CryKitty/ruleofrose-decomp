@@ -446,7 +446,16 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BAC8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BBB8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BCE0);
+unsigned long long *func_0021BCE0(unsigned long long *thePacket, const I3dVector theVertex0,
+                                  const I3dVector theVertex1, const I3dVector theColor)
+{
+    thePacket[2] = 0x3020C00000008001ULL;
+    thePacket[3] = 0x551;
+    func_0021B790((int *)&thePacket[4], theColor, D_003026C0);
+    func_0021B740((int *)&thePacket[6], theVertex0);
+    func_0021B740((int *)&thePacket[8], theVertex1);
+    return func_0021B4D0(thePacket, 4, 0x10, 0) + 8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BD78);
 
