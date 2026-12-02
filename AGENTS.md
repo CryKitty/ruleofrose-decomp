@@ -43,7 +43,7 @@ $py = "..\ruleofrose-decomp-main\tools\.venv\Scripts\python.exe"
 & $py tools\work.py <file> <func> --keep   # keep best try as NON_MATCHING
 & $py tools\match.py <file>                # whole object must match
 & $py tools\rules_check.py <file>          # must say "none worse"
-& $py toolsincluders_check.py               # changed a header? its includers must match
+& $py tools\includers_check.py               # changed a header? its includers must match
 & $py tools\host_check.py <file>           # must not say WORSE
 ```
 

@@ -16,7 +16,7 @@ $py = "..\ruleofrose-decomp-main\tools\.venv\Scripts\python.exe"
 & $py tools\match.py <file>                  # whole object: "OK: object matches" required
 & $py tools\regalloc.py <file> <func> --nm   # register priorities (regs-only near misses)
 & $py tools\rules_check.py <file>            # must say "none worse"
-& $py toolsincluders_check.py                 # changed a header? every file including it must match
+& $py tools\includers_check.py                 # changed a header? every file including it must match
 & $py tools\host_check.py <file>             # must not say WORSE (code stays valid for a PC)
 sh tools/dock ninja                          # full build; build/ok must exist after it
 ```
