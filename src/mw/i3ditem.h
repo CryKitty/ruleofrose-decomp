@@ -202,7 +202,16 @@ typedef struct I3dDmaBufferRef {
     int m_unk04;
 } I3dDmaBufferRef;
 
-typedef struct I3dPacketContext I3dPacketContext;
+typedef struct I3dPacketCursor {
+    unsigned int m_unk00;
+    unsigned long long *m_unk04;
+    unsigned int m_unk08[4];
+} I3dPacketCursor;
+
+typedef struct I3dPacketContext {
+    unsigned char m_pad00[0x12150];
+    I3dPacketCursor m_unk12150;
+} I3dPacketContext;
 
 typedef struct I3dPacketCommand {
     unsigned int m_sortKey;

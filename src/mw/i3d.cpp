@@ -1835,7 +1835,36 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224440);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002244F0);
 
+// NON_MATCHING: 16/21 differ, 13 edits
+#ifdef NON_MATCHING
+int func_00224620(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    I3dPacketDmaCall *call = (I3dPacketDmaCall *)theCommand;
+    unsigned int slot = call->m_unk10;
+    I3dPacketCursor *cursor = &theContext->m_unk12150;
+    unsigned int *slotEntry = &cursor->m_unk08[slot];
+    unsigned long long *tag;
+    const void *dmaAddress;
+    unsigned int address;
+    unsigned long long tagValue;
+    const unsigned int zero = 0;
+    const unsigned long long zeroTag = 0;
+    unsigned long long *end;
+
+    __builtin_memcpy(&tag, &cursor->m_unk04, sizeof(tag));
+    __builtin_memcpy(slotEntry, &zero, sizeof(zero));
+    __builtin_memcpy(&dmaAddress, &call->m_unk14, sizeof(dmaAddress));
+    address = (unsigned int)(__SIZE_TYPE__)dmaAddress << 4;
+    __builtin_memcpy(&tag[1], &zeroTag, sizeof(zeroTag));
+    tagValue = ((unsigned long long)(int)(address >> 4) << 32) | 0x20000000;
+    __builtin_memcpy(&tag[0], &tagValue, sizeof(tagValue));
+    __builtin_memcpy(&end, &call->m_unk18, sizeof(end));
+    __builtin_memcpy(&cursor->m_unk04, &end, sizeof(end));
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224620);
+#endif
 
 int func_00224670(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
 {
