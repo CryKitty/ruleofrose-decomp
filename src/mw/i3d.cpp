@@ -349,7 +349,11 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003024B0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AF50);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B100);
+int func_0021B100(void *theOut, const void *theIn)
+{
+    *(u_long128 *)theOut = *(const u_long128 *)theIn;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B110);
 
