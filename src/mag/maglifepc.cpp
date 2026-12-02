@@ -4,6 +4,42 @@
 #include "mag/maglifepc.h"
 #include "mag/magsystem.h"
 #include "dog/dogcamera.h"
+
+static inline void incHold(MagLifePCModeHold *m)
+{
+    ++m->m_unk04;
+}
+static inline int decHold(MagLifePCModeHold *m)
+{
+    return --m->m_unk04;
+}
+static inline void initVecFromFloats(DogVector *dst, const float *p)
+{
+    dst->m_x = p[0];
+    dst->m_y = p[1];
+    dst->m_z = p[2];
+    dst->m_w = p[3];
+}
+static inline void setEntityPos(DogEntity *e, const float *p)
+{
+    float v[4] __attribute__((aligned(16)));
+    initVecFromFloats((DogVector *)v, p);
+    e->m_unk40 = *(DogVector *)v;
+    e->m_unk90 = 1;
+}
+static inline void subVec(DogVector *a, const DogVector *b)
+{
+    a->m_x -= b->m_x;
+    a->m_y -= b->m_y;
+    a->m_z -= b->m_z;
+    a->m_w = 1.0f;
+}
+static inline void setEntityRotY(DogEntity *e, float y)
+{
+    e->m_unk50.m_y = y;
+    e->normalizeRot();
+    e->m_unk90 = 1;
+}
 static inline unsigned int padTriggerU(const BedPad *p)
 {
     return p->m_trigger;
@@ -61,12 +97,16 @@ unsigned int func_0011CE50(MagLifePC *self);
 int func_0011D044(MagLifePC *self);
 void func_0011DD40(MagLifePC *self);
 int func_0011E0AC(MagLifePC *self);
+float func_0011EA04(MagLifePC *self, DogVector *thePos, DogVector *theDelta, DogVector *theOut, float theA, float theB);
 void func_00120668(MagLifePC *self);
+void func_00122C9C(MagLifePCModeRide *theMode, MagLifePC *thePC, int theMsg);
 void func_0012B4A0(MagLifeBwnCtrl *theCtrl, int theA);
 void func_0012B5F8(MagLifeBwnCtrl *theCtrl, int theA);
 int func_0012B65C(MagLifeBwnCtrl *theCtrl, int theA);
 void func_0012CB50(MagLifePC *self);
+void func_0012CE34(MagLifePC *self);
 int func_00131550(MagScene *theScene);
+void func_00215BB4(float *theVec);
 }
 
 extern "C" void func_0011AB40(MagLifePC *self)
@@ -662,7 +702,106 @@ extern "C" void MagLifePC__vfunc_16(MagLifePC *self, BedPad *thePad)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", message__9MagLifePCiiPv);
+extern "C" int message__9MagLifePCiiPv(MagLifePC *self, int theMsg, int theArg, void *theData)
+{
+    if (self->m_actor == 0) {
+        return -365;
+    }
+    switch (theMsg) {
+    case 0:
+        func_0011C1E8(self, 8, 0, 0);
+        incHold(&self->m_mode_hold);
+        break;
+    case 1:
+        if (decHold(&self->m_mode_hold) == 0) {
+            func_0011C1E8(self, 0xD, 0, 0);
+        }
+        break;
+    case 2:
+    case 7:
+    case 10:
+    case 12:
+        func_0011C1E8(self, 9, theMsg, 0);
+        break;
+    case 6:
+    case 9:
+    case 11:
+    case 13:
+        func_00122C9C(&self->m_mode_ride, self, theMsg);
+        break;
+    case 14:
+        self->func_0012CDB0();
+        break;
+    case 15:
+        self->func_0012CDDC();
+        break;
+    case 16:
+        self->func_0012CE08();
+        break;
+    case 17:
+        func_0012CE34(self);
+        break;
+    case 18:
+        return self->m_unkD0;
+    case 19:
+        self->m_unkD0 = theArg;
+        break;
+    case 20:
+        if (self->m_unkD0 < 300) {
+            self->m_unkD0 = 300;
+        }
+        break;
+    case 21:
+        if (self->m_actor != 0) {
+            float *p = (float *)theArg;
+            float deltaBuf[4] __attribute__((aligned(16)));
+            DogVector &delta = *(DogVector *)deltaBuf;
+            initVecFromFloats(&delta, p);
+            DogVector pos = self->m_actor->m_unk40;
+            subVec(&delta, &pos);
+            DogVector out;
+            int r;
+            if (func_0011EA04(self, &pos, &delta, &out, self->m_unk210 + self->m_unk214, self->m_unk214) < 0.0f) {
+                setEntityPos(self->m_actor, p);
+                func_00215BB4(p);
+                r = 1;
+            } else {
+                func_00215BB4(p);
+                r = 0;
+            }
+            float rotY = p[3];
+            normAngle(&rotY);
+            setEntityRotY(self->m_actor, rotY);
+            self->m_actor->func_0010ED2C(rotY);
+            return r;
+        }
+        break;
+    case 22:
+        if (self->m_actor != 0) {
+            if (self->m_unk00 == 9) {
+                return 1;
+            }
+            if (self->m_unk00 == 0xE) {
+                if (self->m_unk08 == 4 || self->m_unk08 == 5 || self->m_unk08 == 0x11) {
+                    return 1;
+                }
+            }
+        }
+        break;
+    case 23:
+        self->m_unk1AC = theArg >> 16;
+        self->m_unk1B0 = (short)theArg;
+        func_0011DD40(self);
+        break;
+    case 24:
+        self->m_unk1B4 = theArg;
+        break;
+    default:
+        ror_assert(D_002E9F28, 0x647, D_002E9F40);
+        break;
+    }
+    return 0;
+}
 
 extern "C" void func_0011B964(MagLifePC *self, int theType, float theValue)
 {
