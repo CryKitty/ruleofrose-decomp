@@ -427,7 +427,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B490);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B4D0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B4F8);
+unsigned long long *func_0021B4F8(unsigned long long *thePacket, int theFlags)
+{
+    return func_0021B4D0(thePacket, 6, 0x30, theFlags);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B518);
 
