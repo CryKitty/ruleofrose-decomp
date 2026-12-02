@@ -509,8 +509,6 @@ extern "C" float func_0013386C(MagScene *self, DogModelHit *theHit, const float 
     return -1.0f;
 }
 
-// NON_MATCHING: 19/93 differ, 19 edits
-#ifdef NON_MATCHING
 extern "C" float func_00234050(const DogVector *, const DogVector *, const DogVector *, const DogVector *, float *, float *);
 void vecNormalize(float *v);
 extern "C" float fabsf(float);
@@ -526,18 +524,20 @@ extern "C" float func_00133A0C(MagScene *self, DogModelHit *theHit, const DogVec
         if (fabsf((p->m_p1.m_y + p->m_p2.m_y) * 0.5f - theP.m_y) > fabsf(p->m_p1.m_y - p->m_p2.m_y) * 0.5f) {
             continue;
         }
-        MagPrivateColli col = *p;
-        col.m_p1.m_y = theP.m_y;
-        col.m_p2.m_x -= p->m_p1.m_x;
-        col.m_p2.m_y = 0.0f;
-        col.m_p2.m_z -= p->m_p1.m_z;
-        col.m_p2.m_w = 1.0f;
+        DogVector p1 = p->m_p1;
+        p1.m_y = theP.m_y;
+        DogVector d = p->m_p2;
+        float *pd = &d.m_x;
+        pd[0] -= p->m_p1.m_x;
+        pd[3] = 1.0f;
+        pd[1] = 0.0f;
+        pd[2] -= p->m_p1.m_z;
         float t0, t1;
-        if (func_00234050(&theP, &theD, &col.m_p1, &col.m_p2, &t0, &t1) == 0.0f) {
+        if (func_00234050(&theP, &theD, &p1, &d, &t0, &t1) == 0.0f) {
             if (theHit) {
-                theHit->m_normal.m_x = -col.m_p2.m_z;
+                theHit->m_normal.m_x = -d.m_z;
                 theHit->m_normal.m_y = 0.0f;
-                theHit->m_normal.m_z = col.m_p2.m_x;
+                theHit->m_normal.m_z = d.m_x;
                 vecNormalize(&theHit->m_normal.m_x);
             }
             return t0;
@@ -545,9 +545,6 @@ extern "C" float func_00133A0C(MagScene *self, DogModelHit *theHit, const DogVec
     }
     return -1.0f;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00133A0C);
-#endif
 
 extern "C" float fabsf(float);
 extern "C" float func_00133B80(MagScene *self, DogModelHit *theHit, const float *thePos, float theR)
