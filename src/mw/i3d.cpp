@@ -1935,7 +1935,54 @@ int func_00223AA8(I3dPacketState *theState, unsigned char *thePacketEnd)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223AA8);
 #endif
 
+// NON_MATCHING: 8/26 differ, 1 reloc differs, 8 edits
+#ifdef NON_MATCHING
+unsigned int func_00223AD8(I3dPacketState *theState, unsigned int theSortKey,
+                                  unsigned int theSlot, unsigned int theTag)
+{
+    I3dDraw *draw = theState->m_unk10;
+    register unsigned char *end PS2_REG("$14") = draw->m_unkF8;
+    unsigned char *newEnd;
+    I3dPacketDmaPair *entry;
+    I3dPacketEntry *lastEntry;
+    I3dPacketCommand *command;
+    int (*callback)(I3dPacketContext *, I3dPacketCommand *);
+    const void *dmaAddress;
+    const unsigned int empty = 0;
+    register I3dPacketCommand *tail PS2_REG("$15");
+    unsigned int mask;
+    register unsigned int address PS2_REG("$2");
+
+    end -= sizeof(*entry);
+    newEnd = end;
+    entry = (I3dPacketDmaPair *)end;
+    lastEntry = (I3dPacketEntry *)entry;
+    __builtin_memcpy(&draw->m_unkF8, &newEnd, sizeof(newEnd));
+    __builtin_memcpy(&theState->m_unk20, &lastEntry, sizeof(lastEntry));
+    address = draw->m_unkF4;
+    mask = ~0x7FU;
+    __builtin_memcpy(&entry->m_unk10, &theSlot, sizeof(theSlot));
+    address += 0x7F;
+    __builtin_memcpy(&entry->m_unk14, &theTag, sizeof(theTag));
+    address = mask & address;
+    command = &entry->m_command;
+    __builtin_memcpy(&command->m_sortKey, &theSortKey, sizeof(theSortKey));
+    address <<= 4;
+    __builtin_memcpy(&command->m_unk08, &empty, sizeof(empty));
+    callback = func_002244F0;
+    address >>= 4;
+    dmaAddress = (const void *)(__SIZE_TYPE__)address;
+    __builtin_memcpy(&entry->m_unk18, &dmaAddress, sizeof(dmaAddress));
+    __builtin_memcpy(&command->m_callback, &callback, sizeof(callback));
+    tail = theState->m_tail;
+    __builtin_memcpy(&tail->m_next, &command, sizeof(command));
+    theState->m_tail = command;
+    ++theState->m_unk24;
+    return address;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223AD8);
+#endif
 
 int func_00223B40(I3dPacketState *theState, unsigned char *thePacketEnd)
 {
