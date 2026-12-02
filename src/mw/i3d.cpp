@@ -1909,7 +1909,21 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224D88);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224DE0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224E70);
+struct Tm2Picture *func_00224E70(struct Tm2Header *theFile, unsigned int theIndex)
+{
+    struct Tm2Picture *picture = 0;
+
+    if (theIndex < theFile->Pictures) {
+        unsigned char *file = (unsigned char *)theFile;
+        unsigned int index;
+
+        picture = (struct Tm2Picture *)(theFile->FormatID == 0 ? file + 0x10 : file + 0x80);
+        for (index = 0; index < theIndex; ++index) {
+            picture = (struct Tm2Picture *)((unsigned char *)picture + picture->TotalSize);
+        }
+    }
+    return picture;
+}
 
 int func_00224EC0(const struct Tm2Picture *thePicture)
 {
