@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern float D_002DB630;
 #ifdef TARGET_PS2
 /* The EE zero register supplies all 128 bits of the store. */
 register u_long128 i3dZeroQuadword PS2_REG("$0");
@@ -3643,7 +3644,10 @@ int func_002331F0(I3cQuery *theQuery, float *theShape, I3dMatrix *theMat)
     return func_00232120(theQuery, theShape, theMat, func_00234C30, D_00232BE8, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233218);
+void func_00233218(float theValue)
+{
+    D_002DB630 = theValue;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233228);
 
