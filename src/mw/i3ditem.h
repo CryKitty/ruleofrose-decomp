@@ -74,10 +74,11 @@ typedef struct I3dPacketState {
     unsigned int m_unk28;
 } I3dPacketState;
 
-/* Viewport prefix used when rebuilding its packet state. */
+/* Viewport layout used when rebuilding the packet state of a pair. */
 typedef struct I3dViewport {
     int m_unk00;
     int m_unk04;
+    unsigned char m_pad08[0x68];
 } I3dViewport;
 
 typedef struct I3dRenderList {
