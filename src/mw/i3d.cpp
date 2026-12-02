@@ -858,7 +858,39 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C808);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C868);
 
+// NON_MATCHING: 4/14 differ, 4 edits
+#ifdef NON_MATCHING
+unsigned long long func_0021C8C8(int theRed, int theGreen, int theBlue, int theAlpha, float theQ)
+{
+    union {
+        float value;
+        int bits;
+    } q;
+    int qBits;
+    register unsigned long long green PS2_REG("$5") = theGreen;
+    register unsigned long long blue PS2_REG("$6") = theBlue;
+    register unsigned long long alpha PS2_REG("$7");
+    register unsigned long long packed PS2_REG("$2");
+    unsigned long long greenBlue;
+    unsigned long long alphaBits;
+
+    q.value = theQ;
+    qBits = q.bits;
+    green <<= 8;
+    packed = qBits;
+    blue <<= 16;
+    packed <<= 32;
+    greenBlue = blue | green;
+    packed = (unsigned long long)theRed | packed;
+    alpha = theAlpha;
+    packed |= greenBlue;
+    alpha <<= 24;
+    alphaBits = alpha;
+    return packed | alphaBits;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C8C8);
+#endif
 
 // NON_MATCHING: 2/9 differ, 2 edits
 #ifdef NON_MATCHING
