@@ -3670,9 +3670,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002312A0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002312E0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002314C8);
-
 extern int func_002312E0(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, int);
+
+int func_002314C8(const float *theRay, unsigned short *theTriangle, I3dVector *theVertices,
+                  I3cQuery *theQuery, int theNode, unsigned char theTwoSided, I3dMatrix *theUnusedMat)
+{
+    return func_002312E0(theRay, theTriangle, theVertices, theQuery, theNode, theTwoSided, 0);
+}
 
 int func_002314E8(const float *theRay, unsigned short *theTriangle, I3dVector *theVertices,
                   I3cQuery *theQuery, int theNode, unsigned char theTwoSided, I3dMatrix *theUnusedMat)
@@ -3711,7 +3715,6 @@ int func_002324B8(I3cQuery *theQuery, float *theSphere, I3dMatrix *theMat)
 }
 
 extern int func_00234AE8(const float *, const float *, const float *);
-extern int func_002314C8(const float *, unsigned short *, I3dVector *, I3cQuery *, int, unsigned char, I3dMatrix *);
 
 int func_002324E0(I3cQuery *theQuery, float *theShape, I3dMatrix *theMat)
 {
