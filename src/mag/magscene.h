@@ -105,7 +105,7 @@ public:
     float m_opt_shadow_blackness;   // +0x022A0
     float m_opt_shadow_offset;      // +0x022A4
     float m_opt_ambient_extra;      // +0x022A8
-    unsigned char m_unk022AC[0x4];
+    int m_unk022AC;                 // +0x022AC
     float m_unk022B0;               // +0x022B0
     unsigned char m_unk022B4[0x8];
     int m_dbg_window[4];            // +0x022BC
@@ -179,7 +179,8 @@ public:
     MagLifeMenu *m_unk2BE5C;        // +0x2BE5C
     unsigned char m_unk2BE60[0x159F0];
     MagLife m_unk41850;             // +0x41850
-    unsigned char m_unk41880[0x10];
+    int m_unk41880;                 // +0x41880
+    unsigned char m_unk41884[0xC];
     MagLife m_unk41890;             // +0x41890
     unsigned char m_unk418C0[0x12F0];
     S2dMes m_s2dMes;                 // +0x42BB0: message sprites
