@@ -2469,7 +2469,28 @@ void func_0022D6B0(I3rItemPointerTable *theTable)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D710);
+void func_0022D710(I3rItemPointerTable *theTable)
+{
+    register unsigned int count PS2_REG("$10");
+    unsigned int i;
+
+    if (theTable->m_unk00 != 0) {
+        theTable->m_unk00 = (void *)((__SIZE_TYPE__)theTable->m_unk00 + (__SIZE_TYPE__)theTable);
+    }
+    if (theTable->m_unk04 != 0) {
+        theTable->m_unk04 = (void **)((__SIZE_TYPE__)theTable->m_unk04 + (__SIZE_TYPE__)theTable);
+    }
+
+    count = theTable->m_count;
+    for (i = 0; i < count; ++i) {
+        register void **entry PS2_REG("$14") = theTable->m_unk04;
+        entry += i;
+
+        if (*entry != 0) {
+            *entry = (void *)((__SIZE_TYPE__)*entry + (__SIZE_TYPE__)theTable);
+        }
+    }
+}
 
 I3rItemData *func_0022D770(I3rItem *theItem) { return theItem->m_data; }
 
