@@ -418,7 +418,61 @@ void MagScene::func_00131A28()
     m_unk854E8 = this;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00131B90__8MagSceneP7I3dDraw);
+struct MagShadowParam {
+    float m_v[14];
+};
+extern const MagShadowParam D_002ED538;
+extern "C" int func_00191068(void *, DogTexInfo *);
+extern "C" int func_00190B70(void *, DogTexInfo *);
+extern "C" int func_00191588(S2dMes *, DogTexInfo *);
+extern "C" int func_00176AFC(void *, I3dDraw *, MagScene *);
+extern "C" void func_00192318(void *, I3dDraw *, MagScene *);
+extern "C" void func_001944D0();
+
+struct MagLife418F0 : public MagLife {
+    int m_unk30;
+    int m_unk34;
+};
+
+int MagScene::func_00131B90(I3dDraw *theDraw)
+{
+    *(MagShadowParam *)&m_unk2AA10 = D_002ED538;
+    *(MagShadowParam *)&m_unk2AA48 = D_002ED538;
+    ((float *)m_unk2AA68)[6] = -1.0f;
+    m_unk2AA60 = D_002ED538.m_v[6] * m_opt_shadow_offset;
+    m_unk2AA64 = D_002ED538.m_v[7] * m_opt_shadow_offset;
+    func_0013F4D0(-1);
+    m_pc.m_scene = this;
+    m_unk2BE50 = -1;
+    m_unk2BE58 = -1;
+    m_bwn.m_scene = this;
+    ((MagLife *)&m_unk2BD20)->m_scene = this;
+    MagLife *s1 = (MagLife *)&m_unk418C0[0x9A0];
+    func_00191068(s1, &m_tex_info);
+    s1->m_unk10 = 7;
+    m_life_man.add(s1, 0x8000);
+    MagLife418F0 *s418F0 = (MagLife418F0 *)&m_unk418C0[0x30];
+    s418F0->m_unk34 = ((int *)m_unk0290C)[1];
+    m_life_man.add(s418F0, 0x8004);
+    MagLife *s3 = (MagLife *)&m_unk418C0[0x70];
+    func_00190B70(s3, &m_tex_info);
+    s3->m_unk10 = 7;
+    m_life_man.add(s3, 0x8006);
+    m_life_man.add(&m_unk41850, 0x8008);
+    S2dMes *s4 = &m_s2dMes;
+    func_00191588(s4, &m_tex_info);
+    s4->m_unk10 = 7;
+    m_life_man.add(s4, 0x800A);
+    func_00176AFC(m_unk837E0, theDraw, this);
+    func_00192318(m_unk84AA8, theDraw, this);
+    BedSubMode *sub = &m_sub_mode;
+    ((int *)sub)[1] = -1;
+    ((int *)sub)[0] = 0;
+    m_unk43700 = -1;
+    func_001944D0();
+    *(int *)m_unk0229C = 0;
+    return 1;
+}
 
 void func_00131F6C(void) {
 }

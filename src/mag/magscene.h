@@ -213,7 +213,7 @@ public:
     void setModelFlag(int n, int f) { m_unk29120[n] |= f; }
     void func_00131840();
     void func_00131A28();
-    void func_00131B90(I3dDraw *theDraw);
+    int func_00131B90(I3dDraw *theDraw);
     void func_001316B8(int theNo, int theType);
     void func_00131790(int theA, int theB);
     void func_001327DC(BedPad *thePad0, BedPad *thePad1);
