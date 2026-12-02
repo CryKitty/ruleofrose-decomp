@@ -2671,7 +2671,21 @@ unsigned short func_0022C158(const I3cRoot *theRoot, unsigned short theNode)
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C188);
+unsigned short func_0022C188(I3cRoot *theRoot, unsigned short theNode, unsigned short theValue)
+{
+    unsigned short previous = 0xFFFF;
+
+    if (theNode < theRoot->m_nodeCount) {
+        __SIZE_TYPE__ offset = theNode * sizeof(I3cNode);
+        register I3cNode *nodes PS2_REG("$13") = theRoot->m_nodes;
+        register I3cNode *node PS2_REG("$15") = (I3cNode *)(offset + (__SIZE_TYPE__)nodes);
+        register unsigned short value PS2_REG("$14") = node->m_unk06;
+
+        node->m_unk06 = theValue;
+        previous = value;
+    }
+    return previous;
+}
 
 int func_0022C1C8(const I3cRoot *theRoot)
 {
