@@ -3,6 +3,7 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+extern int func_00228AE0(I3dViewport *);
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
 extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
 extern int func_0022A8D8(I3rItem *);
@@ -635,7 +636,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7E0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F850);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F8C8);
+int func_0021F8C8(I3dViewport *theViewports)
+{
+    func_00228AE0(theViewports);
+    ++theViewports;
+    func_00228AE0(theViewports);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F900);
 
