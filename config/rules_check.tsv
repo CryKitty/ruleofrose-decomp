@@ -1,6 +1,6 @@
 # file	raw offsets	alias declarations, in matched code (tools/rules_check.py --update)
 bed/bedpfh	1	0
-emy/emy_main	7	25
+emy/emy_main	7	23
 game/gamman	0	125
 game/gamsnd	2	0
 game/gamstat	37	18
@@ -62,11 +62,11 @@ unk/EffFire1	0	34
 unk/EffLight2	1	40
 unk/EffMan	0	43
 unk/EffWater1	1	63
-unk/EmyOut	0	19
+unk/EmyOut	0	16
 unk/EventTestTask	9	8
 unk/FshMain	5	41
 unk/GotMain	5	17
-unk/GrgMain	5	21
+unk/GrgMain	5	20
 unk/HfmMain	6	60
 unk/MagLifeBwnModeSit	1	21
 unk/MagLifeWindowDebug	7	115
