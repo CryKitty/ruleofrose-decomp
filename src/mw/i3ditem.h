@@ -196,7 +196,9 @@ typedef struct I3dViewState {
     I3dMatrix m_unkE0;
     unsigned char m_pad120[0x100];
     I3dMatrix m_unk220;
-    unsigned char m_pad260[0x198];
+    unsigned char m_pad260[0x40];
+    I3dMatrix m_unk2A0;
+    unsigned char m_pad2E0[0x118];
     unsigned int m_unk3F8;
 } I3dViewState;
 
