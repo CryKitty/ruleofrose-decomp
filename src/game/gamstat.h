@@ -22,8 +22,11 @@
 #include "game/gamman.h"
 #include "game/gamtrg.h"
 #include "game/gamsnd.h"
+#include "game/gamdoor.h"
+#include "game/gamflags.h"
 #include "mag/magsystem.h"
 #include "mag/magscene.h"
+#include "unk/0020ED9C.h"
 #include "unk/WrdSrv.h"
 #include "unk/TskMsgMan.h"
 
@@ -40,14 +43,64 @@ struct GamStatOut {
     int m_unk1C;                    // +0x1C
 } ALIGNED(8);
 
+// Save-data record layouts serialized by func_001D6078 and loaded by func_001D68A0.
+struct GamSaveHeader {
+    char m_magic[8];                // +0x00 ("FEB_SAVE")
+    char m_ver[8];                  // +0x08
+    int m_chapter;                  // +0x10
+    int m_inuMode;                  // +0x14
+    int m_unk18;                    // +0x18 (0x2D10)
+    int m_unk1C;                    // +0x1C
+    int m_pcEquipItem;              // +0x20
+    int m_findTargetItem;           // +0x24
+    int m_unk28;                    // +0x28 (0x10)
+    unsigned char m_pad2C[0x14];    // +0x2C..+0x3F
+};
+
+struct GamSaveItem {
+    unsigned short m_uid;           // +0x00
+    unsigned short m_num;           // +0x02
+};
+
+struct GamSaveDoor {
+    unsigned short m_unk00;         // +0x00
+    unsigned short m_unk02;         // +0x02
+    unsigned short m_unk04;         // +0x04
+};
+
+struct GamSaveVFchr1 {
+    unsigned int m_oid;             // +0x00
+    unsigned short m_uid;           // +0x04
+    short m_flg;                    // +0x06
+    int m_area;                     // +0x08
+    int m_unk0C;                    // +0x0C
+    float m_pos[4];                 // +0x10
+} ALIGNED(8);
+
+struct GamSaveVFchr2 {
+    int m_oid;                      // +0x00
+    int m_flg;                      // +0x04
+} ALIGNED(8);
+
+// Script system work block pointed to by D_007A4440.m_varBufA.
+struct GamSysWork {
+    unsigned char m_pad00[0x98];
+    int m_chapter;                  // +0x98
+    unsigned char m_pad9C[0x28];
+    int m_unkC4;                    // +0xC4
+    int m_unkC8;                    // +0xC8
+};
+
 // Global objects accessed by game/gamstat.cpp.
 extern BedMemory D_006E9800;
 extern MagSystem D_006E9840;
 extern MagScene D_006FBD80;
 extern GamTaskMan D_007A3D80;
+extern ScrMan D_007A4440;
 extern SctMap D_007811AC;
 extern SctLayer D_007811B4[4];
 extern int D_002D8F58;
+extern const char *D_002D9E18;
 extern const GamCb225D0 D_002FC1D8;
 extern const GamCb225D0 D_002FC1E0;
 extern const int D_002FC1F8[][8];
@@ -59,6 +112,7 @@ void func_0017C340(SctMap *, float *, SctCell **, int, float, float);
 int func_0017D298(SctLayer *, SctPathReq *);
 float func_0017DD5C(float, SctLayer *, int, float *);
 int func_0017DED0(SctLayer *, int, float *, float);
+int func_001C6C98(GamMan *);
 int func_001D046C(GamMan *, unsigned int);
 int func_001D1720(GamMan *, unsigned int, int);
 ACHRstat *func_001D2B8C(GamMan *, unsigned int);
@@ -66,6 +120,11 @@ ObjStat *func_001D2BA8(GamMan *, unsigned int);
 float func_001D4A3C(GamMan *, unsigned int, int);
 void func_001D890C(ObjStat *, float *);
 void func_001D8DC4(ObjStat *);
+int func_001D96EC(ObjStat *, void *);
+GamUnq200 *func_001DBFA0(GamUnqMan *, unsigned short);
+int func_00214E98(ScrMan *, void *);
+int func_002150B0(ScrMan *, void *);
+void func_0021838C(char *, const char *, int);
 
 // Functions defined in game/gamstat.cpp.
 int func_001D5610(GamMan *, unsigned int);
@@ -75,7 +134,7 @@ int func_001D5A0C(GamMan *, const u_long128 *, unsigned int, unsigned int, int, 
 void func_001D5BC8(GamMan *, int, unsigned int);
 void func_001D5DA0(GamMan *, unsigned int);
 void func_001D5EC4(GamMan *, int);
-void func_001D6078(GamMan *, void *);
+int func_001D6078(GamMan *, void *);
 void func_001D68A0(GamMan *, void *);
 void func_001D7B00(void);
 int func_001D7B08(GamMan *, unsigned int, int);
