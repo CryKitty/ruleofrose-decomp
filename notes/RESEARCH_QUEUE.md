@@ -80,7 +80,7 @@ judgement and go to Sonnet.
   ("parser rejects", "base.c does not compile": incomplete type, undeclared
   function, ...) and count them, to pick the next fixes in raw_source /
   keep_parsable. Output notes/research/R35-sektor-prepare.md.
-- [ ] R27 Where to pay the readability debt cheapest (2026-11-23, refreshed
+- [x] R27 Where to pay the readability debt cheapest (2026-11-23, refreshed
   2026-12-01; [flash]). `tools/rules_check.py --list` prints every raw
   offset ("offset src/<file>.cpp:<line>: <code>") and alias declaration in
   matched code: 542 offsets and 2,284 aliases today. For the offsets: per
@@ -93,6 +93,9 @@ judgement and go to Sonnet.
   use it), vs ones needing a new prototype. Skip mw/i3d (a worker holds it).
   Output: a table of the top 15 files by cheap fixes (file, renames, new
   members, hard, alias deletions), with 2-3 example lines each.
+  Done (DeepSeek Flash, free): notes/research/R27-readability-debt.md.
+  47 offsets are renames, 62 need a member, 342 need the class; 479 aliases
+  have a real declaration elsewhere (some with conflicting types).
 
 - [x] R29 What rule-of-rose-recomp knows (2026-11-24; [web]).
   https://github.com/ptfpinho23/rule-of-rose-recomp (MIT, Pedro Pinho):
