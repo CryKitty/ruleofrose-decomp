@@ -4564,7 +4564,14 @@ void func_002372F0(I3dMatrix theOut, const I3dMatrix theIn)
     *(u_long128 *)theOut[3] = row3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237318);
+void func_00237318(I3dMatrix theOut, const I3dVector row0, const I3dVector row1,
+                   const I3dVector row2, const I3dVector row3)
+{
+    *(u_long128 *)theOut[0] = *(const u_long128 *)row0;
+    *(u_long128 *)theOut[1] = *(const u_long128 *)row1;
+    *(u_long128 *)theOut[2] = *(const u_long128 *)row2;
+    *(u_long128 *)theOut[3] = *(const u_long128 *)row3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237340);
 
