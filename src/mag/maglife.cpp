@@ -1,6 +1,7 @@
 #include "ror.h"
 #include "include_asm.h"
 #include "mag/maglife.h"
+#include "mag/magscene.h"
 #include "sdk/string.h"
 
 #undef ASSERT_FILE
@@ -10,26 +11,25 @@ extern const char D_002E9598[];     // "mag/maglife.cpp"
 extern const char D_002E95E8[];     // "m_actor"
 extern const char D_002E95F0[];     // "theState >= 0"
 
-extern "C" void func_0017C340(float, float, void *, DogVector *, void *, int);
-extern "C" float func_0017DD5C(float, void *, int, DogVector *);
+extern "C" void func_0017C340(float, float, SctMap *, DogVector *, void *, int);
+extern "C" float func_0017DD5C(float, SctLayer *, int, DogVector *);
 extern "C" float func_00133454(MagScene *, DogModelHit *, DogVector *,
                                DogVector *, int);
 extern "C" void func_001026B0(int, int, DogVector *);
 void vecDirToRot(float *, float *);
 void vecNormalize(float *);
 extern "C" void sceVu0SubVector(DogVector *, DogVector *, DogVector *);
-extern "C" char vtbl_MagLifeControlChara[] asm("_vt$19MagLifeControlChara");
 
-extern "C" void func_0011A320(MagLifeControlChara *, int, int);
-extern "C" int func_0011A4EC(MagLifeControlChara *, const char *, int, float,
-                              int, int);
-extern "C" void func_0011A704(MagLifeControlChara *, int);
 
-extern "C" int func_0010A834_3(DogActor *, MagLifeMotionState *, DogActor *)
-    asm("func_0010A834__8DogActor");
-extern "C" void func_0011A03C_2(MagLifeControlChara *, int) asm("func_0011A03C");
-extern "C" void func_0011A704_3(MagLifeControlChara *, int, DogActor *)
-    asm("func_0011A704");
+
+
+
+
+
+
+
+// keep ASSERT line numbers aligned with original mag/maglife.cpp
+
 void vecTurnY(float *, float);
 static inline void scaleXYZ(DogVector *p, float d) { p->m_x *= d; p->m_y *= d; p->m_z *= d; p->m_w = 1.0f; }
 
@@ -54,7 +54,7 @@ extern "C" int func_00119B60(MagLifeControlChara *self, DogVector *theOut,
     if (!self->m_actor)
         return -1;
 
-    DogVector v = *(DogVector *)((char *)self->m_actor + 0x40);
+    DogVector v = self->m_actor->m_unk40;
     if (theRot != 0.0f) {
         DogVector rot(0.0f, 0.0f, theRot, 1.0f);
         DogVector *rp = &rot;
@@ -70,15 +70,15 @@ extern "C" int func_00119B60(MagLifeControlChara *self, DogVector *theOut,
     int sct[4];
     memset(sct, 0, sizeof(sct));
     sct[0] = self->m_sctPos[0];
-    func_0017C340(180.0f, 0.0f, (char *)self->m_scene + 0x8542C, &v, sct,
+    func_0017C340(180.0f, 0.0f, &self->m_scene->m_sctMap, &v, sct,
                   sct[0] != 0);
 
     if (sct[0]) {
-        int *sector = (int *)sct[0];
-        if (sector[2] & 0x20000) {
+        SctCell *sector = (SctCell *)sct[0];
+        if (sector->m_flags & 0x20000) {
             float h = func_0017DD5C(0.0f,
-                                    (char *)self->m_scene + 0x85434,
-                                    sector[0], &v);
+                                    &self->m_scene->m_sctMap.m_layers[0],
+                                    sector->m_id, &v);
             float diff = h - v.m_y;
             if (diff > 10.0f)
                 return 3;
@@ -100,7 +100,7 @@ extern "C" int func_00119CEC(MagLifeControlChara *self, DogVector *theOut,
     if (!self->m_actor)
         return -1;
 
-    DogVector v = *(DogVector *)((char *)self->m_actor + 0x40);
+    DogVector v = self->m_actor->m_unk40;
     if (theRot != 0.0f) {
         DogVector rot(0.0f, 0.0f, theRot, 1.0f);
         DogVector *rp = &rot;
@@ -116,14 +116,14 @@ extern "C" int func_00119CEC(MagLifeControlChara *self, DogVector *theOut,
     int sct[4];
     memset(sct, 0, sizeof(sct));
     sct[0] = self->m_sctPos[0];
-    func_0017C340(40.0f, 0.0f, (char *)self->m_scene + 0x8542C, &v, sct,
+    func_0017C340(40.0f, 0.0f, &self->m_scene->m_sctMap, &v, sct,
                   sct[0] != 0);
 
     int ret = -1;
     if (sct[0]) {
-        int *sector = (int *)sct[0];
+        SctCell *sector = (SctCell *)sct[0];
         ret = 2;
-        if (!(sector[2] & 0x20000))
+        if (!(sector->m_flags & 0x20000))
             ret = 0;
     }
     return ret;
@@ -156,12 +156,12 @@ extern "C" float func_00119E1C(MagLifeControlChara *self)
 extern "C" void func_00119F88(MagLifeControlChara *self, DogVector *theOut)
 {
     if (self->m_actor)
-        *theOut = *(DogVector *)((char *)self->m_actor + 0x40);
+        *theOut = self->m_actor->m_unk40;
 }
 
 extern "C" DogVector *func_00119FA4(MagLifeControlChara *self)
 {
-    return (DogVector *)((char *)self->m_actor + 0x40);
+    return &self->m_actor->m_unk40;
 }
 
 extern "C" float func_00119FB0(MagLifeControlChara *self)
@@ -420,9 +420,9 @@ extern "C" void func_0011A27C(MagLifeControlChara *self, int theState, int theAr
 
     int next = self->m_tbl_motion_state[theState].m_next_state;
     if (next >= 0)
-        func_0011A320(self, next, theArg);
+        self->func_0011A320(next, theArg);
     else
-        func_0011A320(self, theState, theArg);
+        self->func_0011A320(theState, theArg);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglife", D_002E95E8);
@@ -564,8 +564,8 @@ int MagLifeControlChara::func_0011A4EC(const char *theMotion, int theFlag,
 extern "C" int *func_0011A64C(MagLifeControlChara *self)
 {
     if (self->m_sctPos[0] == 0) {
-        DogVector v = *(DogVector *)((char *)self->m_actor + 0x40);
-        func_0017C340(40.0f, 0.0f, (char *)self->m_scene + 0x8542C,
+        DogVector v = self->m_actor->m_unk40;
+        func_0017C340(40.0f, 0.0f, &self->m_scene->m_sctMap,
                       &v, self->m_sctPos, 0);
     }
     return self->m_sctPos;
@@ -573,15 +573,15 @@ extern "C" int *func_0011A64C(MagLifeControlChara *self)
 
 extern "C" void func_0011A6B0(MagLifeControlChara *self)
 {
-    DogVector v = *(DogVector *)((char *)self->m_actor + 0x40);
-    func_0017C340(40.0f, 0.0f, (char *)self->m_scene + 0x8542C,
+    DogVector v = self->m_actor->m_unk40;
+    func_0017C340(40.0f, 0.0f, &self->m_scene->m_sctMap,
                   &v, self->m_sctPos, self->m_sctPos[0] != 0);
 }
 
 extern "C" void func_0011A704(MagLifeControlChara *self, int theSound)
 {
     if (self->m_actor) {
-        DogVector v = *(DogVector *)((char *)self->m_actor + 0x40);
+        DogVector v = self->m_actor->m_unk40;
         func_001026B0(theSound, 0, &v);
     }
 }
@@ -600,18 +600,18 @@ void MagLifeControlChara::func_0011A738(int *theSounds)
     int sndid = -1;
     int *p = func_0011A64C();
     if (p && *p) {
-        register int idx PS2_REG("$4") = *(int *)(*p + 4);
-        char *sct = (char *)m_scene + 0x85434;
-        int *q = 0;
-        if (*(int *)(sct + 4) && *(int *)(sct + 8)) {
+        register int idx PS2_REG("$4") = ((SctCell *)*p)->m_groupId;
+        SctLayer *sct = &m_scene->m_sctMap.m_layers[0];
+        SctGroup *q = 0;
+        if (sct->m_layer && sct->m_groups) {
             register int off PS2_REG("$2") = idx << 7;
-            q = (int *)(*(int *)(sct + 8) + off);
+            q = (SctGroup *)((char *)sct->m_groups + off);
         }
         if (q)
-            sndid = q[18];
+            sndid = q->m_unk48;
     }
     if (sndid < 0) {
-        sndid = *(int *)((char *)m_scene + 0x854A4);
+        sndid = ((int *)m_scene->m_unk85498)[3];
         if (sndid < 0)
             return;
     }
@@ -622,34 +622,34 @@ void MagLifeControlChara::func_0011A738(int *theSounds)
     func_0011A704(sound);
 }
 
+extern "C" char vtbl_MagLifeControlChara[] asm("_vt$19MagLifeControlChara");
 void MagLifeControlChara::func_0011A888()
 {
+#ifdef TARGET_PS2
     volatile u_long128 *state = (volatile u_long128 *)&m_state;
+#endif
     m_unk10 = 1;
+#ifdef TARGET_PS2
     *(u_long128 *)&m_unk00 = 0;
+#else
+    m_unk00 = m_unk04 = m_unk08 = m_unk0C = 0;
+#endif
     *(void **)((char *)this + 0x14) = vtbl_MagLifeControlChara;
+#ifdef TARGET_PS2
     *(u_long128 *)&m_last0 = 0;
-    m_unk04 = -1;
-    m_unk00 = 0;
-    m_hide = 0;
-    m_scene = 0;
+#else
+    m_last0 = m_last1 = m_last2 = m_last3 = 0;
+#endif
+    m_unk04 = -1; m_unk00 = 0;
+    m_hide = 0; m_scene = 0;
+#ifdef TARGET_PS2
     *state = 0;
-    m_sctPos[0] = 0;
-    m_unk54 = 0;
-    m_actor = 0;
-    m_unk74 = 0;
-    m_zeroLink = 0;
-    m_unk50 = -1;
+#else
+    m_state = m_count = m_mode = m_unk4C = 0;
+#endif
+    m_sctPos[0] = 0; m_unk54 = 0; m_actor = 0; m_unk74 = 0; m_zeroLink = 0; m_unk50 = -1;
     return func_0011A130();
 }
-
-
-
-
-
-
-
-
 
 void MagLifeBillboard::live()
 {
@@ -658,7 +658,7 @@ void MagLifeBillboard::live()
 
     MagScene *scene = m_scene;
     DogVector axis;
-    ((DogEntity *)((char *)scene + 0x2AB70))->getAxisZ(&axis);
+    scene->m_soundTransform.getAxisZ(&axis);
 
     DogVector rot;
     vecDirToRot(&axis.m_x, &rot.m_x);
@@ -681,7 +681,7 @@ void MagLifeBillboard::live()
     DogVector a;
     m_actor->func_00114D8C((u_long128 *)&a);
     DogVector b;
-    b = *(DogVector *)((char *)scene + 0x2ABB0);
+    b = scene->m_soundTransform.m_unk40;
     DogVector c;
     sceVu0SubVector(&c, &b, &a);
     vecNormalize(&c.m_x);
