@@ -47,8 +47,8 @@ extern int func_00236D30(I3dMatrix, I3dMatrix, I3dMatrix);
 extern void func_00236980(I3dVector, const I3dVector);
 extern int func_00235128(const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern void func_00227A98(I3dTextureCacheNode *, int);
-extern unsigned long long *func_0021B490(unsigned long long *, unsigned int, unsigned int,
-                                         unsigned int, unsigned int, unsigned int);
+extern unsigned long long *func_0021B490(unsigned long long *, unsigned long long, unsigned int,
+                                         unsigned int, unsigned int, unsigned long long);
 void func_002372F0(I3dMatrix, const I3dMatrix);
 extern int func_00227C90(I3dTextureResource *);
 extern int func_00228AE0(I3dTextureCache *);
@@ -536,12 +536,28 @@ void func_0021B300(I3dRenderNodeParams *theParams)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B320);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B490);
+unsigned long long *func_0021B490(unsigned long long *thePacket, unsigned long long theCount,
+                                  unsigned int theTag, unsigned int theAddress,
+                                  unsigned int theVif0, unsigned long long theVif1)
+{
+    unsigned long long tag = theTag << 24;
+    register unsigned long long address PS2_REG("$7") = (unsigned long long)(int)theAddress << 32;
+    unsigned long long vif0 = theVif0;
+    unsigned long long count = theCount & 0xFFFFULL;
+    register unsigned long long vif1 PS2_REG("$9") = theVif1 << 32;
 
-unsigned long long *func_0021B4D0(unsigned long long *thePacket, unsigned int theCount,
+    address |= tag;
+    address |= count;
+    vif1 |= vif0;
+    thePacket[0] = address;
+    thePacket[1] = vif1;
+    return thePacket + 2;
+}
+
+unsigned long long *func_0021B4D0(unsigned long long *thePacket, unsigned long long theCount,
                                   unsigned int theTag, const unsigned long long *theNextPacket)
 {
-    unsigned int count = theCount & 0xFFFF;
+    unsigned long long count = theCount & 0xFFFFULL;
 
     return func_0021B490(thePacket, count, theTag & 0xFF,
                          (unsigned int)(__SIZE_TYPE__)theNextPacket, 0x11000000, count | 0x50000000);
