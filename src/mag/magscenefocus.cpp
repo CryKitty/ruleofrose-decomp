@@ -3,6 +3,14 @@
 #include "sdk/string.h"
 #include "mag/magscenefocus.h"
 #include "bed/bedmemory.h"
+#include "dog/dogcamera.h"
+extern "C" int func_0021B148(int, void *);
+extern "C" void func_00223240(int, int);
+extern "C" int func_00226C58(int, void *, float (*)[4]);
+extern "C" void func_00223260(int, int);
+extern "C" void *func_00223378(int);
+extern "C" void func_00223398(int, void *);
+int i3dCallLocked(void *, void *, void *, void *, void *);
 extern BedMemory D_006E9800;
 extern "C" void func_002375D8(float *, float *);
 extern "C" void func_00237560(float *, float *, float *);
@@ -93,7 +101,58 @@ extern "C" void func_0014062C(MagScene *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_001406B8);
+extern "C" void func_001406B8(MagScene *arg0, int arg1)
+{
+    MagSceneFocusObj *obj = (MagSceneFocusObj *)arg0->m_unk29540;
+    int i;
+    for (i = 0; i < 4; i++, obj++) {
+        if (obj->m_unk504 != 0) {
+            break;
+        }
+    }
+    if (i == 4) {
+        return;
+    }
+
+    int stage = func_0021F7E0(arg1, 490.0f);
+    MagSceneFocusLight light;
+    memset(&light, 0, sizeof(light));
+    light.m_ambient[2] = light.m_ambient[1] = light.m_ambient[0] = 1.0f;
+    func_00223240(stage, func_0021B148(arg1, &light));
+
+    MagSceneFocusView view = *(MagSceneFocusView *)&arg0->m_unk2AA10;
+    view.m_unk00[1] = 100000.0f;
+    view.m_unk00[6] = view.m_unk00[7] = 0.0f;
+    DogCamera *cam = (DogCamera *)&arg0->m_soundTransform;
+    func_00223260(stage, func_00226C58(arg1, &view, cam->getViewMatrix()));
+
+    void *pkt = func_00223378(stage);
+    pkt = func_0021B550(pkt, 0x42, 0x44ULL);
+    pkt = func_0021B550(pkt, 0x4A, 0ULL);
+    pkt = func_0021B550(pkt, 0x08, 0ULL);
+    pkt = func_0021B550(pkt, 0x47, 0x13001ULL);
+    func_00223398(stage, pkt);
+
+    float mat[4][4];
+    func_00237340(mat);
+    float *dst = mat[3];
+    // Pin to $f0 so the three component copies stay serialized like the game's
+    // lwc1/swc1 pairs and sched2 fills the last load delay slot with mat[3][1] = 0.
+    register float f PS2_REG("$f0");
+    f = cam->m_unk40.m_x;
+    *dst++ = f;
+    f = cam->m_unk40.m_y;
+    *dst++ = f;
+    f = cam->m_unk40.m_z;
+    *dst++ = f;
+    mat[3][1] = 0.0f;
+
+    for (i = 0; i < 4; i++, obj++) {
+        if (obj->m_unk504 != 0) {
+            i3dCallLocked((void *)stage, obj->m_unk504, obj->m_unk508, mat, 0);
+        }
+    }
+}
 
 extern "C" MagSceneFocusGif *func_00140990(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9)
 {
