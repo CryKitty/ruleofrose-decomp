@@ -1,5 +1,23 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+struct HfmOutRide;
+extern "C" int func_001442DC(int id);
+extern "C" void func_00144308(int v);
+extern "C" void func_00202F10(void *p);
+extern "C" int func_00167D88(EmyOut *out, float *pos, float dist);
+extern "C" int func_0017C340(void *map, float *pos, void *cells, int mode, float r, float h);
+extern "C" int func_001694CC(EmyOut *out, int snd);
+extern "C" int func_001680A0(EmyOut *out, int mtn, int flg);
+extern "C" void func_00147A28(HfmOutRide *self);
+extern "C" void func_00147E04(HfmOutRide *self);
+extern "C" void func_00147E94(HfmOutRide *self);
+extern "C" void func_00147F00(HfmOutRide *self);
+extern "C" void func_00148060(HfmOutRide *self);
+extern "C" void func_001480E0(HfmOutRide *self);
+extern "C" void func_001481B8(HfmOutRide *self);
+extern "C" void func_0014827C(HfmOutRide *self);
+extern "C" void func_00148304(HfmOutRide *self);
+extern "C" void func_0014837C(HfmOutRide *self);
 
 struct HfmVtblEntry {
     short m_delta;
@@ -1079,7 +1097,73 @@ extern "C" void func_00147760(HfmOutRide *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", func_00147840);
+extern "C" int func_00147840(HfmOutRide *self)
+{
+    float vec[4];
+    int cells[2];
+    int off = 0x8542C;
+    unsigned int state = self->m_unk04;
+
+    if (state == 4 || state == 9 || state == 10) {
+        if (func_001442DC(self->m_unk00) != -1) {
+            func_00144308(1);
+            func_00147760(self);
+            return -1;
+        }
+    }
+    switch (self->m_unk04) {
+    case 0:
+        if (self->m_unk24 != 0) {
+            func_00202F10(self->m_owner->m_unk1F0);
+            if (self->m_unk24 == 2) {
+                return 8;
+            }
+            func_00167D88(self, vec, 150.0f);
+            func_0017C340((char *)&D_006FBD80 + off, vec, cells, 0, 40.0f, 0.0f);
+            if (cells[1] == 0) {
+                func_00146BF0(self);
+            } else {
+                func_001694CC(self, 0x13);
+                func_001694CC(self, 0x38);
+                func_001680A0(self, 0x1C, 0);
+                self->m_unk48 = 0;
+                self->m_unk04 = 1;
+            }
+        }
+        break;
+    case 1:
+        func_00147A28(self);
+        break;
+    case 2:
+        func_00147E04(self);
+        break;
+    case 3:
+        func_00147E94(self);
+        break;
+    case 4:
+        func_00147F00(self);
+        break;
+    case 9:
+        func_00148304(self);
+        break;
+    case 10:
+        func_0014837C(self);
+        break;
+    case 5:
+        func_00148060(self);
+        break;
+    case 6:
+        func_001480E0(self);
+        break;
+    case 7:
+        func_001481B8(self);
+        break;
+    case 8:
+        func_0014827C(self);
+        break;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", func_00147A28);
 
