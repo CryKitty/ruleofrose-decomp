@@ -833,9 +833,7 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E9F8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021EB28);
 
-typedef unsigned long long I3dDmaEndTag[2];
-
-I3dDmaEndTag *func_0021ECF8(I3dDmaEndTag *thePacket)
+I3dDmaEndTag *func_0021ECF8(I3dDmaEndTag *thePacket, void *theContext)
 {
     register I3dDmaEndTag *packet PS2_REG("$4") = thePacket;
 
@@ -856,7 +854,12 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F0D8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1A8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1D0);
+int func_0021F1D0(I3dDraw *theDraw, I3dDrawEndCallback callback, void *context)
+{
+    theDraw->m_unk12120 = callback;
+    theDraw->m_unk12124 = context;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1E8);
 
