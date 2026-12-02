@@ -1263,7 +1263,22 @@ int func_00227F30(I3dTextureCache *theCache)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227F98);
+int func_00227F98(I3dTextureCache *theCache)
+{
+    I3dTextureCacheNode *node = theCache->m_sentinel.m_links[5].m_next;
+    I3dTextureCacheNode *sentinel = &theCache->m_sentinel;
+
+    if (node != sentinel) {
+        do {
+            I3dTextureCacheNode *next = node->m_links[5].m_next;
+
+            node->m_unk30 &= ~0x100000u;
+            func_00227A98(node, 5);
+            node = next;
+        } while (node != sentinel);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228000);
 
