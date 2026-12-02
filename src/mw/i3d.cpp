@@ -2067,7 +2067,25 @@ void func_00227B38(I3dTextureCacheNode *theNode, I3dTextureResource *theResource
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227B70);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227BC0);
+int func_00227BC0(I3dTextureCacheNode *theNode)
+{
+    unsigned int index = 0;
+    I3dTextureCacheLink *link = theNode->m_links;
+
+    do {
+        link->m_next = theNode;
+        ++index;
+        link->m_prev = theNode;
+        ++link;
+    } while (index < sizeof(theNode->m_links) / sizeof(*link));
+
+    theNode->m_unk30 = 1;
+    theNode->m_unk34 = 0;
+    theNode->m_unk38 = 0;
+    theNode->m_unk3C = 0;
+    theNode->m_unk40 = 0;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C08);
 
