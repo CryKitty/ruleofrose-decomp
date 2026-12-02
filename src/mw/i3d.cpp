@@ -4,6 +4,8 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern unsigned long long *func_0021B600(unsigned long long *, unsigned int);
+extern unsigned long long *func_0021B550(unsigned long long *, int, unsigned long long);
 extern const int D_00302BA0[0x24];
 extern unsigned long long *func_002192C8(unsigned long long *, unsigned int, unsigned int, unsigned int);
 extern int func_0022B1B0(const char *const *, unsigned int, const char *);
@@ -526,7 +528,12 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003026D0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B600);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B698);
+unsigned long long *func_0021B698(unsigned long long *thePacket)
+{
+    unsigned long long *next = func_0021B600(thePacket, 0x10);
+
+    return func_0021B550(next, 0x47, 0x5000DULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B6C8);
 
