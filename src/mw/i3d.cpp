@@ -1476,7 +1476,18 @@ void func_0022C6F8(I3rItemData *theData)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C730);
+void func_0022C730(I3rItemData *theData)
+{
+    if (theData[0].m_entries != 0) {
+        theData[0].m_entries = (I3rItemEntry *)((__SIZE_TYPE__)theData[0].m_entries + (__SIZE_TYPE__)theData);
+    }
+    if (theData[1].m_unk0 != 0) {
+        theData[1].m_unk0 += (__SIZE_TYPE__)theData;
+    }
+    if (theData[1].m_entries != 0) {
+        theData[1].m_entries = (I3rItemEntry *)((__SIZE_TYPE__)theData[1].m_entries + (__SIZE_TYPE__)theData);
+    }
+}
 
 I3rItemData *func_0022C768(I3rItem *theItem) { return theItem->m_data; }
 
