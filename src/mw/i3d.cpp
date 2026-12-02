@@ -84,7 +84,23 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218638);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218778);
 
+// NON_MATCHING: 14/15 differ, 22 edits
+#ifdef NON_MATCHING
+int func_00218D40(unsigned int value)
+{
+    unsigned int bits = value - 1;
+    int width = 0;
+
+    bits ^= -(bits >> 31);
+    while (bits != 0) {
+        bits >>= 1;
+        width++;
+    }
+    return width;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218D40);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00301E78);
 
