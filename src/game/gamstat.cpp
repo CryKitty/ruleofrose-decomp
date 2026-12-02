@@ -155,7 +155,7 @@ extern "C" void func_001D5DA0(GamMan *arg0, unsigned int arg1)
     }
 }
 
-// NON_MATCHING: 26/109 differ, 38 edits
+// NON_MATCHING: 23/109 differ, 36 edits (pure a1/a2 swap in GamList::erase)
 #ifdef NON_MATCHING
 extern "C" void func_001D5EC4(GamMan *arg0, int arg1)
 {
