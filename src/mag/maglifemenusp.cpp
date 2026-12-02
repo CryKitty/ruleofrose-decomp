@@ -1,5 +1,7 @@
 #include "ror.h"
 #include "include_asm.h"
+#include "bed/bedpad.h"
+#include "dog/dogactor.h"
 extern void *_vt$8MagLife0[];
 extern "C" void __builtin_delete(void *);
 struct Tbl4s_v09 {
@@ -11,8 +13,11 @@ struct Tbl3s_v09 {
 extern const Tbl4s_v09 D_002ED0F0;
 extern const Tbl3s_v09 D_002ED0F8;
 struct MagSceneSp {
-    unsigned char m_pad00[0x29120];
-    int m_unk29120[0x100];
+    unsigned char m_pad00[0x2920];
+    DogActor m_actor[0x80];         // +0x2920
+    int m_unk29120[0x100];          // +0x29120
+
+    DogActor *getActor(int n) { return &m_actor[n]; }
 };
 struct Tbl5_v09 {
     int m_a[5];
@@ -44,7 +49,7 @@ struct MagMenuSp2 {
     int m_unk6C;                    // +0x6C
 };
 extern void *_vt$19MagLifeMenuSpecial2[];
-struct MagMenuSp1 {
+struct ALIGNED(8) MagMenuSp1 {
     int m_mode;                     // +0x00
     int m_unk04;                    // +0x04
     int m_unk08;                    // +0x08
@@ -66,6 +71,8 @@ struct MagMenuSp1 {
     int m_unk58[3];                 // +0x58
     int m_unk64[3];                 // +0x64
     int m_unk70;                    // +0x70
+
+    void setMode(int mode) { m_unk04 = -1; m_mode = mode; }
 };
 extern void *_vt$18MagLifeMenuSpecial[];
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -76,6 +83,7 @@ extern "C" int Xiiu_func_00139010(int, unsigned int) asm("func_00139010");
 #define ASSERT_FILE D_002ED070
 extern const char D_002ED070[];
 extern const char D_002ED088[];
+extern const char D_002ED0A8[];
 struct MagMenuSp {
     int m_unk00[0x30 / 4];
     void *m_scene;                  // +0x30
@@ -124,7 +132,66 @@ extern "C" int MagLifeMenuSpecial__vfunc_11(MagMenuSp *self)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifemenusp", MagLifeMenuSpecial__vfunc_12);
+extern "C" int MagLifeMenuSpecial__vfunc_12(MagMenuSp1 *self, BedPad *pad)
+{
+    if (self->m_mode == 6) {
+        return self->m_unk70;
+    }
+    if (self->m_mode == 2) {
+        unsigned int repeat = pad->m_repeat;
+        if ((repeat >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk70 = 1;
+            self->setMode(5);
+        } else if ((repeat >> BEDPAD_BIT_CROSS) & 1) {
+            if (self->m_unk58[0] == -0x4000 && self->m_unk58[1] == -0x4000 && self->m_unk58[2] == -0x4000) {
+                self->setMode(4);
+            }
+        }
+
+        int dpad = pad->m_dpadRepeat;
+        if (dpad & BEDPAD_LEFT) {
+            self->m_unk54--;
+            if (self->m_unk54 < 0) {
+                self->m_unk54 = 2;
+            }
+        } else if (dpad & BEDPAD_RIGHT) {
+            self->m_unk54++;
+            if (self->m_unk54 >= 3) {
+                self->m_unk54 = 0;
+            }
+        } else if (dpad & BEDPAD_UP) {
+            self->m_unk64[self->m_unk54] += 0x1000;
+            if (self->m_unk64[self->m_unk54] < -0x4000) {
+                self->m_unk64[self->m_unk54] += 0x8000;
+            }
+            if (self->m_unk64[self->m_unk54] >= 0x4000) {
+                self->m_unk64[self->m_unk54] -= 0x8000;
+            }
+            self->setMode(3);
+        } else if (dpad & BEDPAD_DOWN) {
+            self->m_unk64[self->m_unk54] -= 0x1000;
+            if (self->m_unk64[self->m_unk54] < -0x4000) {
+                self->m_unk64[self->m_unk54] += 0x8000;
+            }
+            if (self->m_unk64[self->m_unk54] >= 0x4000) {
+                self->m_unk64[self->m_unk54] -= 0x8000;
+            }
+            self->setMode(3);
+        }
+
+        for (int i = 0; i < 3; i++) {
+            DogActor *actor = ((MagSceneSp *)self->m_scene)->getActor(self->m_chara[i + 1]);
+#line 171
+            ASSERT_S(actor, D_002ED0A8);
+            if (i == self->m_unk54) {
+                actor->m_attention = 0;
+            } else {
+                actor->m_attention = -1;
+            }
+        }
+    }
+    return 0;
+}
 
 // D_002ECEF8: the end of mag/maglifemenu's .rodata now (config/splits_manual.tsv)
 
