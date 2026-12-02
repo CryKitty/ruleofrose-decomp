@@ -350,34 +350,38 @@ extern "C" void func_001D81C4(GamMan *arg0, int arg1, int arg2, int arg3, int ar
     func_001D81F0(arg0, arg6, arg1, arg2, &stack);
 }
 
+// NON_MATCHING: 28/75 differ, 29 edits
 #ifdef NON_MATCHING
+static inline SctCell *getCell2_81F0(SctLayer *l, int i)
+{
+    if (l->m_layer == 0) {
+        return 0;
+    }
+    if (l->m_cells == 0) {
+        return 0;
+    }
+    return &l->m_cells[i];
+}
+
 extern "C" int func_001D81F0(GamMan *arg0, int arg1, int arg2, int arg3, SctCellPath *arg4)
 {
     SctPathReq param;
     SctCell *sp10[4];
     SctCell *sp20[4];
-    SctCell *ptr1;
-    SctCell *ptr2;
-    SctLayer *e1;
-    SctLayer *e2;
     int ret;
 
     (void)arg0;
     memset(sp10, 0, sizeof(sp10));
     memset(sp20, 0, sizeof(sp20));
 
-    e1 = &D_007811B4[arg1];
-    e2 = &D_007811AC.m_layers[arg1];
+    SctMap *map = &D_007811AC;
+    sp10[arg1] = getCell2_81F0(&D_007811B4[arg1], arg2);
+    SctLayer *e2 = &map->m_layers[arg1];
+    sp20[arg1] = getCell2_81F0(e2, arg3);
 
-    ptr1 = e1->getCell(arg2);
-    sp10[arg1] = ptr1;
-
-    ptr2 = e2->getCell(arg3);
-    sp20[arg1] = ptr2;
-
-    param.m_index = arg1;
     param.m_startCells = sp10;
     param.m_endCells = sp20;
+    param.m_index = arg1;
     param.m_outPath = arg4;
 
     ret = func_0017D298(e2, &param);
