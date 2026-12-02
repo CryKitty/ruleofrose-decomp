@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern void func_00236960(I3dVector);
 extern int func_0021F328(I3dDraw *, unsigned int);
 extern unsigned int func_0021F320(I3dDraw *);
 extern unsigned long long *func_002190C8(unsigned long long *, int, int, int, int);
@@ -286,7 +287,14 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219F18);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219FB8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A120);
+void func_0021A120(I3dFogState *theFog)
+{
+    func_00236960(theFog->m_unk00);
+    theFog->m_unk18 = 0.0f;
+    theFog->m_unk1C = 0.0f;
+    theFog->m_unk10 = 0.0f;
+    theFog->m_unk14 = 0.0f;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302378);
 

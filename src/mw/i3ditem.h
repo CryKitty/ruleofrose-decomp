@@ -264,7 +264,13 @@ typedef struct I3dViewState {
 } I3dViewState;
 
 typedef struct I3dLightState I3dLightState;
-typedef struct I3dFogState I3dFogState;
+typedef struct I3dFogState {
+    I3dVector m_unk00 ALIGNED(16);
+    float m_unk10;
+    float m_unk14;
+    float m_unk18;
+    float m_unk1C;
+} I3dFogState;
 
 /* Render-stage prefix used by the packet wrappers. */
 typedef struct tag_I3dRenderStage_s {
