@@ -446,7 +446,20 @@ int func_0021AC10(I3rItem *theTexture, void *theData)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AC80);
+void func_0021AC80(I3dRenderData *theData)
+{
+    func_00236960((float *)&theData->m_unk00);
+    theData->m_unk10 = 0;
+    theData->m_unk14 = 0;
+    theData->m_unk18 = 0;
+    theData->m_unk1C = 0;
+    theData->m_unk20 = 0;
+    theData->m_unk24 = 0;
+    theData->m_unk28 = 0;
+    theData->m_unk2C = 0;
+    theData->m_unk30 = 0;
+    theData->m_unk34 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ACD0);
 
