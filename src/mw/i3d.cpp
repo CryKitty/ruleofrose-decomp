@@ -1770,7 +1770,24 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225378);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002253E0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225460);
+void func_00225460(I3dDmaBuffer *theBuffer, const I3dDmaBufferRef *theRef)
+{
+    const I3dDmaBufferDesc *desc = theRef->m_unk00;
+    unsigned int value;
+
+    if (desc == 0) {
+        theBuffer->m_unk00 = 0;
+        return;
+    }
+
+    value = desc->m_unk00;
+    __builtin_memcpy(&theBuffer->m_unk00, &value, sizeof(value));
+    value = desc->m_unk04;
+    __builtin_memcpy(&theBuffer->m_unk04, &value, sizeof(value));
+    theBuffer->m_unk08 = desc->m_unk06;
+    theBuffer->m_unk0C = desc->m_unk08;
+    theBuffer->m_unk10 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225498);
 

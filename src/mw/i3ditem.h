@@ -173,6 +173,18 @@ typedef struct I3dDmaBuffer {
     unsigned int m_unk10;
 } I3dDmaBuffer;
 
+typedef struct I3dDmaBufferDesc {
+    unsigned int m_unk00;
+    unsigned short m_unk04;
+    unsigned short m_unk06;
+    unsigned char m_unk08;
+} I3dDmaBufferDesc;
+
+typedef struct I3dDmaBufferRef {
+    const I3dDmaBufferDesc *m_unk00;
+    int m_unk04;
+} I3dDmaBufferRef;
+
 typedef struct I3dPacketContext I3dPacketContext;
 
 typedef struct I3dPacketCommand {
