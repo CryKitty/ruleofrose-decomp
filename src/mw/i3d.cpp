@@ -100,7 +100,10 @@ int func_00218DB0(void)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218DB8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218E08);
+int func_00218E08(void)
+{
+    return 32;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302220);
 
