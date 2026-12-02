@@ -123,9 +123,8 @@ public:
     int m_unk29120[0x100];          // +0x29120: per model (func_00138ED0's result)
     DogTexInfo m_tex_info;          // +0x29520
     unsigned char m_unk29540[0x350];
-    DogModel m_unk29890;            // +0x29890..+0x29A2F
-    int m_unk29A30;                 // +0x29A30
-    unsigned char m_unk29A34[0xF90];
+    MagUnk29890 m_unk29890[3];      // +0x29890..+0x2A7EF
+    unsigned char m_unk2A7F0[0x1D4]; // +0x2A7F0..+0x2A9C3
     int m_unk2A9C4;                 // +0x2A9C4
     unsigned char m_unk2A9C8[0x8];
     int m_shadow[4];                // +0x2A9D0
@@ -210,7 +209,7 @@ public:
     DogActor *getActor(int n) { return &m_actor[n]; }
     DogCamera *getCamera() { return (DogCamera *)&m_soundTransform; }
     SctMap *getSctMap() { return &m_sctMap; }
-    MagUnk29890 *getUnk29890(int n) { return &((MagUnk29890 *)&m_unk29890)[n]; }
+    MagUnk29890 *getUnk29890(int n) { return &m_unk29890[n]; }
     void setModelFlag(int n, int f) { m_unk29120[n] |= f; }
     void func_00131840();
     void func_00131A28();

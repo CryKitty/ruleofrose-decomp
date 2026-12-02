@@ -477,7 +477,44 @@ extern "C" float func_00133440(MagScene *self, int theNo)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00133454);
+extern "C" float func_00133A0C(MagScene *, DogModelHit *, const DogVector &, const DogVector &);
+static inline bool isAliveModel3454(const DogModel *m)
+{
+    if (m->m_i3r_root) {
+        ((I3D_OK == I3rRoot__CheckIdString(m->m_i3r_root)) ? (void)0 : ror_assert(D_002ED570, 248, D_002ED580));
+    }
+    return m->m_i3r_root != 0;
+}
+
+extern "C" float func_00133454(MagScene *self, DogModelHit *theHit, DogVector *theFrom, DogVector *theTo, int theNo)
+{
+    if (theTo->m_y == 0.0f) {
+        float ret = func_00133A0C(self, theHit, *theFrom, *theTo);
+        if (ret >= 0.0f) {
+            return ret;
+        }
+    }
+    if (theNo >= 0) {
+        if (self->m_unk29890[theNo].m_unk1A0 < 0) {
+            return -1.0f;
+        }
+        if (!isAliveModel3454(&self->m_unk29890[theNo].m_model)) {
+            return -1.0f;
+        }
+        return self->m_unk29890[theNo].m_model.collide(theHit, &theFrom->m_x, &theTo->m_x);
+    }
+    for (int i = 0; i < 4; i++) {
+        if (self->m_unk29890[i].m_unk1A0 >= 0) {
+            if (isAliveModel3454(&self->m_unk29890[i].m_model)) {
+                float ret = self->m_unk29890[i].m_model.collide(theHit, &theFrom->m_x, &theTo->m_x);
+                if (ret >= 0.0f) {
+                    return ret;
+                }
+            }
+        }
+    }
+    return -1.0f;
+}
 
 extern "C" float func_00133B80(MagScene *, DogModelHit *, const float *, float);
 static inline bool modelIsAlive(DogModel *m)
@@ -497,13 +534,13 @@ extern "C" float func_00133658(MagScene *self, DogModelHit *arg1, const float *a
     if (ret >= 0.0f) {
         return ret;
     }
-    if (self->m_unk29A30 < 0) {
+    if (self->m_unk29890[0].m_unk1A0 < 0) {
         return -1.0f;
     }
-    if (!modelIsAlive(&self->m_unk29890)) {
+    if (!modelIsAlive(&self->m_unk29890[0].m_model)) {
         return -1.0f;
     }
-    return self->m_unk29890.collideSphere(arg1, arg2, fparg0);
+    return self->m_unk29890[0].m_model.collideSphere(arg1, arg2, fparg0);
 }
 
 extern "C" float func_0013377C(MagScene *self, DogVector *arg1, DogVector *arg2)
