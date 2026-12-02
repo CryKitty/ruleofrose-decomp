@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern float func_00233628(const I3dVector, const I3dVector);
 extern const unsigned char D_002949F0[];
 extern void *__tf9type_info(void);
 extern void func_00225148(const I3dVectorCurve *, I3dVector, float);
@@ -4512,7 +4513,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234C30);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234CE8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234D40);
+int func_00234D40(const I3dVector theFirstSphere, const I3dVector theSecondSphere)
+{
+    float radius = theFirstSphere[3] + theSecondSphere[3];
+    float radiusSq = radius * radius;
+
+    return func_00233628(theFirstSphere, theSecondSphere) <= radiusSq;
+}
 
 int func_00234D80(const I3dVector theSphere, const I3dVector theLinePoint, const I3dVector theLineDir)
 {
