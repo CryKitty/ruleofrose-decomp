@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern const int D_00302BA0[0x24];
 extern unsigned long long *func_002192C8(unsigned long long *, unsigned int, unsigned int, unsigned int);
 extern int func_0022B1B0(const char *const *, unsigned int, const char *);
 extern int func_00237C68(const char *, ...);
@@ -948,7 +949,15 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F098);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F0D8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1A8);
+int func_0021F1A8(int theType)
+{
+    int size = -1;
+
+    if ((unsigned int)theType < sizeof(D_00302BA0) / sizeof(D_00302BA0[0])) {
+        size = D_00302BA0[theType];
+    }
+    return size;
+}
 
 int func_0021F1D0(I3dDraw *theDraw, I3dDrawEndCallback callback, void *context)
 {
