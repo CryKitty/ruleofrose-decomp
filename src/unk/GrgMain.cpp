@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "emy/emy.h"
 #include "sdk/math.h"
+#include "game/gamtrg.h"
+#include "game/gamsnd.h"
 struct GrgMain;
 extern "C" int func_00154474(GrgMain *);
 extern "C" int func_001544C8(GrgMain *);
@@ -11,7 +13,9 @@ struct GrgOutDisappear;
 extern const float D_002EFC98[][8][4];
 extern "C" int func_00154D78(GrgOutDisappear *);
 struct GrgOutWalk;
+extern const float D_002F01D0[][4][4];
 extern const signed char D_002F0410[][3];
+extern "C" int func_00155648(GrgOutWalk *);
 extern "C" int func_0015582C(GrgOutWalk *);
 extern "C" int func_00155BB4(GrgOutWalk *);
 
@@ -107,11 +111,12 @@ extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
 extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
 extern "C" int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
+extern "C" int func_0016976C(const float *, const float *);
+extern "C" void func_001E9A3C(void *, int, int, float *, int, float, float);
 extern "C" int X_func_00154408(GrgMain *) asm("func_00154408");
 extern "C" int X_func_00154668(...) asm("func_00154668");
 extern "C" int func_00154E20(GrgOutDisappear *);
 extern "C" short X_func_0015558C(GrgOutWalk *) asm("func_0015558C");
-extern "C" int X_func_00155648(GrgOutWalk *) asm("func_00155648");
 extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
 extern "C" int X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
 extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
@@ -123,9 +128,11 @@ extern "C" int X_func_001D19A8(void *, int) asm("func_001D19A8");
 extern "C" int X_func_001D23F8(void *, int, int) asm("func_001D23F8");
 extern "C" int X_func_001D890C(void *, void *) asm("func_001D890C");
 extern "C" int X_func_001DA228(void *, int, void *) asm("func_001DA228");
+extern "C" void func_001DA740(void *, int, void *);
 
 extern int D_006E9840;
 extern GrgWrdGlobal D_007812C0;
+extern GamTaskMan D_007A3D80;
 extern GrgGlobalA D_007A4440;
 extern GrgGlobalB *D_007B205C;
 
@@ -471,7 +478,6 @@ extern "C" void GrgOutDisappear__vfunc_02(GrgOutDisappear *self)
 
 // NON_MATCHING: 11/104 differ, 17 edits
 #ifdef NON_MATCHING
-extern "C" void func_001DA740(void *, int, void *);
 extern "C" int GrgOutDisappear__vfunc_03(GrgOutDisappear *self)
 {
     int area[4];
@@ -589,7 +595,7 @@ extern "C" void GrgOutWalk__vfunc_02(GrgOutWalk *self)
     val = X_func_0015558C(self);
     self->m_unk38 = 0;
     self->m_unk3A = val;
-    X_func_00155648(self);
+    func_00155648(self);
     self->m_unk04 = 0;
 }
 
@@ -606,7 +612,7 @@ extern "C" int func_00155498(GrgOutWalk *self)
     int r = X_func_0010423C(0, D_002F0410[(unsigned short)self->m_unk3A][2]);
     unsigned short idx = (unsigned short)self->m_unk3A;
     if (r < D_002F0410[idx][0]) {
-        if (X_func_00155648(self) != 0) {
+        if (func_00155648(self) != 0) {
             return 0;
         }
         return func_00155BB4(self);
@@ -615,7 +621,7 @@ extern "C" int func_00155498(GrgOutWalk *self)
         if (func_0015582C(self) != 0) {
             return 1;
         }
-        if (X_func_00155648(self) != 0) {
+        if (func_00155648(self) != 0) {
             return 0;
         }
         return func_00155BB4(self);
@@ -675,7 +681,44 @@ extern "C" short func_0015558C(GrgOutWalk *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", func_00155648);
+extern "C" int func_00155648(GrgOutWalk *self)
+{
+    float target[4];
+    float pos[4];
+    int r = X_func_0010423C(0, 2);
+    if ((signed char)r >= self->m_unk38) {
+        r++;
+    }
+    self->m_unk38 = r;
+    target[0] = D_002F01D0[(unsigned short)self->m_unk3A][r][0];
+    target[1] = D_002F01D0[(unsigned short)self->m_unk3A][r][1];
+    target[2] = D_002F01D0[(unsigned short)self->m_unk3A][r][2];
+    target[3] = D_002F01D0[(unsigned short)self->m_unk3A][r][3];
+    X_func_001D890C((void *)self->m_unk08, pos);
+    if (func_0016976C(target, pos) == 0) {
+        return 0;
+    }
+    ACHRstat *obj = (ACHRstat *)self->m_unk08;
+    int *taskId = &obj->m_moveTaskID;
+    int a = 2;
+    int b = 3;
+    int c = 4;
+    float d = 1.0f;
+    float e = 1.0f;
+    func_001DA740(obj, 0x1100, &a);
+    func_001DA740(obj, 0x1102, &b);
+    func_001DA740(obj, 0x1101, &c);
+    func_001DA740(obj, 0x1103, &d);
+    func_001DA740(obj, 0x1104, &e);
+    if (func_001E7D7C(&D_007A3D80, *taskId) != 0) {
+        func_001E7724(&D_007A3D80, *taskId);
+        *taskId = -1;
+    }
+    void *task = operator new(0xC0);
+    func_001E9A3C(task, self->m_unk00, 0xD, target, 0, 1.0f, 1.0f / 60.0f);
+    func_001E71FC(&D_007A3D80, 1, -1, 1, 0, (CmnITask *)task, 0, taskId, 0x11);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", func_0015582C);
 
