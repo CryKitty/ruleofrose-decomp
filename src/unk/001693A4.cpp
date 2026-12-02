@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "sdk/math.h"
+#include "sdk/stddef.h"
 extern "C" float X_func_001D4A3C_16A424(void *, unsigned int, int) asm("func_001D4A3C");
 extern "C" int X_func_00169A98_16A424(const float *, const float *, float) asm("func_00169A98");
 extern "C" void X_ror_assert_16A594(const char *, int, const char *) asm("ror_assert");
@@ -41,6 +42,13 @@ struct DogActorStub_16A594 : public DogEntityStub_16A594 {
     } // getNodeIndexByName
 }; // DogActorStub_16A594
 extern DogActorStub_16A594 D_006FE6A0_16A594[] asm("D_006FE6A0");
+struct MagSceneStub_169F94 {
+    unsigned char m_pad00[0x2920];
+    DogActorStub_16A594 m_actors[128];
+};
+extern MagSceneStub_169F94 D_006FBD80;
+extern const char *D_00298DE8[];
+extern "C" int func_00169B0C(const float *, const float *, float);
 extern "C" int *X_func_001D7F48_16976C(void *, int, int) asm("func_001D7F48");
 extern "C" int X_func_001D81C4_16976C(void *, int, int, int, int, int, int) asm("func_001D81C4");
 extern "C" void X_builtin_delete(void *) asm("__builtin_delete");
@@ -266,7 +274,45 @@ extern "C" int func_00169B0C(const float *arg0, const float *arg1, float fparg0)
 
 INCLUDE_ASM("asm/nonmatchings/unk/001693A4", func_00169BAC);
 
+// NON_MATCHING: 128/142 differ, 23 relocs differ (size 0x238, game 0x248), 33 edits
+#ifdef NON_MATCHING
+extern "C" int func_00169F94(unsigned int arg0, int arg1, unsigned int arg2, float fparg0)
+{
+    float pos2[4];
+    float pos1[4];
+    float mat[4][4];
+    if (arg1 >= 9) {
+        return 0;
+    }
+    const char *bone = D_002F1E38;
+    int idx = X_func_001CBE38_16A594(&D_007812C0, arg2);
+    DogActorStub_16A594 *actor = &D_006FE6A0_16A594[idx];
+    int node = actor->getNodeIndexByName(bone);
+    actor->vfunc17(mat, node);
+    pos2[0] = mat[3][0];
+    pos2[1] = mat[3][1];
+    pos2[2] = mat[3][2];
+    fparg0 += X_func_001D4A3C_16A424(&D_007812C0, arg2, 0);
+    for (int i = 0; i < arg1; i++) {
+        const char *name = D_00298DE8[i];
+        int idx0 = X_func_001CBE38_16A594(&D_007812C0, arg0);
+        int off = idx0 * (int)sizeof(DogActorStub_16A594);
+        DogActorStub_16A594 *actor0 = &D_006FBD80.m_actors[0];
+        actor0 = (DogActorStub_16A594 *)((char *)actor0 + off);
+        int node0 = actor0->getNodeIndexByName(name);
+        actor0->vfunc17(mat, node0);
+        pos1[0] = mat[3][0];
+        pos1[1] = mat[3][1];
+        pos1[2] = mat[3][2];
+        if (func_00169B0C(pos1, pos2, fparg0) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/001693A4", func_00169F94);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/unk/001693A4", func_0016A1DC);
 
