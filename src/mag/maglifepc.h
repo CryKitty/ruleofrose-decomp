@@ -370,7 +370,9 @@ struct MagPCItemData {
     DogVector m_unk00;              // +0x00 (size 0x10) - 0x0011B0A8..0x0011B0B4: swc1 $f0, 0x0/0x4/0x8($v1); swc1 $f1, 0xC($v1) (1.0f)
     // Exact field name from assert string D_002E9F48: "itemdata[0].m_obj_id != 0"
     int m_obj_id;                   // +0x10 (size 0x04) - 0x0011B0E0: lw $v0, 0x10($sp); 0x0011B104: lw $a2, 0x10($sp)
-    int m_unk14[3];                 // +0x14 (size 0x0C, DOUBTFUL: unreferenced in caller; filled by func_0011C64C)
+    int m_unk14[2];                 // +0x14 (size 0x08: [0] = uid filled by func_0011C64C, read in maglifepcmode; [1] = unk18)
+    short m_chr_id;                 // +0x1C (size 0x02, filled by func_0011C64C from ObjStat::getChrID)
+    short m_unk1E;                  // +0x1E (size 0x02)
 };
 
 #endif // MAG_MAGLIFEPC_H
