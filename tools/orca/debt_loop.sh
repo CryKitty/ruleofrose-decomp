@@ -68,6 +68,23 @@ open(p, "w", encoding="utf-8", newline="\n").write("\n".join(rows) + "\n")
 EOF
     echo "$(date '+%F %H:%M') $last: aliases now $after"
   fi
+  # Never past uncommitted work: on 2026-12-01 the free limit cut a run
+  # before its commit, and a /new would have thrown 98 removed aliases away.
+  if [ -z "$DRY" ] && [ -n "$(git -C "$(dirname "$MAIN")/ror-wt-$NAME" status --porcelain -- src config 2>/dev/null)" ]; then
+    echo "$(date '+%F %H:%M') uncommitted work in ror-wt-$NAME: commit or drop it (verify with match.py, rules_check, host_check); loop stopped"
+    exit 1
+  fi
+  # A usage limit on screen (the free models' daily one): wait for its reset.
+  if [ -z "$DRY" ]; then
+    secs=$(orca terminal read --terminal "$(handle)" --screen --json 2>/dev/null | "$PY" tools/orca/screen.py wait || true)
+    case $secs in
+      # a cheap loop with no hurry: the free models' daily limit (up to a day) is waited out
+      long*) secs=${secs#long }
+             [ "$secs" -lt 86400 ] || { echo "$(date '+%F %H:%M') usage limit for over a day; loop stopped"; exit 3; }
+             echo "$(date '+%F %H:%M') usage limit on screen; waiting $((secs / 3600)) h"; sleep "$secs" ;;
+      [0-9]*) echo "$(date '+%F %H:%M') usage limit on screen; waiting $((secs / 60)) min"; sleep "$secs" ;;
+    esac
+  fi
   # 2. The next file.
   next=$(pick); [ -n "$next" ] || { echo "$(date '+%F %H:%M') nothing left to give"; exit 0; }
   file=${next% *}; count=${next#* }
