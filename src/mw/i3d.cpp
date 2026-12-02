@@ -62,6 +62,7 @@ void func_002372F0(I3dMatrix, const I3dMatrix);
 extern int func_00227C90(I3dTextureResource *);
 extern int func_00228AE0(I3dTextureCache *);
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
+extern int func_002244F0(I3dPacketContext *, I3dPacketCommand *);
 extern int func_00224620(I3dPacketContext *, I3dPacketCommand *);
 extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
 extern int func_0022A8D8(I3rItem *);
@@ -1840,7 +1841,48 @@ int func_00223B40(I3dPacketState *theState, unsigned char *thePacketEnd)
     return 0;
 }
 
+// NON_MATCHING: 2/22 differ, 2 edits
+#ifdef NON_MATCHING
+unsigned long long *func_00223B88(I3dPacketState *theState, unsigned int theSortKey,
+                                  unsigned int theSlot, unsigned int theTag)
+{
+    register I3dDraw *draw PS2_REG("$15") = theState->m_unk10;
+    register unsigned char *end PS2_REG("$14") = draw->m_unkF8;
+    unsigned char *newEnd;
+    I3dPacketDmaPair *entry;
+    I3dPacketEntry *lastEntry;
+    I3dPacketCommand *command;
+    register int (*callback)(I3dPacketContext *, I3dPacketCommand *) PS2_REG("$15");
+    const unsigned int empty = 0;
+    const void *dmaAddress;
+    register I3dPacketCommand *tail PS2_REG("$15");
+    register unsigned long long *start PS2_REG("$13");
+
+    end -= sizeof(*entry);
+    newEnd = end;
+    entry = (I3dPacketDmaPair *)end;
+    lastEntry = (I3dPacketEntry *)entry;
+    __builtin_memcpy(&draw->m_unkF8, &newEnd, sizeof(newEnd));
+    __builtin_memcpy(&theState->m_unk20, &lastEntry, sizeof(lastEntry));
+    start = (unsigned long long *)(__SIZE_TYPE__)draw->m_unkF4;
+    dmaAddress = start;
+    callback = func_002244F0;
+    __builtin_memcpy(&entry->m_unk10, &theSlot, sizeof(theSlot));
+    __builtin_memcpy(&entry->m_unk14, &theTag, sizeof(theTag));
+    __builtin_memcpy(&entry->m_unk18, &dmaAddress, sizeof(dmaAddress));
+    entry->m_command.m_callback = callback;
+    command = &entry->m_command;
+    tail = theState->m_tail;
+    command->m_sortKey = theSortKey;
+    __builtin_memcpy(&command->m_unk08, &empty, sizeof(empty));
+    __builtin_memcpy(&tail->m_next, &command, sizeof(command));
+    theState->m_tail = command;
+    ++theState->m_unk24;
+    return start;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223B88);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223BE0);
 
@@ -2121,7 +2163,6 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224900);
 
 // NON_MATCHING: 2/20 differ, 2 edits
 #ifdef NON_MATCHING
-extern int func_002244F0(I3dPacketContext *, I3dPacketCommand *);
 void func_00224948(I3dPacketState *theState, unsigned int theSortKey,
                    unsigned int theSlot, unsigned int theTag,
                    const void *theDmaAddress, unsigned long long *thePacketEnd)
