@@ -722,7 +722,7 @@ def member_offsets():
                     g = re.match(r"^\s*[^/(){};]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*"
                                  r"(?:__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)\s*)?;\s*//\s*\+0x([0-9A-Fa-f]+)", ln)
                     if not g:
-                        g = re.match(r"^\s*[^/(){};]*?\b(m_unk([0-9A-Fa-f]+))\s*(?:\[[^\]]*\]\s*)*;", ln)
+                        g = re.match(r"^\s*[^/(){};]*?\b(m_(?:unk|pad)([0-9A-Fa-f]+))\s*(?:\[[^\]]*\]\s*)*;", ln)
                         if g:
                             rows.append((g.group(1), int(g.group(2), 16)))
                         continue
@@ -732,7 +732,7 @@ def member_offsets():
     return _OFFSETS
 
 
-def fill_incomplete(text):
+def fill_incomplete(text, known=None):
     """A by-value member whose struct has no definition here (a class the
     converter could not lay out) made the whole containing struct fail to
     compile, and everything using it (R35: m_model, m_scene, m_actor;
@@ -741,6 +741,7 @@ def fill_incomplete(text):
     headers' offset comments. Unknown offsets leave it as it was."""
     offs = member_offsets()
     defined = set(re.findall(r"\bstruct\s+([A-Za-z_]\w*)\s*(?:__attribute__\s*\(\(.*?\)\)\s*)?\{", text))
+    defined |= set(known or ())     # the structs converted elsewhere (keep_parsable's items)
     basic = {"char", "short", "int", "long", "float", "double", "unsigned", "signed", "void", "u8", "s8", "u16",
              "s16", "u32", "s32", "u64", "s64", "f32", "size_t", "u_long128", "u_int", "u_char", "u_short", "u_long"}
     member = re.compile(r"^([ \t]+)(?:struct\s+)?([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*);", re.M)
@@ -765,7 +766,7 @@ def fill_incomplete(text):
             later = sorted(v for v in where.values() if v > o)
             if not later:
                 return mm.group(0)
-            return f"{mm.group(1)}unsigned char {field}[{later[0] - o:#x}];  /* {typ}, not laid out */"
+            return f"{mm.group(1)}unsigned char {field}[{later[0] - o:#x}];"   # (no comment: pycparser has none)
         return f"struct {name} {{" + member.sub(one, inner) + "\n};"
     return re.sub(r"\bstruct\s+([A-Za-z_]\w*)\s*\{(.*?)\n\}\s*;", body, text, flags=re.S)
 
@@ -796,6 +797,12 @@ def keep_parsable(pre, fn):
         conv.extend(INSTANCES)                 # template instances it needed, before it
         if c is not None:
             conv.append(c)
+    # a by-value member of a class that could not be converted: bytes of its
+    # exact slot, before the parser filter (else the parser drops the whole
+    # container: MagScene held DogActor m_actor[8])
+    ok_names = set(structs)
+    conv = [fill_incomplete(it, ok_names) if re.match(r"\s*(?:typedef\s+)?struct\s+\w+\s*\{", it)
+            or "\nstruct " in it else it for it in conv]
     # a base class pointer parameter of a declared function as void *: the
     # flattened structs lost their C++ bases, so g++ would refuse a derived
     # pointer for it (same code: a pointer is a pointer)
@@ -823,14 +830,28 @@ def keep_parsable(pre, fn):
     if t is not None and helpers:
         conv[t:t] = list(reversed(helpers))    # a helper's own helpers were added after it
     items = conv
-    kept = []
+    kept, kept_structs = [], set()
+    # size checks of the C++ layouts (STATIC_ASSERT's negative-array
+    # typedefs): the flattened C structs may differ in tail padding, and a
+    # check is no code; every result is verified byte for byte by work.py
+    items = [it for it in items if not re.match(r"\s*typedef\s+char\s+\w+\s*\[[^;]*sizeof", it)]
     for it in items:
         is_target = re.search(rf"\b{re.escape(fn)}\s*\([^;{{]*\)\s*\{{", it) is not None
         trial = "\n".join(kept + [it])
         if parses(trial):
             kept.append(it)
+        elif "struct " in it and "{" in it:
+            # a struct the parser refuses for a by-value member whose type
+            # did not make it (MagScene's MagLifeBwn m_bwn): that member as
+            # bytes of its slot, and try once more
+            filled = fill_incomplete(it, kept_structs)
+            if filled != it and parses("\n".join(kept + [filled])):
+                kept.append(filled)
+                it = filled
         elif is_target:
             return None
+        if kept and kept[-1] is it:
+            kept_structs |= set(re.findall(r"\bstruct\s+([A-Za-z_]\w*)\s*\{", it))
     text = "\n".join(kept) + "\n"
     return text if re.search(rf"\b{re.escape(fn)}\s*\(", text) else None
 
