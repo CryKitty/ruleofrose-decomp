@@ -948,7 +948,10 @@ I3dFogState *func_00223288(I3dRenderStage *theStage)
     return theStage->m_unk830;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223290);
+I3dViewState *func_00223290(I3dRenderStage *theStage)
+{
+    return theStage->m_unk834;
+}
 
 unsigned int func_00223298(I3dRenderStage *theStage, float theDepth)
 {
