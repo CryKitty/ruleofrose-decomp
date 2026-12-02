@@ -37,6 +37,12 @@ typedef struct I3rItemFixupData {
     unsigned int m_unk28;
 } I3rItemFixupData;
 
+typedef struct I3rItemOffsetPair {
+    unsigned char m_pad00[0x14];
+    unsigned int m_unk14;
+    unsigned int m_unk18;
+} I3rItemOffsetPair;
+
 typedef struct I3rItemPointerTable {
     void *m_unk00;
     void **m_unk04;
