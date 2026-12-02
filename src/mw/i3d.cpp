@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern int func_0022B1B0(const char *const *, unsigned int, const char *);
 extern int func_00237C68(const char *, ...);
 extern int func_002246C8(I3dPacketContext *, I3dPacketState *);
 extern I3dTextureCacheNode *func_00227CC8(I3dTextureCache *, int, I3dTextureCacheNode *);
@@ -2068,7 +2069,12 @@ const char *func_0022B438(I3rRoot *theRoot, int theTex)
     return theRoot->m_unk10->m_unk18[theTex];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B450);
+int func_0022B450(const I3rRoot *theRoot, const char *theName)
+{
+    const I3rRootInfo *info = theRoot->m_unk10;
+
+    return func_0022B1B0(info->m_unk18, info->m_unk2C, theName);
+}
 
 int func_0022B478(I3rRoot *theRoot)
 {
