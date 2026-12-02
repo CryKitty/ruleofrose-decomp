@@ -3,6 +3,7 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+#include "utl/utltm2.h"
 #ifdef TARGET_PS2
 /* The EE zero register supplies all 128 bits of the store. */
 register u_long128 i3dZeroQuadword PS2_REG("$0");
@@ -1262,7 +1263,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224DE0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224E70);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224EC0);
+int func_00224EC0(const struct Tm2Picture *thePicture)
+{
+    return thePicture->MipMapTextures == 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302AD0);
 
