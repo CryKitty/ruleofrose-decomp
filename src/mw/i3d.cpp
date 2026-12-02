@@ -3164,7 +3164,18 @@ void func_002369D8(I3dVector theOut, const I3dVector theIn, float theScale)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369D8);
 #endif
 
+// NON_MATCHING: 12/12 differ, 17 edits
+#ifdef NON_MATCHING
+void func_002369F0(I3dVector theOut, const I3dVector theIn, float theScale)
+{
+    *(u_long128 *)theOut = *(const u_long128 *)theIn;
+    theOut[0] *= theScale;
+    theOut[1] *= theScale;
+    theOut[2] *= theScale;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369F0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A08);
 
