@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern int func_00223878(I3dRenderStage *, I3dDraw *);
+extern void func_00224878(I3dPacketState *, unsigned int, I3dPacketState *);
 extern void *func_0021F1F8(I3dDraw *);
 extern struct I3dPacketList *(*const D_003031F0[])(struct I3dPacketList *, int, int, unsigned int);
 extern int func_00237CC8(void);
@@ -1614,7 +1616,26 @@ int func_0021F7C8(I3dDraw *theDraw, float value)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7E0);
+I3dRenderStage *func_0021F7E0(I3dDraw *theDraw, float theDepth)
+{
+    union {
+        float value;
+        int bits;
+    } depth;
+    I3dRenderStage *stage;
+    register int bits PS2_REG("$18");
+    register unsigned int signBit PS2_REG("$15");
+    unsigned int mask;
+
+    depth.value = theDepth;
+    bits = depth.bits;
+    stage = (I3dRenderStage *)func_0021F280(theDraw, 0xE6);
+    func_00223878(stage, theDraw);
+    signBit = 0x80000000U;
+    mask = (bits >> 31) | signBit;
+    func_00224878(theDraw->m_unkE0, bits ^ mask, stage->m_unk81C);
+    return stage;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F850);
 

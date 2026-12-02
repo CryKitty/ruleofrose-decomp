@@ -6,7 +6,9 @@ typedef I3dDmaEndTag *(*I3dDrawEndCallback)(I3dDmaEndTag *, void *);
 
 /* Drawing context kept by MagSystem. func_0021F1A8 reports its size. */
 struct I3dDraw {
-    unsigned char m_pad00[0xF4];
+    unsigned char m_pad00[0xE0];
+    struct I3dPacketState *m_unkE0;
+    unsigned char m_padE4[0xF4 - 0xE0 - sizeof(struct I3dPacketState *)];
     unsigned int m_unkF4;
     unsigned char *m_unkF8;
     unsigned char m_padFC[0x118 - 0xF8 - sizeof(unsigned char *)];
