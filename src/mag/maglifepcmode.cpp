@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "mag/maglifepc.h"
 #include "mag/magscene.h"
+#include "mag/magsystem.h"
+extern MagSystem D_006E9840;
 float vecYaw(const float *);
 extern "C" void func_0012BA2C(void *, DogVector *);
 extern "C" int func_0012B870(void *, int);
@@ -597,7 +599,104 @@ extern "C" int MagLifePCModeAttacking__vfunc_03(MagLifePCModeAttacking *arg0, Ma
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", init__19MagLifePCModeDamageR9MagLifePC);
+extern "C" void init__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0, MagLifePC *arg1)
+{
+    int type = arg1->m_unk08;
+    if (type != 0x11) {
+        arg0->m_unk04 = type;
+    }
+    int valid = (unsigned int)(type - 1) < 0x11U;
+    if (!valid) {
+        X_ror_assert(D_002EAD28, 0x4EB, "MAG_DAMAGE_NONE < type && type < MAG_MAX_DAMAGE");
+    }
+    X_func_0011DFD0(arg1);
+    if (valid) {
+        switch (type) {
+        case 1:
+            X_func_001026B0(0x1E, 0, 0);
+            Xiiis_func_0011A320(arg1, 0x1C, -1);
+            arg0->m_unk08 = 0x1C;
+            break;
+        case 2:
+            X_func_001026B0(0x1F, 0, 0);
+            if (arg1->m_unkE4 == 2) {
+                Xiiis_func_0011A320(arg1, 0x1E, -1);
+                arg0->m_unk08 = 0x1E;
+            } else {
+                Xiiis_func_0011A320(arg1, 0x1D, -1);
+                arg0->m_unk08 = 0x1D;
+            }
+            break;
+        case 3:
+            X_func_001026B0(0x22, 0, 0);
+            arg0->m_unk08 = -1;
+            break;
+        case 4:
+            X_func_001026B0(0x20, 0, 0);
+            X_func_001026B0(1, 0, 0);
+            Xiiis_func_0011A320(arg1, 0x20, -1);
+            arg0->m_unk08 = 0x20;
+            break;
+        case 5:
+            X_func_001026B0(0x20, 0, 0);
+            X_func_001026B0(1, 0, 0);
+            Xiiis_func_0011A320(arg1, 0x23, -1);
+            arg0->m_unk08 = 0x23;
+            break;
+        case 7:
+            Xiiis_func_0011A320(arg1, 0xB, -1);
+            arg0->m_unk08 = 0xB;
+            break;
+        case 9:
+            Xiiis_func_0011A320(arg1, 0x8B, -1);
+            arg0->m_unk08 = 0x8B;
+            break;
+        case 10:
+            Xiiis_func_0011A320(arg1, 0x8C, -1);
+            arg0->m_unk08 = 0x8C;
+            break;
+        case 11:
+            Xiiis_func_0011A320(arg1, 0x92, -1);
+            arg0->m_unk08 = 0x92;
+            break;
+        case 12:
+            Xiiis_func_0011A320(arg1, 0x8D, -1);
+            arg0->m_unk08 = 0x8D;
+            break;
+        case 13:
+            Xiiis_func_0011A320(arg1, 0x97, -1);
+            arg0->m_unk08 = 0x97;
+            break;
+        case 14:
+            Xiiis_func_0011A320(arg1, 0x9B, -1);
+            arg0->m_unk08 = 0x9B;
+            break;
+        case 15:
+            Xiiis_func_0011A320(arg1, 0x95, -1);
+            arg0->m_unk08 = 0x95;
+            break;
+        case 16:
+            Xiiis_func_0011A320(arg1, 0x96, -1);
+            arg0->m_unk08 = 0x96;
+            break;
+        case 17:
+        {
+            int mot = arg0->m_unk08;
+            if (mot >= 0) {
+                arg1->func_0011A27C(mot, -1);
+            }
+            break;
+        }
+        default:
+            goto bad;
+        }
+    } else {
+    bad:
+        arg0->m_unk08 = -1;
+        X_ror_assert(D_002EAD28, 0x573, D_002EAD60);
+    }
+    D_006E9840.vibrate(6);
+}
 
 extern "C" void live__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0, MagLifePC *arg1)
 {
