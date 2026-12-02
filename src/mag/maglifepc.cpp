@@ -4,6 +4,18 @@
 #include "mag/maglifepc.h"
 #include "mag/magsystem.h"
 #include "dog/dogcamera.h"
+static inline void normAngle(float *a)
+{
+    if (*a < -DOG_PI) {
+        *a += DOG_PI2;
+    } else if (*a >= DOG_PI) {
+        *a -= DOG_PI2;
+    }
+}
+static inline int isInRange(float x, float lim)
+{
+    return (-lim <= x && x < lim);
+}
 
 #define PC_ASSERT(e, line) ((e) ? (void)0 : ror_assert(D_002E9F28, line, #e))
 
@@ -546,28 +558,15 @@ extern "C" float func_0011B128(MagLifePC *self)
     return self->m_unk110;
 }
 
-// NON_MATCHING: close, not identical yet.
-#ifdef NON_MATCHING
 extern "C" int func_0011B204(MagLifePC *self, float theA, float theB)
 {
-    int r = 1;
-    if (func_0011BE30(self) == 0) {
-        float d = theB - theA;
-        if (d < -DOG_PI) {
-            d += DOG_PI2;
-        } else if (d >= DOG_PI) {
-            d -= DOG_PI2;
-        }
-        r = 0;
-        if (-2.670354f <= d && d < 2.670354f) {
-            r = 1;
-        }
+    if (func_0011BE30(self) != 0) {
+        return 1;
     }
-    return r;
+    float d = theB - theA;
+    normAngle(&d);
+    return isInRange(d, DOG_PI * 0.85f);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", func_0011B204);
-#endif
 
 
 extern "C" int func_0011B2C4(MagLifePC *self, BedPad *thePad)
