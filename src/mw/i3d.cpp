@@ -4,6 +4,8 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern void func_00237438(I3dVector, const I3dVector, const I3dVector);
+extern void func_002373D8(I3dVector, const I3dVector, const I3dVector);
 extern int func_00234A50(const I3dVector, const I3dVector, const I3dVector);
 extern float func_00233628(const I3dVector, const I3dVector);
 extern const unsigned char D_002949F0[];
@@ -21,6 +23,7 @@ extern struct I3dPacketList *func_00224050(struct I3dPacketList *, int);
 extern struct I3dPacketList *func_00223E20(struct I3dPacketList *, int);
 extern void func_00237450(I3dVector, const I3dVector, const I3dVector);
 extern void func_00237600(int [4], const I3dVector);
+extern void func_00237610(int theOut[4], const I3dVector theIn);
 extern void func_00236960(I3dVector);
 extern int func_0021F328(I3dDraw *, unsigned int);
 extern unsigned int func_0021F320(I3dDraw *);
@@ -671,7 +674,14 @@ unsigned long long *func_0021B698(unsigned long long *thePacket)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B6C8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B740);
+void func_0021B740(int theOut[4], const I3dVector theIn)
+{
+    I3dVector vertex ALIGNED(16);
+
+    func_00237438(vertex, theIn, D_002DB340);
+    func_002373D8(vertex, vertex, D_002DB330);
+    func_00237610(theOut, vertex);
+}
 
 void func_0021B790(int theOut[4], const I3dVector theIn, const I3dVector theScale)
 {
@@ -696,7 +706,6 @@ unsigned long long *func_0021B7C8(unsigned long long *thePacket, const I3dVector
 #ifdef NON_MATCHING
 extern const I3dVector D_003026B0;
 extern const unsigned long long D_00302850;
-extern void func_00237610(int theOut[4], const I3dVector theIn);
 unsigned long long *func_0021B860(unsigned long long *thePacket, const I3dVector theVertex0,
                                   const I3dVector theVertex1, const I3dVector theUv0,
                                   const I3dVector theUv1, const I3dVector theColor)
