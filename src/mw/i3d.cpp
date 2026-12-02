@@ -3,6 +3,10 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+#ifdef TARGET_PS2
+/* The EE zero register supplies all 128 bits of the store. */
+register u_long128 i3dZeroQuadword PS2_REG("$0");
+#endif
 extern const I3dVector D_003026C0;
 extern void func_0021B740(int theOut[4], const I3dVector theIn);
 extern void func_0021B790(int theOut[4], const I3dVector theIn, const I3dVector theScale);
@@ -4219,7 +4223,14 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237168);
 void func_00237178(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237180);
+void func_00237180(I3dVector theVector)
+{
+#ifdef TARGET_PS2
+    *(u_long128 *)theVector = i3dZeroQuadword;
+#else
+    __builtin_memset(theVector, 0, sizeof(I3dVector));
+#endif
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237188);
 
