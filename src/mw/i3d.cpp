@@ -741,7 +741,22 @@ int func_002232F0(I3dRenderStage *theStage, void *thePacketEnd)
     return func_00223C78(theStage->m_unk818, thePacketEnd);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223308);
+unsigned int func_00223308(I3dRenderStage *theStage, float theDepth)
+{
+    union {
+        float value;
+        int bits;
+    } key;
+    register int bits PS2_REG("$14");
+    register unsigned int sortKey PS2_REG("$5");
+    unsigned int mask;
+
+    key.value = theDepth;
+    bits = key.bits;
+    sortKey = bits;
+    mask = (bits >> 31) | 0x80000000U;
+    return func_00223CC0(theStage->m_unk818, sortKey ^ mask, 0);
+}
 
 unsigned int func_00223340(I3dRenderStage *theStage, unsigned int theSortKey)
 {
