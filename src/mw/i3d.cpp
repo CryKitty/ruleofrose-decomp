@@ -166,11 +166,28 @@ int func_00218DB0(void)
     return 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218DB8);
-
-int func_00218E08(void)
+int func_00218DB8(unsigned int theFormat)
 {
-    return 32;
+    register int result PS2_REG("$2") = 0;
+
+    switch (theFormat) {
+    case 2:
+    case 10:
+        return 16;
+    case 19:
+        return 8;
+    case 20:
+        return 4;
+    case 0:
+    case 1:
+    case 27:
+    case 36:
+        return 32;
+    default:
+        return result;
+    case 44:
+        return 32;
+    }
 }
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302220);
