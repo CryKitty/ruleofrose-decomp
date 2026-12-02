@@ -25,6 +25,7 @@ struct Tbl5_v09 {
 extern const Tbl5_v09 D_002ED090;
 extern "C" int func_00138ED0__8MagSceneP7I3dDrawiPCc(void *, void *, int, const char *);
 extern "C" void func_0013C930(void *);
+extern "C" void func_001026B0(int theN, int theFade, int theA);
 struct MagMenuSp2 {
     int m_mode;                     // +0x00
     int m_unk04;                    // +0x04
@@ -47,6 +48,8 @@ struct MagMenuSp2 {
     int m_unk54[3];                 // +0x54
     int m_unk60[3];                 // +0x60
     int m_unk6C;                    // +0x6C
+
+    void setMode(int mode) { m_unk04 = -1; m_mode = mode; }
 };
 extern void *_vt$19MagLifeMenuSpecial2[];
 struct ALIGNED(8) MagMenuSp1 {
@@ -326,7 +329,96 @@ extern "C" int MagLifeMenuSpecial2__vfunc_11(MagMenuSp *self)
 }
 
 
+// NON_MATCHING: 2/199 differ, 2 edits
+#ifdef NON_MATCHING
+extern "C" int MagLifeMenuSpecial2__vfunc_12(MagMenuSp2 *self, BedPad *pad)
+{
+    if (self->m_mode == 8) {
+        return self->m_unk6C;
+    }
+    if (self->m_mode == 3) {
+        unsigned int repeat = pad->m_repeat;
+        if ((repeat >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk6C = 1;
+            self->setMode(7);
+        } else if ((repeat >> BEDPAD_BIT_CROSS) & 1) {
+            int n = self->m_unk38;
+            int d0 = -((n / 100) % 10) * 0x1000;
+            if (d0 < -0x5000) {
+                d0 += 0xA000;
+            }
+            register int d1 PS2_REG("$7") = -((n / 10) % 10) * 0x1000;
+            if (d1 < -0x5000) {
+                d1 += 0xA000;
+            }
+            register int d2 PS2_REG("$8") = -(n % 10) * 0x1000;
+            if (d2 < -0x5000) {
+                d2 += 0xA000;
+            }
+            register int m0 PS2_REG("$6") = self->m_unk54[0];
+            if (m0 == d0 && self->m_unk54[1] == d1 && self->m_unk54[2] == d2) {
+                self->m_unk6C = 2;
+                self->setMode(5);
+            } else {
+                self->setMode(5);
+                self->m_unk6C = 0;
+            }
+            func_001026B0(0xC2, 0, 0);
+        }
+
+        int dpad = pad->m_dpadRepeat;
+        int changed = 0;
+        if (dpad & BEDPAD_LEFT) {
+            self->m_unk50--;
+            if (self->m_unk50 < 0) {
+                self->m_unk50 = 2;
+            }
+        } else if (dpad & BEDPAD_RIGHT) {
+            self->m_unk50++;
+            if (self->m_unk50 >= 3) {
+                self->m_unk50 = 0;
+            }
+        } else if (dpad & BEDPAD_UP) {
+            self->m_unk60[self->m_unk50] += 0x1000;
+            if (self->m_unk60[self->m_unk50] < -0x5000) {
+                self->m_unk60[self->m_unk50] += 0xA000;
+            }
+            if (self->m_unk60[self->m_unk50] >= 0x5000) {
+                self->m_unk60[self->m_unk50] -= 0xA000;
+            }
+            self->setMode(4);
+            changed = 1;
+        } else if (dpad & BEDPAD_DOWN) {
+            self->m_unk60[self->m_unk50] -= 0x1000;
+            if (self->m_unk60[self->m_unk50] < -0x5000) {
+                self->m_unk60[self->m_unk50] += 0xA000;
+            }
+            if (self->m_unk60[self->m_unk50] >= 0x5000) {
+                self->m_unk60[self->m_unk50] -= 0xA000;
+            }
+            self->setMode(4);
+            changed = 1;
+        }
+
+        for (int i = 0; i < 3; i++) {
+            DogActor *actor = ((MagSceneSp *)self->m_scene)->getActor(self->m_chara[i + 1]);
+#line 543
+            ASSERT_S(actor, D_002ED0A8);
+            if (i == self->m_unk50) {
+                actor->m_attention = 1;
+            } else {
+                actor->m_attention = -1;
+            }
+        }
+        if (changed) {
+            func_001026B0(0xC1, 0, 0);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifemenusp", MagLifeMenuSpecial2__vfunc_12);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifemenusp", D_002ED0F0);
 
