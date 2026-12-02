@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "mag/maglifepc.h"
 #include "mag/magscene.h"
+float vecYaw(const float *);
 extern "C" void func_0012BA2C(void *, DogVector *);
 extern "C" int func_0012B870(void *, int);
 float vecDistYaw(const float *, float *, const float *);
@@ -1070,4 +1071,51 @@ extern "C" void init__16MagLifePCModeHugR9MagLifePC(MagLifePCModeHug *arg0, MagL
     X_func_0012B788((char *)arg1->m_scene + 0x2BD20, 0U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", live__16MagLifePCModeHugR9MagLifePC);
+extern "C" void live__16MagLifePCModeHugR9MagLifePC(MagLifePCModeHug *arg0, MagLifePC *arg1)
+{
+    int &step = arg1->m_unk08;
+    void *ctrl = &arg1->m_scene->m_unk2BD20;
+    if (step == 0) {
+        DogVector bwnPos;
+        func_0012BA2C(ctrl, &bwnPos);
+        DogVector pcPos;
+        DogVector *ppc = &pcPos;
+        arg1->func_00119F88(ppc);
+        bwnPos.set(bwnPos.m_x - ppc->m_x, bwnPos.m_y - ppc->m_y, bwnPos.m_z - ppc->m_z);
+        float a = vecYaw(&bwnPos.m_x) - arg1->func_00119FB0();
+        float r;
+        if (a < -DOG_PI) {
+            r = a + DOG_PI2;
+        } else {
+            r = a;
+            if (r >= DOG_PI) {
+                r -= DOG_PI2;
+            }
+        }
+        float diff = r;
+        if (diff == 0.0f) {
+            int work = func_0010423C(1, 2);
+            step = work;
+            if ((unsigned int)(work - 1) >= 2U) {
+                X_ror_assert(D_002EAD28, 0x9DA, "work == 1 || work == 2");
+            }
+            return;
+        }
+        if (diff > 0.05f) {
+            diff = 0.05f;
+        }
+        if (diff < -0.05f) {
+            diff = -0.05f;
+        }
+        arg1->getActor()->addRotY(diff);
+        arg1->getActor()->func_0010E7DC(diff);
+    } else if (step == 1 || step == 2) {
+        if (func_0012B870(ctrl, step) > 0) {
+            Xiiis_func_0011A320(arg1, step + 0x18, -1);
+            X_func_0012B788(ctrl, step);
+            step = 3;
+        }
+    } else if (Xii_func_0011A054(arg1) != 0) {
+        Xiiiui_func_0011C1E8(arg1, 0, 0U, 0);
+    }
+}
