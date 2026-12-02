@@ -3,6 +3,9 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+extern unsigned long long *func_0021B490(unsigned long long *, unsigned int, unsigned int,
+                                         unsigned int, unsigned int, unsigned int);
+void func_002372F0(I3dMatrix, const I3dMatrix);
 extern int func_00227C90(void *);
 extern int func_00228AE0(I3dViewport *);
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
@@ -561,7 +564,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DD10);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E1D8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E428);
+unsigned long long *func_0021E428(unsigned long long *thePacket, const I3dMatrix theMatrix)
+{
+    unsigned long long *payload = func_0021B490(thePacket, 3, 0x10, 0, 0x10000000, 0x6C0303EE);
+
+    func_002372F0((float (*)[4])payload, theMatrix);
+    return payload + 6;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E488);
 
