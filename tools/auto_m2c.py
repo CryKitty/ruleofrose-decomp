@@ -1445,9 +1445,27 @@ def pending(text, name):
     return out
 
 
+def c_only(s):
+    """A candidate's C++ spelling as C: no extern "C", unprototyped (...)
+    declarations, bool as int (same code: gcc passes everything in
+    registers and the asm labels pin the names)."""
+    s = re.sub(r'\bextern\s+"C"\s*', "extern ", s)
+    s = s.replace("(...)", "()")
+    s = re.sub(r"\bbool\b", "int", s)
+    s = re.sub(r"\btrue\b", "1", s)
+    return re.sub(r"\bfalse\b", "0", s)
+
+
 def assemble(text, name, cand):
     """The file with the candidates in place: (text, {function: (first
     line, last line)}, {line: declaration})."""
+    if configure.toolchain(name)[0] != configure.COMPILER:
+        # a file built as plain C (mw/i3d, ee-gcc 3.2): the candidates are
+        # written for C++, so make them C (all 359 i3d candidates failed with
+        # "parse error before string constant" on extern "C")
+        for c in cand.values():
+            c.text = c_only(c.text)
+            c.pre = {c_only(d) for d in c.pre}
     have = set(text.split("\n"))
     pre = sorted({d for c in cand.values() for d in c.pre} - have)
     # macros first, so the order of what is already there never matters

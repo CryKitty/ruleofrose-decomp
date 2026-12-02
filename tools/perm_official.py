@@ -241,6 +241,12 @@ FIELD = re.compile(r"^(?:(?:const|volatile|unsigned|signed|struct|union|enum)\s+
                    r"[\s\*]([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?::\s*\d+\s*)?;$", re.S)
 
 
+# __attribute__((...)) with one level of inner parentheses: aligned(16)
+# (a lazy ".*?\)\)" stopped at "(16))" and left a ")" behind, which made
+# every class with an aligned member opaque)
+ATTR = re.compile(r"\s*__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)")
+
+
 def c_struct(item, structs, sizes=None):
     """A C++ class/struct definition as a C struct with the same layout, as
     g++ 2.96 lays it out: the bases' fields first (flattened, so code using
@@ -304,7 +310,10 @@ def c_struct(item, structs, sizes=None):
         if re.match(r"enum\b[^;]*\{.*\}\s*;$", mem, re.S):
             hoisted.append(mem)
             continue
-        if (re.search(r"\(", mem) and not re.search(r"\(\s*\*", mem)) or mem.endswith("}") \
+        # (an __attribute__((aligned(16))) member is a field, not a method: its
+        # parentheses do not count; dropping those shifted every later field)
+        noattr = ATTR.sub("", mem)
+        if (re.search(r"\(", noattr) and not re.search(r"\(\s*\*", noattr)) or mem.endswith("}") \
                 or re.match(r"(static|typedef|friend|using|enum|struct|union|class)\b", mem):
             mi = method_info(name, mem)       # a method: kept apart, as a C function if called
             if mi:
@@ -322,7 +331,7 @@ def c_struct(item, structs, sizes=None):
                 for d in [g.group(2).strip()] + parts[1:]:
                     fields.append(f"{typ} {d};")
                 continue
-        bare = re.sub(r"\s*__attribute__\s*\(\(.*?\)\)", "", mem)   # aligned(64) and such stay in the field
+        bare = ATTR.sub("", mem)   # aligned(64) and such stay in the field
         if FIELD.match(bare) or re.search(r"\(\s*\*\s*\w+\s*\)", mem):
             fields.append(mem)
         else:
