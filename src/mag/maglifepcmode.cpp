@@ -210,7 +210,79 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifepcmode", D_002EAD10);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifepcmode", D_002EAD28);
 
+// NON_MATCHING: 40/136 differ, 5 relocs differ (size 0x220, game 0x210), 18 edits
+#ifdef NON_MATCHING
+extern "C" void func_0011B07C(MagLifePC *);
+extern const int D_002973CC[][5];
+extern "C" int pad__17MagLifePCModeWaitR9MagLifePCRC6BedPad(MagLifePCModeWait *arg0, MagLifePC *arg1, const BedPad *arg2)
+{
+    unsigned int trigger = arg2->m_trigger;
+    if ((trigger >> BEDPAD_BIT_CROSS) & 1) {
+        func_0011B07C(arg1);
+        return 1;
+    }
+
+    int turn = func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, X_func_0011B128(arg1));
+    if (arg1->m_unkDC != 0) {
+        Xiiiui_func_0011C1E8(arg1, 5, 0U, 0);
+        return 2;
+    }
+
+    int health = arg1->m_unkE4;
+    int healthsw;
+    switch (health) {
+    case 3:
+        healthsw = 1;
+        break;
+    case 4:
+        healthsw = 2;
+        break;
+    default:
+        healthsw = 0;
+        break;
+    }
+
+    float mag = arg1->m_unk104;
+    if (healthsw != 0) {
+        int dir = 0;
+        if (mag > 0.0f) {
+            if (arg1->m_unk108 > 0.3f) {
+                dir = 2;
+            } else if (arg1->m_unk108 < -0.3f) {
+                dir = 1;
+            } else if (arg1->m_unk10C > 0.3f) {
+                dir = 4;
+            } else if (arg1->m_unk10C < -0.3f) {
+                dir = 3;
+            }
+        }
+        if ((unsigned int)(healthsw - 1) >= 2U) {
+            X_ror_assert(D_002EAD28, 0x1D7, "1 <= healthsw && healthsw <= 2");
+        }
+        Xiiis_func_0011A320(arg1, D_002973CC[healthsw][dir], -1);
+        return 0;
+    }
+
+    if (mag > 0.0f) {
+        if (turn != 0 || health >= 2) {
+            if (arg1->m_unkE0 == 1) {
+                Xiiiui_func_0011C1E8(arg1, 2, 0U, 0);
+            } else if (arg1->m_unkE0 == 2) {
+                Xiiiui_func_0011C1E8(arg1, 3, 0U, 0);
+            } else {
+                X_ror_assert(D_002EAD28, 0x1F4, D_002EAD60);
+            }
+        } else {
+            Xiiiui_func_0011C1E8(arg1, 4, 0U, 0);
+        }
+        return 2;
+    }
+    func_00120A54(arg0, arg1);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", pad__17MagLifePCModeWaitR9MagLifePCRC6BedPad);
+#endif
 
 extern "C" void func_00120DEC(MagLifePCMode *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
