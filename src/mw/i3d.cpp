@@ -701,7 +701,10 @@ int func_00223398(I3dRenderStage *theStage, void *thePacketEnd)
     return func_00223C78(theStage->m_unk81C, thePacketEnd);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002233B0);
+unsigned int func_002233B0(I3dRenderStage *theStage)
+{
+    return func_00223CC0(theStage->m_unk81C, 0, 0);
+}
 
 int func_002233D0(I3dRenderStage *theStage, void *thePacketEnd)
 {
