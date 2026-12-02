@@ -3660,7 +3660,10 @@ void func_00233238(int theValue)
     D_002DB634 = theValue;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233248);
+unsigned char func_00233248(void)
+{
+    return D_002DB634;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233258);
 
