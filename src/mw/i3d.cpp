@@ -3,6 +3,7 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+extern int func_00235228(const I3dVector, const I3dVector, const I3dVector, float *, float *);
 void func_002369B8(I3dMatrix);
 extern int func_00236D30(I3dMatrix, I3dMatrix, I3dMatrix);
 extern void func_00236980(I3dVector, const I3dVector);
@@ -3614,7 +3615,15 @@ int func_002353C8(const I3dVector theCapsule, const I3dVector theAxis,
     return func_00235128(theCapsule, theAxis, sphere, theNear, theFar);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235440);
+int func_00235440(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theSphere, float *theNear, float *theFar)
+{
+    I3dVector sphere;
+
+    func_00236980(sphere, theSphere);
+    sphere[3] += theCapsule[3];
+    return func_00235228(theCapsule, theAxis, sphere, theNear, theFar);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002354B8);
 
