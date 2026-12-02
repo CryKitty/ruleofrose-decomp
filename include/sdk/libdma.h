@@ -30,13 +30,17 @@ typedef struct {
 
 #define SCE_DMA_VIF1 1
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 sceDmaChan *sceDmaGetChan(int id);
 int sceDmaReset(int mode);
 void sceDmaSend(sceDmaChan *d, void *tag);
 int sceDmaSync(sceDmaChan *d, int mode, int timeout);
 
+#ifdef __cplusplus
 }
+#endif
 
 #endif

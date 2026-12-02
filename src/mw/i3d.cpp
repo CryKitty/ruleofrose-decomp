@@ -5,6 +5,8 @@
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
+#include "sdk/libdma.h"
+extern void *func_0021F1F8(I3dDraw *);
 extern struct I3dPacketList *(*const D_003031F0[])(struct I3dPacketList *, int, int, unsigned int);
 extern int func_00237CC8(void);
 extern int func_00224798(I3dDraw *);
@@ -1429,7 +1431,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED10);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED90);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F028);
+int func_0021F028(I3dDraw *theDraw)
+{
+    void *tag = func_0021F1F8(theDraw);
+    sceDmaChan *channel = sceDmaGetChan(SCE_DMA_VIF1);
+
+    channel->chcr.TTE = 1;
+    sceDmaSync(channel, 0, 0);
+    if (tag != 0) {
+        sceDmaSend(channel, tag);
+    }
+    return 0;
+}
 
 unsigned long long *func_0021F098(unsigned long long *thePacket)
 {

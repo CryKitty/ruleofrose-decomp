@@ -98,7 +98,7 @@ void func_0021F8C8(I3dDraw *theDraw);
 void func_0021F6A0(I3dDraw *theDraw);
 int func_0021F200(I3dDraw *theDraw);                     // packet bytes used
 int func_0021F250(I3dDraw *theDraw);                     // trash overrun
-void func_0021F760(I3dDraw *theDraw);
+int func_0021F760(I3dDraw *theDraw);
 void *func_0021F1F8(I3dDraw *theDraw);                   // DMA tag of the packet
 int func_00237C68(const char *theFormat, ...);           // printf
 int func_002325A8(I3cQuery *theQuery, float *theCapsule, float (*theMat)[4][4]);
