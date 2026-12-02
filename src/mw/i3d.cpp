@@ -895,7 +895,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F6A0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F760);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7C8);
+int func_0021F7C8(I3dDraw *theDraw, float value)
+{
+    theDraw->m_unk12128 = value;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7E0);
 
