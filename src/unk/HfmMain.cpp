@@ -2,6 +2,19 @@
 #include "game/gamtrg.h"
 #include "game/gamman.h"
 #include "emy/emy.h"
+void *operator new(unsigned int size);
+extern "C" void func_00166A1C(EmyOut *out, int id, void *objStat, EmyMain *parent);
+extern "C" int func_001DA228(void *objStat, int kind, void *param);
+extern "C" void func_001DA740(void *obj, int kind, void *param);
+extern int _vt$10HfmOutWalk;
+extern int _vt$10HfmOutSlap;
+extern int _vt$12HfmOutBitten;
+extern int _vt$13HfmOutCounter;
+extern int _vt$11HfmOutBreak;
+extern int _vt$10HfmOutRide;
+extern int _vt$10HfmOutDead;
+extern int _vt$9HfmOutWin;
+extern int _vt$10HfmOutTest;
 struct HfmMain;
 struct HfmOutBitten;
 extern "C" int func_001693EC(EmyOut *out, int a, int b, int c);
@@ -427,7 +440,91 @@ extern "C" int func_00144AA8(void)
 
 INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", func_00144AE0);
 
-INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", func_00145020);
+extern "C" void func_00145020(HfmMain *self) {
+    register int c7 PS2_REG("$3") = 7;
+    register int c32 PS2_REG("$8") = 0x32;
+    register int one PS2_REG("$2") = 1;
+    register int three PS2_REG("$5") = 3;
+    register int c14 PS2_REG("$6") = 0x14;
+    register int cD PS2_REG("$7") = 0xD;
+    EmyOut *out;
+    tagColParam param;
+
+    ((int *)self->m_padEC)[3] = c7;
+    ((int *)self->m_padEC)[10] = c32;
+    ((int *)self->m_padEC)[2] = three;
+    ((int *)self->m_padEC)[4] = three;
+    ((int *)self->m_padEC)[5] = three;
+    ((int *)self->m_padEC)[7] = c14;
+    ((int *)self->m_padEC)[9] = cD;
+    self->m_unk228 = 0;
+    self->m_pad229 = 0;
+    self->m_unk22A = 0;
+    ((int *)self->m_padEC)[0] = one;
+    ((int *)self->m_padEC)[1] = one;
+    ((int *)self->m_padEC)[8] = one;
+    self->m_stateFlags[1] = one;
+    self->m_stateFlags[2] = one;
+    self->m_stateFlags[3] = one;
+    self->m_stateFlags[5] = one;
+    self->m_stateFlags[6] = one;
+    self->m_stateFlags[4] = 0;
+    self->m_stateFlags[7] = 0;
+    self->m_stateFlags[8] = 0;
+    self->m_stateFlags[9] = 0;
+
+    out = (EmyOut *)operator new(0x4C);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10HfmOutWalk;
+    self->m_unk48[1] = out;
+
+    out = (EmyOut *)operator new(0x68);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10HfmOutSlap;
+    self->m_unk48[2] = out;
+
+    out = (EmyOut *)operator new(0x3C);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$12HfmOutBitten;
+    self->m_unk48[3] = out;
+
+    out = (EmyOut *)operator new(0x44);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$13HfmOutCounter;
+    self->m_unk48[5] = out;
+
+    out = (EmyOut *)operator new(0x38);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$11HfmOutBreak;
+    self->m_unk48[4] = out;
+
+    out = (EmyOut *)operator new(0x98);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10HfmOutRide;
+    self->m_unk48[6] = out;
+
+    out = (EmyOut *)operator new(0x38);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10HfmOutDead;
+    self->m_unk48[7] = out;
+
+    out = (EmyOut *)operator new(0x3C);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$9HfmOutWin;
+    self->m_unk48[8] = out;
+
+    out = (EmyOut *)operator new(0x38);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10HfmOutTest;
+    self->m_unk48[9] = out;
+
+    func_001DA228(self->m_objStat, 0x18, &param);
+    param.m_unk04 = 2;
+    func_001DA740(self->m_objStat, 0x18, &param);
+    self->m_unk230 = 0;
+    self->m_unk22C = 0;
+    self->m_unk238 = 0;
+}
 
 extern "C" void HfmMain__vfunc_01(HfmMain *self, int flags)
 {
