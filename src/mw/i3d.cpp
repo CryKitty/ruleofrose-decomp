@@ -3360,7 +3360,24 @@ int func_0022B790(void *theRoot, const char *theName)
     return -1;
 }
 
+// NON_MATCHING: 2/22 differ, 2 edits
+#ifdef NON_MATCHING
+I3mNode *func_0022B820(const I3mRoot *theRoot, unsigned short theIndex)
+{
+    int status = func_0022B4B8(theRoot);
+    register I3mNode *node PS2_REG("$4") = 0;
+
+    if (status == 0 && theIndex < theRoot->m_nodeCount) {
+        I3mNode *nodes = theRoot->m_nodes;
+        register __SIZE_TYPE__ stride PS2_REG("$14") = sizeof(*nodes);
+
+        node = (I3mNode *)((unsigned char *)nodes + theIndex * stride);
+    }
+    return node;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B820);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B878);
 
