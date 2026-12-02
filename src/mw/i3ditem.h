@@ -190,6 +190,7 @@ typedef struct I3dRenderNode {
     unsigned int m_unk0;
     struct I3dRenderNode *m_next;
     struct I3dRenderNode *m_prev;
+    I3dPacketState *m_unk0C;
 } I3dRenderNode;
 
 typedef struct I3dRenderStageEntry {

@@ -965,7 +965,12 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002230E8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223190);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223228);
+int func_00223228(I3dRenderStage *theStage, I3dRenderNode *theNode)
+{
+    theStage->m_unk828 = theNode;
+    __builtin_memcpy(&theStage->m_unk818, &theNode->m_unk0C, sizeof(theStage->m_unk818));
+    return 0;
+}
 
 int func_00223240(I3dRenderStage *theStage, I3dLightState *theLight)
 {
