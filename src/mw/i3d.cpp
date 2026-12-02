@@ -2653,7 +2653,25 @@ void func_00228C38(I3dVector theOut[2], const I3dMatrix theMatrix)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C38);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C78);
+int func_00228C78(unsigned int theType)
+{
+    int result = 0;
+
+    switch (theType) {
+    case 0x0F:
+        result = 2;
+        break;
+    case 0x10:
+        result = 1;
+        break;
+    case 0x18:
+        result = 3;
+        break;
+    default:
+        break;
+    }
+    return result;
+}
 
 void func_00228CD0(I3dRenderList *theList)
 {
