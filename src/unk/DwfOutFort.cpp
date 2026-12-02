@@ -31,6 +31,11 @@ struct DwfOutIrritate : public EmyOut {
     int m_unk40;                        // +0x40
 };
 
+struct DwfOutDead : public EmyOut {
+    int m_unk38;                        // +0x38: dwarf variant (0..2)
+    int m_unk3C;                        // +0x3C
+};
+
 struct DwfObjStatView : public EmyObjStatView {
     unsigned char m_pad128[0x2C4];      // +0x128
     int m_partsFlags;                   // +0x3EC
@@ -300,7 +305,112 @@ extern "C" int func_00161F28(DwfOutIrritate *self)
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", func_00161F28);
 #endif
 
+// NON_MATCHING: 138/156 differ, 15 relocs differ (size 0x270, game 0x27C), 30 edits
+#ifdef NON_MATCHING
+extern char D_006FBD80[];
+struct DwfDeadEffParam {
+    int m_kind;
+    int m_unk04;
+    int m_unk08;
+    int m_unk0C;
+    float m_pos[3];
+    int m_posW;
+    float m_rot[3];
+    int m_num;
+    int m_pad[20];
+};
+extern "C" int func_001D890C(ACHRstat *, float *);
+extern "C" float func_001D7DE4(void *, float *);
+extern "C" int func_00176CC8(void *, void *);
+extern "C" void func_0016913C(EmyOut *);
+extern "C" void func_001D1410(void *, unsigned int, unsigned int);
+extern "C" void func_001D10D0(void *, unsigned int, unsigned int);
+extern "C" void func_00165570(EmyMain *);
+extern "C" void func_001687BC(EmyOut *theOut, int theMtn, int theFlg);
+extern "C" void func_001DA228(ACHRstat *, int, void *);
+extern "C" int func_001042EC(int, int, int);
+extern "C" void func_001DA740(ACHRstat *, int, void *);
+static inline int DwfHasBit0Val(int f)
+{
+    int v = f & 1;
+    return v != 0;
+}
+extern "C" void DwfOutDead__vfunc_02(DwfOutDead *self)
+{
+    unsigned short sp0;
+    float pos[4];
+    DwfDeadEffParam param;
+    int off = 0x837E0;
+
+    int type = ((EmyMainVtbl3 *)self->m_owner)->getType();
+    if (type == 1) {
+        self->m_unk38 = type;
+    } else if (type == 0) {
+        self->m_unk38 = 0;
+    } else if (type == 2) {
+        self->m_unk38 = type;
+    }
+    func_001D890C((ACHRstat *)self->m_unk08, pos);
+    float y = func_001D7DE4(&D_007812C0, pos);
+    param.m_pos[0] = pos[0];
+    param.m_pos[1] = y;
+    param.m_pos[2] = pos[2];
+    param.m_rot[0] = -1.0f;
+    param.m_rot[2] = 100.0f;
+    param.m_num = 0x5A;
+    param.m_posW = 0;
+    param.m_rot[1] = 0.0f;
+    param.m_kind = 3;
+    param.m_unk08 = 0;
+    func_00176CC8(D_006FBD80 + off, &param);
+    func_0016913C(self);
+    self->m_owner->m_unk0C = 0;
+    func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x40);
+    func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x10000000);
+    func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+    self->m_unk3C = 0;
+    func_00165570(self->m_owner);
+    ((EmyObjStatView *)self->m_unk08)->m_flags |= 0x400;
+    ((EmyObjStatView *)self->m_unk08)->m_flags |= 0x2000;
+    func_001687BC(self, (self->m_owner->m_unk18 != 0) ? 0x12 : 0x13, 0x100);
+    func_001DA228((ACHRstat *)self->m_unk08, 0x5E, &sp0);
+    if (sp0 != 0 && self->m_owner->m_unk1C8 == 0) {
+        int flags = ((DwfObjStatView *)self->m_unk08)->m_partsFlags;
+        if (flags & 2) {
+            if (flags & 4) {
+                if (DwfHasBit0Val(flags)) {
+                    self->m_unk04 = 3;
+                    return;
+                }
+                if (flags & 8) {
+                    if (flags & 0x10) {
+                        self->m_unk04 = 3;
+                        return;
+                    }
+                }
+                goto drop;
+            }
+        }
+        if (flags & 8) {
+            if (flags & 0x10) {
+                if (DwfHasBit0Val(flags)) {
+                    self->m_unk04 = 3;
+                    return;
+                }
+            }
+        }
+    drop:
+        self->m_unk04 = 0;
+        sp0 -= func_001042EC(1, sp0, 4);
+        func_001DA740((ACHRstat *)self->m_unk08, 0x5E, &sp0);
+        self->m_unk3C = func_001042EC(0xFA, 0x1D4C, 4);
+        return;
+    }
+    self->m_unk04 = 3;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", DwfOutDead__vfunc_02);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/unk/DwfOutFort", D_002F1130);
 
