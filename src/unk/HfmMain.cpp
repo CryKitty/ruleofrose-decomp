@@ -676,7 +676,67 @@ extern "C" int HfmOutWalk__vfunc_03(HfmOutWalk *self)
     return -1;
 }
 
+// NON_MATCHING: 94/169 differ, 3 relocs differ (size 0x2A4, game 0x2B8), 41 edits
+#ifdef NON_MATCHING
+extern "C" int func_00166B74(EmyOut *out, float *pos);
+extern "C" int func_001DA228(void *obj, int kind, void *out);
+extern "C" float func_001044B8(float minVal, float maxVal);
+extern "C" int func_0016976C(const float *a, const float *b);
+static inline void HfmCopyVec4(float *dst, const float *src) { int n = 4; while (n--) *dst++ = *src++; }
+extern "C" void func_00145A10(HfmOutWalk *self, float *out)
+{
+    register float *pOut PS2_REG("$17") = out;
+    float scales[4] = { 1.0f, 0.7f, 0.39999998f, 0.099999994f };
+    float pos[4];
+    float selfPos[4];
+    register float *pSelfPos PS2_REG("$19") = selfPos;
+    float cand[4];
+    float rx[4];
+    float rz[4];
+    int i;
+    register float *pScales PS2_REG("$18");
+    register float minR PS2_REG("$f20");
+    register float maxR PS2_REG("$f21");
+
+    func_00166B74(self, pSelfPos);
+    minR = -574.99994f;
+    maxR = 574.99994f;
+    func_001DA228((void *)self->m_unk08, 0x59, pos);
+    rx[0] = func_001044B8(minR, maxR);
+    rz[0] = func_001044B8(minR, maxR);
+    pScales = scales;
+    for (i = 0; i < 4; i++) {
+        rx[1] = rx[0] * *pScales;
+        rz[1] = rz[0] * *pScales;
+        HfmCopyVec4(cand, pos);
+        cand[0] += rx[1];
+        cand[2] += rz[1];
+        if (func_0016976C(pSelfPos, cand) != 0) {
+            HfmCopyVec4(pOut, cand);
+            return;
+        }
+        cand[0] = pos[0] - rx[1];
+        if (func_0016976C(pSelfPos, cand) != 0) {
+            HfmCopyVec4(pOut, cand);
+            return;
+        }
+        cand[2] = pos[2] - rz[1];
+        if (func_0016976C(pSelfPos, cand) != 0) {
+            HfmCopyVec4(pOut, cand);
+            return;
+        }
+        cand[0] = pos[0] + rx[1];
+        if (func_0016976C(pSelfPos, cand) != 0) {
+            HfmCopyVec4(pOut, cand);
+            return;
+        }
+        pScales++;
+    }
+    HfmCopyVec4(pOut, pos);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", func_00145A10);
+#endif
 
 extern "C" void func_00145CC8(HfmOutWalk *self, int arg1)
 {
