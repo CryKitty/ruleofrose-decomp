@@ -49,7 +49,7 @@ struct PigOutTest : EmyOut {
 extern int vtbl_PigMain asm("_vt$7PigMain");
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
+extern "C" int X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
 extern "C" int X_func_00165734(...) asm("func_00165734");
 extern "C" int X_func_00165794(PigMain *) asm("func_00165794");
 extern "C" int X_func_00165A68(PigMain *) asm("func_00165A68");
@@ -63,11 +63,11 @@ extern "C" int X_func_00166128(PigMain *) asm("func_00166128");
 extern "C" int X_func_00166178(PigMain *) asm("func_00166178");
 extern "C" int X_func_00166198(PigMain *) asm("func_00166198");
 extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
-extern "C" int X_func_00166EB4(EmyOut *, int) asm("func_00166EB4");
-extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
+extern "C" int X_func_00166EB4(void *, int) asm("func_00166EB4");
+extern "C" int X_func_00166F50(void *, int, float) asm("func_00166F50");
 extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
 extern "C" int X_func_001696FC(void *, int) asm("func_001696FC");
-extern "C" void func_001680A0(EmyOut *, int, int);
+extern "C" void func_001680A0(void *, int, int);
 
 static inline int PigCheckBlocked(PigMain *self, int idx)
 {
@@ -203,6 +203,8 @@ extern "C" int func_0015ACA0(PigMain *self)
 // NON_MATCHING: 76/89 differ, 9 relocs differ (size 0x164, game 0x160), 8 edits
 #ifdef NON_MATCHING
 #include "game/gamtrg.h"
+#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
+extern "C" int Xiiii_func_001680A0(int, int, int) asm("func_001680A0");
 extern "C" void func_001DA228(void *, int, float *);
 extern "C" int func_00169BAC(int, int, void *, float, float);
 static inline int PigHasBit0(PigObjStatView *s)
@@ -399,32 +401,32 @@ INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015B5EC);
 
 INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015B8B8);
 
-// NON_MATCHING: 19/21 differ, 1 reloc differs (size 0x54, game 0x64), 15 edits
-#ifdef NON_MATCHING
 extern "C" void PigOutParts__vfunc_02(PigOutParts *self)
 {
-    PigObjStatView *stat = (PigObjStatView *)self->m_unk08;
-    int motion;
-    if (stat->m_partsFlags & 8) {
-        if (stat->m_partsFlags & 0x10) {
-            motion = 0xA;
-            goto done;
-        }
+  PigObjStatView *stat = (PigObjStatView *) self->m_unk08;
+  int motion;
+  if (stat->m_partsFlags & 8)
+  {
+    if (((PigObjStatView *) self->m_unk08)->m_partsFlags & 0x10)
+    {
+      motion = 0xA;
+      goto done;
     }
-    if (!(stat->m_partsFlags & 8)) {
-        if (!(stat->m_partsFlags & 0x10)) {
-            motion = 0x14;
-            goto done;
-        }
+  }
+  if (!(((PigObjStatView *) self->m_unk08)->m_partsFlags & 8))
+  {
+    if ((((PigObjStatView *) self->m_unk08)->m_partsFlags & 0x10) == 0)
+    {
+      motion = 0x14;
+      goto done;
     }
-    motion = 1;
-done:
-    self->m_unk04 = 0;
-    func_001680A0(self, motion, 0);
+  }
+  motion = 1;
+  done:
+  self->m_unk04 = 0;
+
+  func_001680A0(self, motion, 0);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/PigMain", PigOutParts__vfunc_02);
-#endif
 
 extern "C" int PigOutParts__vfunc_03(void)
 {
