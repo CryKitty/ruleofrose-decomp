@@ -1087,7 +1087,21 @@ void func_00228F10(I3dRenderNode *theNode, I3dRenderNode *theAnchor)
     theAnchor->m_next = theNode;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F28);
+void func_00228F28(I3dRenderNode *theNode, I3dRenderNode *theAnchor)
+{
+    I3dRenderNode *next = theNode->m_next;
+    I3dRenderNode *prev = theNode->m_prev;
+    I3dRenderNode *anchorNext;
+
+    next->m_prev = prev;
+    prev->m_next = next;
+
+    anchorNext = theAnchor->m_next;
+    anchorNext->m_prev = theNode;
+    theNode->m_next = anchorNext;
+    theNode->m_prev = theAnchor;
+    theAnchor->m_next = theNode;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F50);
 
