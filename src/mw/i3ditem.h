@@ -70,6 +70,18 @@ typedef struct I3mRoot {
     I3mNode *m_nodes;
 } I3mRoot;
 
+typedef struct I3cNode {
+    const char *m_name;
+    unsigned char m_pad04[8];
+} I3cNode;
+
+typedef struct I3cRoot {
+    unsigned char m_pad00[0x14];
+    unsigned short m_nodeCount;
+    unsigned char m_pad16[2];
+    I3cNode *m_nodes;
+} I3cRoot;
+
 typedef struct I3dClut {
     unsigned char m_pad00[0x10];
     unsigned int m_unk10;

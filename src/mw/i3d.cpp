@@ -1862,7 +1862,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C010);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C018);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C048);
+int func_0022C048(const I3cRoot *theRoot, const char *theName)
+{
+    int count = theRoot->m_nodeCount;
+    int index;
+
+    for (index = 0; index < count; ++index) {
+        if (__builtin_strcmp(theName, theRoot->m_nodes[index].m_name) == 0) {
+            return index;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C0D8);
 
