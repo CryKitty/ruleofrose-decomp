@@ -4,6 +4,9 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+struct I3dPacketList;
+extern struct I3dPacketList *func_00224050(struct I3dPacketList *, int);
+extern struct I3dPacketList *func_00223E20(struct I3dPacketList *, int);
 extern void func_00237450(I3dVector, const I3dVector, const I3dVector);
 extern void func_00237600(int [4], const I3dVector);
 extern void func_00236960(I3dVector);
@@ -1529,7 +1532,17 @@ I3dPacketList *func_002242E8(I3dPacketList *theList, int theMode, int theUnk, un
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224300);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224368);
+I3dPacketList *func_00224368(I3dPacketList *theList, int theMode, int theUnk, unsigned int theCount)
+{
+    I3dPacketList *result;
+
+    if (theCount < 32) {
+        result = func_00224050(theList, theMode);
+    } else {
+        result = func_00223E20(theList, theMode);
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002243A0);
 
