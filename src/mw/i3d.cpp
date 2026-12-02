@@ -2226,7 +2226,17 @@ float func_002263B0(float theStart, float theEnd, float theWeight)
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303520);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002263C0);
+void func_002263C0(float *theFirst, float *theSecond, float theFirstPoint,
+                   float theStart, float theEnd, float theSecondPoint,
+                   float theStartValue, float theEndValue)
+{
+    float theScale = 1.0f / (theEnd - theStart);
+
+    *theFirst = ((theFirstPoint - theStart) * theEndValue
+                 + (theEnd - theFirstPoint) * theStartValue) * theScale;
+    *theSecond = ((theSecondPoint - theStart) * theEndValue
+                  + (theEnd - theSecondPoint) * theStartValue) * theScale;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226410);
 
