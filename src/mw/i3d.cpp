@@ -2,6 +2,7 @@
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
+#include "sdk/eekernel.h"
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
 extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
 extern int func_0022A8D8(I3rItem *);
@@ -3671,7 +3672,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C58);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C68);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237CC8);
+int func_00237CC8(void)
+{
+    FlushCache(0);
+    return 0;
+}
 
 int func_00237CE8(int theThread)
 {

@@ -19,7 +19,9 @@ struct SemaParam {
 // Ends an interrupt handler (the SDK's macro).
 #define ExitHandler() __asm__ volatile("sync.l; ei")
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 int CreateSema(struct SemaParam *sema);
 int DeleteSema(int sema_id);
@@ -28,6 +30,8 @@ int WaitSema(int sema_id);
 int PollSema(int sema_id);
 void FlushCache(int operation);
 
+#ifdef __cplusplus
 }
+#endif
 
 #endif
