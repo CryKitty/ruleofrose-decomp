@@ -2,6 +2,7 @@
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
+extern float func_00233718(const I3dVector, const I3dVector, const I3dVector, float *);
 extern int func_00236168(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern float func_00233650(const I3dVector, const I3dVector, const I3dVector, float *);
 extern unsigned long long *func_0021B4D0(unsigned long long *, int, int, int);
@@ -2967,7 +2968,11 @@ int func_00234D80(const I3dVector theSphere, const I3dVector theLinePoint, const
     return func_00233650(theSphere, theLinePoint, theLineDir, 0) <= radiusSq;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234DC0);
+int func_00234DC0(const I3dVector theSphere, const I3dVector theLinePoint, const I3dVector theLineDir)
+{
+    float radiusSq = theSphere[3] * theSphere[3];
+    return func_00233718(theSphere, theLinePoint, theLineDir, 0) <= radiusSq;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234E00);
 
