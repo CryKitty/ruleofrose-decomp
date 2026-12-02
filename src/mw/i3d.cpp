@@ -2392,7 +2392,16 @@ int func_0022BFD8(void *theColli)
     return root->m_nodeCount;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BFE0);
+const char *func_0022BFE0(void *theColli, unsigned short theNode)
+{
+    const I3cRoot *root = (const I3cRoot *)theColli;
+    const char *name = 0;
+
+    if (theNode < root->m_nodeCount) {
+        name = root->m_nodes[theNode].m_name;
+    }
+    return name;
+}
 
 int func_0022C010(void *theColli)
 {
