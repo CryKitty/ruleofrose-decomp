@@ -331,7 +331,26 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B518);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B550);
 
+// NON_MATCHING: 2/12 differ, 2 edits
+#ifdef NON_MATCHING
+unsigned long long *func_0021B5A0(unsigned long long *thePacket, const I3dRenderStage *theStage)
+{
+    const I3dViewState *view = theStage->m_unk834;
+    unsigned long long *next = thePacket + 2;
+
+    if (view != 0) {
+        unsigned int address = view->m_unk3F8;
+
+        thePacket[1] = 0;
+        thePacket[0] = ((unsigned long long)address << 32) | 0x50000000ULL;
+    } else {
+        next = thePacket;
+    }
+    return next;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B5A0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B5D0);
 
