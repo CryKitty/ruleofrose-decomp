@@ -3,6 +3,16 @@
 #include "mag/magsystem.h"
 #include "sdk/string.h"
 #include "sdk/stddef.h"
+#include "sdk/math.h"
+extern "C" int func_001D046C(void *, unsigned int);
+extern "C" ACHRstat *func_001D2B8C(void *, unsigned int);
+extern "C" int func_001D05F4(void *, unsigned int, float *);
+extern "C" int func_001D890C(ACHRstat *, float *);
+extern "C" float func_00217F10(float, float);
+extern "C" int rand(void);
+extern "C" void sceVu0AddVector(float *, float *, const float *);
+extern "C" int func_001D5A0C(void *, float *, unsigned int, int, int, void *);
+extern "C" int func_001D8ADC(ACHRstat *, float *);
 extern "C" void func_001E7F28(void *, int, int, int, int, int, float, float);
 extern "C" void func_001331F4(MagScene *, int, int, int, int, int, float);
 extern "C" void X_func_001E71FC(int, int, int, int, int, int, int, int *, int) asm("func_001E71FC");
@@ -364,7 +374,57 @@ extern "C" void func_001F688C()
     D_002D8F68 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F68BC);
+extern "C" void func_001F68BC(unsigned int arg0, unsigned int arg1)
+{
+    float dir[4] __attribute__((aligned(16)));
+    float pos0[4] __attribute__((aligned(16)));
+    float pos1[4] __attribute__((aligned(16)));
+    float pos2[4] __attribute__((aligned(16)));
+    float pos3[4] __attribute__((aligned(16)));
+
+    if (func_001D046C(&D_007812C0, arg1) == 0) {
+        return;
+    }
+    if (D_002D8F68 > 0) {
+        int i;
+        for (i = 0; i < 0x20; i++) {
+            if ((&D_002D8F70)[i] == (int)arg0) {
+                return;
+            }
+        }
+    }
+    ACHRstat *obj = func_001D2B8C(&D_007812C0, arg1);
+    func_001D05F4(&D_007812C0, arg0, pos0);
+    func_001D890C(obj, pos1);
+    float ang = func_00217F10(pos1[0] - pos0[0], pos1[2] - pos0[2]);
+    dir[0] = sinf(ang);
+    dir[1] = 0.0f;
+    float c = cosf(ang);
+    float as = dir[0];
+    dir[2] = c;
+    if (as < 0.0f) {
+        as = -as;
+    }
+    if (((c < 0.0f) ? (as - c) : (as + c)) <= 0.19999999f) {
+        float vx = -1.0f;
+        if (rand() & 1) {
+            vx = 1.0f;
+        }
+        dir[0] = vx;
+        float vz = -1.0f;
+        if (rand() & 1) {
+            vz = 1.0f;
+        }
+        dir[2] = vz;
+    }
+    sceVu0AddVector(pos2, pos1, dir);
+    dir[0] *= 10.0f;
+    dir[2] *= 10.0f;
+    sceVu0AddVector(pos3, pos1, dir);
+    if (func_001D5A0C(&D_007812C0, pos3, arg1, 0, 1, 0) == 0 && func_001D8ADC(obj, pos2) != 0) {
+        (&D_002D8F70)[D_002D8F68++] = (int)arg0;
+    }
+}
 
 extern "C" void func_001F6B28(int arg0, float fparg0, float fparg1)
 {
