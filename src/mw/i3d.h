@@ -41,12 +41,15 @@ struct tag_I3dMatrixF4x4_s {
     float m[4][4];
 };
 
-// The drawing context MagSystem keeps (+0x3A0): its packet buffer and
-// state. 0x12168 bytes, which i3d itself reports (func_0021F1A8); the name
-// is ours.
+// Keep the drawing context opaque for the legacy C++ matching build.
+// The middleware and host build share the typed layout.
+#ifdef TARGET_PS2
 struct I3dDraw {
     unsigned char m_unk[0x12168];
 };
+#else
+#include "mw/i3ddraw.h"
+#endif
 
 // A texture as a model's root sees it (pszTexName and pPicture from
 // DogTexInfo's asserts; DogTexInfo keeps an array of them).

@@ -814,7 +814,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1D0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1E8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F1F8);
+void *func_0021F1F8(I3dDraw *theDraw)
+{
+    return theDraw->m_dmaTag;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F200);
 
@@ -1061,7 +1064,7 @@ int func_00223A20(I3dPacketState *theState, unsigned char *thePacketEnd)
     unsigned int aligned = (end + 0x8F) & ~0x7Fu;
     register unsigned int segment PS2_REG("$14") = 0x30000000u;
     unsigned int address = ((aligned << 4) >> 4) | segment;
-    register I3dPacketBuffer *buffer PS2_REG("$14");
+    register I3dDraw *buffer PS2_REG("$14");
 
     theState->m_unk28 += end - entry->m_unk08;
     __builtin_memcpy(&entry->m_unk0C, &end, sizeof(end));
@@ -1099,7 +1102,7 @@ int func_00223B40(I3dPacketState *theState, unsigned char *thePacketEnd)
     unsigned int aligned = (end + 0x8F) & ~0x7Fu;
     register unsigned int segment PS2_REG("$14") = 0x30000000u;
     unsigned int address = ((aligned << 4) >> 4) | segment;
-    register I3dPacketBuffer *buffer PS2_REG("$14");
+    register I3dDraw *buffer PS2_REG("$14");
 
     theState->m_unk28 += end - entry->m_unk18;
     __builtin_memcpy(&entry->m_unk1C, &end, sizeof(end));
@@ -1176,7 +1179,7 @@ void func_002249E0(I3dPacketState *theState, unsigned int theSortKey,
                    unsigned int theSlot, const void *theDmaAddress,
                    unsigned long long *thePacketEnd)
 {
-    register I3dPacketBuffer *buffer PS2_REG("$15") = theState->m_unk10;
+    register I3dDraw *buffer PS2_REG("$15") = theState->m_unk10;
     register unsigned char *end PS2_REG("$14") = buffer->m_unkF8;
     I3dPacketDmaCall *call;
     I3dPacketCommand *command;

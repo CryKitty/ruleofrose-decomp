@@ -3,6 +3,8 @@
 #ifndef MW_I3DITEM_H
 #define MW_I3DITEM_H
 
+#include "mw/i3ddraw.h"
+
 /* An i3r item and its data, as the per-type accessors after the fixup
    pairs see them (0x22C5A0..0x22E840). */
 typedef struct I3rItemEntry {       /* 0x10 */
@@ -143,16 +145,10 @@ typedef struct I3dPacketCall {
     unsigned char m_pad14[0xC];
 } I3dPacketCall;
 
-typedef struct I3dPacketBuffer {
-    unsigned char m_pad00[0xF4];
-    unsigned int m_unkF4;
-    unsigned char *m_unkF8;
-} I3dPacketBuffer;
-
 typedef struct I3dPacketState {
     unsigned char m_pad00[0xC];
     I3dPacketCommand *m_tail;
-    I3dPacketBuffer *m_unk10;
+    I3dDraw *m_unk10;
     unsigned char m_pad14[0xC];
     I3dPacketEntry *m_unk20;
     unsigned int m_unk24;
