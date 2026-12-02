@@ -32,7 +32,6 @@ mnu/mnuselect	0	1
 mnu/mnusvld	2	43
 sequence/sequence	0	5
 snd/sndman	14	27
-task/naga_chunk	39	11
 task/tsk_bg_load	9	5
 task/tsk_scene	8	6
 unk/0010F3A4	2	0
