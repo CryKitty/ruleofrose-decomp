@@ -2998,7 +2998,12 @@ int func_00234E88(const I3dVector theSphere, const I3dVector theLinePoint, const
     return func_00233718(theSphere, theLinePoint, theLineDir, 0) <= radiusSq;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234ED0);
+int func_00234ED0(const I3dVector theSphere, const I3dVector theLinePoint, const I3dVector theLineDir)
+{
+    float radius = theSphere[3] + theLinePoint[3];
+    float radiusSq = radius * radius;
+    return func_002337E0(theSphere, theLinePoint, theLineDir, 0) <= radiusSq;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234F18);
 
