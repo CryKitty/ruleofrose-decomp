@@ -109,6 +109,7 @@ typedef struct I3cRoot {
     unsigned short m_nodeCount;
     unsigned short m_unk16; /* Group count. */
     I3cNode *m_nodes;
+    const char **m_groupNames;
 } I3cRoot;
 
 typedef struct I3dClut {

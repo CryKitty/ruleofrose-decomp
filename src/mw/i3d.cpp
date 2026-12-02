@@ -2334,7 +2334,16 @@ int func_0022C010(void *theColli)
     return root->m_unk16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C018);
+const char *func_0022C018(void *theColli, unsigned short theGroup)
+{
+    const I3cRoot *root = (const I3cRoot *)theColli;
+    const char *name = 0;
+
+    if (theGroup < root->m_unk16) {
+        name = root->m_groupNames[theGroup];
+    }
+    return name;
+}
 
 int func_0022C048(const I3cRoot *theRoot, const char *theName)
 {
