@@ -4,6 +4,8 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern unsigned long long *func_0021B5A0(unsigned long long *, const I3dRenderStage *);
+extern unsigned long long *func_0021B5D0(unsigned long long *, const I3dRenderStage *);
 extern I3dViewState *func_00223290(I3dRenderStage *);
 extern I3dMatrix *func_002263A0(I3dViewState *);
 struct I3dPacketList;
@@ -1049,7 +1051,9 @@ unsigned long long *func_0021E488(unsigned long long *thePacket, const I3dVector
 
 unsigned long long *func_0021E4E8(unsigned long long *thePacket, I3dRenderStage *theStage)
 {
-    return func_0021E428(thePacket, *func_002263A0(func_00223290(theStage)));
+    const I3dMatrix *matrix = (const I3dMatrix *)func_002263A0(func_00223290(theStage));
+
+    return func_0021E428(thePacket, *matrix);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E520);
@@ -1295,7 +1299,12 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222AA0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222CE0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222F50);
+unsigned long long *func_00222F50(unsigned long long *thePacket, const I3dRenderStage *theStage)
+{
+    unsigned long long *next = func_0021B5A0(thePacket, theStage);
+    next = func_0021B5D0(next, theStage);
+    return func_0021B600(next, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00222F88);
 
