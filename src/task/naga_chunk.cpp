@@ -173,30 +173,23 @@ extern "C" void func_001FC89C(NagaChunkWriter *arg0)
     dst->m_id[0] = 0;
 }
 
-// NON_MATCHING: 29/36 differ, 5 relocs differ (size 0x90, game 0x88), 15 edits
-#ifdef NON_MATCHING
 extern "C" int func_001FC9E8(NagaChunkWriter *arg0, const char *arg1)
 {
     char buf[64];
     int fd;
-    int var_v0;
 
-    var_v0 = 0;
-    if (arg0->m_buf != 0) {
-        func_00279C98(buf, D_002FF008, arg1);
-        fd = sceOpen(buf, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
-        var_v0 = 0;
-        if (fd >= 0) {
-            sceWrite(fd, arg0->m_buf, (arg0->m_bufSize + 0xF) & ~0xF);
-            sceClose(fd);
-            var_v0 = 1;
-        }
+    if (arg0->m_buf == 0) {
+        return 0;
     }
-    return var_v0;
+    func_00279C98(buf, D_002FF008, arg1);
+    fd = sceOpen(buf, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
+    if (fd < 0) {
+        return 0;
+    }
+    sceWrite(fd, arg0->m_buf, (arg0->m_bufSize + 0xF) & ~0xF);
+    sceClose(fd);
+    return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/task/naga_chunk", func_001FC9E8);
-#endif
 
 extern "C" void func_001FCA70(NagaChunkFile *arg0)
 {
