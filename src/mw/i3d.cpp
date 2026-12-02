@@ -25,7 +25,7 @@ extern void func_00227A98(I3dTextureCacheNode *, int);
 extern unsigned long long *func_0021B490(unsigned long long *, unsigned int, unsigned int,
                                          unsigned int, unsigned int, unsigned int);
 void func_002372F0(I3dMatrix, const I3dMatrix);
-extern int func_00227C90(void *);
+extern int func_00227C90(I3dTextureResource *);
 extern int func_00228AE0(I3dViewport *);
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
 extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
@@ -152,14 +152,14 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002197C8);
 
 int func_00219A98(struct I3dPicture *thePicture)
 {
-    return func_00227C60((I3dTextureResource *)thePicture);
+    return func_00227C60(&thePicture->m_resource);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219AB0);
 
 int func_00219C70(I3dClut *theClut)
 {
-    return func_00227C60((I3dTextureResource *)theClut);
+    return func_00227C60(&theClut->m_resource);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219C88);
@@ -215,7 +215,7 @@ void func_00219E30(struct I3dPicture *thePicture, int theLodBias)
 int func_00219E58(struct I3dPicture *thePicture)
 {
     __builtin_memset(thePicture, 0, sizeof(*thePicture));
-    func_00227C90(thePicture);
+    func_00227C90(&thePicture->m_resource);
     thePicture->m_unk10 = 0;
     thePicture->m_unk14 = 0;
     return 0;
@@ -230,7 +230,7 @@ int func_00219E98(struct I3dPicture *thePicture)
 int func_00219EB8(I3dClut *theClut)
 {
     __builtin_memset(theClut, 0, sizeof(*theClut));
-    func_00227C90(theClut);
+    func_00227C90(&theClut->m_resource);
     theClut->m_unk10 = 0;
     theClut->m_unk14 = 0;
     return 0;
@@ -1478,7 +1478,14 @@ void func_00227C58(I3dTextureResource *theResource, I3dTextureCacheNode *theNode
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C60);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C90);
+int func_00227C90(I3dTextureResource *theResource)
+{
+    theResource->m_unk00 = 0;
+    theResource->m_unk04 = 0;
+    theResource->m_cacheNode = 0;
+    theResource->m_unk0C = 0;
+    return 0;
+}
 
 int func_00227CA8(I3dTextureResource *theResource)
 {

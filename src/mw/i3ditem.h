@@ -4,6 +4,7 @@
 #define MW_I3DITEM_H
 
 #include "mw/i3ddraw.h"
+#include "mw/i3dpicture.h"
 
 /* An i3r item and its data, as the per-type accessors after the fixup
    pairs see them (0x22C5A0..0x22E840). */
@@ -97,18 +98,11 @@ typedef struct I3cRoot {
 } I3cRoot;
 
 typedef struct I3dClut {
-    unsigned char m_pad00[0x10];
+    I3dTextureResource m_resource;
     unsigned int m_unk10;
     unsigned int m_unk14;
-    unsigned char m_pad18[0x20];
+    unsigned char m_pad18[0x30 - sizeof(I3dTextureResource)];
 } I3dClut;
-
-typedef struct I3dTextureCacheNode I3dTextureCacheNode;
-
-typedef struct I3dTextureResource {
-    unsigned char m_pad00[8];
-    I3dTextureCacheNode *m_cacheNode;
-} I3dTextureResource;
 
 typedef struct I3dTextureCacheLink {
     I3dTextureCacheNode *m_prev;
