@@ -1590,7 +1590,44 @@ void func_002239B8(I3dPacketState *theState)
     theState->m_tail = (I3dPacketCommand *)theState;
 }
 
+// NON_MATCHING: 4/20 differ, 4 edits
+#ifdef NON_MATCHING
+unsigned long long *func_002239D0(I3dPacketState *theState, unsigned int theSortKey)
+{
+    register I3dDraw *draw PS2_REG("$15") = theState->m_unk10;
+    register unsigned char *end PS2_REG("$14") = draw->m_unkF8;
+    unsigned char *newEnd;
+    I3dPacketEntry *entry;
+    I3dPacketCommand *command;
+    register I3dPacketCommand *tail PS2_REG("$13");
+    register unsigned int address PS2_REG("$2");
+    unsigned int mask;
+    register unsigned int aligned PS2_REG("$2");
+    unsigned int start;
+
+    end -= sizeof(*entry);
+    newEnd = end;
+    entry = (I3dPacketEntry *)end;
+    command = (I3dPacketCommand *)entry;
+    __builtin_memcpy(&draw->m_unkF8, &newEnd, sizeof(newEnd));
+    __builtin_memcpy(&theState->m_unk20, &entry, sizeof(entry));
+    tail = theState->m_tail;
+    address = draw->m_unkF4;
+    mask = ~0x7FU;
+    address += 0x7F;
+    entry->m_sortKey = theSortKey;
+    __builtin_memcpy(&tail->m_next, &command, sizeof(command));
+    __builtin_memcpy(&theState->m_tail, &command, sizeof(command));
+    aligned = address & mask;
+    aligned <<= 4;
+    start = aligned >> 4;
+    __builtin_memcpy(&entry->m_unk08, &start, sizeof(start));
+    ++theState->m_unk24;
+    return (unsigned long long *)(__SIZE_TYPE__)start;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239D0);
+#endif
 
 int func_00223A20(I3dPacketState *theState, unsigned char *thePacketEnd)
 {
