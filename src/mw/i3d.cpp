@@ -4,6 +4,8 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern void func_00237450(I3dVector, const I3dVector, const I3dVector);
+extern void func_00237600(int [4], const I3dVector);
 extern void func_00236960(I3dVector);
 extern int func_0021F328(I3dDraw *, unsigned int);
 extern unsigned int func_0021F320(I3dDraw *);
@@ -593,7 +595,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B6C8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B740);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B790);
+void func_0021B790(int theOut[4], const I3dVector theIn, const I3dVector theScale)
+{
+    I3dVector scaled ALIGNED(16);
+
+    func_00237450(scaled, theIn, theScale);
+    func_00237600(theOut, scaled);
+}
 
 unsigned long long *func_0021B7C8(unsigned long long *thePacket, const I3dVector theVertex0,
                                   const I3dVector theVertex1, const I3dVector theColor)
