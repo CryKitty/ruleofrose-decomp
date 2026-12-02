@@ -323,7 +323,68 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED570);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED580);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00132048);
+extern "C" void func_002372D0(float *, const float *);
+void vecDirToRot(float *, float *);
+static inline bool isAliveModel2048(const DogModel *m)
+{
+    if (m->m_i3r_root) {
+        ((I3D_OK == I3rRoot__CheckIdString(m->m_i3r_root)) ? (void)0 : ror_assert(D_002ED570, 248, D_002ED580));
+    }
+    return m->m_i3r_root != 0;
+}
+
+extern "C" void func_00132048(MagScene *self)
+{
+    for (int i = 0; i < 4; i++) {
+        DogModel *model = (DogModel *)&self->m_unk29540[0x10 + i * sizeof(MagUnk29890)];
+        if (isAliveModel2048(model)) {
+            DogVector dir;
+            self->m_soundTransform.getAxisZ(&dir);
+            DogVector rot;
+            vecDirToRot(&dir.m_x, &rot.m_x);
+            rot.m_x = -rot.m_x;
+            if (rot.m_x >= DOG_PI) {
+                rot.m_x -= DOG_PI2;
+            }
+            if (rot.m_x < -DOG_PI) {
+                rot.m_x += DOG_PI2;
+            }
+            rot.m_y += DOG_PI;
+            if (rot.m_y >= DOG_PI) {
+                rot.m_y -= DOG_PI2;
+            }
+            if (rot.m_y < -DOG_PI) {
+                rot.m_y += DOG_PI2;
+            }
+            if (!model->m_i3r_root) {
+                ror_assert(D_002ED570, 0x129, "m_i3r_root");
+            }
+            int n = func_0022B370(model->m_i3r_root);
+            int *pflag = model->getNodeFlag();
+            float (*pmat)[4][4] = model->getModelMatrix();
+#line 813
+            ASSERT(pmat);
+            for (int j = 0; j < n; j++) {
+                if (pflag[j] == 1) {
+                    float pos[4];
+                    func_002372D0(pos, pmat[j][3]);
+                    func_00237340(pmat[j]);
+                    func_00237848(pmat[j], pmat[j], DOG_PI);
+                    func_00237818(pmat[j], pmat[j], rot.m_x);
+                    func_00237830(pmat[j], pmat[j], rot.m_y);
+                    func_00237640(pmat[j], pmat[j], pos);
+                } else if (pflag[j] == 2) {
+                    float pos[4];
+                    func_002372D0(pos, pmat[j][3]);
+                    func_00237340(pmat[j]);
+                    func_00237848(pmat[j], pmat[j], DOG_PI);
+                    func_00237830(pmat[j], pmat[j], rot.m_y);
+                    func_00237640(pmat[j], pmat[j], pos);
+                }
+            }
+        }
+    }
+}
 
 extern "C" void func_0013233C(MagScene *self)
 {
