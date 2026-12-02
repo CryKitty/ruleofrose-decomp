@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "game/gamtrg.h"
+#include "game/gamman.h"
 #include "emy/emy.h"
 struct DwfOutIrritate;
 struct EmyOut;
@@ -36,7 +38,6 @@ struct DwfObjStatView : public EmyObjStatView {
 
 extern float D_002F1148[];
 extern int D_006FE6A0;
-extern int D_007812C0;
 extern void *D_007A3350;
 extern unsigned short D_007A34CC;
 
@@ -225,7 +226,79 @@ extern "C" void func_00161E74(EmyOut *self, float *pos, float f1, float f2)
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", func_00161E74);
 #endif
 
+// NON_MATCHING: 64/125 differ, 2 relocs differ (size 0x1F4, game 0x1F0), 27 edits
+#ifdef NON_MATCHING
+extern int D_002F11B8[];
+extern "C" void func_00166B74(EmyOut *, float *);
+extern "C" void func_0016A6B4(float *);
+extern "C" int func_00169BAC(int, int, int, float, float);
+extern "C" void func_001687BC(EmyOut *, int, int);
+extern "C" int func_00169A98(float *, float *, float);
+extern "C" void func_00166F50(EmyOut *, int, float);
+extern "C" int func_0010423C(int, int);
+extern "C" void func_001694CC(EmyOut *, int);
+extern "C" int func_00161F28(DwfOutIrritate *self)
+{
+    float sp0[4] __attribute__((aligned(16)));
+    float sp10[4] __attribute__((aligned(16)));
+    int state;
+
+    func_00166B74(self, sp0);
+    func_0016A6B4(sp10);
+    float range = func_00161DA8();
+    int oid = D_007812C0.m_pc ? D_007812C0.m_pc->m_oid : 0;
+    if (func_00169BAC(0, oid, self->m_unk08, range, 3.1415926f) != 0) {
+        int i = 0;
+        self->m_unk40 = 0;
+    loop:
+        if (self->m_unk40 == 0) {
+            i++;
+            if (i >= 3) {
+                return 0;
+            }
+            goto loop;
+        }
+        int motion = D_002F11B8[i];
+        self->m_unk3C = motion;
+        func_001687BC(self, motion, 0);
+        state = 2;
+    } else if (func_00169A98(sp0, sp10, range + 200.0f) == 0) {
+        int oid2 = D_007812C0.m_pc ? D_007812C0.m_pc->m_oid : 0;
+        func_00166F50(self, oid2, 10.0f);
+        state = 1;
+    } else {
+        int r = func_0010423C(0, 0x63);
+        int motion;
+        if (r < 0xA) {
+            motion = 2;
+            if (self->m_unk3C != 0) {
+                motion = self->m_unk3C;
+            }
+        } else if (r < 0x1E) {
+            motion = 2;
+        } else {
+            int prev = self->m_unk3C;
+            if (r < 0x37) {
+                motion = (prev == 0x10) ? 0x10 : 0x11;
+            } else if (r < 0x50) {
+                motion = (prev == 0x11) ? 0x11 : 0x10;
+            } else {
+                motion = (prev == 0) ? 2 : 6;
+            }
+        }
+        self->m_unk3C = motion;
+        func_001687BC(self, motion, 0);
+        if (motion != 2) {
+            func_001694CC(self, 0xD);
+        }
+        state = 3;
+    }
+    self->m_unk04 = state;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", func_00161F28);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", DwfOutDead__vfunc_02);
 
