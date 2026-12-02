@@ -78,7 +78,8 @@ struct MagUnk29890Sub {
 struct MagUnk29890 {
     DogModel m_model;               // +0x000
     int m_unk1A0;                   // +0x1A0
-    unsigned char m_unk1A4[0x8];    // +0x1A4
+    int m_unk1A4;                   // +0x1A4
+    int m_unk1A8;                   // +0x1A8
     MagUnk29890Sub **m_unk1AC;      // +0x1AC
     unsigned char m_unk1B0[0x370];  // +0x1B0
 };

@@ -219,7 +219,56 @@ void MagScene::func_00131790(int theNo, int theType)
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED500);
 
+// NON_MATCHING: 19/125 differ (size 0x1F4, game 0x1E8), 13 edits
+#ifdef NON_MATCHING
+extern "C" void func_0021A120(void *);
+extern unsigned int D_002ED500[];
+struct MagFog32 {
+    long m_w[4];
+};
+struct MagFogBlock {
+    unsigned char m_unk00[0x40];    // +0x2AA90
+    unsigned char m_unk40;          // +0x2AAD0
+    unsigned char m_unk41;          // +0x2AAD1
+    unsigned char m_unk42[0xE];     // +0x2AAD2
+    MagFog32 m_fog[4];              // +0x2AAE0..+0x2AB5F
+    int m_unkD0;                    // +0x2AB60
+    int m_unkD4;                    // +0x2AB64
+};
+
+void MagScene::func_00131840()
+{
+    func_0021A120(&((MagFogBlock *)m_unk2AA90)->m_fog[0]);
+    ((MagFogBlock *)m_unk2AA90)->m_fog[1] = ((MagFogBlock *)m_unk2AA90)->m_fog[2] = ((MagFogBlock *)m_unk2AA90)->m_fog[3] = ((MagFogBlock *)m_unk2AA90)->m_fog[0];
+    ((MagFogBlock *)m_unk2AA90)->m_unkD4 = 0;
+    ((MagFogBlock *)m_unk2AA90)->m_unkD0 = 0;
+    func_0013F4D0(-1);
+    m_life_man.init();
+    m_tex_info.create(0x100);
+    m_tex_info.func_00116B5C(D_002ED500, "shadow01");
+    ((MagFogBlock *)m_unk2AA90)->m_unk41 = 3;
+    ((MagFogBlock *)m_unk2AA90)->m_unk40 = 1;
+    struct MagMapElem {
+        int m_unk00;
+        int m_unk04;
+        int m_unk08;
+        int m_unk0C;
+        unsigned char m_pad10[0x510];
+    };
+    struct MagSceneMapArr {
+        unsigned char m_pad[0x29A30];
+        MagMapElem m_map[4];
+    };
+    for (int i = 0; i < 4; i++) {
+        ((MagSceneMapArr *)this)->m_map[i].m_unk00 = -1;
+        ((MagSceneMapArr *)this)->m_map[i].m_unk08 =
+            ((MagSceneMapArr *)this)->m_map[i].m_unk04 =
+            ((MagSceneMapArr *)this)->m_map[i].m_unk0C = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00131840__8MagScene);
+#endif
 
 extern "C" void func_00137330(MagScene *);
 extern "C" Tm2Picture *func_00104E64(Tm2Header *h, int theN);
