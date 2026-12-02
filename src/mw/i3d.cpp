@@ -3,6 +3,8 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+void func_002369B8(I3dMatrix);
+extern int func_00236D30(I3dMatrix, I3dMatrix, I3dMatrix);
 extern void func_00236980(I3dVector, const I3dVector);
 extern int func_00235128(const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern void func_00227A98(I3dTextureCacheNode *, int);
@@ -4005,7 +4007,17 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236CE8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236D30);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236D78);
+void func_00236D78(I3dMatrix theOut, I3dMatrix theIn, float theAngle)
+{
+    I3dMatrix rotation;
+
+    func_002369B8(rotation);
+    rotation[1][1] = __builtin_cosf(theAngle);
+    rotation[1][2] = -__builtin_sinf(theAngle);
+    rotation[2][1] = __builtin_sinf(theAngle);
+    rotation[2][2] = __builtin_cosf(theAngle);
+    func_00236D30(theOut, rotation, theIn);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236E00);
 
