@@ -1603,7 +1603,17 @@ int func_00223D18(I3dPacketState *theState, void *thePacketEnd)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223D48);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223DA0);
+void func_00223DA0(I3dPacketBucket *theBuckets, I3dPacketCommand *theCommand, unsigned int theShift)
+{
+    while (theCommand != 0) {
+        I3dPacketBucket *bucket = &theBuckets[(theCommand->m_sortKey >> theShift) & 0xFF];
+        I3dPacketCommand *tail = bucket->m_tail;
+
+        bucket->m_tail = theCommand;
+        tail->m_next = theCommand;
+        theCommand = theCommand->m_next;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223DE0);
 
