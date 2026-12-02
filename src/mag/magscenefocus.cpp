@@ -44,6 +44,8 @@ extern "C" void func_0014186C(MagScene *);
 extern "C" int func_001419D8(MagScene *, char *);
 extern "C" char *strlwr(char *);
 extern "C" int strcmp(const char *, const char *);
+extern "C" int atoi(const char *);
+extern "C" double func_00278288(const char *);
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 
 extern "C" void func_00140390(MagScene *arg0, MagSceneFocusAnimInfo *arg1, void *arg2)
@@ -577,6 +579,79 @@ extern "C" void func_0014186C(MagScene *arg0)
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/mag/magscenefocus", D_002EEBD0);
+extern "C" int func_001419D8(MagScene *arg0, char *arg1)
+{
+    char buf[0x80] = "";
+    int num = func_00141634(arg1, " \t", buf);
+    if (num < 2) {
+        return 1;
+    }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_001419D8);
+    int val = atoi(buf);
+    if (MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_COUNT) < val) {
+        MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_MAX) = val;
+        return 0;
+    }
+
+    char *p = buf + strlen(buf) + 1;
+    float f0, f1;
+    if (strcmp(p, "start") == 0) {
+        if (num < 3) {
+            ror_assert(D_002EEB40, 0x389, "num>=(2+1)");
+        }
+        p += strlen(p) + 1;
+        func_00140B20(arg0, func_00141770(p));
+    } else if (strcmp(p, "term") == 0) {
+        func_00140B20(arg0, 0);
+        return 0;
+    } else if (strcmp(p, "setalpha") == 0) {
+        if (num < 5) {
+            ror_assert(D_002EEB40, 0x395, "num>=(2+3)");
+        }
+        p += strlen(p) + 1;
+        f0 = (float)func_00278288(p);
+        p += strlen(p) + 1;
+        f1 = (float)func_00278288(p);
+        p += strlen(p) + 1;
+        val = atoi(p);
+        MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_STRENGTH),
+                                                              (f0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) : f0, f1, val);
+    } else if (strcmp(p, "setdist") == 0) {
+        if (num < 6) {
+            ror_assert(D_002EEB40, 0x39D, "num>=(2+4)");
+        }
+        p += strlen(p) + 1;
+        val = func_00141770(p);
+        p += strlen(p) + 1;
+        f0 = (float)func_00278288(p);
+        p += strlen(p) + 1;
+        f1 = (float)func_00278288(p);
+        p += strlen(p) + 1;
+        int frames = atoi(p);
+        func_00140D94(arg0, val, f0, f1, frames);
+    } else if (strcmp(p, "movealpha") == 0) {
+        if (num < 4) {
+            ror_assert(D_002EEB40, 0x3A6, "num>=(2+2)");
+        }
+        p += strlen(p) + 1;
+        f0 = (float)func_00278288(p);
+        p += strlen(p) + 1;
+        int frames = atoi(p);
+        MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_STRENGTH),
+                                                              MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH), f0, frames);
+    } else if (strcmp(p, "movedist") == 0) {
+        if (num < 5) {
+            ror_assert(D_002EEB40, 0x3AD, "num>=(2+3)");
+        }
+        p += strlen(p) + 1;
+        val = func_00141770(p);
+        p += strlen(p) + 1;
+        f0 = (float)func_00278288(p);
+        p += strlen(p) + 1;
+        int frames = atoi(p);
+        func_00140D94(arg0, val, -1.0f, f0, frames);
+    } else {
+        ror_assert(D_002EEB40, 0x3B5, "0");
+    }
+    return 1;
+}
