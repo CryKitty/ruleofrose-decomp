@@ -23,6 +23,19 @@ typedef struct I3rAnimationEntry {
     unsigned int m_unkC;
 } I3rAnimationEntry;
 
+typedef struct I3dScalarCurve I3dScalarCurve;
+
+typedef struct I3dAnimationCurveRef {
+    const void *m_unk00;
+} I3dAnimationCurveRef;
+
+typedef struct I3dAnimatedValue {
+    const void *m_unk00;
+    unsigned int m_unk04;
+    const I3dAnimationCurveRef *m_unk08;
+    unsigned int m_unk0C;
+} I3dAnimatedValue;
+
 /* One list of an item's data: an item's m_data is an array of them
    (accessors read list i at 0x10 * i). */
 typedef struct I3rItemData {             /* 0x10 */
