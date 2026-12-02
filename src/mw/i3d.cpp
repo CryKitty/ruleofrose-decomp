@@ -734,7 +734,17 @@ unsigned long long func_0021C928(unsigned long long low, int high)
     return packed;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C940);
+unsigned long long func_0021C940(unsigned long long low, int middle, unsigned long long high)
+{
+    register unsigned long long lowBits PS2_REG("$4") = low;
+    register unsigned long long packed PS2_REG("$5") = (unsigned long long)middle;
+    unsigned long long highBits = high << 32;
+
+    packed <<= 16;
+    packed = lowBits | packed;
+    packed |= highBits;
+    return packed;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302850);
 
