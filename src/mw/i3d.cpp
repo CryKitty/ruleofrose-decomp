@@ -204,7 +204,12 @@ void func_00219DF0(struct I3dPicture *thePicture, int theMinFilter)
     thePicture->m_tex1 = (thePicture->m_tex1 & ~(7ULL << 6)) | minFilter;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E10);
+void func_00219E10(struct I3dPicture *thePicture, int theLodShift)
+{
+    register unsigned long long lodShift PS2_REG("$5") = (unsigned long long)theLodShift << 19;
+
+    thePicture->m_tex1 = (thePicture->m_tex1 & ~(3ULL << 19)) | lodShift;
+}
 
 void func_00219E30(struct I3dPicture *thePicture, int theLodBias)
 {
