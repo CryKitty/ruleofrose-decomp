@@ -183,7 +183,14 @@ int func_00219E98(struct I3dPicture *thePicture)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219EB8);
+int func_00219EB8(I3dClut *theClut)
+{
+    __builtin_memset(theClut, 0, sizeof(*theClut));
+    func_00227C90(theClut);
+    theClut->m_unk10 = 0;
+    theClut->m_unk14 = 0;
+    return 0;
+}
 
 int func_00219EF8(I3dClut *theClut)
 {

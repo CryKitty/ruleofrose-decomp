@@ -51,7 +51,12 @@ typedef struct tag_I3rRoot_s {
     I3rItemData *m_unk18;
 } I3rRoot;
 
-typedef struct I3dClut I3dClut;
+typedef struct I3dClut {
+    unsigned char m_pad00[0x10];
+    unsigned int m_unk10;
+    unsigned int m_unk14;
+    unsigned char m_pad18[0x20];
+} I3dClut;
 typedef struct I3dTextureResource I3dTextureResource;
 
 typedef struct I3dPacketEntry {
