@@ -3316,7 +3316,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237188);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237190);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237198);
+void func_00237198(I3dVector theOut, float theX, float theY, float theZ, float theW)
+{
+    theOut[0] = theX;
+    theOut[1] = theY;
+    theOut[2] = theZ;
+    theOut[3] = theW;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371B0);
 
