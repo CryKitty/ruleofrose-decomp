@@ -326,7 +326,19 @@ int func_0021A828(I3rRoot *theRoot, I3dVector theCenter, float *theRadius)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A828);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A858);
+int func_0021A858(I3rRoot *theRoot, int theIndex, float theAmount)
+{
+    const I3rItemData *list = theRoot->m_unk18;
+    register I3rAnimationEntry *entry PS2_REG("$15");
+    register float *value PS2_REG("$15");
+
+    entry = (I3rAnimationEntry *)list->m_entries + theIndex;
+    value = entry->m_unk0;
+    if (value != 0) {
+        *value += theAmount;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A888);
 

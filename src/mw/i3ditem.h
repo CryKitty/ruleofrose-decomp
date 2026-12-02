@@ -16,6 +16,13 @@ typedef struct I3rItemEntry {       /* 0x10 */
     int m_unkC;
 } I3rItemEntry;
 
+typedef struct I3rAnimationEntry {
+    float *m_unk0;
+    unsigned int m_unk4;
+    unsigned int m_unk8;
+    unsigned int m_unkC;
+} I3rAnimationEntry;
+
 /* One list of an item's data: an item's m_data is an array of them
    (accessors read list i at 0x10 * i). */
 typedef struct I3rItemData {             /* 0x10 */
