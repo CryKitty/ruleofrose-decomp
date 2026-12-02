@@ -100,7 +100,7 @@ judgement and go to Sonnet.
   (RPC server 0xD000, command table, packet layouts for 128/131/160/163)
   agrees with our asm; ~90 proposed names for unnamed rx/ functions and
   struct layouts, to be checked one by one before applying.
-- [ ] R30 Check RozuRecomp's SDK/libgcc name leads (2026-11-24; [flash]).
+- [x] R30 Check RozuRecomp's SDK/libgcc name leads (2026-11-24; [flash]).
   RozuRecomp (github.com/RibhuNoodleBoodle/RozuRecomp, GPL, PS2Recomp on
   our NTSC SLUS_214.48) names ~29 functions we leave unnamed; the list is
   in build/research/R30/rozu_leads.txt (not committed: its names come
@@ -113,7 +113,8 @@ judgement and go to Sonnet.
   our donors (tools/donor_symbols.py). Output a list of confirmed names
   with their evidence, for config/symbol_addrs_manual.txt. main was
   confirmed and applied (crt0's last call).
-- [ ] R31 SDK file split from Suikoden Tactics' linker map (2026-11-29).
+  Done: 19 names applied in 943cb277 (notes/research/R30-rozu-names.md).
+- [x] R31 SDK file split from Suikoden Tactics' linker map (2026-11-29).
   disc/suikot_sym/MAIN.MAP (owner's copy of the unstripped 2005-08-08 build,
   next to MAIN.ALL) lists 938 object files with paths, e.g.
   /usr/local/sce/ee/lib/libgraph.a(graph001.o), libkernl.a, libc.a, libm.a,
@@ -125,6 +126,7 @@ judgement and go to Sonnet.
   evidence per boundary, in the format of config/splits_manual.tsv; also
   which of our still-unnamed SDK functions sit inside a known object.
   Output notes/research/R31-sdk-split.md; nothing applied.
+  Done: 178 sdk/ files in 61dd49f4, 162 names in 66a00a59.
 - [x] R32 The sequence (event script) format and VM, for tools/seqdis.py
   (2026-11-30, owner: "adelante con 4"). The game runs its rooms, events
   and chapters from compiled scripts; the interpreter is in
