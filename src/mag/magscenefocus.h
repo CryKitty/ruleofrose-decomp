@@ -25,13 +25,21 @@ struct MagSceneFocusGif {
 };
 
 struct MagSceneFocusObj {
-    unsigned char m_pad00[0x508];
+    unsigned char m_pad00[0x504];
+    tag_I3rRoot_s *m_unk504;
     float (*m_unk508)[4][4];
     float *m_unk50C;
     int m_unk510;
     unsigned char m_pad514[0xC];
 };
 STATIC_ASSERT(sizeof(MagSceneFocusObj) == 0x520, MagSceneFocusObj_size);
+
+struct MagSceneFocusAnimInfo {
+    tag_I3rRoot_s *m_root;          // +0x00
+    float (*m_mat)[4][4];           // +0x04
+    float *m_speed;                 // +0x08
+    int m_num;                      // +0x0C
+};
 
 struct MagSceneFocusLerp {
     float m_unk00;                  // +0x00: start value

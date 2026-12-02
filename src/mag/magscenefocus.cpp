@@ -2,6 +2,21 @@
 #include "ror.h"
 #include "sdk/string.h"
 #include "mag/magscenefocus.h"
+#include "bed/bedmemory.h"
+extern BedMemory D_006E9800;
+extern "C" void func_002375D8(float *, float *);
+extern "C" void func_00237560(float *, float *, float *);
+extern "C" float func_00237580(float *, float *);
+extern "C" float func_0026CAD0(float);
+static inline float calcAngleSpeed(float ang, float crossY, float dur)
+{
+    float denom = dur * 30.0f;
+    if (crossY < 0.0f) {
+        return -ang / denom;
+    } else {
+        return ang / denom;
+    }
+}
 extern "C" int strncmp(const char *, const char *, size_t);
 extern const MagSceneFocusTexName D_002EEB10;
 extern const char D_002EEB40[];
@@ -23,7 +38,50 @@ extern "C" char *strlwr(char *);
 extern "C" int strcmp(const char *, const char *);
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_00140390);
+extern "C" void func_00140390(MagScene *arg0, MagSceneFocusAnimInfo *arg1, void *arg2)
+{
+    int size = arg1->m_num * sizeof(tag_I3mPosture_s) + arg1->m_num * sizeof(float[4][4]) * 2 + (arg1->m_num + 1) * sizeof(short);
+    void *buf = D_006E9800.alloc(size, -1);
+    tag_I3mPosture_s *posture = (tag_I3mPosture_s *)buf;
+    int n = arg1->m_num;
+    float (*localMat)[4][4] = (float (*)[4][4])((char *)posture + n * 0x30);
+    float (*modelMat)[4][4] = localMat + n;
+    short *assign = (short *)(modelMat + n);
+    assign[0] = arg1->m_num;
+
+    int i;
+    for (i = 0; i < arg1->m_num; i++) {
+        const char *name = func_0022B730(arg2, (unsigned short)i);
+        if (!name) {
+            assign[i + 1] = -1;
+        } else {
+            int idx = func_0022B3D8(arg1->m_root, name);
+            assign[i + 1] = (idx >= 0) ? (short)idx : (short)-1;
+        }
+    }
+
+    func_0021A700(arg1->m_root, localMat);
+    func_0022E960(arg2, posture, 0x111, 0.0f);
+    func_0022F7A0(posture, localMat, assign);
+    func_0021A760(arg1->m_root, arg1->m_mat, localMat);
+
+    float dur = func_0022E958(arg2);
+    dur += dur;
+    func_0022E960(arg2, posture, 0x111, dur);
+    func_0022F7A0(posture, localMat, assign);
+    func_0021A760(arg1->m_root, modelMat, localMat);
+
+    for (i = 0; i < arg1->m_num; i++) {
+        float v0[4];
+        float v1[4];
+        float cross[4];
+        func_002375D8(v0, arg1->m_mat[i][1]);
+        func_002375D8(v1, modelMat[i][1]);
+        func_00237560(cross, v0, v1);
+        arg1->m_speed[i] = calcAngleSpeed(func_0026CAD0(func_00237580(v0, v1)), cross[1], dur);
+    }
+    D_006E9800.free(buf);
+}
 
 extern "C" void func_0014062C(MagScene *arg0)
 {
