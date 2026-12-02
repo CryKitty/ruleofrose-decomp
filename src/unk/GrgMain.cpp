@@ -106,6 +106,12 @@ struct GrgOutTest : EmyOut {
 };
 
 extern int vtbl_GrgMain asm("_vt$7GrgMain");
+extern int _vt$11GrgOutCatch;
+extern int _vt$10GrgOutWalk;
+extern int _vt$12GrgOutBitten;
+extern int _vt$15GrgOutDisappear;
+extern int _vt$11GrgOutEvent;
+extern int _vt$10GrgOutTest;
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
@@ -118,6 +124,7 @@ extern "C" int X_func_00154668(...) asm("func_00154668");
 extern "C" int func_00154E20(GrgOutDisappear *);
 extern "C" short X_func_0015558C(GrgOutWalk *) asm("func_0015558C");
 extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
+extern "C" void func_00166A1C(EmyOut *, int, void *, EmyMain *);
 extern "C" int X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
 extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
 extern "C" int X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
@@ -145,7 +152,78 @@ static inline int GrgAnimDone(void *world, EmyOut *obj)
     return r;
 }
 
+// NON_MATCHING: 16/124 differ, 2 edits
+#ifdef NON_MATCHING
+extern "C" void func_00153E40(GrgMain *self)
+{
+    int val = -1;
+    EmyOut *out;
+
+    self->m_unk234 = 1;
+    self->m_unk237 = 0;
+    self->m_unk235 = 0;
+    self->m_unk236 = 0;
+    func_001DA740(self->m_objStat, 8, &val);
+    register int one PS2_REG("$2") = 1;
+    self->m_unk238 = one;
+    ((int *)self->m_padEC)[0] = one;
+    ((int *)self->m_padEC)[1] = one;
+    ((int *)self->m_padEC)[2] = 2;
+    ((int *)self->m_padEC)[3] = 5;
+    ((int *)self->m_padEC)[4] = one;
+    ((int *)self->m_padEC)[5] = one;
+    ((int *)self->m_padEC)[6] = one;
+    ((int *)self->m_padEC)[7] = 0xD;
+    ((int *)self->m_padEC)[8] = one;
+    ((int *)self->m_padEC)[9] = 0x15;
+    ((int *)self->m_padEC)[10] = 0x13;
+    self->m_stateFlags[0] = one;
+    self->m_stateFlags[1] = one;
+    self->m_stateFlags[2] = 0;
+    self->m_stateFlags[3] = one;
+    self->m_stateFlags[4] = 0;
+    self->m_stateFlags[5] = 0;
+    self->m_stateFlags[6] = 0;
+    self->m_unk240 = 0;
+    self->m_unk234 = one;
+    self->m_unk235 = 0;
+    self->m_unk236 = 0;
+    self->m_unk237 = 0;
+    self->m_unk23C = 0;
+
+    out = (EmyOut *)operator new(0x38);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$11GrgOutCatch;
+    self->m_unk48[1] = out;
+
+    out = (EmyOut *)operator new(0x40);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10GrgOutWalk;
+    self->m_unk48[2] = out;
+
+    out = (EmyOut *)operator new(0x40);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$12GrgOutBitten;
+    self->m_unk48[3] = out;
+
+    out = (EmyOut *)operator new(0x5C);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$15GrgOutDisappear;
+    self->m_unk48[4] = out;
+
+    out = (EmyOut *)operator new(0x38);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$11GrgOutEvent;
+    self->m_unk48[5] = out;
+
+    out = (EmyOut *)operator new(0x38);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
+    out->m_vtbl = &_vt$10GrgOutTest;
+    self->m_unk48[6] = out;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", func_00153E40);
+#endif
 
 extern "C" void GrgMain__vfunc_01(GrgMain *self, int flags)
 {
