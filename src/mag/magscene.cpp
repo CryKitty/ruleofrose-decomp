@@ -677,14 +677,268 @@ extern "C" void func_00132784(MagScene *self)
 }
 
 
-extern "C" void func_001327A0(MagScene *self)
+extern "C" void func_001327A0(MagScene *self, BedPad *, BedPad *)
 {
     self->m_life_man.live(4);
     transform__11DogEntityEx(&self->m_soundTransform);
 }
 
 
+// NON_MATCHING: 300/560 differ, 43 relocs differ (size 0x8C0, game 0x8B4), 38 edits
+#ifdef NON_MATCHING
+#include "bed/bedpad.h"
+extern "C" int func_00192408(void *);
+extern "C" void func_00143FD0(MagScene *);
+extern "C" void func_0017772C(void *);
+extern "C" void func_0013E548(MagScene *);
+extern "C" void func_0014062C(MagScene *);
+extern "C" void func_00140C68(MagScene *);
+extern "C" void func_0013D5E4(MagScene *);
+extern "C" void func_001348B0(MagScene *, int);
+extern "C" void func_001357B0(MagScene *, int, int);
+extern "C" void func_0013580C(MagScene *, int);
+extern "C" int func_00135B64(MagScene *);
+extern "C" void func_00135B78(MagScene *);
+extern "C" int func_0011AF10(MagLifePC *);
+extern "C" void MagLifeBwnCtrl__vfunc_09(void *, BedPad *);
+
+class MagLifeMenuPad : public MagLife {
+public:
+    virtual void vfunc09(DogTexInfo *);
+    virtual void vfunc10();
+    virtual int vfunc11();
+    virtual int vfunc12(BedPad *);
+};
+
+static inline void setEntityPos(DogEntity *e, float x, float y, float z)
+{
+    e->m_unk40.m_x = x;
+    e->m_unk40.m_y = y;
+    e->m_unk40.m_z = z;
+    e->m_unk90 = 1;
+}
+
+void MagScene::func_001327DC(BedPad *thePad0, BedPad *thePad1)
+{
+    func_00192408(m_unk84AA8);
+    BedSubMode *sub = &m_sub_mode;
+    int mode = ((int *)sub)[0];
+    if (mode == 9) {
+        func_0014313C(*thePad0, *thePad1);
+    } else if (mode == 8) {
+        func_001327A0(this, thePad0, thePad1);
+    } else if (mode == 0) {
+        func_00143FD0(this);
+        func_0017772C(m_unk837E0);
+        m_life_man.live(2);
+        m_pc.live();
+        func_0013233C(this);
+        func_0013262C(this, 0);
+        func_0013E548(this);
+        transform__11DogEntityEx(&m_soundTransform);
+        func_00132048(this);
+        func_0014062C(this);
+        func_00140C68(this);
+        if (m_pc.getActor()) {
+            ((int *)sub)[1] = -1;
+            ((int *)sub)[0] = 1;
+        }
+    } else if (mode == 2) {
+        for (int i = 0; i < 4; i++) {
+            if (m_window[i]) {
+                int w80 = m_window[i]->m_unk80;
+                if (w80 == 0) {
+                    func_001348B0(this, i);
+                } else if (w80 > 0 && (unsigned short)((thePad0->m_press >> BEDPAD_BIT_CROSS) & 1)) {
+                    func_001348B0(this, i);
+                }
+            }
+        }
+        int cnt = 0;
+        for (int i = 0; i < 4; i++) {
+            if (m_window[i] && m_window[i]->m_unk80 > 0) {
+                cnt++;
+            }
+        }
+        if (cnt <= 0) {
+            ((int *)sub)[1] = -1;
+            ((int *)sub)[0] = 1;
+        }
+        m_life_man.live(1);
+    } else if (mode == 1) {
+        func_00143FD0(this);
+        func_0017772C(m_unk837E0);
+        m_life_man.live(1);
+#line 1102
+        ASSERT_S(m_unk2BE5C == __null, "m_pMenuBase == __null");
+        unsigned int repeat = thePad0->m_repeat;
+        if ((repeat >> BEDPAD_BIT_START) & 1) {
+            if (func_0013F0C0()) {
+                func_0013F1E4();
+                func_001357B0(this, 0x10000, 0);
+                return;
+            }
+        } else if ((repeat >> BEDPAD_BIT_SELECT) & 1) {
+            if (func_0013F114()) {
+                func_0013F1E4();
+                func_001357B0(this, 0x10001, 0);
+            }
+        }
+        unsigned int trigger = thePad0->m_trigger;
+        if (((trigger >> BEDPAD_BIT_L2) & 1) || ((trigger >> BEDPAD_BIT_R2) & 1)) {
+            func_0013D5E4(this);
+        }
+        if (m_pc.getActor()) {
+            m_pc.vfunc16(thePad0);
+            if (func_0011AF10(&m_pc) >= 0) {
+                ((int *)sub)[1] = -1;
+                ((int *)sub)[0] = 6;
+            }
+        }
+        m_pc.live();
+        if (m_bwn.m_actor) {
+            MagLifeBwnCtrl__vfunc_09(&m_unk2BD20, thePad1);
+        }
+        func_0013233C(this);
+        func_0013262C(this, 0);
+        func_0013E548(this);
+        transform__11DogEntityEx(&m_soundTransform);
+        func_00132048(this);
+        func_0014062C(this);
+        func_00140C68(this);
+    } else if (mode == 3) {
+        int done = 0;
+        func_00143FD0(this);
+        m_life_man.live(1);
+        func_0014062C(this);
+        func_00140C68(this);
+        if (((int *)&m_sub_mode)[2] == 0x10007) {
+            done = 1;
+        } else if (((int *)&m_sub_mode)[1] <= 0) {
+            int t = func_0013F144();
+            if (t > 0) {
+                int arr[8];
+                arr[0] = 0;
+                arr[1] = 6;
+                arr[2] = t;
+                arr[5] = 7;
+                func_001311F4(this, arr);
+                ((int *)&m_sub_mode)[1] = 1;
+            } else {
+                done = 1;
+            }
+        }
+        if (!done) {
+            if (func_00131550(this) >= 5) {
+                done = 1;
+            }
+        }
+        if (done) {
+            func_0013580C(this, ((int *)&m_sub_mode)[2]);
+            ((int *)sub)[1] = -1;
+            ((int *)sub)[0] = 7;
+        }
+    } else if (mode == 7) {
+        m_life_man.live(1);
+        func_0013262C(this, 1);
+#line 1350
+        ASSERT_S(m_unk2BE5C, "m_pMenuBase");
+        if (m_unk2BE5C) {
+            m_unk2BE58 = ((MagLifeMenuPad *)m_unk2BE5C)->vfunc12(thePad0);
+            if (!func_00135B64(this)) {
+                func_00135B78(this);
+                if (m_unk2BE50 != 0x10007) {
+                    int arr[8];
+                    arr[0] = 0;
+                    arr[1] = 1;
+                    arr[5] = 7;
+                    func_001311F4(this, arr);
+                }
+                if (m_unk2BE50 == 0x1000B) {
+                    func_0013F130();
+                }
+            }
+        }
+    } else if (mode == 4) {
+        int done = 0;
+        func_00143FD0(this);
+        m_life_man.live(1);
+        m_pc.live();
+        func_0013233C(this);
+        func_0013262C(this, 0);
+        func_0014062C(this);
+        func_00140C68(this);
+        if (((int *)&m_sub_mode)[2] == 0x10007) {
+            done = 1;
+        } else if (((int *)&m_sub_mode)[1] <= 0) {
+            int t = func_0013F194();
+            if (t > 0) {
+                int arr[8];
+                arr[0] = 0;
+                arr[1] = 2;
+                arr[2] = t;
+                arr[5] = 7;
+                func_001311F4(this, arr);
+                ((int *)&m_sub_mode)[1] = 1;
+            } else {
+                done = 1;
+            }
+            if (m_unk853B8 >= 0) {
+                func_0011DD40(&m_pc);
+            }
+        }
+        if (!done) {
+            if (func_00131550(this) >= 5) {
+                int arr[8];
+                arr[0] = 0;
+                arr[1] = 0;
+                arr[5] = 7;
+                func_001311F4(this, arr);
+                done = 1;
+            }
+        }
+        if (done) {
+            ((int *)sub)[1] = -1;
+            ((int *)sub)[0] = 1;
+        }
+    } else if (mode == 5) {
+        func_00143FD0(this);
+        func_0017772C(m_unk837E0);
+        m_life_man.live(1);
+        func_0014062C(this);
+        func_00140C68(this);
+        m_pc.live();
+        func_0013262C(this, 1);
+#line 1445
+        ASSERT_S(m_unk43718 >= 0, "m_sys_msg_window >= 0");
+        unsigned int repeat = thePad0->m_repeat;
+        if (((repeat >> BEDPAD_BIT_CIRCLE) & 1) || ((repeat >> BEDPAD_BIT_CROSS) & 1)) {
+            func_0013F458(m_unk43718);
+        }
+    } else if (mode == 6) {
+        func_00143FD0(this);
+        m_life_man.live(1);
+        m_pc.live();
+        int t = func_0011AF10(&m_pc);
+        if (t >= 0) {
+            if (t == 0) {
+                m_soundTransform.setParent(&m_actor[m_unk853B8]);
+                m_unk2AD58 = m_unk853B8;
+            }
+            float ft = (float)t;
+            setEntityPos(&m_soundTransform, 0.0f, -150.0f - ft * 0.5f, 0.0f);
+            m_soundTransform.setRot(-1.5707963f, 0.0f, (ft * DOG_PI2) / 2400.0f - DOG_PI);
+        }
+        func_0013E548(this);
+        transform__11DogEntityEx(&m_soundTransform);
+        func_00132048(this);
+        func_0014062C(this);
+        func_00140C68(this);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_001327DC__8MagSceneP6BedPadT1);
+#endif
 
 extern "C" int func_00133090(MagScene *self, DogActor *thePtr)
 {
