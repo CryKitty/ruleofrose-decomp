@@ -24,6 +24,14 @@ struct Tm2Picture {
     unsigned char MipMapTextures;   // +0x11
     unsigned char ClutType;         // +0x12: low 6 bits: 1 = 16 bit, 2 = 24 bit, 3 = 32 bit
     unsigned char ImageType;        // +0x13: 1 = 16 bit, 2 = 24, 3 = 32, 4 = 4 bit, 5 = 8 bit
+    unsigned char m_pad14[0x1C];     // +0x14: remainder of the fixed picture header
+};
+
+// Optional header following the fixed picture header when there are mipmaps.
+struct Tm2MipMapHeader {
+    unsigned long long m_unk00;
+    unsigned long long m_unk08;
+    unsigned int ImageSizes[7];
 };
 
 #endif

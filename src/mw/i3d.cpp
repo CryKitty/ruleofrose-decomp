@@ -2349,7 +2349,32 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030336C);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224ED0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224F58);
+unsigned char *func_00224F58(struct Tm2Picture *thePicture, int theLevel)
+{
+    register int levels PS2_REG("$13") = thePicture->MipMapTextures;
+    register unsigned char *result PS2_REG("$2") = 0;
+
+    if (theLevel < levels) {
+        register unsigned int headerSize PS2_REG("$15") = thePicture->HeaderSize;
+        unsigned char *image = (unsigned char *)thePicture + headerSize;
+
+        result = image;
+        if (levels != 1 && theLevel > 0) {
+            const struct Tm2MipMapHeader *mipmaps = (const struct Tm2MipMapHeader *)(thePicture + 1);
+            register const unsigned int *sizes PS2_REG("$4") = mipmaps->ImageSizes;
+
+            do {
+                register unsigned int length PS2_REG("$15") = *sizes;
+
+                --theLevel;
+                image += length;
+                ++sizes;
+            } while (theLevel != 0);
+            result = image;
+        }
+    }
+    return result;
+}
 
 int func_00224FB0(const struct Tm2Picture *thePicture)
 {
