@@ -1,6 +1,9 @@
 #include "include_asm.h"
 #include "mag/maglifepc.h"
 #include "mag/magscene.h"
+extern "C" void func_0012BA2C(void *, DogVector *);
+extern "C" int func_0012B870(void *, int);
+float vecDistYaw(const float *, float *, const float *);
 static inline void normAngle(float *a)
 {
     if (*a < -DOG_PI) {
@@ -642,7 +645,42 @@ extern "C" void live__18MagLifePCModeDogGoR9MagLifePC(MagLifePCModeDogGo *arg0, 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", init__20MagLifePCModeDogComeR9MagLifePC);
+extern "C" void init__20MagLifePCModeDogComeR9MagLifePC(MagLifePCModeDogCome *arg0, MagLifePC *arg1)
+{
+    arg1->m_unkEC = 0;
+    arg1->m_unkE0 = 0;
+    if (arg1->m_unk21C != 3) {
+        void *ctrl = &arg1->m_scene->m_unk2BD20;
+        DogVector bwnPos;
+        func_0012BA2C(ctrl, &bwnPos);
+        DogVector pcPos;
+        arg1->func_00119F88(&pcPos);
+        float yaw;
+        float dist = vecDistYaw(&pcPos.m_x, &yaw, &bwnPos.m_x);
+        float diff = arg1->func_00119FB0() - yaw;
+        if (diff < -DOG_PI) {
+            diff += DOG_PI2;
+        } else if (diff >= DOG_PI) {
+            diff -= DOG_PI2;
+        }
+        if (diff >= -DOG_PI * 0.25f && diff < DOG_PI * 0.25f && dist >= 100.0f && dist < 130.0f && func_0012B870(ctrl, 0) > 0) {
+            Xiiiui_func_0011C1E8(arg1, 0x12, 0U, 0);
+            return;
+        }
+    }
+    int v = func_0011AF04(arg1);
+    int mot = 0x10;
+    if (arg1->m_unk54 == 3) {
+        mot = 0x7F;
+    } else if (v != 0) {
+        mot = 0x13;
+    } else if (arg1->m_unkE4 == 2) {
+        mot = 0x16;
+    }
+    Xiiis_func_0011A320(arg1, mot, -1);
+    X_func_0011AF30(arg1, 0x10, 1);
+    arg1->m_unk08 = 1;
+}
 
 extern "C" void live__20MagLifePCModeDogComeR9MagLifePC(MagLifePCModeDogCome *arg0, MagLifePC *arg1)
 {
