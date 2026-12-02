@@ -3453,7 +3453,14 @@ int func_00235020(const I3dVector theCapsule, const I3dVector theAxis,
     return func_00233C10(theOtherCapsule, theOtherAxis, theCapsule, theAxis, 0, 0) <= radiusSq;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235080);
+int func_00235080(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theOtherCapsule, const I3dVector theOtherAxis)
+{
+    float radius = theCapsule[3] + theOtherCapsule[3];
+    float radiusSq = radius * radius;
+
+    return func_00234050(theOtherCapsule, theOtherAxis, theCapsule, theAxis, 0, 0) <= radiusSq;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002350E0);
 
