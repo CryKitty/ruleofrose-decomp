@@ -3551,7 +3551,28 @@ void func_002371B0(I3dVector theOut, float theX, float theY, float theZ, float t
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371C8);
 
+// NON_MATCHING: 2/11 differ, 2 edits
+#ifdef NON_MATCHING
+unsigned char func_002371E0(const unsigned long long *theLeft, const unsigned long long *theRight)
+{
+    unsigned char equal;
+
+    if (theLeft[0] != theRight[0]) {
+        goto unequal;
+    }
+    if (theLeft[1] != theRight[1]) {
+        goto unequal;
+    }
+    equal = 1;
+    goto done;
+unequal:
+    equal = 0;
+done:
+    return equal;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371E0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237210);
 
