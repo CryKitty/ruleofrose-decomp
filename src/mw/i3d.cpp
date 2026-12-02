@@ -1242,7 +1242,32 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021CFB0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021CFE8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D310);
+void func_0021D310(unsigned int theOut[][4], const unsigned char *theFlags, unsigned int theCount)
+{
+    int groups = (theCount + 3) >> 2;
+    register unsigned int (*base)[4] PS2_REG("$2") = theOut;
+    int vertex = 0;
+    int group = 0;
+
+    if (groups != 0) {
+        do {
+            unsigned int *out = (unsigned int *)(group * sizeof(*base) + (__SIZE_TYPE__)base);
+            int remaining = 3;
+
+            do {
+                unsigned int index = vertex + 0x8000U;
+
+                --remaining;
+                if (theFlags[vertex] == 0) {
+                    index = vertex;
+                }
+                *out++ = index;
+                ++vertex;
+            } while (remaining >= 0);
+            ++group;
+        } while (group < groups);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D378);
 
