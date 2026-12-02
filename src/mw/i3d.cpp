@@ -928,7 +928,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223250);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223260);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223270);
+I3dRenderNode *func_00223270(I3dRenderStage *theStage)
+{
+    return theStage->m_unk824;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223278);
 
