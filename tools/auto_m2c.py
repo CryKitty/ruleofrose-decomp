@@ -1409,6 +1409,9 @@ def redeclared(ctx, fn, hdr, body, order):
 STRATEGIES = {
     "plain": (plain, ["-t", "mips-gcc-c"], False),
     "typed": (typed, EE_FLAGS, True),
+    # m2c options measured as strategies of their own (2026-12-01)
+    "regvars": (typed, [*EE_FLAGS, "--reg-vars", "saved"], True),
+    "detvars": (typed, [*EE_FLAGS, "--deterministic-vars"], True),
     "reversed": (lambda ctx, fn, hdr, body: redeclared(ctx, fn, hdr, body, "reverse"), EE_FLAGS, True),
     "varsfirst": (lambda ctx, fn, hdr, body: redeclared(ctx, fn, hdr, body, "vars"), EE_FLAGS, True),
     "inlined": (inlined, EE_FLAGS, True),
@@ -1574,7 +1577,7 @@ def run_file(name, strategies, sigs):
         todo = pending(text, name)
         if not todo:
             break
-        draft = m2c(name, "sig" if context else s, flags, CONTEXT if context else None)
+        draft = m2c(name, ("sig" if flags == EE_FLAGS else f"sig-{s}") if context else s, flags, CONTEXT if context else None)
         ctx.protos, ctx.globals, ctx.text = prototypes(draft), global_types(draft), text
         cand, rows = {}, []
         for hdr, body in FUNC_RE.findall(draft):
@@ -1612,7 +1615,7 @@ def show(name, fn, strategies, sigs):
     ctx.funcs, ctx.labels, ctx.sigs = asm_functions(name), string_labels(name), sigs
     for s in strategies:
         fn_translate, flags, context = STRATEGIES[s]
-        draft = m2c(name, "sig" if context else s, flags, CONTEXT if context else None)
+        draft = m2c(name, ("sig" if flags == EE_FLAGS else f"sig-{s}") if context else s, flags, CONTEXT if context else None)
         ctx.protos, ctx.globals, ctx.text = prototypes(draft), global_types(draft), text
         hdr, body = next((h, b) for h, b in FUNC_RE.findall(draft) if re.match(r"^.*?\b(\w+)\(", h).group(1) == fn)
         print(f"==== {s}: m2c\n{hdr}\n{body}}}")

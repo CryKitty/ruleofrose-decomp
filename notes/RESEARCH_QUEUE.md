@@ -74,12 +74,14 @@ judgement and go to Sonnet.
   Done (Sonnet, ~66k tokens): keep them INCLUDE_ASM, list them as
   "handwritten" (config/handwritten.tsv), portable C under #else of
   TARGET_PS2 for the port, progress shown with and without them. Owner decides.
-- [ ] R35 Why Sektor cannot prepare some C++ near misses (2026-12-01;
+- [x] R35 Why Sektor cannot prepare some C++ near misses (2026-12-01;
   coordinator, script only). tools/perm_official.py --prepare on every
   near miss (permute_queue.near_misses, max-off 40): classify the failures
   ("parser rejects", "base.c does not compile": incomplete type, undeclared
   function, ...) and count them, to pick the next fixes in raw_source /
   keep_parsable. Output notes/research/R35-sektor-prepare.md.
+  Done: 42 of 169 prepare; ~40 opaque class sizes, ~30 undeclared helpers,
+  53 parser rejects. libc prototypes fixed; next fixes ranked in the report.
 - [x] R27 Where to pay the readability debt cheapest (2026-11-23, refreshed
   2026-12-01; [flash]). `tools/rules_check.py --list` prints every raw
   offset ("offset src/<file>.cpp:<line>: <code>") and alias declaration in

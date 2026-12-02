@@ -143,6 +143,15 @@ def plain_c(s):
     return s
 
 
+LIBC = [("sinf", "extern float sinf(float);"), ("cosf", "extern float cosf(float);"),
+        ("sqrtf", "extern float sqrtf(float);"), ("fabsf", "extern float fabsf(float);"),
+        ("atan2f", "extern float atan2f(float, float);"), ("atanf", "extern float atanf(float);"),
+        ("strcpy", "extern char *strcpy(char *, const char *);"),
+        ("strcmp", "extern int strcmp(const char *, const char *);"),
+        ("strlen", "extern unsigned int strlen(const char *);"),
+        ("memcmp", "extern int memcmp(const void *, const void *, size_t);"), ("rand", "extern int rand(void);")]
+
+
 def raw_source(name, fn):
     """The C text before preprocessing: macros, the file's declarations up
     to the attempt, and the attempt; None when there is none."""
@@ -163,6 +172,9 @@ def raw_source(name, fn):
            'extern void *memcpy(void *, const void *, size_t);',
            'extern void *memset(void *, int, size_t);',
            'extern void ror_assert(const char *file, int line, const char *expr);',
+           # the C library calls attempts make (R35: undeclared sinf, cosf,
+           # strcpy), each only when the file does not declare it itself
+           *[d for n, d in LIBC if not re.search(rf"\b{n}\s*\(", before)],
            '#ifndef ASSERT_FILE',
            '#define ASSERT_FILE __FILE__',
            '#endif',
