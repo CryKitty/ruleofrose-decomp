@@ -24,7 +24,46 @@ extern "C" int func_001D5610(GamMan *arg0, unsigned int arg1)
     return func_001D7C20(arg0, unk114, arg1, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/gamstat", func_001D56F4);
+extern "C" int func_001D56F4(GamMan *arg0, const u_long128 *arg1, GamStatOut *arg2)
+{
+    ACHRstat *pc = arg0->m_pc;
+    if (pc->m_flg & 0x80) {
+        return 0;
+    }
+    SctCell *secta = func_001D8064(arg0, (float *)arg1, (SctCell *)pc->m_secta, 0);
+    {
+        register u_long128 *dst PS2_REG("$2") = (u_long128 *)arg0->m_unk225B0;
+        do {
+            register u_long128 tmp PS2_REG("$6") = *arg1;
+            *dst = tmp;
+        } while (0);
+    }
+    register int zero PS2_REG("$6") = 0;
+    arg0->m_unk225A0 = func_001D4A3C(arg0, arg0->m_unk21FCC, zero);
+    arg0->m_unk225D0 = D_002FC1D8;
+    int ret = func_001D7C20(arg0, secta, arg0->m_unk21FCC, arg2, arg0->m_unk21FD0);
+    if (ret != 0 && arg2 != 0) {
+        unsigned int oid = arg2->m_oid;
+        switch ((oid >> 23) & 0x1F) {
+        case 1:
+            ret = 0;
+            break;
+        case 2: {
+            ACHRstat *chr = func_001D2B8C(arg0, oid);
+            arg2->m_oid = arg0->m_unk21FCC;
+            if (chr != 0) {
+                int *slot = &chr->m_unk3E8;
+                if (func_001E7D7C(&D_007A3D80, *slot) == 0) {
+                    TskAvoidMove *obj = new TskAvoidMove(oid, arg2, 8, 0x1E, 0, 0);
+                    func_001E71FC(&D_007A3D80, 1, -1, 1, 0, obj, 0, slot, 0x11);
+                }
+            }
+            break;
+        }
+        }
+    }
+    return ret;
+}
 
 extern "C" int func_001D58D8(GamMan *arg0, float *arg1, float fparg0)
 {
