@@ -57,6 +57,19 @@ typedef struct tag_I3rRoot_s {
     I3rItemData *m_unk18;
 } I3rRoot;
 
+typedef struct I3mNode {
+    const char *m_name;
+    unsigned int m_unk04;
+    const void *m_unk08;
+} I3mNode;
+
+typedef struct I3mRoot {
+    unsigned char m_pad00[0x14];
+    unsigned short m_nodeCount;
+    unsigned char m_pad16[6];
+    I3mNode *m_nodes;
+} I3mRoot;
+
 typedef struct I3dClut {
     unsigned char m_pad00[0x10];
     unsigned int m_unk10;
