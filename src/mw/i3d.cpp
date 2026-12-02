@@ -3344,7 +3344,18 @@ int func_0022B6F8(const I3mRoot *theRoot)
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B730);
+const char *func_0022B730(const I3mRoot *theRoot, unsigned short theIndex)
+{
+    int status = func_0022B4B8(theRoot);
+    register const char *name PS2_REG("$4") = 0;
+
+    if (status == 0 && theIndex < theRoot->m_nodeCount) {
+        register const I3mNode *nodes PS2_REG("$15") = theRoot->m_nodes;
+
+        name = nodes[theIndex].m_name;
+    }
+    return name;
+}
 
 int func_0022B790(void *theRoot, const char *theName)
 {
