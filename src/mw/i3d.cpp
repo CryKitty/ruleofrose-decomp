@@ -143,7 +143,12 @@ void func_00219DD0(struct I3dPicture *thePicture, int theMagFilter)
     thePicture->m_tex1 = (thePicture->m_tex1 & ~(1ULL << 5)) | magFilter;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219DF0);
+void func_00219DF0(struct I3dPicture *thePicture, int theMinFilter)
+{
+    register unsigned long long minFilter PS2_REG("$5") = (unsigned long long)theMinFilter << 6;
+
+    thePicture->m_tex1 = (thePicture->m_tex1 & ~(7ULL << 6)) | minFilter;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E10);
 
