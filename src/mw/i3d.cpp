@@ -1038,7 +1038,21 @@ int func_0021F228(const I3dDraw *theDraw, unsigned int theAddress)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F228);
 #endif
 
+// NON_MATCHING: 2/11 differ, 2 edits
+#ifdef NON_MATCHING
+int func_0021F250(const I3dDraw *theDraw)
+{
+    register unsigned int end PS2_REG("$2") = (unsigned int)(__SIZE_TYPE__)theDraw->m_unkF8;
+    register unsigned int start PS2_REG("$15") = theDraw->m_unkF4;
+    register int shiftedEnd PS2_REG("$14") = (int)(end << 4);
+    register int endAddress PS2_REG("$2") = (int)((unsigned int)shiftedEnd >> 4);
+    register int remaining PS2_REG("$2") = endAddress - (int)((start << 4) >> 4);
+
+    return remaining < 0 ? -remaining : 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F250);
+#endif
 
 void *func_0021F280(I3dDraw *theDraw, unsigned int theCount)
 {
