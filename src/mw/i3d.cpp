@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern unsigned char D_002DB634;
 extern float D_002DB630;
 #ifdef TARGET_PS2
 /* The EE zero register supplies all 128 bits of the store. */
@@ -3654,7 +3655,10 @@ float func_00233228(void)
     return D_002DB630;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233238);
+void func_00233238(int theValue)
+{
+    D_002DB634 = theValue;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233248);
 
