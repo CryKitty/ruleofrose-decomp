@@ -1330,7 +1330,51 @@ unsigned long long *func_0021E688(unsigned long long *thePacket)
     return thePacket;
 }
 
+// NON_MATCHING: 3/26 differ, 2 edits
+#ifdef NON_MATCHING
+unsigned long long *func_0021E690(unsigned long long *thePacket,
+                                  const u_long128 *theFirst, const u_long128 *theSecond)
+{
+    register unsigned long long vifTag PS2_REG("$15") = 0x6C028001ULL;
+    register unsigned long long vifLow PS2_REG("$14") = 0x01000101ULL;
+    register unsigned int microCall PS2_REG("$13") = 0x14000008U;
+    register unsigned long long dmaTag PS2_REG("$14");
+    u_long128 *payload;
+    unsigned int *commands;
+    unsigned int gifWord;
+    const unsigned int zero = 0;
+    unsigned int microWord;
+    register u_long128 data PS2_REG("$15");
+    register unsigned int gifTag PS2_REG("$14");
+    register unsigned int gifRegisters PS2_REG("$15");
+    unsigned long long *next;
+
+    vifTag <<= 32;
+    vifTag |= vifLow;
+    thePacket[1] = vifTag;
+    dmaTag = 0x10000003ULL;
+    thePacket[0] = dmaTag;
+    data = *theSecond;
+    thePacket += 2;
+    payload = (u_long128 *)thePacket;
+    gifTag = 0x60018000U;
+    next = thePacket + 6;
+    payload[0] = data;
+    data = *theFirst;
+    payload[1] = data;
+    commands = (unsigned int *)thePacket;
+    gifWord = gifTag;
+    __builtin_memcpy(&commands[8], &gifWord, sizeof(gifWord));
+    gifRegisters = 0x712;
+    microWord = microCall;
+    __builtin_memcpy(&commands[10], &microWord, sizeof(microWord));
+    commands[9] = gifRegisters;
+    __builtin_memcpy(&commands[11], &zero, sizeof(zero));
+    return next;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E690);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302A20);
 
