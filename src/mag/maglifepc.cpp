@@ -67,6 +67,7 @@ struct MagPCSubMode {
     long long m_words[2];
 };
 
+extern MagLifeMotionState D_002961E0[];
 extern int D_00297140;
 extern int D_002E9EF8;
 extern const char D_002E9F28[];
@@ -936,7 +937,42 @@ extern "C" void reset4MapJump__9MagLifePC(MagLifePC *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", func_0011BF0C);
+MagLifePC::MagLifePC()
+    : m_unk84(0),
+      m_unkD0(1000),
+      m_unkD4(0),
+      m_submode_level(0),
+      m_unkDC(0),
+      m_unkE0(0),
+      m_unkE4(0),
+      m_unkE8(0),
+      m_unkEC(0),
+      m_unkF0(0),
+      m_unkF4(-1),
+      m_unkF8(0),
+      m_unkFC(-1),
+      m_unk100(-1),
+      m_unk118(0),
+      m_unk134(0),
+      m_unk1AC(-1),
+      m_unk1B0(-1),
+      m_unk1B4(-1),
+      m_unk1B8(1),
+      m_unk1F8(0.1f),
+      m_unk204(0.07f),
+      m_unk208(0.9f),
+      m_unk20C(0.001f),
+      m_unk210(45.0f),
+      m_unk214(20.0f),
+      m_unk218(0.0f),
+      m_unk21C(0)
+{
+    func_0011A144(D_002961E0);
+    m_unk04 = -1;
+    m_unk00 = -1;
+    m_unk1FC = cosf(5.0f * DOG_PI / 180.0f);
+    m_unk200 = cosf(89.0f * DOG_PI / 180.0f);
+}
 
 extern "C" void func_0011C1E8(MagLifePC *self, int theMode, int theA, int theForce)
 {

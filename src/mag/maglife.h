@@ -187,6 +187,7 @@ public:
     void func_0011A738(int *theSounds) asm("func_0011A738");
     // The constructor (it stores this class's vtable); a plain method until
     // its body is written as a real constructor.
+    MagLifeControlChara() asm("func_0011A888");
     void func_0011A888() asm("func_0011A888");
 };
 
