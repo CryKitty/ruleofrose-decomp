@@ -5,6 +5,7 @@
 
 #include "mw/i3ddraw.h"
 #include "mw/i3dpicture.h"
+#include "target.h"
 
 /* An i3r item and its data, as the per-type accessors after the fixup
    pairs see them (0x22C5A0..0x22E840). */
@@ -52,8 +53,13 @@ typedef struct I3rItemPointerTable {
 typedef float I3dVector[4];
 typedef float I3dMatrix[4][4];
 
+typedef union I3rClipSphere {
+    I3dVector m_vector;
+    u_long128 m_quadword;
+} I3rClipSphere;
+
 typedef struct I3rRootInfo {
-    unsigned char m_pad00[0x10];
+    I3rClipSphere m_clipSphere;
     I3dMatrix *m_unk10;
     I3dMatrix *m_unk14;
     const char **m_unk18;

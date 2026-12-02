@@ -295,7 +295,27 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A700);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A760);
 
+// NON_MATCHING: 4/10 differ, 4 edits
+#ifdef NON_MATCHING
+extern const float D_003024B0[];
+int func_0021A828(I3rRoot *theRoot, I3dVector theCenter, float *theRadius)
+{
+    const I3rRootInfo *info = theRoot->m_unk10;
+    I3rClipSphere *center = (I3rClipSphere *)theCenter;
+    register float value PS2_REG("$f0");
+    register const float *pointW PS2_REG("$15");
+
+    value = info->m_clipSphere.m_vector[3];
+    *theRadius = value;
+    center->m_quadword = info->m_clipSphere.m_quadword;
+    pointW = D_003024B0;
+    value = *pointW;
+    center->m_vector[3] = value;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A828);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A858);
 
