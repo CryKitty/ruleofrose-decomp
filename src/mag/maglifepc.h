@@ -35,9 +35,9 @@ typedef MagLifePC MagPC;
 struct MagLifePCMode {
     // void *m_vptr;                // +0x00 (size 0x04) - 0x0011AE9C: lw $v0, 0x0($v1); 0x0011C3F4: lw $v0, 0x0($v1)
 
-    virtual void vfunc01(MagLifePC *thePC);
-    virtual void vfunc02(MagLifePC *thePC);
-    virtual int vfunc03(MagLifePC *thePC, void *theA);
+    virtual void init(MagLifePC &thePC);
+    virtual void live(MagLifePC &thePC);
+    virtual int pad(MagLifePC &thePC, const BedPad &thePad);
 };
 typedef MagLifePCMode MagPCMode;
 
@@ -296,7 +296,7 @@ struct MagLifePC : public MagLifeControlChara {
     virtual void termWorld();
     virtual int message(int theMsg, int theArg, void *theData);
     // Slot 16, MagLifePC's own.
-    virtual void vfunc16(void *thePad) asm("MagLifePC__vfunc_16");
+    virtual void vfunc16(BedPad *thePad) asm("MagLifePC__vfunc_16");
 
     int func_0011E080();
     void func_0011B964(int theID, float theValue) asm("func_0011B964");

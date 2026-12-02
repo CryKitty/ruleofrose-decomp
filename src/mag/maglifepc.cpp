@@ -1,186 +1,190 @@
 #include "ror.h"
 #include "include_asm.h"
+#include "sdk/math.h"
 #include "mag/maglifepc.h"
-#define I(p, off) (*(int *)((char *)(p) + (off)))
-#include "bed/bedpad.h"
+#include "mag/magsystem.h"
 #include "dog/dogcamera.h"
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int Xi_func_0011C464() asm("func_0011C464");
-extern "C" int Xi_func_0011C4C0() asm("func_0011C4C0");
-extern "C" float cosf(float);
-#define PC_ASSERT(e, line) ((e) ? (void)0 : ror_assert(D_002E9F28, line, #e))
-extern "C" void func_0011A738_c(MagPC *self, void *theTable) asm("func_0011A738");
-extern "C" void func_0012CB50(MagPC *self);
-extern "C" int func_0011E0AC(MagPC *self);
-extern "C" void func_00120668(MagPC *self);
-extern int D_002E9EF8;
-extern "C" void func_0012B4A0(void *theObj, int theA);
-extern "C" void func_0012B5F8(void *theObj, int theA);
-extern "C" void func_0012B65C(void *theObj, int theA);
-extern "C" void func_00102918(int theA, int theB, int theC);
-extern "C" void func_001029C4(int theA, int theB, int theC, int theD);
-extern const char D_002E9F40[];
-float vecYaw(const float *v);
-#define F(p, off) (*(float *)((char *)(p) + (off)))
-struct YawPoint { float x, y, z, w; };
-extern "C" void func_00119B34_c(MagPC *self) asm("func_00119B34");
-extern "C" unsigned int func_0011CE50(MagPC *self);
-extern const char D_002E9F28[];
-struct ItemVec { float x, y, z, w; ItemVec() { x = y = z = 0.0f; w = 1.0f; } };
-struct ItemData { ItemVec m_pos; int m_obj_id; int m_pad[3]; };
-extern "C" int func_0011C64C(MagPC *self, ItemData *theData, int theNum, float theRange);
-struct Pair64 { long a; long b; };
-struct PadBits { unsigned short b0 : 11; unsigned short b11 : 1; };
-static inline unsigned short padBit(void *p) { return ((PadBits *)((char *)p + 0x78))->b11; }
-extern int D_00297140;
-extern int D_006E9840;
-extern "C" int func_0011C464(MagPC *self, int theA);
-extern "C" int func_0011C4C0(MagPC *self);
-extern "C" int func_0011BE30(MagPC *self);
-extern "C" int func_0011AB88(MagPC *self);
-extern "C" int func_0011AC24(MagPC *self, BedPad *thePad);
-extern "C" int func_0011ACF4(MagPC *self, void *thePad);
-extern "C" int func_00131550(void *theScene);
-extern "C" void func_0011C1E8(MagPC *self, int theMode, int theA, int theForce);
-extern "C" void func_0011A130(MagPC *self);
-extern "C" void func_0011C2AC(MagPC *self, int theA);
 
-extern "C" void func_0011AB40(MagPC *self)
+#define PC_ASSERT(e, line) ((e) ? (void)0 : ror_assert(D_002E9F28, line, #e))
+
+struct MagPCSubMode {
+    long long m_words[2];
+};
+
+extern int D_00297140;
+extern int D_002E9EF8;
+extern const char D_002E9F28[];
+extern const char D_002E9F40[];
+extern MagSystem D_006E9840;
+
+float vecYaw(const float *v);
+
+extern "C" {
+void func_00102918(int theA, int theB, int theC);
+void func_001029C4(int theA, int theB, int theC, int theD);
+int func_0010346C();
+int func_0011AB88(MagLifePC *self);
+int func_0011AC24(MagLifePC *self, BedPad *thePad);
+int func_0011ACF4(MagLifePC *self, BedPad *thePad);
+void func_0011AD6C(MagLifePC *self, BedPad *thePad);
+void func_0011AF30(MagLifePC *self, int theType, int theFlag);
+int func_0011B2C4(MagLifePC *self, BedPad *thePad);
+int func_0011BE30(MagLifePC *self);
+void func_0011C1E8(MagLifePC *self, int theMode, int theA, int theForce);
+void func_0011C2AC(MagLifePC *self, int theA);
+int func_0011C464(MagLifePC *self);
+int func_0011C4C0(MagLifePC *self);
+int func_0011C520(MagLifePC *self);
+int func_0011C64C(MagLifePC *self, MagPCItemData *theData, int theNum, float theRange);
+int func_0011CB70(MagLifePC *self, int theA);
+unsigned int func_0011CE50(MagLifePC *self);
+int func_0011D044(MagLifePC *self);
+void func_0011DD40(MagLifePC *self);
+int func_0011E0AC(MagLifePC *self);
+void func_00120668(MagLifePC *self);
+void func_0012B4A0(MagLifeBwnCtrl *theCtrl, int theA);
+void func_0012B5F8(MagLifeBwnCtrl *theCtrl, int theA);
+int func_0012B65C(MagLifeBwnCtrl *theCtrl, int theA);
+void func_0012CB50(MagLifePC *self);
+int func_00131550(MagScene *theScene);
+}
+
+extern "C" void func_0011AB40(MagLifePC *self)
 {
-    func_0011A130(self);
-    *(Pair64 *)self = *(Pair64 *)((char *)self + 0x30);
-    *(u_long128 *)((char *)self + 0x30) = 0;
+    self->func_0011A130();
+    *(MagPCSubMode *)&self->m_unk00 = *(MagPCSubMode *)&self->m_last0;
+    *(u_long128 *)&self->m_last0 = 0;
     func_0011C2AC(self, 0);
 }
 
-extern "C" int func_0011AB88(MagPC *self)
+extern "C" int func_0011AB88(MagLifePC *self)
 {
-    if (I(self, 0x1B4) >= 0) {
-        return I(self, 0x1B4);
+    if (self->m_unk1B4 >= 0) {
+        return self->m_unk1B4;
     }
-    if (I(self, 0x54) == 1) {
+    if (self->m_unk54 == 1) {
         return 3;
     }
-    if (I(self, 0x54) == 3) {
+    if (self->m_unk54 == 3) {
         return 4;
     }
-    float life = (float)func_0011C464(self, I(self, 0x54));
+    float life = (float)func_0011C464(self);
     register float maxLife PS2_REG("$f0") = (float)func_0011C4C0(self);
     float threshold = 0.29999999f;
     life /= maxLife;
     if (life <= threshold) {
         return 2;
     }
-    return I(self, 0xD0) < 0x12D;
+    return self->m_unkD0 < 0x12D;
 }
 
 
-extern "C" int func_0011AC24(MagPC *self, BedPad *thePad)
+extern "C" int func_0011AC24(MagLifePC *self, BedPad *thePad)
 {
     int r = 0;
-    float s = thePad->getStick((float *)((char *)self + 0x108), (float *)((char *)self + 0x10C));
-    *(float *)((char *)self + 0x114) = thePad->getChange();
-    if (*(float *)((char *)self + 0x1F8) <= s) {
-        *(float *)((char *)self + 0x104) = s;
-        if (s > 0.96999997f && I(self, 0xE4) != 2) {
+    float s = thePad->getStick(&self->m_unk108, &self->m_unk10C);
+    self->m_unk114 = thePad->getChange();
+    if (self->m_unk1F8 <= s) {
+        self->m_unk104 = s;
+        if (s > 0.96999997f && self->m_unkE4 != 2) {
             r = 2;
-            I(self, 0x84) = 0;
-            if (I(self, 0xEC) != 2) {
-                D_00297140 = D_006E9840;
+            self->m_unk84 = 0;
+            if (self->m_unkEC != 2) {
+                D_00297140 = D_006E9840.m_frame;
             }
         } else {
-            I(self, 0x84) = 0;
+            self->m_unk84 = 0;
             r = 1;
         }
     } else {
-        *(float *)((char *)self + 0x104) = 0.0f;
-        I(self, 0x84) = 0;
+        self->m_unk104 = 0.0f;
+        self->m_unk84 = 0;
     }
     return r;
 }
 
 
-extern "C" int func_0011ACF4(MagPC *self, void *thePad)
+extern "C" int func_0011ACF4(MagLifePC *self, BedPad *thePad)
 {
-    if (I(self, 0x54) == 2) {
+    if (self->m_unk54 == 2) {
         return 0;
     }
-    if (I(self, 0xE4) >= 3) {
+    if (self->m_unkE4 >= 3) {
         return 0;
     }
-    int k = I(self, 0);
+    int k = self->m_unk00;
     if (k < 7 || (k >= 0xA && k <= 0xB)) {
         if (k == 0xA) {
             return -1;
         }
         int r = 0;
-        if (padBit(thePad)) {
-            r = I(self, 0x21C) + 1;
+        if ((thePad->m_press >> BEDPAD_BIT_R1) & 1) {
+            r = self->m_unk21C + 1;
         }
         return r;
     }
     return 0;
 }
 
-extern "C" void func_0011AD6C(MagPC *self, void *thePad)
+extern "C" void func_0011AD6C(MagLifePC *self, BedPad *thePad)
 {
-    I(self, 0xF0) = I(self, 0xE4);
-    I(self, 0xE4) = func_0011AB88(self);
-    I(self, 0xEC) = I(self, 0xE0);
-    I(self, 0xE0) = func_0011AC24(self, (BedPad *)thePad);
-    I(self, 0xE8) = I(self, 0xDC);
-    I(self, 0xDC) = func_0011ACF4(self, thePad);
-    if (I(self, 0xDC) < 0) {
-        I(self, 0xDC) = I(self, 0xE8);
+    self->m_unkF0 = self->m_unkE4;
+    self->m_unkE4 = func_0011AB88(self);
+    self->m_unkEC = self->m_unkE0;
+    self->m_unkE0 = func_0011AC24(self, thePad);
+    self->m_unkE8 = self->m_unkDC;
+    self->m_unkDC = func_0011ACF4(self, thePad);
+    if (self->m_unkDC < 0) {
+        self->m_unkDC = self->m_unkE8;
     }
 }
 
 
-extern "C" void live__9MagLifePC(MagPC *self)
+extern "C" void live__9MagLifePC(MagLifePC *self)
 {
-    if (I(self, 0x58) != 0) {
-        char *scene = (char *)I(self, 0x20);
-        if (I(self, 0x54) == 3) {
-            F(scene, 0x22B0) = 0.1f;
-        } else if (F(scene, 0x22B0) > 1.0f) {
-            F(scene, 0x22B0) = 1.0f;
-        } else if (F(scene, 0x22B0) < 1.0f) {
-            F(scene, 0x22B0) += 0.05f;
+    if (self->m_actor != 0) {
+        MagScene *scene = self->m_scene;
+        if (self->m_unk54 == 3) {
+            scene->m_unk022B0 = 0.1f;
+        } else if (scene->m_unk022B0 > 1.0f) {
+            scene->m_unk022B0 = 1.0f;
+        } else if (scene->m_unk022B0 < 1.0f) {
+            scene->m_unk022B0 += 0.05f;
         }
-        I(self, 4)++;
-        func_0011A738_c(self, &D_002E9EF8);
-        if (I(self, 0) == 0xB) {
+        self->m_unk04++;
+        self->func_0011A738(&D_002E9EF8);
+        if (self->m_unk00 == 0xB) {
             func_0012CB50(self);
         } else {
-            MagPCMode *mode = (MagPCMode *)I(self, 0x134);
+            MagLifePCMode *mode = self->m_unk134;
             if (mode != 0) {
-                mode->vfunc02(self);
+                mode->live(*self);
             } else {
-                func_0011C1E8(self, I(self, 0), 0, 0);
+                func_0011C1E8(self, self->m_unk00, 0, 0);
             }
         }
-        I(self, 0x130)++;
+        self->m_unk130++;
         if (func_0011E0AC(self) == 0) {
             func_00120668(self);
         }
-        I(self, 0xF8) = 0;
+        self->m_unkF8 = 0;
     }
 }
 
-extern "C" int func_0011AF04(MagPC *self)
+extern "C" int func_0011AF04(MagLifePC *self)
 {
-    return I(self, 0xDC) != 0;
+    return self->m_unkDC != 0;
 }
 
 
-extern "C" int func_0011AF10(MagPC *self)
+extern "C" int func_0011AF10(MagLifePC *self)
 {
     if (self->m_unk00 == 0x17) return self->m_unk04;
     return -1;
 }
 
 
-extern "C" void func_0011AF30(MagPC *self, int theType, int theFlag)
+extern "C" void func_0011AF30(MagLifePC *self, int theType, int theFlag)
 {
     switch (theType) {
     case 15:
@@ -188,7 +192,7 @@ extern "C" void func_0011AF30(MagPC *self, int theType, int theFlag)
             func_00102918(0x26, 0x27, 0x28);
         }
         if (theFlag & 2) {
-            func_0012B65C((char *)I(self, 0x20) + 0x2BD20, 0);
+            func_0012B65C((MagLifeBwnCtrl *)&self->m_scene->m_unk2BD20, 0);
         }
         break;
     case 16:
@@ -196,7 +200,7 @@ extern "C" void func_0011AF30(MagPC *self, int theType, int theFlag)
             func_001029C4(0x25, 0x38, 0x23, 0x24);
         }
         if (theFlag & 2) {
-            func_0012B4A0((char *)I(self, 0x20) + 0x2BD20, 0);
+            func_0012B4A0((MagLifeBwnCtrl *)&self->m_scene->m_unk2BD20, 0);
         }
         break;
     case 17:
@@ -204,7 +208,7 @@ extern "C" void func_0011AF30(MagPC *self, int theType, int theFlag)
             func_00102918(0x29, 0x2A, 0x37);
         }
         if (theFlag & 2) {
-            func_0012B5F8((char *)I(self, 0x20) + 0x2BD20, 0);
+            func_0012B5F8((MagLifeBwnCtrl *)&self->m_scene->m_unk2BD20, 0);
         }
         break;
     default:
@@ -505,9 +509,9 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifepc", D_002E9F28);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifepc", D_002E9F40);
 
-extern "C" void func_0011B07C(MagPC *self)
+extern "C" void func_0011B07C(MagLifePC *self)
 {
-    ItemData itemdata[10];
+    MagPCItemData itemdata[10];
     if (func_0011C64C(self, itemdata, 10, 50.0f) > 0) {
         if (!(itemdata[0].m_obj_id != 0)) ror_assert(D_002E9F28, 0x429, "itemdata[0].m_obj_id != 0");
         func_0011C1E8(self, 0x13, itemdata[0].m_obj_id, 0);
@@ -518,16 +522,16 @@ extern "C" void func_0011B07C(MagPC *self)
 // most likely a constant of a function below that is still asm.
 __asm__(".section .rodata\n    .align 3\n    .word 0, 0\n.section .text");
 
-extern "C" float func_0011B128(MagPC *self)
+extern "C" float func_0011B128(MagLifePC *self)
 {
-    if (F(self, 0x114) > F(self, 0x20C)) {
-        YawPoint v;
-        v.x = F(self, 0x108);
-        v.y = 0.0f;
-        v.z = -F(self, 0x10C);
-        v.w = 1.0f;
-        float yaw = vecYaw(&v.x);
-        yaw += ((DogCamera *)(I(self, 0x20) + 0x2AB70))->getYaw();
+    if (self->m_unk114 > self->m_unk20C) {
+        DogVector v;
+        v.m_x = self->m_unk108;
+        v.m_y = 0.0f;
+        v.m_z = -self->m_unk10C;
+        v.m_w = 1.0f;
+        float yaw = vecYaw(&v.m_x);
+        yaw += self->m_scene->getCamera()->getYaw();
         float r;
         if (yaw < -DOG_PI) {
             r = yaw + DOG_PI2;
@@ -537,14 +541,14 @@ extern "C" float func_0011B128(MagPC *self)
                 r -= DOG_PI2;
             }
         }
-        F(self, 0x110) = r;
+        self->m_unk110 = r;
     }
-    return F(self, 0x110);
+    return self->m_unk110;
 }
 
 // NON_MATCHING: close, not identical yet.
 #ifdef NON_MATCHING
-extern "C" int func_0011B204(MagPC *self, float theA, float theB)
+extern "C" int func_0011B204(MagLifePC *self, float theA, float theB)
 {
     int r = 1;
     if (func_0011BE30(self) == 0) {
@@ -566,11 +570,11 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", func_0011B204);
 #endif
 
 
-extern "C" int func_0011B2C4(MagPC *self, void *theA)
+extern "C" int func_0011B2C4(MagLifePC *self, BedPad *thePad)
 {
-    MagPCMode *mode = *(MagPCMode **)((char *)self + 0x134);
+    MagLifePCMode *mode = self->m_unk134;
     if (mode) {
-        return mode->vfunc03(self, theA);
+        return mode->pad(*self, *thePad);
     }
     return 0;
 }
@@ -580,76 +584,59 @@ extern "C" int func_0011B2C4(MagPC *self, void *theA)
 // (bits 12, 13 and 15) is two conditional moves in the game, with an
 // `xori $v1, $v1, 0` before the second: probably accessors of BedPad.
 #ifdef NON_MATCHING
-struct PadBits7A { unsigned short b0 : 10; unsigned short b10 : 1; unsigned short b11 : 1; unsigned short b12 : 1; unsigned short b13 : 1; unsigned short b14 : 1; unsigned short b15 : 1; };
-static inline int padB14(void *p) { return ((PadBits7A *)((char *)p + 0x7A))->b14; }
-static inline int padB10(void *p) { return ((PadBits7A *)((char *)p + 0x7A))->b10; }
-static inline int padB12(void *p) { return ((PadBits7A *)((char *)p + 0x7A))->b12; }
-static inline int padB13(void *p) { return ((PadBits7A *)((char *)p + 0x7A))->b13; }
-static inline int padB15(void *p) { return ((PadBits7A *)((char *)p + 0x7A))->b15; }
-extern "C" int func_0011C520(MagPC *self);
-extern "C" int func_0011CB70(MagPC *self, int theA);
-extern "C" void func_0011DD40(MagPC *self);
-extern "C" int func_0011D044(MagPC *self);
-extern "C" int func_0010346C();
-extern "C" void func_0011AF30(MagPC *self, int theType, int theFlag);
-
-#define PADBTN(p) (*(unsigned short *)((char *)(p) + 0x7A))
-static inline unsigned int padTrigU(void *p) { return PADBTN(p); }
-static inline int padTrigI(void *p) { return PADBTN(p); }
-
-extern "C" void MagLifePC__vfunc_16(MagPC *self, void *thePad)
+extern "C" void MagLifePC__vfunc_16(MagLifePC *self, BedPad *thePad)
 {
-    I(self, 0xF8) = 1;
-    if (I(self, 0x58) == 0) {
+    self->m_unkF8 = 1;
+    if (self->m_actor == 0) {
         return;
     }
-    int mode = I(self, 0);
+    int mode = self->m_unk00;
     if (mode < 1 || mode > 0xB) {
         return;
     }
-    I(self, 0x21C) = func_0011CB70(self, func_0011C520(self));
+    self->m_unk21C = func_0011CB70(self, func_0011C520(self));
     func_0011AD6C(self, thePad);
-    if (I(self, 0xE8) != I(self, 0xDC)) {
-        I(self, 0xF4) = -1;
+    if (self->m_unkE8 != self->m_unkDC) {
+        self->m_unkF4 = -1;
         func_0011DD40(self);
-        if (I(self, 0xE8) == 0) {
+        if (self->m_unkE8 == 0) {
             func_0011C1E8(self, 0xB, 0, 0);
-            I(self, 8) = 0;
+            self->m_unk08 = 0;
             return;
         }
-        if (I(self, 0xDC) == 0) {
+        if (self->m_unkDC == 0) {
             func_0011C1E8(self, 0, 0, 0);
             return;
         }
     }
     if (mode < 0xB) {
-        if (I(self, 0x54) != 1 && I(self, 0x54) != 3 && ((padTrigU(thePad) >> 14) & 1) && (mode == 5 || mode == 6)) {
+        if (self->m_unk54 != 1 && self->m_unk54 != 3 && ((thePad->m_trigger >> BEDPAD_BIT_CROSS) & 1) && (mode == 5 || mode == 6)) {
             func_0011C1E8(self, 0xA, 0, 0);
             return;
         }
         if (mode == 0xA) {
-            MagPCMode *m = (MagPCMode *)I(self, 0x134);
+            MagLifePCMode *m = self->m_unk134;
             if (m != 0) {
-                m->vfunc03(self, thePad);
+                m->pad(*self, *thePad);
             }
         } else if (mode < 0xA) {
-            if (((padTrigI(thePad) >> 10) & 1) && func_0011D044(self) != 0) {
+            if (((thePad->m_trigger >> BEDPAD_BIT_L1) & 1) && func_0011D044(self) != 0) {
                 func_0011C1E8(self, 0x14, 0, 0);
                 return;
             }
-            if (I(self, 0x54) != 1 && func_0010346C() != 0 && I(I(self, 0x20), 0x2BD8C) == 0) {
-                unsigned int btn = PADBTN(thePad);
+            if (self->m_unk54 != 1 && func_0010346C() != 0 && ((MagLifeBwnCtrl *)&self->m_scene->m_unk2BD20)->m_unk6C == 0) {
+                unsigned int btn = thePad->m_trigger;
                 int no;
-                if ((btn >> 12) & 1) {
+                if ((btn >> BEDPAD_BIT_TRIANGLE) & 1) {
                     no = 0;
                 } else {
-                    if ((btn >> 13) & 1) { no = 1; } else if (btn >> 15) { no = 2; } else { no = -1; }
+                    if ((btn >> BEDPAD_BIT_CIRCLE) & 1) { no = 1; } else if (btn >> BEDPAD_BIT_SQUARE) { no = 2; } else { no = -1; }
                 }
                 if (no >= 0) {
                     if (mode == 9) {
-                        if (I(self, 0x130) >= 0) {
+                        if (self->m_unk130 >= 0) {
                             func_0011AF30(self, no + 0xF, 3);
-                            I(self, 0x130) = -100;
+                            self->m_unk130 = -100;
                         }
                     } else {
                         func_0011C1E8(self, no + 0xF, 0, 0);
@@ -670,43 +657,43 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", MagLifePC__vfunc_16);
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", message__9MagLifePCiiPv);
 
-extern "C" void func_0011B964(MagPC *self, int theType, float theValue)
+extern "C" void func_0011B964(MagLifePC *self, int theType, float theValue)
 {
     switch (theType) {
     case 6:
         PC_ASSERT(theValue >= 0.0f && theValue < 1.0f, 0x653);
-        F(self, 0x1F8) = theValue;
+        self->m_unk1F8 = theValue;
         break;
     case 7:
         PC_ASSERT(theValue > 0.0f && theValue < 90.0f, 0x657);
-        F(self, 0x1FC) = cosf(theValue * DOG_PI / 180.0f);
+        self->m_unk1FC = cosf(theValue * DOG_PI / 180.0f);
         break;
     case 8:
         PC_ASSERT(theValue > 0.0f && theValue < 90.0f, 0x65B);
-        F(self, 0x200) = cosf(theValue * DOG_PI / 180.0f);
+        self->m_unk200 = cosf(theValue * DOG_PI / 180.0f);
         break;
     case 9:
         PC_ASSERT(theValue >= 0.0f && theValue < 10.0f, 0x65F);
-        F(self, 0x204) = theValue;
+        self->m_unk204 = theValue;
         break;
     case 10:
         PC_ASSERT(theValue > 0.0f && theValue < 180.0f, 0x664);
-        F(self, 0x208) = theValue / 180.0f;
+        self->m_unk208 = theValue / 180.0f;
         break;
     case 11:
         PC_ASSERT(theValue > 0.0f && theValue < 1.0f, 0x66A);
-        F(self, 0x20C) = theValue;
+        self->m_unk20C = theValue;
         break;
     case 12:
         PC_ASSERT(theValue > 0.0f && theValue < 1000.0f, 0x66E);
-        F(self, 0x210) = theValue;
+        self->m_unk210 = theValue;
         break;
     case 13:
         PC_ASSERT(theValue > 0.0f && theValue < 1000.0f, 0x672);
-        F(self, 0x214) = theValue;
+        self->m_unk214 = theValue;
         break;
     case 14:
-        F(self, 0x218) = theValue;
+        self->m_unk218 = theValue;
         break;
     default:
         ror_assert(D_002E9F28, 0x679, D_002E9F40);
@@ -714,72 +701,71 @@ extern "C" void func_0011B964(MagPC *self, int theType, float theValue)
     }
 }
 
-struct SubModeState_BC64 { long long words[2]; };
-extern "C" void func_0011BC64(MagPC *self)
+extern "C" void func_0011BC64(MagLifePC *self)
 {
 #line 1666
-    if ((unsigned int)I(self, 0xD8) >= 4)
+    if ((unsigned int)self->m_submode_level >= 4)
         ror_assert(D_002E9F28, 1666, "m_submode_level >= 0 && m_submode_level < MAX_SUBMODE_STACK");
-    ((SubModeState_BC64 *)self->m_submode_stack)[self->m_submode_level] = *(SubModeState_BC64 *)self;
-    I(self, 0xD8)++;
+    ((MagPCSubMode *)self->m_submode_stack)[self->m_submode_level] = *(MagPCSubMode *)&self->m_unk00;
+    self->m_submode_level++;
 }
 
 
-extern "C" void func_0011BCD8(MagPC *self)
+extern "C" void func_0011BCD8(MagLifePC *self)
 {
 #line 1674
-    if ((unsigned int)(I(self, 0xD8) - 1) >= 4)
+    if ((unsigned int)(self->m_submode_level - 1) >= 4)
         ror_assert(D_002E9F28, 1674, "m_submode_level > 0 && m_submode_level <= MAX_SUBMODE_STACK");
-    I(self, 0xD8)--;
-    *(SubModeState_BC64 *)self = ((SubModeState_BC64 *)self->m_submode_stack)[self->m_submode_level];
+    self->m_submode_level--;
+    *(MagPCSubMode *)&self->m_unk00 = ((MagPCSubMode *)self->m_submode_stack)[self->m_submode_level];
 }
 
 
-extern "C" void setActor__9MagLifePCP8DogActorii(MagPC *self, DogActor *theActor, int theA, int theB)
+extern "C" void setActor__9MagLifePCP8DogActorii(MagLifePC *self, DogActor *theActor, int theA, int theB)
 {
-    *(DogActor **)((char *)self + 0x58) = theActor;
-    I(self, 0x50) = theA;
-    I(self, 0x54) = theB;
-    I(self, 0xEC) = -1;
-    I(self, 0xE4) = func_0011AB88(self);
-    if (func_00131550(*(void **)((char *)self + 0x20)) != 5) {
-        I(self, 0x78) = 1;
+    self->m_actor = theActor;
+    self->m_unk50 = theA;
+    self->m_unk54 = theB;
+    self->m_unkEC = -1;
+    self->m_unkE4 = func_0011AB88(self);
+    if (func_00131550(self->m_scene) != 5) {
+        self->m_zeroLink = 1;
     } else {
-        I(self, 0x78) = 0;
+        self->m_zeroLink = 0;
     }
     func_0011C1E8(self, 0, 0, 0);
 }
 
 
-extern "C" void func_0011BDC0(MagPC *self)
+extern "C" void func_0011BDC0(MagLifePC *self)
 {
-    if (I(self, 0xD4) < 0) {
-        I(self, 0xD4) = 0;
+    if (self->m_unkD4 < 0) {
+        self->m_unkD4 = 0;
     }
-    I(self, 0xD4)++;
-    if (I(self, 0xD4) > 10) {
-        I(self, 0xD4) = 0;
-        int n = I(self, 0xD0) - 10;
-        I(self, 0xD0) = n < 0 ? 0 : n;
+    self->m_unkD4++;
+    if (self->m_unkD4 > 10) {
+        self->m_unkD4 = 0;
+        int n = self->m_unkD0 - 10;
+        self->m_unkD0 = n < 0 ? 0 : n;
     }
 }
 
 
-extern "C" void func_0011BE00(MagPC *self)
+extern "C" void func_0011BE00(MagLifePC *self)
 {
-    I(self, 0xD0)++;
-    if (I(self, 0xD0) > 1000) {
-        I(self, 0xD0) = 1000;
+    self->m_unkD0++;
+    if (self->m_unkD0 > 1000) {
+        self->m_unkD0 = 1000;
     }
-    if (I(self, 0xD0) < 0) {
-        I(self, 0xD0) = 0;
+    if (self->m_unkD0 < 0) {
+        self->m_unkD0 = 0;
     }
 }
 
 
-extern "C" int func_0011BE30(MagPC *self)
+extern "C" int func_0011BE30(MagLifePC *self)
 {
-    DogActor *actor = *(DogActor **)((char *)self + 0x58);
+    DogActor *actor = self->m_actor;
     if (actor) {
         return actor->func_0010DB38();
     }
@@ -787,120 +773,120 @@ extern "C" int func_0011BE30(MagPC *self)
 }
 
 
-extern "C" void reset4MapJump__9MagLifePC(MagPC *self)
+extern "C" void reset4MapJump__9MagLifePC(MagLifePC *self)
 {
-    *(u_long128 *)((char *)self + 0x30) = 0;
-    func_00119B34_c(self);
+    *(u_long128 *)&self->m_last0 = 0;
+    self->func_00119B34();
     func_0011C1E8(self, 0, 0, 0);
-    I(self, 0x188) = 0;
-    I(self, 0x198) = 0;
-    I(self, 0xE8) = 0;
-    I(self, 0xEC) = 0;
-    I(self, 0xF0) = 0;
+    self->m_mode_hold.m_unk04 = 0;
+    self->m_mode_ride.m_unk04 = 0;
+    self->m_unkE8 = 0;
+    self->m_unkEC = 0;
+    self->m_unkF0 = 0;
     unsigned int id = func_0011CE50(self);
     if (id < 0x80) {
-        DogActor *actor = (DogActor *)(I(self, 0x20) + id * 0x4D0 + 0x2920);
+        DogActor *actor = self->m_scene->getActor(id);
         actor->func_0010B1B0(actor->func_0010AA5C("wait2"), 1, 0.016666694f, -1, -1);
     }
 }
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", func_0011BF0C);
 
-extern "C" void func_0011C1E8(MagPC *self, int theMode, int theA, int theForce)
+extern "C" void func_0011C1E8(MagLifePC *self, int theMode, int theA, int theForce)
 {
 #line 2340
     if (theMode < 0) ror_assert(D_002E9F28, 2340, "theMode >= 0");
-    if (I(self, 0) == theMode && theMode != 0 && !theForce) {
+    if (self->m_unk00 == theMode && theMode != 0 && !theForce) {
         return;
     }
-    func_0011A130(self);
+    self->func_0011A130();
     self->vfunc09(theMode, theA);
     return func_0011C2AC(self, 1);
 }
 
 
-extern "C" void func_0011C2AC(MagPC *self, int theA)
+extern "C" void func_0011C2AC(MagLifePC *self, int theA)
 {
-    *(float *)((char *)self + 0x114) = 9999.0f;
-    I(self, 0x130) = 0;
-    switch (I(self, 0)) {
+    self->m_unk114 = 9999.0f;
+    self->m_unk130 = 0;
+    switch (self->m_unk00) {
     case 0:
-        I(self, 0x134) = (int)((char *)self + 0x138);
+        self->m_unk134 = &self->m_mode_null;
         break;
     case 1:
-        I(self, 0x134) = (int)((char *)self + 0x13C);
+        self->m_unk134 = &self->m_mode_wait;
         break;
     case 2:
-        I(self, 0x134) = (int)((char *)self + 0x140);
+        self->m_unk134 = &self->m_mode_walk2d;
         break;
     case 3:
-        I(self, 0x134) = (int)((char *)self + 0x144);
+        self->m_unk134 = &self->m_mode_run2d;
         break;
     case 4:
-        I(self, 0x134) = (int)((char *)self + 0x148);
+        self->m_unk134 = &self->m_mode_turn;
         break;
     case 5:
-        I(self, 0x134) = (int)((char *)self + 0x150);
+        self->m_unk134 = &self->m_mode_atk_wait2d;
         break;
     case 6:
-        I(self, 0x134) = (int)((char *)self + 0x154);
+        self->m_unk134 = &self->m_mode_atk_move2d;
         break;
     case 10:
-        I(self, 0x134) = (int)((char *)self + 0x158);
+        self->m_unk134 = &self->m_mode_attacking;
         break;
     case 14:
-        I(self, 0x134) = (int)((char *)self + 0x168);
+        self->m_unk134 = &self->m_mode_damage;
         break;
     case 19:
-        I(self, 0x134) = (int)((char *)self + 0x174);
+        self->m_unk134 = &self->m_mode_item;
         break;
     case 15:
-        I(self, 0x134) = (int)((char *)self + 0x178);
+        self->m_unk134 = &self->m_mode_dog_go;
         break;
     case 16:
-        I(self, 0x134) = (int)((char *)self + 0x17C);
+        self->m_unk134 = &self->m_mode_dog_come;
         break;
     case 17:
-        I(self, 0x134) = (int)((char *)self + 0x180);
+        self->m_unk134 = &self->m_mode_dog_stay;
         break;
     case 8:
-        I(self, 0x134) = (int)((char *)self + 0x184);
+        self->m_unk134 = &self->m_mode_hold;
         break;
     case 12:
-        I(self, 0x134) = (int)((char *)self + 0x18C);
+        self->m_unk134 = &self->m_mode_hold_attack;
         break;
     case 13:
-        I(self, 0x134) = (int)((char *)self + 0x190);
+        self->m_unk134 = &self->m_mode_unhold;
         break;
     case 9:
-        I(self, 0x134) = (int)((char *)self + 0x194);
+        self->m_unk134 = &self->m_mode_ride;
         break;
     case 7:
-        I(self, 0x134) = (int)((char *)self + 0x1A0);
+        self->m_unk134 = &self->m_mode_roped;
         break;
     case 20:
-        I(self, 0x134) = (int)((char *)self + 0x1A4);
+        self->m_unk134 = &self->m_mode_reload;
         break;
     case 18:
-        I(self, 0x134) = (int)((char *)self + 0x1A8);
+        self->m_unk134 = &self->m_mode_hug;
         break;
     default:
-        I(self, 0x134) = 0;
+        self->m_unk134 = 0;
         break;
     }
     if (theA != 0) {
-        MagPCMode *mode = (MagPCMode *)I(self, 0x134);
+        MagLifePCMode *mode = self->m_unk134;
         if (mode != 0) {
-            mode->vfunc01(self);
+            mode->init(*self);
         }
     }
 }
 
-extern "C" void termWorld__9MagLifePC(MagPC *self)
+extern "C" void termWorld__9MagLifePC(MagLifePC *self)
 {
     self->vfunc09(-1, 0);
-    I(self, 0x134) = 0;
-    I(self, 0xD0) = 1000;
+    self->m_unk134 = 0;
+    self->m_unkD0 = 1000;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifepc", D_002EA1E8);
