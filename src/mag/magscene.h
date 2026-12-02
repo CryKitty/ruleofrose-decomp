@@ -69,10 +69,13 @@ struct MagPrivateColli {
 };
 
 struct MagUnk29890Sub {
-    unsigned char m_unk00[0x20];
+    unsigned char m_pos_num;        // +0x00
+    unsigned char m_unk01[0x1F];
     int m_unk20;                    // +0x20
     unsigned char m_unk24[0x4];
     float m_unk28;                  // +0x28
+    unsigned char m_unk2C[0x4];
+    DogVector m_pos[1];             // +0x30
 };
 
 struct MagUnk29890 {
