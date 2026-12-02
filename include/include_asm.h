@@ -20,6 +20,18 @@
 
 #if !defined(M2CTX) && !defined(PERMUTER) && !defined(TARGET_PC)
 
+// A file built with its own toolchain (configure.FILE_TOOLCHAIN, mw/i3d:
+// ee-gcc 3.2 and its assembler) includes its pieces as raw words
+// (tools/asm_words.py), which that assembler cannot pad or reorder.
+// No .set noreorder there: 3.2's assembler puts six nops before a .word in a
+// noreorder section, and plain words need no mode.
+#ifdef INCLUDE_ASM_WORDS
+#define INCLUDE_ASM(FOLDER, NAME) \
+    __asm__( \
+        ".section .text\n" \
+        "    .include \"" FOLDER "/" #NAME ".words.s\"\n" \
+    )
+#else
 #define INCLUDE_ASM(FOLDER, NAME) \
     __asm__( \
         ".section .text\n" \
@@ -29,6 +41,7 @@
         "    .set reorder\n" \
         "    .set at\n" \
     )
+#endif
 
 #define INCLUDE_RODATA(FOLDER, NAME) \
     __asm__( \

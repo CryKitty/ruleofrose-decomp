@@ -66,21 +66,29 @@ def toolchain(name):
 
 def compile_cmd(name, src, out, extra=""):
     """Shell command, run from src/, that compiles src to the object out.
-    A file built with ee-gcc 3.2 is compiled to assembly and assembled
-    by the game's own assembler (ee-gcc 2.96's binutils 2.10-ee): the
-    3.2 assembler pads our INCLUDE_ASM pieces (a `.set reorder` after a
-    piece, or a `.align`, leaves extra zero words; measured 2026-11-30),
-    and the compiled code is the same instructions either way. The 3.2
-    assembler also pads the end of .text to its 8-byte alignment (mw/i3d's
-    last function, func_00237CE8, ends at 0x237CFC and the game has a nop
-    up to 0x237D00); the old one does not, so a `.p2align 3` is appended to
-    the compiler's output before assembling."""
+    A file of FILE_TOOLCHAIN (mw/i3d) is built by its own toolchain alone,
+    compiler and assembler, as the game was: ee-gcc 3.2's assembler pads EE
+    short loops with nops (the game's bytes have them; 2.96's assembler
+    refuses those loops) and pads the end of .text to 8 (the game's nop after
+    func_00237CE8). Its INCLUDE_ASM pieces are raw words
+    (-DINCLUDE_ASM_WORDS, tools/asm_words.py), which that assembler cannot
+    change: as instructions it padded them (12.5 KB, measured 2026-12-01).
+    The words carry the game's final bytes, so the object differs from one
+    built from instructions only where the latter has relocations."""
     comp, flags = toolchain(name)
     if comp == COMPILER:
         return f"ee-cc {comp} {flags} {extra} -c {src} -o {out}"
-    return (f"ee-cc {comp} {flags} {extra} -S {src} -o {out}.s"
-            f" && printf '\\t.section .text\\n\\t.p2align 3\\n' >> {out}.s"
-            f" && ee-cc {COMPILER} -G0 -I. -I../include -Wa,-I.. -c {out}.s -o {out}")
+    return f"ee-cc {comp} {flags} -DINCLUDE_ASM_WORDS {extra} -c {src} -o {out}"
+
+
+def write_asm_words():
+    """The .words.s of every FILE_TOOLCHAIN file's asm pieces (asm_words.py)."""
+    import asm_words
+    for name in FILE_TOOLCHAIN:
+        if (ROOT / "asm/nonmatchings" / name).is_dir():
+            asm_words.convert(name)
+
+
 C_PREAMBLE = '#include "ror.h"\n#include "include_asm.h"'  # of a --new file
 ASFLAGS = "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -Iinclude"
 # Section alignment for assembled objects, like the original objects': code
@@ -601,6 +609,7 @@ def main():
             src = ROOT / "src" / f"{name}.cpp"
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
+    write_asm_words()      # also without a split: the pieces may be newer
     write_ninja()
     print("Configured. Build and verify with: tools/dock ninja")
 
