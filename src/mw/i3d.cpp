@@ -4,6 +4,8 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern I3dViewState *func_00223290(I3dRenderStage *);
+extern I3dMatrix *func_002263A0(I3dViewState *);
 struct I3dPacketList;
 extern struct I3dPacketList *func_00224050(struct I3dPacketList *, int);
 extern struct I3dPacketList *func_00223E20(struct I3dPacketList *, int);
@@ -1045,7 +1047,10 @@ unsigned long long *func_0021E488(unsigned long long *thePacket, const I3dVector
     return payload + 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E4E8);
+unsigned long long *func_0021E4E8(unsigned long long *thePacket, I3dRenderStage *theStage)
+{
+    return func_0021E428(thePacket, *func_002263A0(func_00223290(theStage)));
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E520);
 
