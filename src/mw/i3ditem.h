@@ -162,7 +162,9 @@ typedef struct I3dPacketCall {
 } I3dPacketCall;
 
 typedef struct I3dPacketState {
-    unsigned char m_pad00[0xC];
+    unsigned int m_unk00;
+    I3dPacketCommand *m_unk04;
+    unsigned int m_unk08;
     I3dPacketCommand *m_tail;
     I3dDraw *m_unk10;
     unsigned char m_pad14[0xC];

@@ -1139,7 +1139,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223808);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223878);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239B8);
+void func_002239B8(I3dPacketState *theState)
+{
+    theState->m_unk00 = 0;
+    theState->m_unk04 = 0;
+    theState->m_unk08 = 0;
+    theState->m_tail = (I3dPacketCommand *)theState;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239D0);
 
