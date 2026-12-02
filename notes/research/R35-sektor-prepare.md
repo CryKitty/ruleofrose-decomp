@@ -56,3 +56,14 @@ attempt itself (references, method calls on objects, templates).
 
 The same converter feeds tools/m2c_ctx.py, so 1 and 2 also improve the typed
 m2c drafts.
+
+## After the fixes (2026-12-02, 02:00)
+
+Same sweep over the 189 near misses of the day: **85 prepared (45 %)**, was
+42 of 169 (25 %); 56 do not compile, 48 rejected by the parser. What did it:
+aligned members kept (one regex), by-value members of classes the converter
+cannot lay out as bytes of their exact slot from the headers' offset
+comments (`fill_incomplete`, also at the parser filter), `m_pad` offsets,
+no STATIC_ASSERT size checks in Sektor's C, C library prototypes. Left:
+attempts using members their header lacks, base/derived pointer
+conversions (`ACHRstat *` to `ObjStat *`), inline helpers of the headers.
