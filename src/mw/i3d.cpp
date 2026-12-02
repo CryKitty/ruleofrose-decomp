@@ -3220,7 +3220,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236968);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236980);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236990);
+void func_00236990(I3dMatrix theOut, const I3dMatrix theIn)
+{
+    u_long128 row0 = *(const u_long128 *)theIn[0];
+    u_long128 row1 = *(const u_long128 *)theIn[1];
+    u_long128 row2 = *(const u_long128 *)theIn[2];
+    u_long128 row3 = *(const u_long128 *)theIn[3];
+
+    *(u_long128 *)theOut[0] = row0;
+    *(u_long128 *)theOut[1] = row1;
+    *(u_long128 *)theOut[2] = row2;
+    *(u_long128 *)theOut[3] = row3;
+}
 
 // NON_MATCHING: 12/12 differ, 15 edits
 #ifdef NON_MATCHING
