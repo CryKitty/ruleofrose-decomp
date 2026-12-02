@@ -1450,7 +1450,26 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223C78);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223CC0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223D18);
+int func_00223D18(I3dPacketState *theState, void *thePacketEnd)
+{
+    register I3dPacketDmaCall *entry PS2_REG("$13") = (I3dPacketDmaCall *)theState->m_unk20;
+    unsigned long long *packetEnd = (unsigned long long *)thePacketEnd;
+    register unsigned int start PS2_REG("$15");
+    unsigned int length;
+    register unsigned int used PS2_REG("$14");
+    register I3dDraw *draw PS2_REG("$13");
+
+    __builtin_memcpy(&entry->m_unk18, &packetEnd, sizeof(packetEnd));
+    start = (unsigned int)(__SIZE_TYPE__)entry->m_unk14;
+    used = theState->m_unk28;
+    length = (unsigned int)(__SIZE_TYPE__)thePacketEnd - start;
+    draw = theState->m_unk10;
+    used += length;
+    thePacketEnd = (unsigned long long *)thePacketEnd + 2;
+    theState->m_unk28 = used;
+    draw->m_unkF4 = (unsigned int)(__SIZE_TYPE__)thePacketEnd;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223D48);
 
