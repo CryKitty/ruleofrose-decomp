@@ -1409,7 +1409,8 @@ def redeclared(ctx, fn, hdr, body, order):
 STRATEGIES = {
     "plain": (plain, ["-t", "mips-gcc-c"], False),
     "typed": (typed, EE_FLAGS, True),
-    # m2c options measured as strategies of their own (2026-12-01)
+    # m2c options measured as strategies of their own (2026-12-01, 9 files incl.
+    # gamman, TskMsgMan, mw/i3d: 0 new matches either way; off by default)
     "regvars": (typed, [*EE_FLAGS, "--reg-vars", "saved"], True),
     "detvars": (typed, [*EE_FLAGS, "--deterministic-vars"], True),
     "reversed": (lambda ctx, fn, hdr, body: redeclared(ctx, fn, hdr, body, "reverse"), EE_FLAGS, True),
@@ -1770,7 +1771,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("names", nargs="*", help="files as in config/splits.tsv (default: every game file)")
     ap.add_argument("-j", "--jobs", type=int, default=6)
-    ap.add_argument("--strategies", default=",".join(k for k in STRATEGIES if k not in ("reversed", "varsfirst")),
+    ap.add_argument("--strategies", default=",".join(k for k in STRATEGIES if k not in ("reversed", "varsfirst", "regvars", "detvars")),
                     help="default: all but reversed and varsfirst (declaration order: found nothing)")
     ap.add_argument("--prepare", action="store_true", help="skeletons for the files without a .cpp")
     ap.add_argument("--apply", action="store_true", help="copy the results that match into src/")
