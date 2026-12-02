@@ -1897,7 +1897,10 @@ const char *func_0022B438(I3rRoot *theRoot, int theTex)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B450);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B478);
+int func_0022B478(I3rRoot *theRoot)
+{
+    return theRoot->m_unk10->m_unk24;
+}
 
 I3dMatrix *func_0022B488(I3rRoot *theRoot, int theNode)
 {
