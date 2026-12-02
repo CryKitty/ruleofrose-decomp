@@ -69,6 +69,20 @@ extern "C" void X_func_0021AB30(int, EffVec4 *) asm("func_0021AB30");
 extern "C" void X_func_00237408(EffVec4A8 *, EffVec4A8 *, float *) asm("func_00237408");
 extern "C" float X_modff(float, float *) asm("modff");
 extern "C" void X_render__4Eff0PQ24Eff011RENDERPARAM(...) asm("render__4Eff0PQ24Eff011RENDERPARAM");
+extern "C" int func_0021B260(int, int);
+extern "C" int func_0021B4F8(int, int);
+extern "C" int func_0021B550(int, int, int);
+extern "C" int func_0021B5A0(int, int);
+extern "C" int func_0021E428(int, void *);
+extern "C" int func_0021E488(int, void *);
+extern "C" int func_0021E5A0(int, int, int);
+extern "C" int func_0021E688(int);
+extern "C" int func_0021E690(int, void *, void *);
+extern "C" void func_00237A40(void *, void *, void *);
+extern "C" void func_0016AF20(void *);
+extern "C" void func_0016FF78(void *, void *, void *, float);
+extern const EffVec4A8 D_002F2760;
+extern const EffVec4A8 D_002F2770;
 
 extern int D_00298E08;
 extern int D_006E9800;
@@ -277,7 +291,47 @@ extern "C" int func_00173380(EffFoot1Prim *self)
     return ret;
 }
 
+// NON_MATCHING: 52/145 differ, 52 edits
+#ifdef NON_MATCHING
+static inline EffVec4A8 makeVec4A8(float x, float y, float z, float w)
+{
+    EffVec4A8 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    r.w = w;
+    return r;
+}
+
+extern "C" int func_001733CC(EffFoot1Prim *self, EffRenderParam *arg1, int arg2, int arg3)
+{
+    EffVec4A8 v;
+    EffMat4 mat;
+    EffVec4A8 scale;
+    int s0 = func_0021B5A0(func_0021B550(arg3, 0x42, 0x44), arg1->m_unk08);
+    s0 = func_0021B4F8(s0, func_0021B260(arg2, self->m_unk40));
+    int q = arg1->m_unk08;
+    v = D_002F2760;
+    int s4 = func_0021E488(func_0021E5A0(s0, q, 1), &v);
+    float f = (float)self->m_frame;
+    EffCamView *cam = (EffCamView *)(D_00298E08 + 0x2AB70);
+    cam->transform();
+    mat = cam->m_mat;
+    EffVec4A8 color = makeVec4A8(1.0f, 1.0f, 1.0f, (f * -0.05f + 1.0f) * self->m_unk50);
+    scale = D_002F2770;
+    f = (f + 15.0f) * self->m_unk4C;
+    v = *(EffVec4A8 *)&self->m_pos;
+    scale.x = scale.y = f;
+    v.y -= f * 0.5f;
+    func_0016FF78(&v, &v, mat.m[3], 20.0f);
+    func_00237A40(&mat, &mat, &scale);
+    *(EffVec4A8 *)mat.m[3] = v;
+    func_0016AF20(&color);
+    return func_0021E688(func_0021E690(func_0021E428(s4, &mat), mat.m[3], &color));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", func_001733CC);
+#endif
 
 extern "C" int func_00173610()
 {
