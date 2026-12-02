@@ -1489,7 +1489,10 @@ I3dMatrix *func_0022B4A0(I3rRoot *theRoot, int theNode)
     return &theRoot->m_unk10->m_unk14[theNode];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B4B8);
+int func_0022B4B8(const void *theData)
+{
+    return __builtin_memcmp(theData, "I3D_I3M", sizeof("I3D_I3M")) != 0 ? 3 : 0;
+}
 
 void func_0022B4E8(unsigned int *theOffset, const void *theBase)
 {
