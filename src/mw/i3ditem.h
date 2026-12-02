@@ -82,6 +82,12 @@ typedef struct I3dPacketDmaCall {
     unsigned int m_pad1C;
 } I3dPacketDmaCall;
 
+typedef struct I3dPacketCall {
+    I3dPacketCommand m_command;
+    struct I3dPacketState *m_unk10;
+    unsigned char m_pad14[0xC];
+} I3dPacketCall;
+
 typedef struct I3dPacketBuffer {
     unsigned char m_pad00[0xF4];
     unsigned int m_unkF4;
