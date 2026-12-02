@@ -975,7 +975,29 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003029F8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C960);
 
+// NON_MATCHING: 5/14 differ, 5 edits
+#ifdef NON_MATCHING
+extern const u_long128 D_003028B0[2][6];
+void func_0021CFB0(unsigned long long thePacket[2], unsigned char theMode)
+{
+    const u_long128 *setup = D_003028B0[0];
+    register const u_long128 *alternate PS2_REG("$14") = setup + 6;
+    register unsigned long long commands PS2_REG("$13");
+    unsigned long long tag;
+    unsigned long long dma;
+
+    if (theMode != 0) {
+        setup = alternate;
+    }
+    commands = 0xFFFFFF3F20000000ULL;
+    thePacket[1] = commands;
+    dma = 0x30000006ULL;
+    tag = (unsigned long long)(__PTRDIFF_TYPE__)setup << 32;
+    thePacket[0] = tag | dma;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021CFB0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021CFE8);
 
