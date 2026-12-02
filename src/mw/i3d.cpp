@@ -990,7 +990,30 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C6D0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C740);
 
+// NON_MATCHING: 13/20 differ, 1 reloc differs, 11 edits
+#ifdef NON_MATCHING
+unsigned long long *func_0021C7B0(unsigned long long *thePacket,
+                                  unsigned long long theVertex, unsigned long long theColor)
+{
+    register unsigned long long *packet PS2_REG("$4") = thePacket;
+    register unsigned long long tag PS2_REG("$15") = 0x4400000000008001ULL;
+    register unsigned long long color PS2_REG("$14");
+    register unsigned long long registers PS2_REG("$15");
+    register unsigned long long primitive PS2_REG("$15");
+
+    packet[6] = theVertex;
+    packet[2] = tag;
+    registers = 0xF510;
+    color = theColor;
+    packet[3] = registers;
+    packet[5] = color;
+    primitive = 0x40;
+    packet[4] = primitive;
+    return func_0021B4D0(thePacket, 3, 0x10, 0) + 6;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C7B0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C808);
 
