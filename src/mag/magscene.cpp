@@ -115,7 +115,131 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED4A0);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscene", D_002ED4B8);
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_001311F4);
+extern "C" int func_00131550(MagScene *);
+extern "C" void func_0012F060(void *, void *);
+extern "C" void func_0012F080(void *);
+extern "C" int func_0012F2F0(void *, DogTexInfo *, int);
+extern "C" void func_0012F824(void *, void *);
+
+struct MagFadeReq24 {
+    int m_type;
+    int m_cmd;
+    int m_unk08;
+    int m_unk0C;
+    int m_unk10;
+    int m_unk14;
+};
+
+struct MagFaderView : public MagLife {
+    int m_time;
+    int m_count;
+    int m_unk38;
+};
+
+extern "C" void func_001311F4(MagScene *self, int *theParam)
+{
+    MagFadeReq24 *req = (MagFadeReq24 *)theParam;
+    int curType = self->m_unk43700;
+    switch (req->m_cmd) {
+    case 2:
+    case 3:
+        if (func_00131550(self) == 3) {
+            return;
+        }
+        break;
+    case 6:
+    case 7:
+        if (func_00131550(self) == 4) {
+            return;
+        }
+        break;
+    }
+    if (req->m_cmd == 0) {
+        switch (curType) {
+        case 0:
+        case 4:
+            func_0012F080(&self->m_unk41850);
+            break;
+        case 1:
+        case 2:
+            func_0012F790(&self->m_unk41890, &self->m_tex_info);
+            self->m_life_man.remove(&self->m_unk41890);
+            break;
+        default:
+#line 201
+            ASSERT_S(0, D_002ED4B8);
+            break;
+        }
+    } else {
+        int type = curType;
+        if (type >= 0 && type != req->m_type) {
+            func_0012F790(&self->m_unk41890, &self->m_tex_info);
+            self->m_life_man.remove(&self->m_unk41890);
+            type = -1;
+        }
+        if (type < 0) {
+            if (req->m_type >= 0) {
+                switch (req->m_type) {
+                case 0: {
+                    MagFaderView *f = (MagFaderView *)&self->m_unk41850;
+                    f->m_unk38 = 0;
+                    f->m_unk10 = req->m_unk14;
+                    break;
+                }
+                case 4: {
+                    MagFaderView *f = (MagFaderView *)&self->m_unk41850;
+                    f->m_unk38 = 0xFF;
+                    f->m_unk10 = req->m_unk14;
+                    break;
+                }
+                case 1: {
+                    MagLife *f = &self->m_unk41890;
+                    func_0012F2F0(f, &self->m_tex_info, 0);
+                    f->m_unk10 = req->m_unk14;
+                    break;
+                }
+                case 2: {
+                    MagLife *f = &self->m_unk41890;
+                    func_0012F2F0(f, &self->m_tex_info, 0);
+                    f->m_unk10 = req->m_unk14;
+                    break;
+                }
+                case 3: {
+                    MagLife *f = &self->m_unk41890;
+                    func_0012F2F0(f, &self->m_tex_info, 0);
+                    f->m_unk10 = req->m_unk14;
+                    break;
+                }
+                default:
+#line 247
+                    ASSERT_S(0, D_002ED4B8);
+                    break;
+                }
+            }
+        }
+        switch (req->m_type) {
+        case 0:
+        case 4:
+            func_0012F060(&self->m_unk41850, req);
+            break;
+        case 1:
+        case 2:
+            func_0012F824(&self->m_unk41890, req);
+            if (self->m_life_man.indexOf(&self->m_unk41890) < 0) {
+                self->m_life_man.add(&self->m_unk41890, 0x8003);
+            }
+            break;
+        default:
+#line 269
+            ASSERT_S(0, D_002ED4B8);
+            break;
+        }
+    }
+    *(MagFadeReq24 *)&self->m_unk43700 = *req;
+    if (req->m_cmd == 0) {
+        self->m_unk43700 = -1;
+    }
+}
 
 extern "C" int func_00131550(MagScene *self)
 {
