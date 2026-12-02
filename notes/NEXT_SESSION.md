@@ -7,6 +7,21 @@ de ellas está aquí. Léelo después de `CLAUDE.md`, `notes/PROJECT_STATE.md`
 
 ## Al abrir
 
+**1 dic, tarde (sistema multiagente, tras `notes/research/external-2026-12-01-gemini-multiagent.md`).**
+Nuevo: `AGENTS.md` (contrato corto para Codex/Antigravity/OpenCode);
+`tools/attempt.py` (intento compacto: tope de 25, rechaza código repetido,
+STOP tras 4 sin mejora y lo apunta en `build/workers/hard.tsv`);
+`tools/hard.py` -> `notes/HARD.md`; `tools/impossible.py` ->
+`config/impossible.tsv` + `notes/IMPOSSIBLE.md` (157 VU0, 161 COP0: backlog y
+permutadores ya los saltan; 99 de las VU0 están en mw/i3d); Sektor
+(`perm_official.py`) con modo C para mw/i3d, pesos según técnicas, filtro de
+trampas, pines `PERM_GENERAL`, 4 min y pistas en `build/workers/sektor-leads.tsv`
+(worktree `ror-wt-sektor`, log `perm-official.log`); panel web
+`tools/orca/status.py` (http://127.0.0.1:8765, lo relanza `tick.py --loop 600`).
+Hydrogen volvió el 1 dic ~20:00 (Antigravity avisa: Carbon y Argon ahora
+cuentan en la cuota general). Codex en su bucle de mw/i3d, esperando su
+renovación de las 23:03.
+
 **Pausa del 30 nov, 23:15, a 49.76 % del juego y 6.14 % del middleware.**
 Codex agotó su cuota de 5 h (y le queda ~15 % de la semanal, que se renueva
 el 6 dic a las 13:49); Antigravity sigue sin cuota hasta el 6 dic. Todo
