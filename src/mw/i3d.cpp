@@ -910,7 +910,13 @@ void *func_0021F280(I3dDraw *theDraw, unsigned int theCount)
     return end;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2A0);
+unsigned int func_0021F2A0(I3dDraw *theDraw, unsigned int theCount)
+{
+    unsigned int start = theDraw->m_unkF4;
+
+    theDraw->m_unkF4 = (start + theCount * 16 + 15) & ~15U;
+    return start;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2C0);
 
