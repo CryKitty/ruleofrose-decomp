@@ -71,7 +71,9 @@ typedef struct I3mNode {
 } I3mNode;
 
 typedef struct I3mRoot {
-    unsigned char m_pad00[0x14];
+    unsigned char m_pad00[8];
+    unsigned int m_version;
+    unsigned char m_pad0C[8];
     unsigned short m_nodeCount;
     unsigned char m_pad16[2];
     float m_unk18; /* Length in frames. */

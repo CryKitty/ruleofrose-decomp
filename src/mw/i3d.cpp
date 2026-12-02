@@ -2005,7 +2005,10 @@ void func_0022B4E8(unsigned int *theOffset, const void *theBase)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B500);
+int func_0022B500(const I3mRoot *theRoot)
+{
+    return theRoot->m_version == 0x20001;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B518);
 
