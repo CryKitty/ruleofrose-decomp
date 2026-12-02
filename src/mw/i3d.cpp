@@ -4347,7 +4347,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237210);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237240);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002372D0);
+void func_002372D0(I3dVector theOut, const I3dVector theIn)
+{
+    *(u_long128 *)theOut = *(const u_long128 *)theIn;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002372E0);
 
