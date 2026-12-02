@@ -1294,7 +1294,109 @@ extern "C" void func_001357B0(MagScene *self, int theA, int theB)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_0013580C);
+class MagLifeMenuEx : public MagLife {
+public:
+    MagScene *m_menu_scene;         // +0x30
+    int m_unk34;                    // +0x34
+    int m_unk38;                    // +0x38
+
+    virtual void vfunc09(DogTexInfo *theTex);
+    virtual void vfunc10();
+    virtual int vfunc11();
+
+    void setSceneParam(MagScene *theScene, int theParam) {
+        m_menu_scene = theScene;
+        m_unk38 = theParam;
+    }
+};
+
+struct MagMenuSp1 : public MagLifeMenuEx {
+    unsigned char m_sp1_pad[0x80 - sizeof(MagLifeMenuEx)];
+    MagMenuSp1() asm("func_0012E23C");
+};
+struct MagMenuSp2 : public MagLifeMenuEx {
+    unsigned char m_sp2_pad[0x70 - sizeof(MagLifeMenuEx)];
+    MagMenuSp2() asm("func_0012EEF0");
+};
+
+extern "C" void func_0013580C(MagScene *self, int theNo)
+{
+    switch (theNo) {
+    case 0x10000:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x2BE60 - 0x2BE60];
+        break;
+    case 0x10001:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x2E5B0 - 0x2BE60];
+        break;
+    case 0x10002:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x2EED0 - 0x2BE60];
+        break;
+    case 0x10003:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x304C0 - 0x2BE60];
+        break;
+    case 0x10004:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x32C80 - 0x2BE60];
+        break;
+    case 0x10005:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x36640 - 0x2BE60];
+        break;
+    case 0x10006:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x3BD80 - 0x2BE60];
+        break;
+    case 0x10007:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x3CEB0 - 0x2BE60];
+        break;
+    case 0x10008:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x3D880 - 0x2BE60];
+        break;
+    case 0x10009:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x3ECC0 - 0x2BE60];
+        break;
+    case 0x1000B:
+        self->m_unk2BE5C = (MagLifeMenu *)new MagMenuSp1;
+        break;
+    case 0x1000C:
+    case 0x1000D:
+    case 0x1000E:
+    case 0x1000F:
+        self->m_unk2BE5C = (MagLifeMenu *)new MagMenuSp2;
+        ((MagLifeMenuEx *)self->m_unk2BE5C)->m_unk34 = theNo - 0x1000C;
+        break;
+    case 0x10010:
+        self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x40780 - 0x2BE60];
+        break;
+    default:
+        if (theNo > 0x20000 && theNo < 0x800000) {
+            if (theNo & 0x40000) {
+                self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x3F620 - 0x2BE60];
+                ((MagLifeMenuEx *)self->m_unk2BE5C)->m_unk34 = theNo;
+            } else if (theNo & 0x80000) {
+                self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x40720 - 0x2BE60];
+                ((MagLifeMenuEx *)self->m_unk2BE5C)->m_unk34 = theNo;
+            } else if (theNo & 0x100000) {
+                self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x35440 - 0x2BE60];
+                ((MagLifeMenuEx *)self->m_unk2BE5C)->m_unk34 = theNo;
+            } else if (theNo & 0x200000) {
+                self->m_unk2BE5C = (MagLifeMenu *)&self->m_unk2BE60[0x35440 - 0x2BE60];
+                ((MagLifeMenuEx *)self->m_unk2BE5C)->m_unk34 = theNo;
+            } else {
+#line 2602
+                ASSERT_S(0, D_002ED4B8);
+            }
+        } else {
+#line 2606
+            ASSERT_S(0, D_002ED4B8);
+        }
+        break;
+    }
+    if (((MagLifeMenuEx *)self->m_unk2BE5C)->vfunc11() == 0) {
+        ((MagLifeMenuEx *)self->m_unk2BE5C)->setSceneParam(self, self->m_unk2BE54);
+        ((MagLifeMenuEx *)self->m_unk2BE5C)->vfunc09(&self->m_tex_info);
+    }
+    self->m_life_man.add(self->m_unk2BE5C, 0x8002);
+    self->m_unk2BE50 = theNo;
+    self->m_unk2BE58 = 0;
+}
 
 extern "C" int func_00135B64(MagScene *self)
 {
