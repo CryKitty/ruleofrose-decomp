@@ -732,7 +732,34 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C868);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C8C8);
 
+// NON_MATCHING: 2/9 differ, 2 edits
+#ifdef NON_MATCHING
+unsigned long long func_0021C900(float low, float high)
+{
+    union {
+        float value;
+        int bits;
+    } lowWord;
+    union {
+        float value;
+        int bits;
+    } highWord;
+    int lowBits;
+    register int highBits PS2_REG("$14");
+    register unsigned long long packedLow PS2_REG("$2");
+    register unsigned long long packedHigh PS2_REG("$15");
+
+    lowWord.value = low;
+    highWord.value = high;
+    lowBits = lowWord.bits;
+    highBits = highWord.bits;
+    packedLow = lowBits;
+    packedHigh = highBits;
+    return (packedLow & 0xFFFFFFFFULL) | (packedHigh << 32);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C900);
+#endif
 
 unsigned long long func_0021C928(unsigned long long low, int high)
 {
