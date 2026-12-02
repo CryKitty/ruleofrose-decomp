@@ -34,5 +34,7 @@ for f in files:
             print(f"FAIL {f}: {e.msg.strip().splitlines()[-1]}"); bad = 1
 sys.exit(bad)
 EOF
+# unit checks of the tools' own logic (tests/test_tools.py: what broke on 2026-12-01)
+"$PY" tests/test_tools.py || FAIL=1
 [ "$FAIL" = 0 ] && echo "selftest: OK" || echo "selftest: FAILED"
 exit $FAIL

@@ -1,0 +1,104 @@
+"""Unit checks of the tools' own logic (no Docker, a second or two).
+
+    tools/.venv/Scripts/python.exe tests/test_tools.py      # tools/selftest.sh runs it
+
+Each case pins a behaviour that broke, or was new, on 2026-12-01. Prints a
+FAIL line per broken case; exit status 1 on any.
+"""
+import sys
+import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+
+FAILS = []
+
+
+def case(fn):
+    try:
+        fn()
+    except Exception:
+        FAILS.append(fn.__name__)
+        print(f"FAIL {fn.__name__}:\n" + "".join(traceback.format_exc().splitlines(True)[-3:]))
+    return fn
+
+
+@case
+def c_struct_keeps_aligned_members():
+    # a lazy regex once left a ")" and made every class with one opaque
+    import perm_official as po
+    out = po.c_struct("class T { public: int a; float v[4] __attribute__((aligned(16))); int b; };", {}, {})
+    assert out and "float v[4]" in out and "int b;" in out, out
+
+
+@case
+def c_struct_drops_methods():
+    import perm_official as po
+    out = po.c_struct("class T { public: int a; int get() const; void set(int x); };", {}, {})
+    assert out and "int a;" in out and "get" not in out and "set" not in out, out
+
+
+@case
+def fake_match_filter():
+    import perm_official as po
+    import re
+    norm = lambda t: re.sub(r"0x[0-9A-Fa-f]+|\d+\.\d*f?", "N", t)  # noqa: E731
+    for t in ("a = b + 0;", "x ^ 0", "volatile int q;", "a & -1"):
+        assert po.FAKE.search(norm(t)), t
+    for t in ("y = 0x10 + z;", "f = 1.0f - 0.5f;", "p - 0x4", "i - 1;"):
+        assert not po.FAKE.search(norm(t)), t
+
+
+@case
+def asm_words_encodes_little_endian():
+    import asm_words
+    line = "    /* 118500 00218500 42780500 */  srl        $15, $5, 1 /* a note */"
+    out = asm_words.words(line + "\n.align 2\n    /* 201E78 00301E78 */ .byte 0x00")
+    first = out.split("\n")[0]
+    assert ".word 0x00057842" in first and "/* a note */" not in first, first
+    assert out.split("\n")[1] == ".align 2" and ".byte 0x00" in out.split("\n")[2]
+
+
+@case
+def impossible_kinds():
+    import impossible as im
+    assert im.kind_of("lqc2", "$vf4, 0x0($5)") == "vu0"
+    assert im.kind_of("vmulx.xyzw", "") == "vu0"
+    assert im.kind_of("break", "7") is None          # gcc's division trap
+    assert im.kind_of("por", "$2, $3, $zero") is None  # a 128-bit move
+    assert im.kind_of("madd.s", "") == "fpacc"
+    assert im.kind_of("ei", "") == "system"
+
+
+@case
+def m2c_drop_vu0_functions():
+    import auto_m2c as auto
+    text = ("glabel f\n    /* 0 0 0 */  addu $2, $4, $5\nendlabel f\n"
+            "glabel g\n    /* 4 4 0 */  lqc2 $vf4, 0x0($5)\nendlabel g\n")
+    out = auto.drop_functions(text, lambda b: auto.VU0_OP.search(b))
+    assert "glabel f" in out and "glabel g" not in out, out
+
+
+@case
+def m2c_ctx_method_class_and_incomplete():
+    import m2c_ctx
+    assert m2c_ctx.method_class("MnuMap__vfunc_05") == "MnuMap"
+    assert m2c_ctx.method_class("collideSphere__8DogModelP11DogModelHitPCff") == "DogModel"
+    assert m2c_ctx.method_class("func_0012FEF8") is None
+    text = ("typedef struct A A;\ntypedef struct B B;\nstruct B {\n    int x;\n    A inner;\n    int y;\n};\n")
+    cut = m2c_ctx.fix_incomplete(text, {})
+    assert "int x;" in cut and "A inner" not in cut and "int y;" not in cut, cut
+    sized = m2c_ctx.fix_incomplete(text, {"A": 0x10})
+    assert "struct A { char _opaque[0x10]; };" in sized and "A inner;" in sized, sized
+
+
+@case
+def attempt_normalizes_code():
+    import attempt
+    a = "// ---- declarations\nint f(void) { return 1; } // note"
+    b = "// ---- declarations\n/* x */ int f(void)\n{\n    return 1;\n}"
+    assert attempt.normalized(a) == attempt.normalized(b)
+
+
+if __name__ == "__main__":
+    sys.exit(1 if FAILS else 0)
