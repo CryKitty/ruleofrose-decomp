@@ -1542,7 +1542,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B8D8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B970);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BA20);
+int func_0022BA20(const void *theData)
+{
+    return __builtin_memcmp(theData, "I3D_I3C", sizeof("I3D_I3C")) != 0 ? 3 : 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BA50);
 
