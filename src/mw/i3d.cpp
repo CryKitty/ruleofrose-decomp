@@ -1389,7 +1389,11 @@ int func_0022B330(I3rRoot *theRoot)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B350);
+int func_0022B350(I3rRoot *theRoot)
+{
+    func_0022B280(theRoot, 0);
+    return 0;
+}
 
 int func_0022B370(I3rRoot *theRoot)
 {
