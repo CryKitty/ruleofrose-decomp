@@ -3222,7 +3222,25 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236980);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236990);
 
+// NON_MATCHING: 12/12 differ, 15 edits
+#ifdef NON_MATCHING
+void func_002369B8(I3dMatrix theMatrix)
+{
+    static const I3dMatrix identity ALIGNED(16) = {
+        {1.0f, 0.0f, 0.0f, 0.0f},
+        {0.0f, 1.0f, 0.0f, 0.0f},
+        {0.0f, 0.0f, 1.0f, 0.0f},
+        {0.0f, 0.0f, 0.0f, 1.0f}
+    };
+    int row;
+
+    for (row = 3; row >= 0; --row) {
+        *(u_long128 *)theMatrix[row] = *(const u_long128 *)identity[row];
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369B8);
+#endif
 
 // NON_MATCHING: 10/10 differ, 13 edits
 #ifdef NON_MATCHING
