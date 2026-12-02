@@ -61,8 +61,8 @@ typedef struct I3dTextureResource I3dTextureResource;
 
 typedef struct I3dPacketEntry {
     unsigned char m_pad00[0x8];
-    unsigned char *m_unk08;
-    unsigned char *m_unk0C;
+    unsigned int m_unk08;
+    unsigned int m_unk0C;
 } I3dPacketEntry;
 
 typedef struct I3dPacketBuffer {

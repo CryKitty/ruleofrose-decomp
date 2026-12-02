@@ -851,7 +851,21 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239B8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002239D0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A20);
+int func_00223A20(I3dPacketState *theState, unsigned char *thePacketEnd)
+{
+    I3dPacketEntry *entry = theState->m_unk20;
+    unsigned int end = (unsigned int)(__SIZE_TYPE__)thePacketEnd;
+    unsigned int aligned = (end + 0x8F) & ~0x7Fu;
+    register unsigned int segment PS2_REG("$14") = 0x30000000u;
+    unsigned int address = ((aligned << 4) >> 4) | segment;
+    register I3dPacketBuffer *buffer PS2_REG("$14");
+
+    theState->m_unk28 += end - entry->m_unk08;
+    __builtin_memcpy(&entry->m_unk0C, &end, sizeof(end));
+    buffer = theState->m_unk10;
+    buffer->m_unkF4 = address;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A68);
 
@@ -861,9 +875,9 @@ int func_00223AA8(I3dPacketState *theState, unsigned char *thePacketEnd)
 {
     I3dPacketEntry *entry = theState->m_unk20;
 
-    unsigned int length = thePacketEnd - entry->m_unk08;
+    unsigned int length = (unsigned int)(__SIZE_TYPE__)thePacketEnd - entry->m_unk08;
 
-    entry->m_unk0C = thePacketEnd;
+    entry->m_unk0C = (unsigned int)(__SIZE_TYPE__)thePacketEnd;
     theState->m_unk28 += length;
     thePacketEnd += 0x10;
     theState->m_unk10->m_unkF4 = (__SIZE_TYPE__)thePacketEnd;
