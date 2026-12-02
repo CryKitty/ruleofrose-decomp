@@ -8,6 +8,11 @@ ror-build image: the real ee-gcc 2.96, mips objdump and fix_hi16.
     tools/.venv/Scripts/python.exe tools/perm_official.py --queue --minutes 10 --max-off 12   # all, closest first
     tools/.venv/Scripts/python.exe tools/perm_official.py --list                              # what would run
 
+A file built as plain C (configure.FILE_TOOLCHAIN, today mw/i3d with
+ee-gcc 3.2 -O2) skips the C++ handling: its compile script compiles the C
+file with that file's own compiler and flags, as the build does (to
+assembly, then the game's 2.96 assembler), and a match goes back as C.
+
 decomp-permuter parses C only. Our attempts are C with C++ around them, so
 for each one a plain C file is made: the attempt (its NON_MATCHING block,
 `extern "C"` dropped; asm("label") declarations and PS2_REG are GNU C) and
@@ -754,6 +759,26 @@ cp out.o "$out"
 """
 
 
+COMPILE_C = """#!/bin/sh
+# decomp-permuter's compiler for a plain C file: $1 input.c -o $3 output.o,
+# with the file's own compiler and flags (configure.compile_cmd).
+set -e
+out=$(cd "$(dirname "$3")" && pwd)/$(basename "$3")
+d=$(mktemp -d)
+trap 'rm -rf "$d"' EXIT
+sed 's/__attribute__((ror_nothrow))//g' "$1" > "$d/x.c"
+cd "$d"
+{ @CMD@ ; } 2>"$d/err" || { cat "$d/err" >&2; exit 1; }
+cp out.o "$out"
+"""
+
+
+def is_c(name):
+    """True for a file the build compiles as plain C (its own toolchain)."""
+    comp, flags = configure.toolchain(name)
+    return comp != configure.COMPILER and "-x c " in flags + " "
+
+
 def prepare(name, fn):
     """build/perm_off/<file>/<fn>/ ready for the permuter, or a reason."""
     d = WORK / name / fn
@@ -766,9 +791,14 @@ def prepare(name, fn):
     (d / "raw.c").write_text(raw, encoding="utf8", newline="\n")
     (d / "target.cpp").write_text(f'#include "include_asm.h"\nINCLUDE_ASM("asm/nonmatchings/{name}", {fn});\n',
                                   encoding="utf8", newline="\n")
-    cflags = configure.CFLAGS.replace("-x c++", "-x c++").replace("-I. -I../include -Wa,-I..", "")
-    (d / "compile.sh").write_text(COMPILE.replace("@COMPILER@", configure.COMPILER).replace("@CFLAGS@", cflags),
-                                  encoding="utf8", newline="\n")
+    if is_c(name):
+        # the include paths are moot: base.c is preprocessed already
+        cmd = configure.compile_cmd(name, "x.c", "out.o").replace(" -I. -I../include -Wa,-I..", "", 1)
+        (d / "compile.sh").write_text(COMPILE_C.replace("@CMD@", cmd), encoding="utf8", newline="\n")
+    else:
+        cflags = configure.CFLAGS.replace("-I. -I../include -Wa,-I..", "")
+        (d / "compile.sh").write_text(COMPILE.replace("@COMPILER@", configure.COMPILER).replace("@CFLAGS@", cflags),
+                                      encoding="utf8", newline="\n")
     (d / "settings.toml").write_text(f'func_name = "{fn}"\ncompiler_type = "gcc"\n', encoding="utf8", newline="\n")
     rel = d.relative_to(ROOT).as_posix()
     # preprocess (C, line markers off) and build the target in src/, as the build
@@ -793,7 +823,7 @@ def prepare(name, fn):
                                    encoding="utf8", newline="\n")
     code, out = dock(f"cd /work/{rel} && sh compile.sh base.c -o base.o && echo COMPILED")
     if "COMPILED" not in out:
-        return None, "base.c does not compile as C++: " + out[-300:]
+        return None, f"base.c does not compile as {'C' if is_c(name) else 'C++'}: " + out[-300:]
     return d, None
 
 
@@ -886,7 +916,8 @@ def apply_output(name, fn, out_dir):
     # already (a struct twice is an error): only the ones it lacks
     flat = re.sub(r"\s+", " ", head.split(work.DECL, 1)[-1])   # the declarations, not the comments
     decls = [d for d in decls if re.sub(r"\s+", " ", d.strip()) not in flat]
-    scratch.write_text(head + work.FUNC + "\n" + "\n".join(decls) + "\nextern \"C\" " + func + "\n",
+    link = "" if is_c(name) else "extern \"C\" "
+    scratch.write_text(head + work.FUNC + "\n" + "\n".join(decls) + "\n" + link + func + "\n",
                        encoding="utf8", newline="\n")
     r = subprocess.run([sys.executable, "tools/work.py", name, fn], cwd=ROOT, capture_output=True, text=True)
     st = re.search(rf"^  0x[0-9A-F]+ {re.escape(fn)}\s+0x[0-9a-f]+\s+(.*)$", r.stdout, re.M)
@@ -909,6 +940,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=14)
     ap.add_argument("--queue", action="store_true", help="every attempt within --max-off, closest first")
     ap.add_argument("--max-off", type=int, default=12)
+    ap.add_argument("--only", default="", help="only files under these prefixes, comma-separated (e.g. mw/)")
     ap.add_argument("--avoid", default="", help="skip files under these prefixes (another worker's), comma-separated")
     ap.add_argument("--skip", help="file of '<file> <function>' lines to leave out (another worker's)")
     ap.add_argument("--list", action="store_true")
@@ -926,11 +958,12 @@ def main():
             done = {tuple(ln.split()[:2]) for ln in LOG.read_text().splitlines() if len(ln.split()) >= 3
                     and float(ln.split()[2]) >= a.minutes}
         avoid = tuple(p for p in a.avoid.split(",") if p)
+        only = tuple(p for p in a.only.split(",") if p) or ("",)
         skip = set()
         if a.skip:                     # "<file> <function>" lines another worker has
             skip = {tuple(ln.split()[:2]) for ln in Path(a.skip).read_text().splitlines() if ln.strip()}
         jobs = [q for q in permute_queue.near_misses(a.max_off, set()) if (q[1], q[2]) not in done
-                and not q[1].startswith(avoid or ("\0",)) and (q[1], q[2]) not in skip]
+                and not q[1].startswith(avoid or ("\0",)) and q[1].startswith(only) and (q[1], q[2]) not in skip]
     if a.list:
         for off, name, fn, st in jobs:
             print(f"{off:4} off  {name} {fn}  ({st})")
