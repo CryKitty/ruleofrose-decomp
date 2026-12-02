@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern void func_00237180(I3dVector);
 extern void func_00227B70(I3dTextureCacheNode *);
 extern unsigned long long *func_0021B600(unsigned long long *, unsigned int);
 extern unsigned long long *func_0021B550(unsigned long long *, int, unsigned long long);
@@ -1830,7 +1831,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228AE0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228B50);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C08);
+void func_00228C08(I3dVector theVectors[2])
+{
+    func_00237180(theVectors[1]);
+    func_00237180(theVectors[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228C38);
 
