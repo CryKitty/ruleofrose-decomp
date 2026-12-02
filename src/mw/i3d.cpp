@@ -28,7 +28,7 @@ extern unsigned long long *func_002190C8(unsigned long long *, int, int, int, in
 extern void func_00237180(I3dVector);
 extern void func_00227B70(I3dTextureCacheNode *);
 extern unsigned long long *func_0021B600(unsigned long long *, unsigned int);
-extern unsigned long long *func_0021B550(unsigned long long *, int, unsigned long long);
+extern unsigned long long *func_0021B550(unsigned long long *, unsigned long long, unsigned long long);
 extern const int D_00302BA0[0x24];
 extern unsigned long long *func_002192C8(unsigned long long *, unsigned int, unsigned int, unsigned int);
 extern int func_0022B1B0(const char *const *, unsigned int, const char *);
@@ -593,7 +593,24 @@ unsigned long long *func_0021B518(unsigned long long *thePacket, I3dRenderNode *
     return func_0021B4F8(thePacket, func_0021B260(theNode, theIndex));
 }
 
+// NON_MATCHING: 8/19 differ, 8 edits
+#ifdef NON_MATCHING
+unsigned long long *func_0021B550(unsigned long long *thePacket, unsigned long long theRegister,
+                                  unsigned long long theValue)
+{
+    register unsigned long long tag PS2_REG("$15") = 0x1000000000008001ULL;
+    register unsigned long long value PS2_REG("$14");
+
+    thePacket[5] = theRegister;
+    thePacket[2] = tag;
+    value = theValue;
+    thePacket[4] = value;
+    thePacket[3] = 0xE;
+    return func_0021B4D0(thePacket, 2, 0x10, 0) + 4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B550);
+#endif
 
 // NON_MATCHING: 2/12 differ, 2 edits
 #ifdef NON_MATCHING
