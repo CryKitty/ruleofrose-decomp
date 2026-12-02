@@ -2785,7 +2785,17 @@ int func_0022B370(I3rRoot *theRoot)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B388);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B3D8);
+int func_0022B3D8(const I3rRoot *theRoot, const char *theName)
+{
+    const I3rRootInfo *info = theRoot->m_unk10;
+    int index = func_0022B1B0(info->m_unk20, info->m_unk2E, theName);
+    int id = -1;
+
+    if (index >= 0) {
+        id = info->m_unk1C[index];
+    }
+    return id;
+}
 
 int func_0022B428(I3rRoot *theRoot)
 {
