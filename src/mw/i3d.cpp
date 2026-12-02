@@ -2184,7 +2184,16 @@ void func_00227B38(I3dTextureCacheNode *theNode, I3dTextureResource *theResource
     func_00227C58(theResource, theNode);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227B70);
+void func_00227B70(I3dTextureCacheNode *theNode)
+{
+    I3dTextureResource *resource = theNode->m_unk40;
+
+    theNode->m_unk30 = (theNode->m_unk30 & ~0x10U) | 1;
+    if (resource != 0) {
+        func_00227C58(resource, 0);
+        theNode->m_unk40 = 0;
+    }
+}
 
 int func_00227BC0(I3dTextureCacheNode *theNode)
 {
