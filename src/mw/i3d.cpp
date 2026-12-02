@@ -51,7 +51,6 @@ extern float func_002337E0(const I3dVector, const I3dVector, const I3dVector, fl
 extern float func_00233718(const I3dVector, const I3dVector, const I3dVector, float *);
 extern int func_00236168(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern float func_00233650(const I3dVector, const I3dVector, const I3dVector, float *);
-extern unsigned long long *func_0021B4D0(unsigned long long *, int, int, int);
 extern void func_00236D78(I3dMatrix, I3dMatrix, float);
 extern void func_00236E00(I3dMatrix, I3dMatrix, float);
 extern void func_00236E88(I3dMatrix, I3dMatrix, float);
@@ -455,11 +454,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B320);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B490);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B4D0);
-
-unsigned long long *func_0021B4F8(unsigned long long *thePacket, int theFlags)
+unsigned long long *func_0021B4D0(unsigned long long *thePacket, unsigned int theCount,
+                                  unsigned int theTag, const unsigned long long *theNextPacket)
 {
-    return func_0021B4D0(thePacket, 6, 0x30, theFlags);
+    unsigned int count = theCount & 0xFFFF;
+
+    return func_0021B490(thePacket, count, theTag & 0xFF,
+                         (unsigned int)(__SIZE_TYPE__)theNextPacket, 0x11000000, count | 0x50000000);
+}
+
+unsigned long long *func_0021B4F8(unsigned long long *thePacket, const unsigned long long *theNextPacket)
+{
+    return func_0021B4D0(thePacket, 6, 0x30, theNextPacket);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B518);
