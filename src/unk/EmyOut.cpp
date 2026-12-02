@@ -29,6 +29,17 @@ extern "C" int func_00169BAC(int, int, void *, float, float);
 extern "C" void func_001664A4(EmyMain *, int);
 extern "C" void func_001DA130(void *, int, int);
 extern "C" int func_00104394(int, int, int);
+static inline float wrap_angle(float a)
+{
+    if (a < -3.14159265358979323846) {
+        a += 2.0 * 3.14159265358979323846;
+    }
+    if (a > 3.14159265358979323846) {
+        a -= 2.0 * 3.14159265358979323846;
+    }
+    return a;
+}
+#define ABS_F(x) ((x) < 0.0f ? -(x) : (x))
 struct EmySlot154 {
     int m_unk00;
     int m_unk04;
@@ -285,6 +296,24 @@ extern "C" int func_00165734(EmyMain *self)
 
 INCLUDE_ASM("asm/nonmatchings/unk/EmyOut", func_00165794);
 
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1520);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1528);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1530);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1538);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1540);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1548);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1550);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1558);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1560);
+
 extern "C" int func_00165A68()
 {
     if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 1) || !(X_func_001442D4() != 0)) {
@@ -293,7 +322,27 @@ extern "C" int func_00165A68()
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EmyOut", func_00165AA8);
+extern "C" int func_00165AA8(EmyMain *self)
+{
+    float targetPos[4];
+    float selfPos[4];
+    int bit = ((ACHRstat *)self->m_objStat)->m_unk3EC[0] & 1;
+
+    if (bit == 1) {
+        return 0;
+    }
+    MagSystem *sys = &D_006E9840;
+    if ((unsigned int)(sys->func_00118FEC() - 6) < 3U) {
+        func_0016A6B4(targetPos);
+        func_00165280(self, selfPos);
+        float diff = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]) -
+                     sys->m_scene.m_actor[func_001CBE38(&D_007812C0, (unsigned int)self->m_id)].func_0010A650();
+        if (ABS_F(wrap_angle(diff)) < 3.14159265358979323846 / 8.0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 extern "C" int func_00165D38()
 {
@@ -305,19 +354,6 @@ extern "C" int func_00165D38()
 
 // NON_MATCHING: 12/160 differ (size 0x280, game 0x288), 13 edits
 #ifdef NON_MATCHING
-static inline float wrap_angle(float a)
-{
-    if (a < -3.14159265358979323846) {
-        a += 2.0 * 3.14159265358979323846;
-    }
-    if (a > 3.14159265358979323846) {
-        a -= 2.0 * 3.14159265358979323846;
-    }
-    return a;
-}
-
-#define ABS_F(x) ((x) < 0.0f ? -(x) : (x))
-
 extern "C" int func_00165D7C(EmyMain *self)
 {
     float targetPos[4];
@@ -524,42 +560,6 @@ extern "C" int func_00166568(EmyMain *self, int *tbl)
     }
     return tbl[idx];
 }
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1520);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1528);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1530);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1538);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1540);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1548);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1550);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1558);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1560);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1568);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1570);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1578);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1580);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1588);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1590);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1598);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F15A0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F15A8);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F15B0);
 
