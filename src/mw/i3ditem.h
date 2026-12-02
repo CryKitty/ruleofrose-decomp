@@ -34,6 +34,12 @@ typedef struct I3rItemFixupData {
     unsigned int m_unk28;
 } I3rItemFixupData;
 
+typedef struct I3rItemPointerTable {
+    void *m_unk00;
+    void **m_unk04;
+    unsigned int m_count;
+} I3rItemPointerTable;
+
 typedef float I3dVector[4];
 typedef float I3dMatrix[4][4];
 
