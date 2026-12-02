@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern I3dTextureCacheNode *func_00227CC8(I3dTextureCache *, int, I3dTextureCacheNode *);
 extern const I3dMatrix D_00303C60;
 extern const I3dMatrix D_00303C10;
 extern unsigned char D_002DB634;
@@ -26,7 +27,7 @@ extern unsigned long long *func_0021B490(unsigned long long *, unsigned int, uns
                                          unsigned int, unsigned int, unsigned int);
 void func_002372F0(I3dMatrix, const I3dMatrix);
 extern int func_00227C90(I3dTextureResource *);
-extern int func_00228AE0(I3dViewport *);
+extern int func_00228AE0(I3dTextureCache *);
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
 extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
 extern int func_0022A8D8(I3rItem *);
@@ -71,7 +72,7 @@ extern void func_002372D0(float *, const float *);
 extern float D_002DB330[4];
 extern int func_00219C70(I3dClut *);
 extern int func_0022C1F8(I3rItemData *, const char *);
-extern int func_00228970(I3dViewport *);
+extern int func_00228970(I3dTextureCache *);
 extern int func_00223D18(I3dPacketState *, void *);
 extern int func_00223C78(I3dPacketState *, void *);
 void *func_00219D10(I3dClut *, void *, int);
@@ -918,11 +919,11 @@ int func_0021F328(I3dDraw *theDraw, unsigned int theAddress)
     return 0;
 }
 
-int func_0021F338(I3dViewport *theViewports)
+int func_0021F338(I3dTextureCache *theCaches)
 {
-    func_00228970(theViewports);
-    ++theViewports;
-    func_00228970(theViewports);
+    func_00228970(theCaches);
+    ++theCaches;
+    func_00228970(theCaches);
     return 0;
 }
 
@@ -942,11 +943,11 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F7E0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F850);
 
-int func_0021F8C8(I3dViewport *theViewports)
+int func_0021F8C8(I3dTextureCache *theCaches)
 {
-    func_00228AE0(theViewports);
-    ++theViewports;
-    func_00228AE0(theViewports);
+    func_00228AE0(theCaches);
+    ++theCaches;
+    func_00228AE0(theCaches);
     return 0;
 }
 
@@ -1584,27 +1585,30 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228650);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228820);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228920);
-
-int func_00228940(I3dViewport *theViewport, int theX)
+I3dTextureCacheNode *func_00228920(I3dTextureCache *theCache)
 {
-    theViewport->m_unk00 = theX;
-    return func_00228970(theViewport);
+    return func_00227CC8(theCache, theCache->m_unk04, &theCache->m_sentinel);
 }
 
-int func_00228958(I3dViewport *theViewport, int theY)
+int func_00228940(I3dTextureCache *theCache, int value)
 {
-    theViewport->m_unk04 = theY;
-    return func_00228970(theViewport);
+    theCache->m_unk00 = value;
+    return func_00228970(theCache);
+}
+
+int func_00228958(I3dTextureCache *theCache, int value)
+{
+    theCache->m_unk04 = value;
+    return func_00228970(theCache);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228970);
 
-int func_002289E0(I3dViewport *theViewport)
+int func_002289E0(I3dTextureCache *theCache)
 {
-    theViewport->m_unk64 = 0;
-    theViewport->m_unk68 = 0;
-    theViewport->m_unk6C = 0;
+    theCache->m_unk64 = 0;
+    theCache->m_unk68 = 0;
+    theCache->m_unk6C = 0;
     return 0;
 }
 

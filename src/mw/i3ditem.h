@@ -114,11 +114,24 @@ typedef struct I3dTextureCacheLink {
 struct I3dTextureCacheNode {
     I3dTextureCacheLink m_links[6];
     unsigned int m_unk30;
+    unsigned int m_unk34;
+    unsigned int m_unk38;
+    unsigned int m_unk3C;
+    I3dTextureResource *m_unk40;
 };
 
 typedef struct I3dTextureCache {
-    unsigned char m_pad00[0x18];
+    int m_unk00;
+    int m_unk04;
+    unsigned char m_pad08[8];
+    I3dTextureCacheNode *m_unk10;
+    unsigned int m_unk14;
     I3dTextureCacheNode m_sentinel;
+    I3dTextureCacheNode **m_unk5C;
+    unsigned int m_unk60;
+    unsigned int m_unk64;
+    unsigned int m_unk68;
+    unsigned int m_unk6C;
 } I3dTextureCache;
 
 typedef struct I3dPacketEntry {
@@ -168,16 +181,6 @@ typedef struct I3dPacketState {
     unsigned int m_unk24;
     unsigned int m_unk28;
 } I3dPacketState;
-
-/* Viewport layout used when rebuilding the packet state of a pair. */
-typedef struct I3dViewport {
-    int m_unk00;
-    int m_unk04;
-    unsigned char m_pad08[0x5C];
-    unsigned int m_unk64;
-    unsigned int m_unk68;
-    unsigned int m_unk6C;
-} I3dViewport;
 
 typedef struct I3dRenderList {
     int m_unk00;
