@@ -492,7 +492,26 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C1A0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C208);
 
+// NON_MATCHING: 4/25 differ, 4 edits
+#ifdef NON_MATCHING
+unsigned long long *func_0021C270(unsigned long long *thePacket, unsigned long long theVertex0,
+                                  unsigned long long theVertex1, unsigned long long theVertex2,
+                                  unsigned long long theColor)
+{
+    unsigned long long *gif = thePacket + 2;
+
+    *gif++ = 0x6400000000008001ULL;
+    *gif++ = 0xF55510;
+    *gif++ = 0x43;
+    *gif++ = theColor;
+    *gif++ = theVertex0;
+    *gif++ = theVertex1;
+    *gif = theVertex2;
+    return func_0021B4D0(thePacket, 4, 0x10, 0) + 8;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C270);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C2D8);
 
