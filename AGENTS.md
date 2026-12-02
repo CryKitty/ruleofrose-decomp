@@ -71,6 +71,8 @@ Never `work.py --watch` (it never returns).
   `<file>: <func> (NON_MATCHING)` with `-m "Blocker: <kind>: <what differs>"`
   (kind: sched, regs, bnel, hi16, align, size, other). `attempt.py` also logs
   the function in `notes/HARD.md` for the coordinator; do not edit `notes/HARD.md`.
+- `notes/IMPOSSIBLE.md` lists hand-written code (VU0, COP0): it stays INCLUDE_ASM,
+  never write it in C or inline asm.
 - Before work, check `notes/HARD.md` and `notes/IMPOSSIBLE.md`: do not spend tries
   on a function listed there unless your brief names it.
 

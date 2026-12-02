@@ -69,6 +69,10 @@ roadmap: `notes/PROJECT_STATE.md` (Spanish). Setup: `README.md` (English).
 - A function counts as done only when it compiles to identical bytes,
   relocation targets included. Measure with `tools/compiler_id.py`-style scoring;
   never mark near-matches as matched.
+- Hand-written code (VU0 macro mode, COP0/kernel; `tools/impossible.py`,
+  `notes/IMPOSSIBLE.md`) stays `INCLUDE_ASM` and never counts as matched; no
+  inline asm to force it. The port gets a portable C version under the
+  `#else` of `#ifdef TARGET_PS2` (R34, owner's delegation 2026-12-01).
 - Typed members, never fixed offsets: a function is not done if it reads or
   writes a field as `M2C_FIELD(p, int *, 0x58)` or `*(int *)((char *)p +
   0x58)`. Use the class's header (`p->m_radius`); an unknown field gets a

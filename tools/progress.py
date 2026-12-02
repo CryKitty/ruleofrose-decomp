@@ -65,6 +65,23 @@ def main():
         pct = 100 * size_done / size if size else 0
         print(f"{group:12} {files_done:5} / {files:<5} {size_done:9,} / {size:<9,} {pct:6.2f}%")
     print(f"almost: {nm_count} NON_MATCHING attempts ({nm_bytes:,} B) still linked from asm")
+    # Hand-written code (R34, adopted 2026-12-01): VU0 macro and COP0 functions
+    # no C produces (tools/impossible.py, config/impossible.tsv). They stay
+    # INCLUDE_ASM and never count as matched; the port gets portable C for
+    # them under #else of TARGET_PS2. The percentages above stay raw (the
+    # project's history); this line gives each group without them.
+    try:
+        hw = {g: 0 for g in groups}
+        for ln in (ROOT / "config/impossible.tsv").read_text(encoding="utf8").splitlines():
+            p = ln.split("\t")
+            if len(p) >= 4 and not ln.startswith("#") and p[2] in ("vu0", "system"):
+                g = "sdk" if p[0].startswith("sdk/") else "middleware" if p[0].startswith(("mw/", "rx/")) else "game"
+                hw[g] += 4 * int(p[3])
+        print("handwritten (VU0/COP0, never matched): " + ", ".join(
+            f"{g} {hw[g]:,} B -> {100 * groups[g][3] / (groups[g][2] - hw[g]):.2f}% of the rest"
+            for g in groups if hw[g] and groups[g][2] > hw[g]))
+    except (OSError, ValueError) as e:
+        print(f"handwritten: not measured ({e})")
     try:
         import rules_check
         offs = alis = 0
