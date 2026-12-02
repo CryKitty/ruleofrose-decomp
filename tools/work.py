@@ -81,9 +81,20 @@ def start(name, fn, path):
     pre, text = [], include_line(name, fn) + "\n"
     comment = "// m2c has no draft for this function\n"
     old = nm_block(src.read_text(encoding="utf8"), name, fn)
+    # the draft shown: m2c with the file's headers as context (tools/m2c_ctx.py:
+    # p->m_field instead of M2C_FIELD offsets) when it has one; the plain draft
+    # below still feeds the mechanical translation
+    try:
+        import m2c_ctx
+        shown = m2c_ctx.typed_draft(name, fn)
+    except Exception:
+        shown = None
+    if shown or found:
+        h, b = shown or found
+        comment = ("// (typed with the file's headers: tools/m2c_ctx.py)\n" if shown else "") + \
+            "".join(f"// {ln}\n" for ln in (h + "\n" + b + "}").split("\n"))
     if found:
         hdr, body = found
-        comment = "".join(f"// {ln}\n" for ln in (hdr + "\n" + body + "}").split("\n"))
         ctx = auto.Context()
         ctx.funcs, ctx.labels = auto.asm_functions(name), auto.string_labels(name)
         ctx.sigs = auto.signatures(1) if auto.SIGS.exists() else {}

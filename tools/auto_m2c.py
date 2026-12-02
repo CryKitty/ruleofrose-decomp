@@ -116,18 +116,56 @@ def m2c(name, key, flags, context=None, force=False):
     if (force or not out.exists() or out.stat().st_mtime < asm.stat().st_mtime
             or (context and out.stat().st_mtime < context.stat().st_mtime)):
         out.parent.mkdir(parents=True, exist_ok=True)
+        text = asm.read_text(encoding="utf8", errors="replace")
         if "mipsee-gcc-c" in flags:
             # splat names registers 8-15 $t0-$t7; m2c's EE target calls them
             # $a4-$a7 (the fifth to eighth arguments) and $t0-$t3.
-            n32 = WORK / "m2c" / f"{flat(name)}.s"
-            text = re.sub(r"\$(t[0-7])\b", lambda m: "$" + N32[m.group(1)],
-                          asm.read_text(encoding="utf8", errors="replace"))
-            n32.write_text(join_unaligned(text), encoding="utf8")
-            asm = n32
-        r = subprocess.run([sys.executable, "-m", "m2c.main", *flags, str(asm)],
-                           capture_output=True, text=True, encoding="utf8", errors="replace")
+            text = join_unaligned(re.sub(r"\$(t[0-7])\b", lambda m: "$" + N32[m.group(1)], text))
+        # m2c stops at the first instruction it cannot parse, and the whole
+        # file gets no draft (mw/i3d's VU0 code did that to all of its 470
+        # functions): leave out the functions with VU0 macro code (never C:
+        # notes/IMPOSSIBLE.md), then any other function m2c names as failing.
+        text = drop_functions(text, lambda body: VU0_OP.search(body))
+        tmp = WORK / "m2c" / f"{flat(name)}.{key}.s"
+        for _ in range(20):
+            tmp.write_text(text, encoding="utf8")
+            r = subprocess.run([sys.executable, "-m", "m2c.main", *flags, str(tmp)],
+                               capture_output=True, text=True, encoding="utf8", errors="replace")
+            bad = re.search(r"Failed to parse instruction at \S+ line (\d+)", r.stdout)
+            if not bad:
+                break
+            line = int(bad.group(1))
+            text = drop_functions(text, lambda body, start, end: start <= line <= end)
         out.write_text(r.stdout, encoding="utf8")
     return out.read_text(encoding="utf8")
+
+
+VU0_OP = re.compile(r"^\s*(?:/\*.*?\*/)?\s*(?:lqc2|sqc2|qmtc2|qmfc2|ctc2|cfc2|vcallms\w*|bc2\w*|v[a-z0-9]+(?:\.[xyzw]+)?)\s",
+                    re.M)
+
+
+def drop_functions(text, bad):
+    """text without the glabel ... endlabel blocks bad(body) or
+    bad(body, first line, last line) (1-based lines of the block) is true for."""
+    lines = text.split("\n")
+    out, i = [], 0
+    two = bad.__code__.co_argcount == 3
+    while i < len(lines):
+        m = re.match(r"^glabel (\S+)", lines[i])
+        if m:
+            j = i
+            while j < len(lines) and not lines[j].startswith(f"endlabel {m.group(1)}"):
+                j += 1
+            body = "\n".join(lines[i:j + 1])
+            if (bad(body, i + 1, j + 1) if two else bad(body)):
+                i = j + 1
+                continue
+            out.extend(lines[i:j + 1])
+            i = j + 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out)
 
 
 SAVED = re.compile(r"\$(s[0-7]|fp|ra|gp|f2[0-9]|f3[01]), (0x[0-9A-Fa-f]+|\d+)\(\$sp\)")
