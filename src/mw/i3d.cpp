@@ -3296,7 +3296,26 @@ void func_002369F0(I3dVector theOut, const I3dVector theIn, float theScale)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002369F0);
 #endif
 
+// NON_MATCHING: 25/25 differ, 38 edits
+#ifdef NON_MATCHING
+void func_00236A08(I3dVector theOut, const I3dMatrix theMatrix, const I3dVector theIn)
+{
+    float x = theIn[0], y = theIn[1], z = theIn[2], w = theIn[3];
+    union {
+        I3dVector lanes;
+        u_long128 quadword;
+    } result;
+    int lane;
+
+    for (lane = 0; lane < 4; ++lane) {
+        result.lanes[lane] = ((theMatrix[0][lane] * x + theMatrix[1][lane] * y) +
+                  theMatrix[2][lane] * z) + theMatrix[3][lane] * w;
+    }
+    *(u_long128 *)theOut = result.quadword;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236A08);
+#endif
 
 // NON_MATCHING: 16/17 differ, 28 edits
 #ifdef NON_MATCHING
