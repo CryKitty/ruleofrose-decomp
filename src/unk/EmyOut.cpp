@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/gamman.h"
 #include "game/gamtrg.h"
+#include "mag/magsystem.h"
 extern EmyManager D_007B2140;
 extern "C" void func_001DA228(void *, int, void *);
 extern "C" void func_001DA740(void *, int, ...);
@@ -54,7 +55,7 @@ struct EmyEntry24 {
 };
 
 extern EmyEntry24 D_002F18B8[];
-extern int D_006E9840;
+extern MagSystem D_006E9840;
 extern int D_007A3350;
 extern int vtbl_EmyOut asm("_vt$6EmyOut");
 
@@ -70,7 +71,8 @@ extern "C" void X_func_00168478(EmyOut *) asm("func_00168478");
 extern "C" void X_func_00168520(EmyOut *) asm("func_00168520");
 extern "C" void X_func_0016913C(EmyOut *) asm("func_0016913C");
 extern "C" void X_func_00169A98(void *, void *, float) asm("func_00169A98");
-extern "C" void X_func_0016A6B4(void *) asm("func_0016A6B4");
+extern "C" void func_0016A6B4(void *);
+extern "C" float func_0026CB00(float, float);
 extern "C" int X_func_001CBEDC(void *, int) asm("func_001CBEDC");
 extern "C" void X_func_001DA130(void *, int, int) asm("func_001DA130");
 extern "C" void X_func_00202F60(void *) asm("func_00202F60");
@@ -301,7 +303,46 @@ extern "C" int func_00165D38()
     return 0;
 }
 
+// NON_MATCHING: 12/160 differ (size 0x280, game 0x288), 13 edits
+#ifdef NON_MATCHING
+static inline float wrap_angle(float a)
+{
+    if (a < -3.14159265358979323846) {
+        a += 2.0 * 3.14159265358979323846;
+    }
+    if (a > 3.14159265358979323846) {
+        a -= 2.0 * 3.14159265358979323846;
+    }
+    return a;
+}
+
+#define ABS_F(x) ((x) < 0.0f ? -(x) : (x))
+
+extern "C" int func_00165D7C(EmyMain *self)
+{
+    float targetPos[4];
+    float selfPos[4];
+    int bit = ((ACHRstat *)self->m_objStat)->m_unk3EC[0] & 1;
+
+    if (bit == 1) {
+        return 0;
+    }
+    MagSystem *sys = &D_006E9840;
+    if (sys->func_00118FEC() != 7) {
+        return 0;
+    }
+    func_00165280(self, selfPos);
+    func_0016A6B4(targetPos);
+    float diff = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]) -
+                 sys->m_scene.m_actor[func_001CBE38(&D_007812C0, (unsigned int)self->m_id)].func_0010A650();
+    if (ABS_F(wrap_angle(diff)) > 0.0) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/EmyOut", func_00165D7C);
+#endif
 
 extern "C" void func_00166004(EmyMain *self)
 {
@@ -311,7 +352,7 @@ extern "C" void func_00166004(EmyMain *self)
     } stack;
 
     func_00165280(self, (float *)&stack);
-    X_func_0016A6B4(&stack.sp10);
+    func_0016A6B4(&stack.sp10);
     X_func_00169A98(&stack, &stack.sp10, 60.0f);
 }
 
