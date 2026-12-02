@@ -842,7 +842,11 @@ unsigned int func_0021F320(I3dDraw *theDraw)
     return theDraw->m_unkF4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F328);
+int func_0021F328(I3dDraw *theDraw, unsigned int theAddress)
+{
+    theDraw->m_unkF4 = theAddress;
+    return 0;
+}
 
 int func_0021F338(I3dViewport *theViewports)
 {
