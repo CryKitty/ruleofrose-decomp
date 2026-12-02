@@ -3337,7 +3337,22 @@ void func_00236AC8(I3dVector theOut, const I3dVector theIn, float theMin, float 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AC8);
 #endif
 
+// NON_MATCHING: 16/17 differ, 26 edits
+#ifdef NON_MATCHING
+void func_00236AF0(I3dVector theOut, const I3dVector theLeft, const I3dVector theRight)
+{
+    float x = theLeft[1] * theRight[2] - theLeft[2] * theRight[1];
+    float y = theLeft[2] * theRight[0] - theLeft[0] * theRight[2];
+    float z = theLeft[0] * theRight[1] - theLeft[1] * theRight[0];
+
+    theOut[3] = 0.0f;
+    theOut[0] = x;
+    theOut[1] = y;
+    theOut[2] = z;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AF0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B10);
 
