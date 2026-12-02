@@ -54,7 +54,25 @@ typedef struct tag_I3rRoot_s {
 typedef struct I3dClut I3dClut;
 typedef struct I3dTextureResource I3dTextureResource;
 
-typedef struct I3dPacketState I3dPacketState;
+typedef struct I3dPacketEntry {
+    unsigned char m_pad00[0x8];
+    unsigned char *m_unk08;
+    unsigned char *m_unk0C;
+} I3dPacketEntry;
+
+typedef struct I3dPacketBuffer {
+    unsigned char m_pad00[0xF4];
+    unsigned int m_unkF4;
+} I3dPacketBuffer;
+
+typedef struct I3dPacketState {
+    unsigned char m_pad00[0x10];
+    I3dPacketBuffer *m_unk10;
+    unsigned char m_pad14[0xC];
+    I3dPacketEntry *m_unk20;
+    unsigned char m_pad24[0x4];
+    unsigned int m_unk28;
+} I3dPacketState;
 
 /* Viewport prefix used when rebuilding its packet state. */
 typedef struct I3dViewport {

@@ -797,7 +797,23 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A20);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223A68);
 
+// NON_MATCHING: 6/12 differ, 5 edits
+#ifdef NON_MATCHING
+int func_00223AA8(I3dPacketState *theState, unsigned char *thePacketEnd)
+{
+    I3dPacketEntry *entry = theState->m_unk20;
+
+    unsigned int length = thePacketEnd - entry->m_unk08;
+
+    entry->m_unk0C = thePacketEnd;
+    theState->m_unk28 += length;
+    thePacketEnd += 0x10;
+    theState->m_unk10->m_unkF4 = (__SIZE_TYPE__)thePacketEnd;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223AA8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223AD8);
 
