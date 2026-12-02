@@ -1806,7 +1806,18 @@ I3rItemData *func_0022CFE0(I3rItem *theItem) { return theItem->m_data; }
 
 int func_0022CFE8(I3rItem *theItem) { return theItem->m_data[0].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022CFF8);
+void func_0022CFF8(I3rItemData *theData)
+{
+    if (theData[0].m_entries != 0) {
+        theData[0].m_entries = (I3rItemEntry *)((__SIZE_TYPE__)theData[0].m_entries - (__SIZE_TYPE__)theData);
+    }
+    if (theData[0].m_unkC != 0) {
+        theData[0].m_unkC -= (__SIZE_TYPE__)theData;
+    }
+    if (theData[1].m_unk0 != 0) {
+        theData[1].m_unk0 -= (__SIZE_TYPE__)theData;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D030);
 
