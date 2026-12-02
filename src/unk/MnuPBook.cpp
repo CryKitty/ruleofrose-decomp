@@ -2,40 +2,46 @@
 #include "unk/mnuBase.h"
 #include "bed/bedpfh.h"
 #include "bed/bedpad.h"
+#include "bed/bedmemory.h"
+#include "dog/dogtexinfo.h"
+#include "sdk/string.h"
+#include "sdk/math.h"
+#include "mw/i3d.h"
 extern "C" void func_00192E94(MnuBase *, float, float);
 extern "C" void func_0019381C(MnuBase *);
 extern "C" int func_00279C98(char *, const char *, ...);
 extern "C" void func_00192BA4(MnuPBook *, int, int, int, int, int);
 extern "C" int func_001D83D0(void *, int, int, int);
 extern "C" void func_00196EA4(MnuPBook *);
+extern "C" int func_00131550(int);
+extern "C" int func_00192F3C(MnuBase *);
+extern "C" int func_00131184(int, int, int, int);
+extern "C" int func_001311BC(int, int, int, int);
 
 // still used by func_00193A1C and func_00194148 (their typed versions do not match yet)
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int Xiii_func_001874F4(int, int) asm("func_001874F4");
-extern "C" int Xiiu_func_001348B0(int, unsigned int) asm("func_001348B0");
-extern "C" int Xiiuii_func_00134AB8(int, unsigned int, int, int) asm("func_00134AB8");
-extern "C" int Xii_func_0018741C(int) asm("func_0018741C");
-extern "C" void Xiiiii_func_001874F4(int, int, int, int) asm("func_001874F4");
-extern "C" int Xiiii_func_001C51E0(int, int, int) asm("func_001C51E0");
-extern "C" int Xiiiii_func_0019844C(int, int, int, int) asm("func_0019844C");
-extern "C" int Xiiiii_func_001C5168(int, int, int, int) asm("func_001C5168");
-extern "C" int Xiiiiii_func_00134730(int, int, int, int, int) asm("func_00134730");
-extern "C" int Xiiu_func_00135594(int, unsigned int) asm("func_00135594");
-extern "C" int Xiiui_func_00135418(int, unsigned int, int) asm("func_00135418");
-extern "C" int Xiiui_func_00135494(int, unsigned int, int) asm("func_00135494");
-extern "C" int Xiiuiii_func_00134A00(int, unsigned int, int, int, int) asm("func_00134A00");
-extern "C" int Xiiuiiii_func_00134CD0(int, unsigned int, int, int, int, int) asm("func_00134CD0");
-extern "C" int Xiu_func_001832E8(unsigned int) asm("func_001832E8");
+extern "C" int func_001348B0(int, unsigned int);
+extern "C" int func_00134AB8(int, unsigned int, int, int);
+extern "C" int func_0018741C(int);
+extern "C" void func_001874F4(int, int, int, int);
+extern "C" int func_001C51E0(int, int, int);
+extern "C" int func_0019844C(int, int, int, int);
+extern "C" int func_001C5168(int, int, int, int);
+extern "C" int func_00134730(int, int, int, int, int);
+extern "C" int func_00135594(int, unsigned int);
+extern "C" int func_00135418(int, unsigned int, int);
+extern "C" int func_00135494(int, unsigned int, int);
+extern "C" int func_00134A00(int, unsigned int, int, int, int);
+extern "C" int func_00134CD0(int, unsigned int, int, int, int, int);
 extern int D_002F80F0;
 struct PBookPageLabel { char text[3]; };
-extern "C" float Xfi_getLeftX__C6BedPad(int) asm("getLeftX__C6BedPad");
-extern "C" int Xii_func_001874AC(int) asm("func_001874AC");
-extern "C" int Xiii_func_0017F8FC(int, int) asm("func_0017F8FC");
-extern "C" int Xiii_func_00198318(int, int) asm("func_00198318");
-extern "C" int Xiiii_func_00197F18(int, int, int) asm("func_00197F18");
-extern "C" int Xiiiii_func_001C5094(int, int, int, int) asm("func_001C5094");
-extern "C" void Xiiu_func_001985B0(int, unsigned int) asm("func_001985B0");
-extern "C" int Xiiui_func_001351B0(int, unsigned int, int) asm("func_001351B0");
+extern "C" int func_001874AC(int);
+extern "C" int func_0017F8FC(int, int);
+extern "C" int func_00198318(int, int);
+extern "C" void func_00197F18(MnuPBook *, int, int);
+extern "C" int func_001C5094(int, int, int, int);
+extern "C" void func_001985B0(int, unsigned int);
+extern "C" int func_001351B0(int, unsigned int, int);
 extern int D_007B2580;
 static inline int PBookButton(unsigned int buttons, int bit)
 {
@@ -45,27 +51,26 @@ struct PBookMapCoords { float v[8]; };
 struct PBookMapTable { PBookMapCoords row[13]; };
 extern PBookMapTable D_002F7DC0;
 extern int D_00298EE0;
-extern "C" int Xii_func_001C6C38(int) asm("func_001C6C38");
-extern "C" int Xii_func_001DBD90(int) asm("func_001DBD90");
-extern "C" int Xii_func_001C6C28(int) asm("func_001C6C28");
-extern "C" int Xiii_func_0017EA44(int, int) asm("func_0017EA44");
+extern "C" int func_001C6C38(int);
+extern "C" int func_001DBD90(int);
+extern "C" int func_001C6C28(int);
+extern "C" int func_0017EA44(int, int);
 static inline int PBookMapObject(int game)
 {
     return game + 0x18C00;
 }
-extern "C" int Xiiiii_func_00197E68(int, int, int, int) asm("func_00197E68");
-extern "C" int Xiii_func_001943D8(int, int) asm("func_001943D8");
-extern "C" void X_func_00193868_v1(int) asm("func_00193868");
-extern "C" void X_func_001348B0_v1(int, int) asm("func_001348B0");
-extern "C" void X_func_00187464_v1(int) asm("func_00187464");
-extern "C" void X_func_00194688_v1(int) asm("func_00194688");
-extern "C" void X_mnuBase__vfunc_03_v1(int) asm("mnuBase__vfunc_03");
+extern "C" void func_00197E68(MnuPBook *, int, int, int);
+extern "C" int func_001943D8(MnuBase *, int);
+extern "C" void func_00193868(int);
+extern "C" void func_00187464(int);
+extern "C" void func_00194688(char *);
+extern "C" void mnuBase__vfunc_03(void *);
 struct __attribute__((aligned(4))) PBookMnuMapName {
     char m_pad[0x24];
     char m_name[0x17];
 };
-extern "C" int Xii_func_00192AC0_ctor(int) asm("func_00192AC0");
-extern "C" int Xii_func_0018330C_ctor(int) asm("func_0018330C");
+extern "C" void func_00192AC0(MnuBase *);
+extern "C" void func_0018330C(MnuMsgWin *);
 extern int vtbl_MnuMap_ctor asm("_vt$6MnuMap");
 struct PBookHdr {
     int unk00;
@@ -86,10 +91,8 @@ struct PBookElem20 {
     char *unk00;
     int pad[7];
 };
-extern "C" PBookHdr **Xp_func_0022AED8(void *, int) asm("func_0022AED8");
-extern "C" PBookItem **Xp_func_0022AAD0(PBookHdr **, int) asm("func_0022AAD0");
-extern "C" int Xiii_func_001959EC(int, int) asm("func_001959EC");
-extern "C" int Xiiii_func_00193FEC(int, int, int) asm("func_00193FEC");
+extern "C" void func_001959EC(MnuMap *, float *);
+extern "C" void func_00193FEC(MnuBase *, int, int);
 struct m2c_v10C_50_i {
     char pad[268];
     virtual void v1();
@@ -103,71 +106,24 @@ struct m2c_v10C_50_i {
     virtual void v9();
     virtual void v10();
 };
-extern "C" void X_func_00192BA4(int, int, int, int, int, int) asm("func_00192BA4");
-extern "C" void X_func_001949BC(int) asm("func_001949BC");
-extern "C" float Xff_cosf(float) asm("cosf");
-extern "C" int Xii_func_0019381C(int) asm("func_0019381C");
-extern "C" int Xiiff_func_00192E94(int, float, float) asm("func_00192E94");
+extern "C" void func_001949BC(MnuMap *);
 struct MnuTexCtx {
     int m_unk00;
     int m_unk04;
     int m_unk08;
 };
-extern "C" int Xii_func_00194688(int) asm("func_00194688");
-extern "C" int Xiii_func_00193F74(int, int) asm("func_00193F74");
-extern "C" int Xiiii_memset(int, int, int) asm("memset");
-extern "C" int Xiiiii_func_0019397C(int, int, int, int) asm("func_0019397C");
+extern "C" void func_00193F74(int, int);
+extern "C" void func_0019397C(MnuBase *, char *, int, int);
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_alloc__9BedMemoryii(...) asm("alloc__9BedMemoryii");
-extern "C" int X_free__9BedMemoryPv(...) asm("free__9BedMemoryPv");
-extern "C" int X_func_00134730(...) asm("func_00134730");
-extern "C" int X_func_001348B0(...) asm("func_001348B0");
-extern "C" int X_func_00134A00(...) asm("func_00134A00");
-extern "C" int X_func_00134AB8(...) asm("func_00134AB8");
-extern "C" int X_func_00134CD0(...) asm("func_00134CD0");
-extern "C" int X_func_001351B0(...) asm("func_001351B0");
-extern "C" int X_func_00135418(...) asm("func_00135418");
-extern "C" int X_func_00135494(...) asm("func_00135494");
-extern "C" int X_func_00135594(...) asm("func_00135594");
-extern "C" int X_func_001832E8(...) asm("func_001832E8");
-extern "C" int X_func_00187464(...) asm("func_00187464");
-extern "C" int X_func_001874F4(...) asm("func_001874F4");
-extern "C" int X_func_00192E94(...) asm("func_00192E94");
-extern "C" int X_func_0019381C(...) asm("func_0019381C");
-extern "C" int X_func_00193868(...) asm("func_00193868");
-extern "C" int X_func_0019397C(...) asm("func_0019397C");
-extern "C" int X_func_00193E20(...) asm("func_00193E20");
-extern "C" int X_func_00193F74(...) asm("func_00193F74");
-extern "C" int X_func_00193FEC(...) asm("func_00193FEC");
-extern "C" int X_func_001940A4(...) asm("func_001940A4");
-extern "C" int X_func_001943D8(...) asm("func_001943D8");
-extern "C" int X_func_00194588(...) asm("func_00194588");
-extern "C" int X_func_00194688(...) asm("func_00194688");
-extern "C" int X_func_00197E68(...) asm("func_00197E68");
-extern "C" int X_func_001C5094(...) asm("func_001C5094");
-extern "C" int X_func_001C5168(...) asm("func_001C5168");
-extern "C" int X_func_001C51E0(...) asm("func_001C51E0");
-extern "C" int X_func_0021A5B0(...) asm("func_0021A5B0");
-extern "C" int X_func_0021A700(...) asm("func_0021A700");
-extern "C" int X_func_0022AED8(...) asm("func_0022AED8");
-extern "C" int X_func_0022B330(...) asm("func_0022B330");
-extern "C" int X_func_0022B350(...) asm("func_0022B350");
-extern "C" int X_func_0022B370(...) asm("func_0022B370");
-extern "C" int X_func_0022B3D8(...) asm("func_0022B3D8");
-extern "C" int X_func_0022B6F8(...) asm("func_0022B6F8");
-extern "C" int X_func_0022B730(...) asm("func_0022B730");
-extern "C" int X_memcpy(...) asm("memcpy");
-extern "C" int X_memmove(...) asm("memmove");
-extern "C" int X_memset(...) asm("memset");
-extern "C" int X_mnuBase__vfunc_03(...) asm("mnuBase__vfunc_03");
-extern "C" int X_releaseTex__10DogTexInfoi(...) asm("releaseTex__10DogTexInfoi");
-extern "C" int X_strcpy(...) asm("strcpy");
+extern "C" char *func_00194588(unsigned int);
+extern "C" void func_0022B350(int);
+extern "C" int X_func_0022B6F8(int, int, int) asm("func_0022B6F8");
+extern "C" int X_func_0022B730(int, int) asm("func_0022B730");
 extern int D_0029BFB4;
 extern int D_0029C0F8;
 extern int D_006E9800;
 extern int D_007812C0;
 
-extern "C" void X_strcpy_pv(char *dst, char *src) asm("strcpy");
 
 extern "C" void func_0019397C(MnuBase *arg0, char *arg1, int arg2, int arg3)
 {
@@ -188,24 +144,12 @@ extern "C" void func_0019397C(MnuBase *arg0, char *arg1, int arg2, int arg3)
         }
         p++;
     }
-    X_strcpy_pv(p->m_name, arg1);
+    strcpy(p->m_name, arg1);
     p->m_type = arg2;
     p->m_slotIdx = arg3;
     arg0->m_resUsed = arg0->m_resUsed + 1;
 }
 
-extern "C" int X_func_0022B518(...) asm("func_0022B518");
-extern "C" float Xfi_func_0022E958(int) asm("func_0022E958");
-extern "C" int Xii_clear__6BedPfh(int) asm("clear__6BedPfh");
-extern "C" int Xii_func_00194588(int) asm("func_00194588");
-extern "C" int Xiii_func_00193E20_queue(MnuBase *, int) asm("func_00193E20");
-extern "C" int Xiii_func_001BE564(void *, int) asm("func_001BE564");
-extern "C" int Xiii_getIndex__C6BedPfhPCc(int, int) asm("getIndex__C6BedPfhPCc");
-extern "C" int Xiii_setTop__6BedPfhPv(int, int) asm("setTop__6BedPfhPv");
-extern "C" int Xiiii_func_001BE524__10FileReaderP11FileReadReqi(void *, void *, int) asm("func_001BE524__10FileReaderP11FileReadReqi");
-extern "C" int Xiiii_memmove_queue(void *, void *, int) asm("memmove");
-extern "C" int Xiiiiii_loadTM2__10DogTexInfoPCcPvii(int, const char *, int, int, int) asm("loadTM2__10DogTexInfoPCcPvii");
-extern "C" char *Xpi_func_00194588(int) asm("func_00194588");
 // NON_MATCHING: 2/192 differ, 2 edits
 #ifdef NON_MATCHING
 #include "dog/dogtexinfo.h"
@@ -341,8 +285,8 @@ block_19:
 INCLUDE_ASM("asm/nonmatchings/unk/MnuPBook", func_00193A1C);
 #endif
 
-extern "C" int Xiii_func_00193E20(MnuBase *, int) asm("func_00193E20");
-extern "C" int Xiiii_memmove(void *, void *, int) asm("memmove");
+extern "C" void func_00193E20(MnuBase *, int);
+extern "C" void *memmove(void *, const void *, unsigned int);
 extern "C" void func_00193D1C(MnuBase *arg0, int arg1, int arg2)
 {
     register MnuResSlot *p PS2_REG("$3");
@@ -366,9 +310,9 @@ extern "C" void func_00193D1C(MnuBase *arg0, int arg1, int arg2)
     do {
         if ((p->m_type & 0xF) == arg1) {
             if (p->m_slotIdx == arg2) {
-                Xiii_func_00193E20(arg0, i);
+                func_00193E20(arg0, i);
                 p = &arg0->m_resSlots[i];
-                Xiiii_memmove(p, p + 1, (arg0->m_resUsed - i) * 0x30 - 0x30);
+                memmove(p, p + 1, (arg0->m_resUsed - i) * 0x30 - 0x30);
                 arg0->m_resUsed = arg0->m_resUsed - 1;
                 return;
             }
@@ -398,7 +342,7 @@ extern "C" void func_00193E20(MnuBase *arg0, int arg1)
     temp_s0 = &arg0->m_resSlots[arg1];
     temp_v0 = temp_s0->m_unk00;
     if (temp_v0 != 0) {
-        Xii_func_00194688(temp_v0);
+        func_00194688((char *)temp_v0);
         temp_s0->m_unk00 = 0;
     }
     temp_s0->m_unk04 = 0;
@@ -420,7 +364,7 @@ extern "C" int func_00193E7C(MnuBase *arg0, int arg1, int *arg2)
     pfh.setTop(arg0->m_readBuf);
     int idx = pfh.getIndex((const char *)arg1);
     int size = pfh.getFileSize(idx);
-    int result = X_func_00194588(size);
+    int result = (int)func_00194588(size);
     arg0->m_fileReq.m_unk14 = 0;
     arg0->m_fileReq.m_offset = pfh.getFileOffset(idx);
     arg0->m_fileReq.m_size = size;
@@ -435,7 +379,7 @@ extern "C" int func_00193E7C(MnuBase *arg0, int arg1, int *arg2)
 extern "C" void func_00193F74(int arg0, int arg1)
 {
     if (arg1 != 0) {
-        X_func_00194688(arg1);
+        func_00194688((char *)arg1);
     }
 }
 
@@ -448,9 +392,9 @@ extern "C" void func_00193F98(MnuBase *arg0, int arg1)
     temp_s0 = (MnuModelSlot *)((arg1 << 5) + (int)arg0->m_models);
     temp_v0 = temp_s0->m_data;
     if (temp_v0 != 0) {
-        Xiii_func_00193F74((int)arg0, (int)temp_v0);
-        Xii_func_00194688(temp_s0->m_unk04);
-        Xiiii_memset((int)temp_s0, 0, 0x20);
+        func_00193F74((int)arg0, (int)temp_v0);
+        func_00194688((char *)temp_s0->m_unk04);
+        memset((void *)temp_s0, 0, 0x20);
     }
 }
 
@@ -474,8 +418,8 @@ extern "C" void func_00193FEC(MnuBase *arg0, int arg1, int arg2)
     if (temp_v0 > 0) {
         do {
             short *out;
-            temp_a0 = X_func_0022B3D8(temp_s1->m_data,
-                                      X_func_0022B730(temp_s3->m_unk00, var_s2 & 0xFFFF));
+            temp_a0 = func_0022B3D8(temp_s1->m_data,
+                                      (const char *)X_func_0022B730(temp_s3->m_unk00, var_s2 & 0xFFFF));
             out = (short *)(var_s2 * 2 + temp_s1->m_unk10 + 2);
             var_s2++;
             if (temp_a0 >= 0) {
@@ -538,20 +482,20 @@ extern "C" int func_00194148(int arg0, int arg1, int arg2)
     if (M2C_FIELD(M2C_FIELD(self, int *, 0x94) + temp_s1, int *, 0) == 0) {
         return 0;
     }
-    if (X_func_001940A4(self, temp_s0, temp_s0) != temp_s0) {
+    if (func_001940A4((MnuBase *)self, temp_s0, temp_s0) != temp_s0) {
         return 0;
     }
     base = M2C_FIELD(self, int *, 0x94);
     temp_s3 = base + temp_s1;
     temp_s2 = base + (temp_s0 << 5);
-    X_func_0022B350(M2C_FIELD(temp_s3, int *, 0));
-    n = X_func_00194588(M2C_FIELD(temp_s3, int *, 0x14));
+    func_0022B350(M2C_FIELD(temp_s3, int *, 0));
+    n = (int)func_00194588(M2C_FIELD(temp_s3, int *, 0x14));
     M2C_FIELD(temp_s2, int *, 0) = n;
-    X_memcpy(n, M2C_FIELD(temp_s3, int *, 0), M2C_FIELD(temp_s3, int *, 0x14));
-    X_func_0022B330(M2C_FIELD(temp_s2, int *, 0));
+    memcpy((void *)n, (const void *)M2C_FIELD(temp_s3, int *, 0), (unsigned int)M2C_FIELD(temp_s3, int *, 0x14));
+    func_0022B330((tag_I3rRoot_s *)M2C_FIELD(temp_s2, int *, 0));
     M2C_FIELD(temp_s2, int *, 0x14) = M2C_FIELD(temp_s3, int *, 0x14);
-    n = X_func_0022B370(M2C_FIELD(temp_s2, int *, 0));
-    p = X_func_00194588((n * 89) << 1);
+    n = func_0022B370((tag_I3rRoot_s *)M2C_FIELD(temp_s2, int *, 0));
+    p = (int)func_00194588((n * 89) << 1);
     M2C_FIELD(temp_s2, int *, 4) = p;
     p = p + n * 48;
     M2C_FIELD(temp_s2, int *, 8) = p;
@@ -559,9 +503,9 @@ extern "C" int func_00194148(int arg0, int arg1, int arg2)
     M2C_FIELD(temp_s2, int *, 0xC) = p;
     p = p + n * 64;
     M2C_FIELD(temp_s2, int *, 0x10) = p;
-    X_func_0021A5B0(M2C_FIELD(temp_s2, int *, 0), M2C_FIELD(M2C_FIELD(self, int *, 0xC), int *, 8), M2C_FIELD(M2C_FIELD(self, int *, 0xC), int *, 4));
-    X_func_0021A700(M2C_FIELD(temp_s2, int *, 0), M2C_FIELD(temp_s2, int *, 8));
-    X_func_0022B330(M2C_FIELD(temp_s3, int *, 0));
+    func_0021A5B0((tag_I3rRoot_s *)M2C_FIELD(temp_s2, int *, 0), (const tag_I3dTexInfo_s *)M2C_FIELD(M2C_FIELD(self, int *, 0xC), int *, 8), M2C_FIELD(M2C_FIELD(self, int *, 0xC), int *, 4));
+    func_0021A700((tag_I3rRoot_s *)M2C_FIELD(temp_s2, int *, 0), (void *)M2C_FIELD(temp_s2, int *, 8));
+    func_0022B330((tag_I3rRoot_s *)M2C_FIELD(temp_s3, int *, 0));
     return 1;
 }
 #else
@@ -576,8 +520,8 @@ extern "C" void func_00194280(MnuBase *arg0, int arg1)
     temp_s0 = (MnuAnimSlot *)((arg1 * 0x10) + (int)arg0->m_animSlots);
     temp_v0 = temp_s0->m_unk00;
     if (temp_v0 != 0) {
-        Xiii_func_00193F74((int)arg0, temp_v0);
-        Xiiii_memset((int)temp_s0, 0, 0x10);
+        func_00193F74((int)arg0, temp_v0);
+        memset((void *)temp_s0, 0, 0x10);
     }
 }
 
@@ -618,10 +562,10 @@ extern "C" void func_00194370(MnuBase *arg0, int arg1)
 {
     MnuTexSlot *temp_s0;
 
-    if (X_func_001943D8() != 0) {
+    if (func_001943D8(arg0, arg1) != 0) {
         temp_s0 = &arg0->m_texSlots[arg1];
-        X_releaseTex__10DogTexInfoi(arg0->m_unk0C, temp_s0->m_texId);
-        X_func_00193F74(arg0, temp_s0->m_unk00);
+        ((DogTexInfo *)arg0->m_unk0C)->releaseTex(temp_s0->m_texId);
+        func_00193F74((int)arg0, temp_s0->m_unk00);
         temp_s0->m_unk00 = 0;
         temp_s0->m_unk04 = 0;
         temp_s0->m_texId = -1;
@@ -659,7 +603,7 @@ extern "C" int func_00194404(MnuBase *arg0, int arg1, int arg2)
         limit = self->m_texSlotNum;
     }
     while (idx < limit) {
-        if (Xiii_func_001943D8((int)self, idx) == 0) {
+        if (func_001943D8(self, idx) == 0) {
             count = self->m_resUsed;
             i = 0;
             p = self->m_resSlots;
@@ -692,9 +636,9 @@ extern "C" void func_001944D0()
 {
     int temp_v0;
 
-    temp_v0 = X_alloc__9BedMemoryii((int)&D_006E9800, 0x100800, -1);
+    temp_v0 = (int)((BedMemory *)&D_006E9800)->alloc(0x100800, -1);
     D_0029BFB4 = temp_v0;
-    X_memset(temp_v0, 0, 0x100800);
+    memset((void *)temp_v0, 0, 0x100800);
     ((PBookHeapEnt *)D_0029BFB4)->top = (char *)(D_0029BFB4 + 0x800);
     ((PBookHeapEnt *)D_0029BFB4)->size = 0x100000;
     ((PBookHeapEnt *)D_0029BFB4)->flags = 1;
@@ -704,7 +648,7 @@ extern "C" void func_001944D0()
 extern "C" void func_00194548()
 {
     if (D_0029BFB4 != 0) {
-        X_free__9BedMemoryPv((int)&D_006E9800, D_0029BFB4);
+        ((BedMemory *)&D_006E9800)->free((void *)D_0029BFB4);
         D_0029BFB4 = 0;
     }
 }
@@ -823,10 +767,10 @@ extern "C" void func_001947A4(MnuMap *arg0)
     register MnuMap *self PS2_REG("$16") = arg0;
     register char *p PS2_REG("$17") = (char *)self->m_msgWin;
     int i = 1;
-    Xii_func_00192AC0_ctor((int)self);
+    func_00192AC0(self);
     *(int **)((char *)self + 0x10C) = &vtbl_MnuMap_ctor;
     do {
-        Xii_func_0018330C_ctor((int)p);
+        func_0018330C((MnuMsgWin *)p);
         p += 0x3BC;
         i -= 1;
     } while (i != -1);
@@ -837,27 +781,29 @@ extern "C" void func_001947A4(MnuMap *arg0)
     self->m_unk148 = i;
 }
 
-extern "C" void X_MnuMap__vfunc_03_v1(void *) asm("MnuMap__vfunc_03");
+extern "C" void MnuMap__vfunc_03(MnuMap *);
 extern "C" void X___builtin_delete_vm(void *) asm("__builtin_delete");
-extern "C" void X_func_00183B24_v1(void *, int) asm("func_00183B24");
-extern "C" void X_mnuBase__vfunc_01_v1(void *, int) asm("mnuBase__vfunc_01");
+extern "C" void func_00183B24(void *, int);
+extern "C" void mnuBase__vfunc_01(void *, int);
+
+
 extern int vtbl_MnuMap_v1 asm("_vt$6MnuMap");
 
 extern "C" void MnuMap__vfunc_01(char *arg0, int arg1)
 {
     char *start = arg0 + 0x150;
     *(void **)(arg0 + 0x10C) = &vtbl_MnuMap_v1;
-    X_MnuMap__vfunc_03_v1(arg0);
+    MnuMap__vfunc_03((MnuMap *)arg0);
     if (start != 0) {
         char *p = arg0 + 0x8C8;
         if (start != p) {
             do {
                 p -= 0x3BC;
-                X_func_00183B24_v1(p, 2);
+                func_00183B24(p, 2);
             } while (start != p);
         }
     }
-    X_mnuBase__vfunc_01_v1(arg0, 0);
+    mnuBase__vfunc_01(arg0, 0);
     if (arg1 & 1) {
         return X___builtin_delete_vm(arg0);
     }
@@ -865,10 +811,10 @@ extern "C" void MnuMap__vfunc_01(char *arg0, int arg1)
 
 extern "C" void MnuMap__vfunc_02(MnuMap *arg0, int arg1)
 {
-    X_func_00192BA4((int)arg0, arg1, 0x1B, 0, 0, 0x1A);
+    func_00192BA4((MnuPBook *)arg0, arg1, 0x1B, 0, 0, 0x1A);
     arg0->m_state = 0;
     arg0->vfunc10();
-    X_func_001949BC((int)arg0);
+    func_001949BC((MnuMap *)arg0);
 }
 
 extern "C" void MnuMap__vfunc_03(MnuMap *arg0)
@@ -877,12 +823,12 @@ extern "C" void MnuMap__vfunc_03(MnuMap *arg0)
 
     temp_v0 = arg0->m_unk144;
     if (temp_v0 != -1) {
-        X_func_001348B0(arg0->m_scene, temp_v0);
+        func_001348B0(arg0->m_scene, temp_v0);
         arg0->m_unk144 = -1;
     }
-    X_func_00193868(arg0);
-    X_func_00187464(arg0->m_msgWin);
-    X_mnuBase__vfunc_03(arg0);
+    func_00193868((int)arg0);
+    func_00187464((int)arg0->m_msgWin);
+    mnuBase__vfunc_03(arg0);
 }
 
 
@@ -1014,13 +960,13 @@ scan_next:
         self->m_unk144 = handle;
         int width = MapInitText(self->m_scene, handle, info->m_name);
         MapInitHeight(self->m_scene, (unsigned int)self->m_unk144, &stack.height);
-        Xiiuiii_func_00134A00(self->m_scene, (unsigned int)self->m_unk144, (0x200 - width) / 2, 0x188 - stack.height, 0x7FFF);
-        Xiiuii_func_00134AB8(self->m_scene, (unsigned int)self->m_unk144, 0x100, 0x20);
-        Xiiuiiii_func_00134CD0(self->m_scene, (unsigned int)self->m_unk144, 0, 0, 0x100, 0x20);
-        Xiiui_func_00135494(self->m_scene, (unsigned int)self->m_unk144, 1);
-        Xiiui_func_00135418(self->m_scene, (unsigned int)self->m_unk144, 0);
-        Xiiu_func_00135594(self->m_scene, (unsigned int)self->m_unk144);
-        Xiiui_func_001351B0(self->m_scene, (unsigned int)self->m_unk144, 1);
+        func_00134A00(self->m_scene, (unsigned int)self->m_unk144, (0x200 - width) / 2, 0x188 - stack.height, 0x7FFF);
+        func_00134AB8(self->m_scene, (unsigned int)self->m_unk144, 0x100, 0x20);
+        func_00134CD0(self->m_scene, (unsigned int)self->m_unk144, 0, 0, 0x100, 0x20);
+        func_00135494(self->m_scene, (unsigned int)self->m_unk144, 1);
+        func_00135418(self->m_scene, (unsigned int)self->m_unk144, 0);
+        func_00135594(self->m_scene, (unsigned int)self->m_unk144);
+        func_001351B0(self->m_scene, (unsigned int)self->m_unk144, 1);
         MapInitDraw(self->m_scene, self->m_unk144, 0, 0, info->m_name, 0);
         if (self->m_flags & 0x01000000) goto no_map;
     } else {
@@ -1029,17 +975,17 @@ no_map:
         self->m_unk144 = handle;
         int width = MapInitText(self->m_scene, handle, (int)stack.list);
         MapInitHeight(self->m_scene, (unsigned int)self->m_unk144, &stack.height);
-        Xiiuiii_func_00134A00(self->m_scene, (unsigned int)self->m_unk144, (0x200 - width) / 2, 0xF0 - stack.height / 2, 0x7FFF);
-        Xiiuii_func_00134AB8(self->m_scene, (unsigned int)self->m_unk144, 0x100, 0x20);
-        Xiiuiiii_func_00134CD0(self->m_scene, (unsigned int)self->m_unk144, 0, 0, 0x100, 0x20);
-        Xiiui_func_00135494(self->m_scene, (unsigned int)self->m_unk144, 1);
-        Xiiui_func_00135418(self->m_scene, (unsigned int)self->m_unk144, 0);
-        Xiiu_func_00135594(self->m_scene, (unsigned int)self->m_unk144);
-        Xiiui_func_001351B0(self->m_scene, (unsigned int)self->m_unk144, 1);
+        func_00134A00(self->m_scene, (unsigned int)self->m_unk144, (0x200 - width) / 2, 0xF0 - stack.height / 2, 0x7FFF);
+        func_00134AB8(self->m_scene, (unsigned int)self->m_unk144, 0x100, 0x20);
+        func_00134CD0(self->m_scene, (unsigned int)self->m_unk144, 0, 0, 0x100, 0x20);
+        func_00135494(self->m_scene, (unsigned int)self->m_unk144, 1);
+        func_00135418(self->m_scene, (unsigned int)self->m_unk144, 0);
+        func_00135594(self->m_scene, (unsigned int)self->m_unk144);
+        func_001351B0(self->m_scene, (unsigned int)self->m_unk144, 1);
         MapInitDraw(self->m_scene, self->m_unk144, 0, 0, (int)stack.list, 0);
     }
-    Xiiiii_func_0019397C((int)self, (int)"map01_tcc.tm2", 4, 0);
-    Xiiiii_func_0019397C((int)self, (int)"map_bg_tcc.tm2", 4, 1);
+    func_0019397C(self, (char *)"map01_tcc.tm2", 4, 0);
+    func_0019397C(self, (char *)"map_bg_tcc.tm2", 4, 1);
     MapInitUpdate(self);
 }
 #else
@@ -1048,28 +994,21 @@ INCLUDE_ASM("asm/nonmatchings/unk/MnuPBook", func_001949BC);
 
 extern "C" void func_00194FA4(MnuMap *arg0) throw()
 {
-    Xiiff_func_00192E94((int)arg0, 256.0f, 1.57079616189003f);
-    Xii_func_0019381C((int)arg0);
+    func_00192E94(arg0, 256.0f, 1.57079616189003f);
+    func_0019381C(arg0);
 }
 
-extern "C" int Map05_Xii_func_00131550(int) asm("func_00131550");
-extern "C" int Map05_Xii_func_0018741C(void *) asm("func_0018741C");
-extern "C" int Map05_Xii_func_00192F3C(MnuMap *) asm("func_00192F3C");
-extern "C" int Map05_Xii_func_00193A1C(MnuMap *) asm("func_00193A1C");
-extern "C" int Map05_Xii_func_00193DFC(MnuMap *) asm("func_00193DFC");
-extern "C" int Map05_Xii_func_00194FA4(MnuMap *) throw() asm("func_00194FA4");
-extern "C" int Map05_Xii_func_00195A34(MnuMap *) asm("func_00195A34");
-extern "C" int Map05_Xii_func_00196760(MnuMap *) asm("func_00196760");
-extern "C" int Map05_Xiii_func_0017F8FC(int, int) asm("func_0017F8FC");
-extern "C" int Map05_Xiii_func_00194370(MnuMap *, int) asm("func_00194370");
+extern "C" void func_00193A1C(MnuBase *);
+extern "C" void func_00193DFC(MnuBase *);
+extern "C" void func_00194FA4(MnuMap *) throw();
 extern "C" int Map05_Xiii_func_001943D8(MnuMap *, int) asm("func_001943D8");
-extern "C" int Map05_Xiii_func_00195430(MnuMap *, int) asm("func_00195430");
-extern "C" int Map05_Xiii_func_0019586C(MnuMap *, float *) asm("func_0019586C");
-extern "C" int Map05_Xiii_func_00195B78(MnuMap *, int) asm("func_00195B78");
-extern "C" int Map05_Xiiiii_func_00131184(int, int, int, int) asm("func_00131184");
-extern "C" int Map05_Xiiiii_func_001311BC(int, int, int, int) asm("func_001311BC");
-extern "C" int Map05_Xiiui_func_001351B0(int, unsigned int, int) asm("func_001351B0");
-static inline bool Map05Ready(int object) { return Map05_Xii_func_00131550(object) >= 5; }
+extern "C" int func_00195A34(MnuMap *);
+extern "C" int func_00196760(MnuMap *);
+extern "C" void func_00194370(MnuBase *, int);
+extern "C" int func_00195430(MnuMap *, BedPad *);
+extern "C" void func_0019586C(MnuMap *, float *);
+extern "C" void func_00195B78(MnuMap *, int);
+static inline bool Map05Ready(int object) { return func_00131550(object) >= 5; }
 extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
 {
     float baseX;
@@ -1118,7 +1057,7 @@ extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
             arg0->m_unk13C = 0;
         }
     }
-    Map05_Xii_func_00193A1C(arg0);
+    func_00193A1C(arg0);
     temp_v1_5 = (unsigned int)arg0->m_state;
     arg0->m_unk10 = (int)temp_v1_5;
     switch (temp_v1_5) {
@@ -1130,10 +1069,10 @@ extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
     case 1:
         if (Map05_Xiii_func_001943D8(arg0, 1) != 0) {
             if (Map05_Xiii_func_001943D8(arg0, 0) != 0) {
-                Map05_Xii_func_00194FA4(arg0);
-                Map05_Xiiiii_func_00131184(arg0->m_scene, 0xF, 7, 0);
+                func_00194FA4(arg0);
+                func_00131184(arg0->m_scene, 0xF, 7, 0);
                 arg0->m_unk134 = 0;
-                Map05_Xiii_func_0017F8FC((int)&D_007B2580, 5);
+                func_0017F8FC((int)&D_007B2580, 5);
                 arg0->m_state = 2;
                 break;
             }
@@ -1155,20 +1094,20 @@ extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
         break;
     case 3:
         if (arg0->m_unk13C == 0) {
-            Map05_Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 0);
-            Map05_Xii_func_0018741C(arg0->m_msgWin);
-            Map05_Xiii_func_00195B78(arg0, 1);
+            func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 0);
+            func_0018741C((int)arg0->m_msgWin);
+            func_00195B78(arg0, 1);
             int flags = arg0->m_flags & ~2;
             arg0->m_state = 4;
             arg0->m_flags = flags;
         }
         break;
     case 4:
-        if (Map05_Xiii_func_00195430(arg0, arg1) == 0) {
-            Map05_Xiiiii_func_001311BC(arg0->m_scene, 0xF, 7, 0);
-            Map05_Xiii_func_0017F8FC((int)&D_007B2580, 2);
-            Map05_Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 1);
-            Map05_Xiii_func_00195B78(arg0, 0);
+        if (func_00195430(arg0, (BedPad *)arg1) == 0) {
+            func_001311BC(arg0->m_scene, 0xF, 7, 0);
+            func_0017F8FC((int)&D_007B2580, 2);
+            func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 1);
+            func_00195B78(arg0, 0);
             arg0->m_state = 5;
         }
         break;
@@ -1178,8 +1117,8 @@ extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
         }
         break;
     case 6:
-        Map05_Xii_func_00193DFC(arg0);
-        Map05_Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 1);
+        func_00193DFC(arg0);
+        func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 1);
         arg0->m_unk13C = -1;
         arg0->m_state = 7;
         break;
@@ -1198,12 +1137,12 @@ extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
                         *position = baseX - 192.0f;
                         arg0->m_unk120 = baseY - 128.0f;
                     }
-                    Map05_Xiii_func_0019586C(arg0, position);
+                    func_0019586C(arg0, position);
                 } else {
                     var_s1 = 0;
                     if (arg0->m_unk110->m_tileCount > 0) {
                         do {
-                            Map05_Xiii_func_00194370(arg0, var_s1 + 2);
+                            func_00194370(arg0, var_s1 + 2);
                             var_s1 += 1;
                         } while (var_s1 < arg0->m_unk110->m_tileCount);
                     }
@@ -1218,7 +1157,7 @@ extern "C" int MnuMap__vfunc_05(MnuMap *arg0, int arg1)
                     arg0->m_unk110 = var_v0_3;
 page_unchanged:;
                 }
-                Map05_Xii_func_00195A34(arg0);
+                func_00195A34(arg0);
                 arg0->m_state = 8;
                 break;
             }
@@ -1236,8 +1175,8 @@ block_48:
     case 9:
         if (arg0->m_unk138 == 0xF) {
             arg0->m_flags = arg0->m_flags & 0xFFC7FFFD;
-            if (Map05_Xii_func_00196760(arg0) != 0) {
-                Map05_Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 0);
+            if (func_00196760(arg0) != 0) {
+                func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk144, 0);
             }
             arg0->m_state = 4;
             break;
@@ -1245,7 +1184,7 @@ block_48:
         break;
     case 10:
         var_s2 = 1;
-        Map05_Xii_func_00192F3C(arg0);
+        func_00192F3C(arg0);
         arg0->vfunc03();
         break;
     }
@@ -1287,7 +1226,7 @@ extern "C" int func_00195430(MnuMap *arg0, BedPad *arg1)
     MnuMapEntry *temp_a0;
     MnuMapEntry *temp_v0;
 
-    Xii_func_001874AC((int)arg0->m_msgWin);
+    func_001874AC((int)arg0->m_msgWin);
     temp_a1 = arg0->m_flags;
     if (!(temp_a1 & 2)) {
         temp_v1 = arg1->m_trigger;
@@ -1351,7 +1290,7 @@ fail:
         }
 movement:
                 var_s2 = 1;
-                stack.sp0 = Xfi_getLeftX__C6BedPad((int)arg1) * 16.0f;
+                stack.sp0 = arg1->getLeftX() * 16.0f;
                 temp_f0 = Xfi_getLeftY__C6BedPad((int)arg1) * 16.0f;
                 stack.sp4 = temp_f0;
                 if ((stack.sp0 == 0.0f) && (temp_f0 == 0.0f)) {
@@ -1417,7 +1356,7 @@ extern "C" void func_0019586C(MnuMap *arg0, float *arg1)
     float ratio;
     float d;
 
-    Xiii_func_001959EC((int)arg0, (int)sp);
+    func_001959EC(arg0, sp);
 
     target = (float)arg0->m_unk114;
     ratio = sp[0];
@@ -1455,7 +1394,7 @@ extern "C" int func_00195958(MnuMap *arg0, float fparg0, float fparg1)
     float sp[2];
     int var_v0;
 
-    Xiii_func_001959EC((int)arg0, (int)sp);
+    func_001959EC(arg0, sp);
     var_v0 = 0;
     if (!(fparg0 < 0.0f) && !(((float)arg0->m_unk114 - sp[0]) < fparg0) && !(fparg1 < 0.0f) && !(((float)arg0->m_unk118 - sp[1]) < fparg1)) {
         var_v0 = 1;
@@ -1512,9 +1451,9 @@ extern "C" int func_00195A34(MnuMap *arg0)
         i = count - 2;
     }
     while (i < limit + 2 && i < arg0->m_unk110->m_tileCount) {
-        if (Xiii_func_001943D8((int)arg0, i + 2) == 0) {
+        if (func_001943D8(arg0, i + 2) == 0) {
             X_func_00279C98(sp, "%s_%02d.tm2\0\0\0\0", arg0->m_unk110->m_texPrefix, i + 1);
-            Xiiiii_func_0019397C((int)arg0, (int)sp, 4, i + 2);
+            func_0019397C(arg0, (char *)sp, 4, i + 2);
         }
         i++;
     }
@@ -1530,49 +1469,49 @@ extern "C" void func_00195B78(MnuMap *arg0, int arg1)
     int temp_s0;
 
     if (arg1 != 0) {
-        Xiiiii_func_001C5168((int)&D_007812C0, 7, 0x10, 0x198);
-        Xiiii_func_001C51E0((int)&D_007812C0, 7, 0);
-        Xiiiii_func_001C5094((int)&D_007812C0, 7, 1, 0);
-        Xiiiii_func_001C5168((int)&D_007812C0, 6, 0x88, 0x198);
-        Xiiii_func_001C51E0((int)&D_007812C0, 6, 0);
-        Xiiiii_func_001C5094((int)&D_007812C0, 6, 1, 0);
-        Xiiiii_func_001C5168((int)&D_007812C0, 0xC, 0xFC, 0x198);
-        Xiiii_func_001C51E0((int)&D_007812C0, 0xC, 0);
-        Xiiiii_func_001C5094((int)&D_007812C0, 0xC, 1, 0);
-        Xiiiii_func_001C5168((int)&D_007812C0, 0xA, 0x118, 0x198);
-        Xiiii_func_001C51E0((int)&D_007812C0, 0xA, 0);
-        Xiiiii_func_001C5094((int)&D_007812C0, 0xA, 1, 0);
-        Xiiiii_func_001C5168((int)&D_007812C0, 9, 0x184, 0x198);
-        Xiiii_func_001C51E0((int)&D_007812C0, 9, 0);
-        Xiiiii_func_001C5094((int)&D_007812C0, 9, 1, 0);
-        Xiiiii_func_001C5168((int)&D_007812C0, 4, 0x1A8, 0x198);
-        Xiiii_func_001C51E0((int)&D_007812C0, 4, 0);
-        Xiiiii_func_001C5094((int)&D_007812C0, 4, 1, 0);
+        func_001C5168((int)&D_007812C0, 7, 0x10, 0x198);
+        func_001C51E0((int)&D_007812C0, 7, 0);
+        func_001C5094((int)&D_007812C0, 7, 1, 0);
+        func_001C5168((int)&D_007812C0, 6, 0x88, 0x198);
+        func_001C51E0((int)&D_007812C0, 6, 0);
+        func_001C5094((int)&D_007812C0, 6, 1, 0);
+        func_001C5168((int)&D_007812C0, 0xC, 0xFC, 0x198);
+        func_001C51E0((int)&D_007812C0, 0xC, 0);
+        func_001C5094((int)&D_007812C0, 0xC, 1, 0);
+        func_001C5168((int)&D_007812C0, 0xA, 0x118, 0x198);
+        func_001C51E0((int)&D_007812C0, 0xA, 0);
+        func_001C5094((int)&D_007812C0, 0xA, 1, 0);
+        func_001C5168((int)&D_007812C0, 9, 0x184, 0x198);
+        func_001C51E0((int)&D_007812C0, 9, 0);
+        func_001C5094((int)&D_007812C0, 9, 1, 0);
+        func_001C5168((int)&D_007812C0, 4, 0x1A8, 0x198);
+        func_001C51E0((int)&D_007812C0, 4, 0);
+        func_001C5094((int)&D_007812C0, 4, 1, 0);
         if (arg0->m_unk148 == -1) {
-            arg0->m_unk148 = Xiiiiii_func_00134730(arg0->m_scene, 0x200, 0x20, 0, -1);
+            arg0->m_unk148 = func_00134730(arg0->m_scene, 0x200, 0x20, 0, -1);
         }
         int ctrl = (int)arg0->m_msgWin;
-        Xiiuiii_func_00134A00(arg0->m_scene, (unsigned int)arg0->m_unk148, 0, 0x19A, 0x7FFF);
-        Xiiuii_func_00134AB8(arg0->m_scene, (unsigned int)arg0->m_unk148, 0x200, 0x20);
-        Xiiuiiii_func_00134CD0(arg0->m_scene, (unsigned int)arg0->m_unk148, 0, 0, 0x200, 0x20);
-        Xiiui_func_00135494(arg0->m_scene, (unsigned int)arg0->m_unk148, 1);
-        Xiiui_func_00135418(arg0->m_scene, (unsigned int)arg0->m_unk148, 0);
-        Xiiu_func_00135594(arg0->m_scene, (unsigned int)arg0->m_unk148);
-        Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk148, 0);
+        func_00134A00(arg0->m_scene, (unsigned int)arg0->m_unk148, 0, 0x19A, 0x7FFF);
+        func_00134AB8(arg0->m_scene, (unsigned int)arg0->m_unk148, 0x200, 0x20);
+        func_00134CD0(arg0->m_scene, (unsigned int)arg0->m_unk148, 0, 0, 0x200, 0x20);
+        func_00135494(arg0->m_scene, (unsigned int)arg0->m_unk148, 1);
+        func_00135418(arg0->m_scene, (unsigned int)arg0->m_unk148, 0);
+        func_00135594(arg0->m_scene, (unsigned int)arg0->m_unk148);
+        func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk148, 0);
         temp_s0 = arg0->m_unk148;
-        int texture = Xiu_func_001832E8(0x18U);
-        return Xiiiii_func_001874F4(ctrl, temp_s0, texture, 0);
+        int texture = (int)func_001832E8(0x18U);
+        return func_001874F4(ctrl, temp_s0, texture, 0);
     }
-    Xiiiii_func_001C5094((int)&D_007812C0, 7, 0, 0);
-    Xiiiii_func_001C5094((int)&D_007812C0, 6, 0, 0);
-    Xiiiii_func_001C5094((int)&D_007812C0, 0xC, 0, 0);
-    Xiiiii_func_001C5094((int)&D_007812C0, 0xA, 0, 0);
-    Xiiiii_func_001C5094((int)&D_007812C0, 9, 0, 0);
-    Xiiiii_func_001C5094((int)&D_007812C0, 4, 0, 0);
-    Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk148, 1);
+    func_001C5094((int)&D_007812C0, 7, 0, 0);
+    func_001C5094((int)&D_007812C0, 6, 0, 0);
+    func_001C5094((int)&D_007812C0, 0xC, 0, 0);
+    func_001C5094((int)&D_007812C0, 0xA, 0, 0);
+    func_001C5094((int)&D_007812C0, 9, 0, 0);
+    func_001C5094((int)&D_007812C0, 4, 0, 0);
+    func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk148, 1);
     temp_a1 = arg0->m_unk148;
     if (temp_a1 != -1) {
-        Xiiu_func_001348B0(arg0->m_scene, (unsigned int)temp_a1);
+        func_001348B0(arg0->m_scene, (unsigned int)temp_a1);
         arg0->m_unk148 = -1;
     }
 }
@@ -1596,12 +1535,12 @@ extern "C" int func_00196760(MnuMap *arg0)
 
 extern "C" float func_00196790(MnuMap *arg0)
 {
-    return (-Xff_cosf(((((float)arg0->m_unk12C * 180.0f) / (float)arg0->m_unk130) * 3.141592562198639f) / 180.0f) * 0.5f) + 0.5f;
+    return (-cosf(((((float)arg0->m_unk12C * 180.0f) / (float)arg0->m_unk130) * 3.141592562198639f) / 180.0f) * 0.5f) + 0.5f;
 }
 
 extern "C" float func_00196804(MnuMap *arg0)
 {
-    return (-Xff_cosf(((((float)arg0->m_unk12C * 180.0f) / (float)arg0->m_unk130) * 3.141592562198639f) / 180.0f) * 0.5f) + 0.5f;
+    return (-cosf(((((float)arg0->m_unk12C * 180.0f) / (float)arg0->m_unk130) * 3.141592562198639f) / 180.0f) * 0.5f) + 0.5f;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F7DC0);
@@ -1617,10 +1556,10 @@ extern "C" void func_00196878(int arg0, float *arg1)
 {
     PBookMapTable table = D_002F7DC0;
     int mapObj = PBookMapObject((int)&D_007812C0);
-    int map = Xii_func_001C6C38((int)&D_007812C0);
-    int mode = Xii_func_001DBD90(mapObj);
-    int id = Xii_func_001C6C28((int)&D_007812C0);
-    PBookRoomOff *obj = (PBookRoomOff *)Xiii_func_0017EA44((int)&D_00298EE0, id);
+    int map = func_001C6C38((int)&D_007812C0);
+    int mode = func_001DBD90(mapObj);
+    int id = func_001C6C28((int)&D_007812C0);
+    PBookRoomOff *obj = (PBookRoomOff *)func_0017EA44((int)&D_00298EE0, id);
     if (map != -1) {
         PBookMapCoords *row = &table.row[map];
         if (map == 0 && mode == 3) {
@@ -1664,24 +1603,24 @@ MnuPBook::MnuPBook()
     m_pages = 0;
 }
 
-extern "C" void X_MnuPBook__vfunc_03_v1(void *) asm("MnuPBook__vfunc_03");
+extern "C" void MnuPBook__vfunc_03(MnuPBook *);
 extern int vtbl_MnuPBook_v1 asm("_vt$8MnuPBook");
 
 extern "C" void MnuPBook__vfunc_01(char *arg0, int arg1)
 {
     char *start = arg0 + 0x140;
     *(void **)(arg0 + 0x10C) = &vtbl_MnuPBook_v1;
-    X_MnuPBook__vfunc_03_v1(arg0);
+    MnuPBook__vfunc_03((MnuPBook *)arg0);
     if (start != 0) {
         char *p = arg0 + 0x8B8;
         if (start != p) {
             do {
                 p -= 0x3BC;
-                X_func_00183B24_v1(p, 2);
+                func_00183B24(p, 2);
             } while (start != p);
         }
     }
-    X_mnuBase__vfunc_01_v1(arg0, 0);
+    mnuBase__vfunc_01(arg0, 0);
     if (arg1 & 1) {
         return X___builtin_delete_vm(arg0);
     }
@@ -1735,33 +1674,33 @@ extern "C" void MnuPBook__vfunc_03(MnuPBook *arg0)
 
     temp_v0 = arg0->m_textBuf;
     if (temp_v0 != 0) {
-        X_func_00194688_v1((int)temp_v0);
+        func_00194688(temp_v0);
         arg0->m_textBuf = 0;
     }
     temp_a0 = arg0->m_pages;
     if (temp_a0 != 0) {
-        X_func_00194688_v1((int)temp_a0);
+        func_00194688((char *)temp_a0);
         arg0->m_pages = 0;
     }
     arg0->m_pageNum = 0;
-    X_func_00193868_v1((int)arg0);
+    func_00193868((int)arg0);
     temp_v0_2 = arg0->m_unk134;
     if (temp_v0_2 != -1) {
-        X_func_001348B0_v1(arg0->m_scene, temp_v0_2);
+        func_001348B0(arg0->m_scene, temp_v0_2);
         arg0->m_unk134 = -1;
     }
     temp_a1 = arg0->m_msgId;
     if (temp_a1 != -1) {
-        X_func_001348B0_v1(arg0->m_scene, temp_a1);
+        func_001348B0(arg0->m_scene, temp_a1);
         arg0->m_msgId = -1;
     }
-    X_func_00187464_v1((int)arg0->m_msgWin);
+    func_00187464((int)arg0->m_msgWin);
     arg0->m_info = 0;
     arg0->m_unk114 = -1;
     arg0->m_unk118 = -1;
     arg0->m_unk11C = -1;
     arg0->m_unk120 = -1;
-    X_mnuBase__vfunc_03_v1((int)arg0);
+    mnuBase__vfunc_03(arg0);
 }
 
 extern "C" int func_00196E54(MnuPBook *arg0, int arg1)
@@ -1781,8 +1720,8 @@ extern "C" int func_00196E54(MnuPBook *arg0, int arg1)
 extern "C" void func_00196EA4(MnuPBook *arg0)
 {
     arg0->m_flags = arg0->m_flags | 2;
-    Xiiiii_func_0019397C((int)arg0, (int)"ehonbg", 4, 1);
-    Xiiiii_func_0019397C((int)arg0, (int)"ehontex01_tcc", 4, 0);
+    func_0019397C(arg0, (char *)"ehonbg", 4, 1);
+    func_0019397C(arg0, (char *)"ehontex01_tcc", 4, 0);
 }
 
 // NON_MATCHING: 23/204 differ, 28 edits
@@ -1867,12 +1806,12 @@ extern "C" void func_00196EFC(MnuPBook *arg0)
         self->m_flags = self->m_flags | 0x40000;
     }
     var_s1 = 0;
-    Xiiiii_func_0019397C((int)self, (int)"pb_pagedmy00_tcc\0\0\0\0", 0x14, 0x20);
-    Xiiiii_func_0019397C((int)self, (int)"pb_pagedmy01_tcc\0\0\0\0", 0x14, 0x21);
+    func_0019397C(self, (char *)"pb_pagedmy00_tcc\0\0\0\0", 0x14, 0x20);
+    func_0019397C(self, (char *)"pb_pagedmy01_tcc\0\0\0\0", 0x14, 0x21);
     if (self->m_pageNum > 0) {
         do {
             X_func_00279C98_init((int)&stack, (int)"%s%d_base.i3s", self->m_info->m_prefix, var_s1);
-            Xiiiii_func_0019397C((int)self, (int)&stack, 0x11, var_s1++);
+            func_0019397C(self, (char *)&stack, 0x11, var_s1++);
         } while (var_s1 < self->m_pageNum);
     }
     var_s1 = 0;
@@ -1882,14 +1821,14 @@ extern "C" void func_00196EFC(MnuPBook *arg0)
             X_func_00279C98_init((int)&stack, (int)D_002F80D0, self->m_info->m_prefix, var_s1);
             temp_a3_2 = var_s2;
             var_s2 += 2;
-            Xiiiii_func_0019397C((int)self, (int)&stack, 0x12, temp_a3_2);
-            Xiiiii_func_0019844C((int)self, var_s1++, 0, 1);
+            func_0019397C(self, (char *)&stack, 0x12, temp_a3_2);
+            func_0019844C((int)self, var_s1++, 0, 1);
         } while (var_s3 >= var_s1);
     }
     for (; var_s1 < self->m_pageNum; var_s1++) {
         X_func_00279C98_init((int)&stack, (int)D_002F80E0, self->m_info->m_prefix, var_s1);
-        Xiiiii_func_0019397C((int)self, (int)&stack, 0x12, var_s1 * 2);
-        Xiiiii_func_0019844C((int)self, var_s1, 1, 0);
+        func_0019397C(self, (char *)&stack, 0x12, var_s1 * 2);
+        func_0019844C((int)self, var_s1, 1, 0);
     }
 }
 #else
@@ -1944,10 +1883,10 @@ extern "C" void func_001973FC(MnuPBook *arg0)
         var_s1 = -1;
     }
     for (var_s0 = 0; var_s0 <= var_s1; var_s0++) {
-        Xiiiii_func_0019844C((int)arg0, var_s0, 1, 0);
+        func_0019844C((int)arg0, var_s0, 1, 0);
     }
     for (; var_s0 < arg0->m_pageNum; var_s0++) {
-        Xiiiii_func_0019844C((int)arg0, var_s0, 0, 1);
+        func_0019844C((int)arg0, var_s0, 0, 1);
     }
     for (var_s0 = 0; var_s0 <= var_s1; var_s0++) {
         MnuAnimSlot *row = (MnuAnimSlot *)((var_s0 << 5) + (int)arg0->m_animSlots);
@@ -1960,30 +1899,30 @@ extern "C" void func_001973FC(MnuPBook *arg0)
     temp_v1_6 = arg0->m_textBuf;
     temp_s1 = (int)arg0->m_msgWin;
     *(PBookPageLabel *)temp_v1_6 = *(PBookPageLabel *)&D_002F80F0;
-    Xii_func_0018741C(temp_s1);
-    temp_v0 = Xiiiiii_func_00134730(arg0->m_scene, 0x200, 0x100, 0, -1);
+    func_0018741C(temp_s1);
+    temp_v0 = func_00134730(arg0->m_scene, 0x200, 0x100, 0, -1);
     arg0->m_msgId = temp_v0;
-    Xiiuiii_func_00134A00(arg0->m_scene, (unsigned int)temp_v0, 0, 0x20, 0x7FFF);
-    Xiiuiiii_func_00134CD0(arg0->m_scene, (unsigned int)arg0->m_msgId, 0, 0, 0x200, 0x100);
-    Xiiui_func_00135494(arg0->m_scene, (unsigned int)arg0->m_msgId, 1);
-    Xiiui_func_00135418(arg0->m_scene, (unsigned int)arg0->m_msgId, 0);
-    Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_msgId, 0);
-    Xiiu_func_00135594(arg0->m_scene, (unsigned int)arg0->m_msgId);
-    Xiiu_func_001985B0((int)arg0, (unsigned int)arg0->m_curPage);
-    Xiiiii_func_001C5168((int)&D_007812C0, 4, 0xDC, 0x198);
-    Xiiii_func_001C51E0((int)&D_007812C0, 4, 0);
-    Xiiiii_func_001C5094((int)&D_007812C0, 4, 0, 0);
-    Xii_func_0018741C(temp_s1);
-    temp_v0_2 = Xiiiiii_func_00134730(arg0->m_scene, 0x40, 0x20, 0, -1);
+    func_00134A00(arg0->m_scene, (unsigned int)temp_v0, 0, 0x20, 0x7FFF);
+    func_00134CD0(arg0->m_scene, (unsigned int)arg0->m_msgId, 0, 0, 0x200, 0x100);
+    func_00135494(arg0->m_scene, (unsigned int)arg0->m_msgId, 1);
+    func_00135418(arg0->m_scene, (unsigned int)arg0->m_msgId, 0);
+    func_001351B0(arg0->m_scene, (unsigned int)arg0->m_msgId, 0);
+    func_00135594(arg0->m_scene, (unsigned int)arg0->m_msgId);
+    func_001985B0((int)arg0, (unsigned int)arg0->m_curPage);
+    func_001C5168((int)&D_007812C0, 4, 0xDC, 0x198);
+    func_001C51E0((int)&D_007812C0, 4, 0);
+    func_001C5094((int)&D_007812C0, 4, 0, 0);
+    func_0018741C(temp_s1);
+    temp_v0_2 = func_00134730(arg0->m_scene, 0x40, 0x20, 0, -1);
     arg0->m_unk134 = temp_v0_2;
-    Xiiuiii_func_00134A00(arg0->m_scene, (unsigned int)temp_v0_2, 0xF6, 0x19A, 0x7FFF);
-    Xiiuiiii_func_00134CD0(arg0->m_scene, (unsigned int)arg0->m_unk134, 0, 0, 0x40, 0x20);
-    Xiiui_func_00135494(arg0->m_scene, (unsigned int)arg0->m_unk134, 1);
-    Xiiui_func_00135418(arg0->m_scene, (unsigned int)arg0->m_unk134, 0);
-    Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk134, 1);
-    Xiiu_func_00135594(arg0->m_scene, (unsigned int)arg0->m_unk134);
-    int texture = Xiu_func_001832E8(0x1AU);
-    Xiiiii_func_001874F4(temp_s1, arg0->m_unk134, texture, 0);
+    func_00134A00(arg0->m_scene, (unsigned int)temp_v0_2, 0xF6, 0x19A, 0x7FFF);
+    func_00134CD0(arg0->m_scene, (unsigned int)arg0->m_unk134, 0, 0, 0x40, 0x20);
+    func_00135494(arg0->m_scene, (unsigned int)arg0->m_unk134, 1);
+    func_00135418(arg0->m_scene, (unsigned int)arg0->m_unk134, 0);
+    func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk134, 1);
+    func_00135594(arg0->m_scene, (unsigned int)arg0->m_unk134);
+    int texture = (int)func_001832E8(0x1AU);
+    func_001874F4(temp_s1, arg0->m_unk134, texture, 0);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F80D0);
@@ -1992,20 +1931,13 @@ INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F80E0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuPBook", D_002F80F0);
 
-extern "C" int PBookStateFormat(...) asm("func_00279C98");
-extern "C" int Xii_func_00131550(int) asm("func_00131550");
-extern "C" int Xii_func_00192F3C(MnuPBook *) asm("func_00192F3C");
-extern "C" int Xii_func_00193A1C(MnuPBook *) asm("func_00193A1C");
-extern "C" int Xii_func_00196EFC(MnuPBook *) asm("func_00196EFC");
-extern "C" int Xii_func_0019722C(MnuPBook *) throw() asm("func_0019722C");
-extern "C" int Xii_func_001973FC(MnuPBook *) asm("func_001973FC");
-extern "C" int Xii_func_00197D28(MnuPBook *) asm("func_00197D28");
-extern "C" int Xii_func_001D44E4(int) asm("func_001D44E4");
-extern "C" int Xiii_func_00197A74(MnuPBook *, int) asm("func_00197A74");
-extern "C" int Xiiiii_func_00131184(int, int, int, int) asm("func_00131184");
-extern "C" int Xiiiii_func_001311BC(int, int, int, int) asm("func_001311BC");
-extern "C" int Xiiiii_func_001D83D0(int, int, int, int) asm("func_001D83D0");
-static inline bool PBookStateReady(int object) { return Xii_func_00131550(object) >= 5; }
+extern "C" void func_00196EFC(MnuPBook *);
+extern "C" void func_0019722C(MnuPBook *);
+extern "C" void func_001973FC(MnuPBook *);
+extern "C" void func_00197D28(MnuPBook *);
+extern "C" int func_001D44E4(int);
+extern "C" int func_00197A74(MnuPBook *, BedPad *);
+static inline bool PBookStateReady(int object) { return func_00131550(object) >= 5; }
 extern int D_007812C0, D_007B2580;
 static inline PBookSaveData *PBookStateObject1(PBookSysWork *game) { return game->m_save1; }
 static inline unsigned int *PBookStateObject2(PBookSysWork *game) { return game->m_save2; }
@@ -2022,8 +1954,8 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
     unsigned int temp_v1;
 
     var_s2 = 0;
-    Xii_func_00193A1C(arg0);
-    Xii_func_00197D28(arg0);
+    func_00193A1C(arg0);
+    func_00197D28(arg0);
     temp_v1 = (unsigned int)arg0->m_state;
     arg0->m_unk10 = (int)temp_v1;
     switch (temp_v1) {
@@ -2035,9 +1967,9 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
         if (!(temp_v1_2 & 0x10000) && (arg0->m_resUsed == 0)) {
             arg0->m_flags = temp_v1_2 | 0x10000;
             arg0->vfunc11();
-            PBookStateFormat(arg0->m_rpkPath, (int)"data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
+            func_00279C98(arg0->m_rpkPath, "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
             arg0->vfunc10();
-            Xii_func_00196EFC(arg0);
+            func_00196EFC(arg0);
             arg0->m_flags = arg0->m_flags | 0x20000;
         }
         if ((arg0->m_flags & 0x30000) == 0x30000) {
@@ -2046,8 +1978,8 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
         break;
     case 1:
         if (arg0->m_resUsed == 0) {
-            Xii_func_0019722C(arg0);
-            Xiiiii_func_00131184(arg0->m_scene, 0xF, 7, 0);
+            func_0019722C(arg0);
+            func_00131184(arg0->m_scene, 0xF, 7, 0);
             int flags = arg0->m_flags;
             arg0->m_state = 2;
             arg0->m_flags = flags & 0xFFFCFFFF;
@@ -2060,7 +1992,7 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
             }
         }
         if (!(arg0->m_flags & 0x10000) && (arg0->m_resUsed == 0)) {
-            Xii_func_001973FC(arg0);
+            func_001973FC(arg0);
             arg0->m_flags = arg0->m_flags | 0x10000;
         }
         temp_a0 = arg0->m_flags;
@@ -2070,11 +2002,11 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
         }
         break;
     case 3:
-        if (Xiii_func_00197A74(arg0, arg1) == 0) {
-            Xiiiii_func_001311BC(arg0->m_scene, 0xF, 7, 0);
-            Xiii_func_0017F8FC((int)&D_007B2580, 2);
-            Xiiiii_func_001C5094((int)&D_007812C0, 4, 0, 0);
-            Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk134, 1);
+        if (func_00197A74(arg0, (BedPad *)arg1) == 0) {
+            func_001311BC(arg0->m_scene, 0xF, 7, 0);
+            func_0017F8FC((int)&D_007B2580, 2);
+            func_001C5094((int)&D_007812C0, 4, 0, 0);
+            func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk134, 1);
             arg0->m_state = 4;
         }
         break;
@@ -2084,17 +2016,17 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
         }
         break;
     case 5: {
-        PBookStateObject1(&D_007A4440)->m_unk44 = Xiiiii_func_001D83D0((int)&D_007812C0, 1, arg0->m_unk114, 2);
+        PBookStateObject1(&D_007A4440)->m_unk44 = func_001D83D0(&D_007812C0, 1, arg0->m_unk114, 2);
         int page = arg0->m_unk118;
         PBookStateSetPage(PBookStateObject1(&D_007A4440), page);
         PBookStateClear(PBookStateObject2(&D_007A4440) + 1, 0x04000000);
-        if (Xii_func_001D44E4((int)&D_007812C0) != 0) {
+        if (func_001D44E4((int)&D_007812C0) != 0) {
             PBookStateSet(PBookStateObject2(&D_007A4440) + 1, 0x02000000);
         }
-        temp_v0_3 = Xiiiii_func_001D83D0((int)&D_007812C0, 1, arg0->m_unk114, 6);
+        temp_v0_3 = func_001D83D0(&D_007812C0, 1, arg0->m_unk114, 6);
         PBookStateBitClear(PBookStateObject2(&D_007A4440), temp_v0_3);
         var_s2 = 1;
-        Xii_func_00192F3C(arg0);
+        func_00192F3C(arg0);
         arg0->vfunc03();
         break;
     }
@@ -2112,8 +2044,8 @@ extern "C" int func_00197A74(MnuPBook *arg0, BedPad *arg1)
     unsigned int temp_v1_2;
 
     if (arg0->m_flags & 0x40000) {
-        Xiiiii_func_001C5094((int)&D_007812C0, 4, 1, 0);
-        Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk134, 0);
+        func_001C5094((int)&D_007812C0, 4, 1, 0);
+        func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk134, 0);
     }
     temp_v0 = arg0->m_unk124;
     if (temp_v0 > 0) {
@@ -2121,22 +2053,22 @@ extern "C" int func_00197A74(MnuPBook *arg0, BedPad *arg1)
         arg0->m_unk124 = temp_v0;
         if (temp_v0 == 0) {
             arg0->m_flags = arg0->m_flags & 0xFFE7FFFD;
-            Xiiu_func_001985B0((int)arg0, (unsigned int)arg0->m_curPage);
+            func_001985B0((int)arg0, (unsigned int)arg0->m_curPage);
             if ((arg0->m_curPage + 1) >= arg0->m_unk120) {
                 arg0->m_flags = arg0->m_flags | 0x40000;
             }
         }
     }
-    Xii_func_001874AC((int)arg0->m_msgWin);
+    func_001874AC((int)arg0->m_msgWin);
     temp_v1 = arg0->m_flags;
     if (!(temp_v1 & 2)) {
         if (PBookButton(arg1->m_trigger, 13) && (temp_v1 & 0x40000)) {
-            Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_msgId, 1);
+            func_001351B0(arg0->m_scene, (unsigned int)arg0->m_msgId, 1);
             arg0->m_flags = arg0->m_flags | 2;
             return 0;
         }
         if (arg0->m_unk124 == 0) {
-            if ((((arg1->m_press >> 5) & 1 & 0xFFFF) || Xfi_getLeftX__C6BedPad((int)arg1) >= 0.75f) && Xiii_func_00198318((int)arg0, 1)) {
+            if ((((arg1->m_press >> 5) & 1 & 0xFFFF) || arg1->getLeftX() >= 0.75f) && func_00198318((int)arg0, 1)) {
                 temp_v1_3 = arg0->m_curPage + 2;
                 arg0->m_curPage = temp_v1_3;
                 if (temp_v1_3 >= 0) {
@@ -2144,22 +2076,22 @@ extern "C" int func_00197A74(MnuPBook *arg0, BedPad *arg1)
                 } else {
                     var_a1_2 = -1;
                 }
-                Xiiii_func_00197F18((int)arg0, var_a1_2, 1);
+                func_00197F18(arg0, var_a1_2, 1);
                 arg0->m_flags |= 0x100002;
-                Xiii_func_0017F8FC((int)&D_007B2580, 8);
-                Xiiu_func_001985B0((int)arg0, -0x63U);
-            } else if ((((arg1->m_press >> 7) & 1 & 0xFFFF) || Xfi_getLeftX__C6BedPad((int)arg1) <= -0.75f) && Xiii_func_00198318((int)arg0, 0)) {
+                func_0017F8FC((int)&D_007B2580, 8);
+                func_001985B0((int)arg0, -0x63U);
+            } else if ((((arg1->m_press >> 7) & 1 & 0xFFFF) || arg1->getLeftX() <= -0.75f) && func_00198318((int)arg0, 0)) {
                 temp_v1_2 = (unsigned int)arg0->m_curPage;
                 if ((int)temp_v1_2 >= 0) {
                     var_a1 = (int)temp_v1_2 / 2;
                 } else {
                     var_a1 = -1;
                 }
-                Xiiii_func_00197F18((int)arg0, var_a1, 0);
+                func_00197F18(arg0, var_a1, 0);
                 arg0->m_curPage -= 2;
                 arg0->m_flags |= 0x80002;
-                Xiii_func_0017F8FC((int)&D_007B2580, 8);
-                Xiiu_func_001985B0((int)arg0, -0x63U);
+                func_0017F8FC((int)&D_007B2580, 8);
+                func_001985B0((int)arg0, -0x63U);
             }
         }
         if (!(arg0->m_flags & 2)) {
@@ -2199,16 +2131,16 @@ extern "C" void func_00197D28(MnuPBook *arg0)
             do {
                 if (p->m_flags & 1) {
                     if (p->m_leftTex != -1) {
-                        if (Xiii_func_001943D8((int)self, p->m_leftTex) != 0) {
-                            Xiiiii_func_00197E68((int)self, i, p->m_leftTex, 0);
+                        if (func_001943D8(self, p->m_leftTex) != 0) {
+                            func_00197E68(self, i, p->m_leftTex, 0);
                             p->m_flags = p->m_flags & ~1;
                         }
                     }
                 }
                 if (p->m_flags & 2) {
                     if (p->m_rightTex != -1) {
-                        if (Xiii_func_001943D8((int)self, p->m_rightTex) != 0) {
-                            Xiiiii_func_00197E68((int)self, i, p->m_rightTex, 1);
+                        if (func_001943D8(self, p->m_rightTex) != 0) {
+                            func_00197E68(self, i, p->m_rightTex, 1);
                             p->m_flags = p->m_flags & ~2;
                         }
                     }
@@ -2222,8 +2154,8 @@ extern "C" void func_00197D28(MnuPBook *arg0)
 
 extern "C" void func_00197E68(MnuPBook *arg0, int arg1, int arg2, int arg3)
 {
-    PBookHdr **p = Xp_func_0022AED8(arg0->m_models[arg1].m_data + 0x10, arg3 != 0);
-    PBookItem *item = *Xp_func_0022AAD0(p, 0);
+    PBookHdr **p = (PBookHdr **)func_0022AED8(arg0->m_models[arg1].m_data + 0x10, arg3 != 0);
+    PBookItem *item = *(PBookItem **)func_0022AAD0(p, 0);
     MnuTexSlot *base = arg0->m_texSlots;
     if (arg2 == -1) {
         item->unk1C = (arg3 ? (base + 0x21) : (base + 0x20))->m_texId;
@@ -2246,7 +2178,7 @@ extern "C" void func_00197F18(MnuPBook *arg0, int arg1, int arg2)
         t = v + 1;
     base->m_frame = 0;
     base->m_animIdx = t;
-    Xiiii_func_00193FEC((int)arg0, arg1, t);
+    func_00193FEC(arg0, arg1, t);
     arg0->m_unk124 = 0xA;
 }
 
@@ -2355,8 +2287,8 @@ extern "C" void MnuPBook__vfunc_06(MnuPBook *arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/unk/MnuPBook", MnuPBook__vfunc_06);
 #endif
 
-extern "C" int X_func_00223228(int, int) asm("func_00223228");
-extern "C" int X_func_00223558(int, int) asm("func_00223558");
+extern "C" int func_00223228(int, int);
+extern "C" int func_00223558(int, int);
 extern "C" void MnuPBook__vfunc_07(MnuPBook *arg0, int arg1)
 {
     int arr[16];
@@ -2380,9 +2312,9 @@ extern "C" void MnuPBook__vfunc_07(MnuPBook *arg0, int arg1)
     q[3] = 0;
     q[4] = 0;
     q[5] = 0;
-    v = X_func_00223558(arg1, (int)q);
+    v = func_00223558(arg1, (int)q);
     arg0->m_unkAC = v;
-    X_func_00223228(arg1, v);
+    func_00223228(arg1, v);
 }
 
 extern const unsigned int D_002F8140[4] __attribute__((aligned(16))) = {
