@@ -67,8 +67,12 @@ def skipped_by():
 
 
 def skipped():
-    """{(file, name)} a worker gave up on."""
-    return set(skipped_by())
+    """{(file, name)} a worker gave up on, and those no C can produce
+    (tools/impossible.py: VU0 macro or COP0 code; notes/IMPOSSIBLE.md)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import impossible
+    return set(skipped_by()) | impossible.impossible_set()
 
 
 def families(idx=None):

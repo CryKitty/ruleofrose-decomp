@@ -77,6 +77,8 @@ def near_misses(max_off, skip_files):
     ones whose function already matches (the object does not) are left out."""
     real = measured()
     found = []
+    import impossible
+    never = impossible.impossible_set()      # VU0/COP0 code: no C produces it (notes/IMPOSSIBLE.md)
     for cpp in sorted((ROOT / "src").rglob("*.cpp")):
         name = cpp.relative_to(ROOT / "src").with_suffix("").as_posix()
         if name in skip_files:
@@ -91,7 +93,7 @@ def near_misses(max_off, skip_files):
                 g = backlog.INCLUDE.search(lines[j])
                 if g and lines[j - 1].startswith("#else"):
                     kind, edits = real.get((name, g.group(2)), (None, None))
-                    if kind in ("broken", "fn_match"):
+                    if kind in ("broken", "fn_match") or (name, g.group(2)) in never:
                         break
                     off = edits if edits is not None else note_off(m.group(1))
                     if off is None or off <= max_off:     # unknown: measured when its turn comes
