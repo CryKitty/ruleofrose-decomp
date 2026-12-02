@@ -2553,7 +2553,42 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225230);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002252A8);
 
+// NON_MATCHING: 10/25 differ, 6 edits
+#ifdef NON_MATCHING
+void func_00225378(u_long128 *theOut, unsigned int theCount)
+{
+    register u_long128 *groupsEnd PS2_REG("$15") = theOut + (theCount & ~3U);
+    register u_long128 *end PS2_REG("$5") = theOut + theCount;
+#ifndef TARGET_PS2
+    const u_long128 i3dZeroQuadword = {{0, 0, 0, 0}};
+#endif
+
+    while (theOut != groupsEnd) {
+        theOut[0] = i3dZeroQuadword;
+        theOut[1] = i3dZeroQuadword;
+        theOut[2] = i3dZeroQuadword;
+        theOut[3] = i3dZeroQuadword;
+        theOut += 4;
+    }
+
+    if (theOut == end) {
+        return;
+    }
+    ++theOut;
+    theOut[-1] = i3dZeroQuadword;
+    if (theOut == end) {
+        return;
+    }
+    ++theOut;
+    theOut[-1] = i3dZeroQuadword;
+    if (theOut == end) {
+        return;
+    }
+    *theOut = i3dZeroQuadword;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225378);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002253E0);
 
