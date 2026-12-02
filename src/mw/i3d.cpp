@@ -1338,7 +1338,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002261B8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226278);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226370);
+I3dMatrix *func_00226370(I3dViewState *theView)
+{
+    return &theView->m_unkE0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226380);
 

@@ -192,7 +192,9 @@ typedef struct I3dRenderStageEntry {
 } I3dRenderStageEntry;
 
 typedef struct I3dViewState {
-    unsigned char m_pad00[0x3F8];
+    unsigned char m_pad00[0xE0];
+    I3dMatrix m_unkE0;
+    unsigned char m_pad120[0x2D8];
     unsigned int m_unk3F8;
 } I3dViewState;
 
