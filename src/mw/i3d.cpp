@@ -1093,7 +1093,10 @@ unsigned long long func_00223488(const I3dRenderStage *theStage, int theIndex)
     return theStage->m_unk838[theIndex].m_unk0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223498);
+unsigned long long func_00223498(const I3dRenderStage *theStage, int theIndex)
+{
+    return theStage->m_unk838[theIndex].m_unk8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002234A8);
 
