@@ -938,7 +938,10 @@ I3dRenderNode *func_00223278(I3dRenderStage *theStage)
     return theStage->m_unk828;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223280);
+I3dLightState *func_00223280(I3dRenderStage *theStage)
+{
+    return theStage->m_unk82C;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223288);
 

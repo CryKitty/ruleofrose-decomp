@@ -186,6 +186,8 @@ typedef struct I3dViewState {
     unsigned int m_unk3F8;
 } I3dViewState;
 
+typedef struct I3dLightState I3dLightState;
+
 /* Render-stage prefix used by the packet wrappers. */
 typedef struct tag_I3dRenderStage_s {
     unsigned char m_pad00[0x818];
@@ -194,7 +196,8 @@ typedef struct tag_I3dRenderStage_s {
     unsigned char m_pad820[4];
     I3dRenderNode *m_unk824;
     I3dRenderNode *m_unk828;
-    unsigned char m_pad82C[8];
+    I3dLightState *m_unk82C;
+    unsigned char m_pad830[4];
     I3dViewState *m_unk834;
     I3dRenderStageEntry m_unk838[0x62];
 } I3dRenderStage;
