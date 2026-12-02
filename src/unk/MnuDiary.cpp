@@ -1,95 +1,86 @@
 #include "include_asm.h"
 #include "unk/MnuDiary.h"
 #include <sdk/string.h>
+#include "bed/bedpad.h"
+#include "unk/0018BD94.h"
+#include "game/gamflags.h"
+
 struct DiaryRGB { signed char r,g,b; };
-extern "C" int diaryAttach(int,int,int,int) asm("func_001874F4");
-extern "C" int Xiii_func_001874F4(int, int) asm("func_001874F4");
-extern "C" int Xiii_func_0019A3C0(int, int) asm("func_0019A3C0");
-extern "C" int Xiiii_func_001C51E0(int, int, int) asm("func_001C51E0");
-extern "C" int Xiiiii_func_001C5094(int, int, int, int) asm("func_001C5094");
-extern "C" int Xiiiii_func_001C5168(int, int, int, int) asm("func_001C5168");
-extern "C" int Xiiiiii_func_00134730(int, int, int, int, int) asm("func_00134730");
-extern "C" int Xiiui_func_001351B0(int, unsigned int, int) asm("func_001351B0");
-extern "C" int Xiiui_func_00135418(int, unsigned int, int) asm("func_00135418");
-extern "C" int Xiiui_func_00135494(int, unsigned int, int) asm("func_00135494");
-extern "C" int Xiiuii_func_00134AB8(int, unsigned int, int, int) asm("func_00134AB8");
-extern "C" int Xiiuiii_func_00134A00(int, unsigned int, int, int, int) asm("func_00134A00");
-extern "C" int Xiiuiiii_func_00134CD0(int, unsigned int, int, int, int, int) asm("func_00134CD0");
-extern "C" int Xiu_func_001832E8(unsigned int) asm("func_001832E8");
-struct SysWork_v2 {
-    unsigned char unk[0xDC1C];
-    int *m_dc1c;
+
+// Game manager's save/system-work block (D_007A4440).
+struct GamGlobals4440 {
+    unsigned char m_unk0000[0xDC1C];
+    int *m_sysWork;                     // +0xDC1C
+    MagGameFlags *m_flags;              // +0xDC20
 };
-extern int D_007812C0_v2 asm("D_007812C0");
-extern SysWork_v2 D_007A4440_v2 asm("D_007A4440");
-static inline int *sysWork_v2() { return D_007A4440_v2.m_dc1c; }
-extern "C" void X_func_00192BA4_v2(void *, int, int, int, int, int) asm("func_00192BA4");
-extern "C" int X_func_001D83D0_v2(void *, int, int, int) asm("func_001D83D0");
-extern "C" void *X_func_00194588_v2(int) asm("func_00194588");
-extern "C" void *X_memset_v2(void *, int, int) asm("memset");
-extern "C" void X_func_0019397C_v2(void *, const char *, int, int) asm("func_0019397C");
-extern int D_007812C0_BEB0 asm("D_007812C0");
-extern "C" int X_func_001C9198_BEB0(void *, GamItem) asm("func_001C9198");
-extern "C" void X_func_001C8214_BEB0(void *, int) asm("func_001C8214");
-extern "C" void X_func_001C94D8_BEB0(void *, int, int) asm("func_001C94D8");
-extern "C" void X_func_001C812C_BEB0(void *, int, GamItem *) asm("func_001C812C");
-extern "C" void X_func_0019B020_BEB0(void *, int) asm("func_0019B020");
-extern "C" void X_func_0019B384_BEB0(void *, int) asm("func_0019B384");
-extern "C" void X_func_0019BD6C_BEB0(void *) asm("func_0019BD6C");
-extern "C" {
-void *X_memset_85B0(void *, int, int) asm("memset");
-int X_strlen_85B0(const char *) asm("strlen");
-void *X_memcpy_85B0(void *, const void *, int) asm("memcpy");
-char *X_func_001832E8_85B0(int) asm("func_001832E8");
-void X_func_001874F4_85B0(void *, int, char *, int) asm("func_001874F4");
-}
-extern "C" void *X_memset_A3C0(void *, int, unsigned int) asm("memset");
-extern "C" void *X_memcpy_A3C0(void *, const void *, unsigned int) asm("memcpy");
-extern "C" unsigned int X_strlen_A3C0(const char *) asm("strlen");
-extern "C" int X_strcmp_A3C0(const char *, const char *) asm("strcmp");
-extern "C" char *X_func_001832E8_A3C0(int) asm("func_001832E8");
-extern "C" void X_func_001874F4_A3C0(void *, int, char *, int) asm("func_001874F4");
+extern GamGlobals4440 D_007A4440;
+static inline int *sysWork() { return D_007A4440.m_sysWork; }
+static inline void *gamSub22220() { void *p = &D_007812C0; return (char *)p + 0x22220; }
+
+// Unmangled game functions, now declared under their own names.
+extern "C" int func_001874F4(int, int, int, int);
+extern "C" void func_00192BA4(void *, int, int, int, int, int);
+extern "C" int func_001D83D0(void *, int, int, int);
+extern "C" void *func_00194588(int);
+extern "C" void func_0019397C(void *, const char *, int, int);
+extern "C" int func_001C9198(void *, GamItem);
+extern "C" void func_001C8214(void *, int);
+extern "C" void func_001C94D8(void *, int, int);
+extern "C" void func_001C812C(void *, int, GamItem *);
+extern "C" void func_0019B020(MnuStock *, int);
+extern "C" void func_0019B384(MnuStock *, int);
+struct Obj_BD6C;
+extern "C" void func_0019BD6C(Obj_BD6C *);
+extern "C" int func_001C51E0(int, int, int);
+extern "C" int func_001C5094(int, int, int, int);
+extern "C" int func_001C5168(int, int, int, int);
+extern "C" int func_00134730(int, int, int, int, int);
+extern "C" int func_001351B0(int, unsigned int, int);
+extern "C" int func_00135418(int, unsigned int, int);
+extern "C" int func_00135494(int, unsigned int, int);
+extern "C" int func_00134AB8(int, unsigned int, int, int);
+extern "C" int func_00134A00(int, unsigned int, int, int, int);
+extern "C" int func_00134CD0(int, unsigned int, int, int, int, int);
+extern "C" int func_00135594(int, unsigned int);
+extern "C" int func_001348B0(int, unsigned int);
+extern "C" void func_00187464(void *);
+extern "C" int func_0018741C(int);
+extern "C" int func_001874AC(int);
+extern "C" int func_0018BCC0(MnuRpk *, int);
+extern "C" int func_00131550(int);
+extern "C" int func_0017F8FC(int, int);
+extern "C" void func_00183B24(void *, int);
+extern "C" void mnuBase__vfunc_01(void *, int);
+extern "C" void mnuBase__vfunc_03(void *);
+extern "C" void MnuDiary__vfunc_03(MnuDiary *);
+extern "C" int func_0019A054(MnuDiary *, int);
+extern "C" int func_0019A20C(MnuDiary *, int);
+extern "C" int func_0019A24C(MnuDiary *, int);
+extern "C" void func_0019A290(MnuDiary *, int);
+extern "C" void func_0019A3C0(MnuDiary *, int);
+extern "C" void func_0019A6B8(MnuStock *);
+extern "C" int func_0019A780(MnuStock *);
+extern "C" int func_0019A7D8(MnuStock *);
+extern "C" int func_0019A824();
+extern "C" int func_0019AE20(MnuStock *);
+extern "C" void func_0019C0E4(MnuStock *, int);
+extern "C" void func_0019DBC8(MnuStock *, int, int);
+extern "C" int func_001DD00C(void *, int, int);
+extern "C" int func_00279C98(char *, const char *, ...);
+extern "C" int func_00194404(void *, int, int);
+extern "C" int func_001DC48C(void *, unsigned short, int, void *);
+extern "C" void func_00199B3C(MnuDiary *, int, int);
+extern "C" void *func_0022AED8(void *, int);
+extern "C" void func_00194688(void *);
+extern "C" void func_00193868(void *);
+
+extern "C" int func_0019C048(MnuStock *, int);
 extern "C" char D_002F8228[];
-extern "C" int X_func_00279C98_844C(char *, const char *, int) asm("func_00279C98");
-extern "C" int X_func_00194404_844C(void *, int, int) asm("func_00194404");
-extern "C" void X_func_0019397C_844C(void *, char *, int, int) asm("func_0019397C");
-extern "C" int X_func_00279C98_A290(char *, const char *, int) asm("func_00279C98");
-extern "C" int X_func_0019A24C_A290(void *, int) asm("func_0019A24C");
-extern "C" int X_func_00194404_A290(void *, int, int) asm("func_00194404");
-extern "C" int X_func_0019397C_A290(void *, char *, int, int) asm("func_0019397C");
 extern int D_002A42C0;
-extern int D_007812C0_DBC8 asm("D_007812C0");
-extern "C" void X_func_001DC48C_DBC8(void *, int, int, void *) asm("func_001DC48C");
-static inline void *gamSub22220_DBC8() { void *p = &D_007812C0_DBC8; return (char *)p + 0x22220; }
-extern "C" void X_func_00194688_v3(void *) asm("func_00194688");
-extern "C" void X_func_00193868_v3(void *) asm("func_00193868");
-extern "C" void X_func_001348B0_v3(int, int) asm("func_001348B0");
-extern "C" void X_func_00187464_v3(void *) asm("func_00187464");
-extern "C" void X_mnuBase__vfunc_03_v3(void *) asm("mnuBase__vfunc_03");
-extern "C" void X_MnuDiary__vfunc_03_v1(void *) asm("MnuDiary__vfunc_03");
-extern "C" void X___builtin_delete_v1(void *) asm("__builtin_delete");
-extern "C" void X_func_00183B24_v1(void *, int) asm("func_00183B24");
-extern "C" void X_mnuBase__vfunc_01_v1(void *, int) asm("mnuBase__vfunc_01");
-extern int vtbl_MnuDiary_v1 asm("_vt$8MnuDiary");
-extern "C" int X_func_0019A20C_9A08(void *, int) asm("func_0019A20C");
-extern "C" int X_func_001DD00C_DEDC(void *, int, int) asm("func_001DD00C");
-extern "C" void X_func_001DC48C_DEDC(void *, int, int, void *) asm("func_001DC48C");
-extern int D_007812C0_DEDC asm("D_007812C0");
 extern char *D_002A42E0;
 extern char D_002F84B8[];
-static inline void *gamSub22220_DEDC() { void *p = &D_007812C0_DEDC; return (char *)p + 0x22220; }
-extern "C" int Xii_func_00131550(int) asm("func_00131550");
-extern "C" int Xii_func_001874AC(int) asm("func_001874AC");
-extern "C" int Xii_func_0018C068(int) asm("func_0018C068");
-struct MagGameFlags_CEAC {
-    int m_unk00;
-    int m_flags;
-};
-extern MagGameFlags_CEAC *D_007B2060_CEAC asm("D_007B2060");
 inline void *operator new(unsigned int, void *p) { return p; }
-extern "C" void X_func_0019B384_C0E4(void *, int) asm("func_0019B384");
-extern "C" int func_0019C048(MnuStock *, int);
-extern "C" void func_0019B020(MnuStock *, int);
+
 struct UnkHdr_9AB4 {
     int unk00;
     int unk04;
@@ -99,8 +90,6 @@ struct UnkItem_9AB4 {
     int pad[7];
     int unk1C;
 };
-extern "C" int X_func_0019A24C_9AB4(void *, int) asm("func_0019A24C");
-extern "C" UnkHdr_9AB4 **X_func_0022AED8_9AB4(void *, int) asm("func_0022AED8");
 extern "C" UnkItem_9AB4 **func_0022AAD0(UnkHdr_9AB4 **, int);
 struct Arg223558_v7 {
     int unk00;
@@ -110,10 +99,8 @@ struct Arg223558_v7 {
     int unk10;
     int unk14;
 };
-extern "C" int X_func_00223558_v7(int, Arg223558_v7 *) asm("func_00223558");
-extern "C" void X_func_00223228_v7(int, int) asm("func_00223228");
-extern "C" void Xvp_func_0019A6B8(void *) asm("func_0019A6B8");
-extern "C" void Xvp_func_0019A7D8(void *) asm("func_0019A7D8");
+extern "C" int func_00223558(int, Arg223558_v7 *);
+extern "C" void func_00223228(int, int);
 struct Msg_9A598 {
     unsigned char m_unk[0x3BC];
     ~Msg_9A598() asm("func_00183B24");
@@ -134,69 +121,16 @@ struct Obj_9A598 : public Pad_9A598, public Base_9A598 {
     int m_1540;
     ~Obj_9A598() asm("func_0019A598");
 };
-extern "C" void X_func_001DC48C(void *, int, int, void *) asm("func_001DC48C");
-extern "C" int Xii_func_0019A780(int) asm("func_0019A780");
-extern "C" int Xiii_func_0018BCC0(int, int) asm("func_0018BCC0");
-extern "C" int Xii_func_0018741C(int) asm("func_0018741C");
-extern "C" int Xii_func_00187464(int) asm("func_00187464");
-extern "C" int Xii_func_0018C130(int) asm("func_0018C130");
-extern "C" int Xii_func_0019A7D8(int) asm("func_0019A7D8");
-extern "C" int Xiiu_func_001348B0(int, unsigned int) asm("func_001348B0");
-extern "C" int Xiiu_func_00135594(int, unsigned int) asm("func_00135594");
-extern "C" int Xiii_func_0019C0E4(int, int) asm("func_0019C0E4");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int X_func_00279C98(...) asm("func_00279C98");
-extern "C" int Xii_func_00194588(int) asm("func_00194588");
-extern "C" int Xiii_func_0019A290(int, int) asm("func_0019A290");
-extern "C" int Xiiiii_func_0019397C(int, int, int, int) asm("func_0019397C");
-// Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_00131550(...) asm("func_00131550");
-extern "C" int X_func_001348B0(...) asm("func_001348B0");
-extern "C" int X_func_00135594(...) asm("func_00135594");
-extern "C" int X_func_0018330C(...) asm("func_0018330C");
-extern "C" int X_func_0018741C(...) asm("func_0018741C");
-extern "C" int X_func_00187464(...) asm("func_00187464");
-extern "C" int X_func_001874AC(...) asm("func_001874AC");
-extern "C" int X_func_0018BB8C(...) asm("func_0018BB8C");
-extern "C" int X_func_0018BCC0(...) asm("func_0018BCC0");
-extern "C" int X_func_0018BD94(...) asm("func_0018BD94");
-extern "C" int X_func_0018C068(...) asm("func_0018C068");
-extern "C" int X_func_0018C130(...) asm("func_0018C130");
-extern "C" int X_func_0018C6C4(...) asm("func_0018C6C4");
-extern "C" int X_func_00192E94(...) asm("func_00192E94");
-extern "C" int X_func_0019381C(...) asm("func_0019381C");
-extern "C" int X_func_00193868(...) asm("func_00193868");
-extern "C" int X_func_00193FEC(...) asm("func_00193FEC");
-extern "C" int X_func_00194148(...) asm("func_00194148");
-extern "C" int X_func_00194370(...) asm("func_00194370");
-extern "C" int X_func_001943D8(...) asm("func_001943D8");
-extern "C" int X_func_00194688(...) asm("func_00194688");
-extern "C" int X_func_00198420(...) asm("func_00198420");
-extern "C" int X_func_00199A08(...) asm("func_00199A08");
-extern "C" int X_func_00199AB4(...) asm("func_00199AB4");
-extern "C" int X_func_0019A174(...) asm("func_0019A174");
-extern "C" int X_func_0019A1D0(...) asm("func_0019A1D0");
-extern "C" int X_func_0019A20C(...) asm("func_0019A20C");
-extern "C" int X_func_0019A24C(...) asm("func_0019A24C");
-extern "C" int X_func_0019A290(...) asm("func_0019A290");
-extern "C" int X_func_0019A780(...) asm("func_0019A780");
-extern "C" int X_func_0019A7D8(...) asm("func_0019A7D8");
-extern "C" int X_func_0019A824(...) asm("func_0019A824");
-extern "C" int X_func_0019AE20(...) asm("func_0019AE20");
-extern "C" int X_func_0019B384(...) asm("func_0019B384");
-extern "C" int X_func_0019C0E4(...) asm("func_0019C0E4");
-extern "C" int X_func_0019DBC8(...) asm("func_0019DBC8");
-extern "C" int X_func_0019DCBC(...) asm("func_0019DCBC");
-extern "C" int X_func_001DD00C(...) asm("func_001DD00C");
-extern "C" int X_func_0022AED8(...) asm("func_0022AED8");
-extern "C" int X_mnuBase__vfunc_03(...) asm("mnuBase__vfunc_03");
 extern MnuDiaryInfo D_0029C368[];
 extern int D_002A26B0;
 extern int D_002A2D80;
 extern int D_006E9840;
-extern int D_007B2060;
 
-// NON_MATCHING: 57/62 differ, 2 relocs differ (size 0xF8, game 0x108), 41 edits
+// gcc emits these two symbols itself; an alias name is required.
+extern "C" void X___builtin_delete_v1(void *) asm("__builtin_delete");
+extern int vtbl_MnuDiary_v1 asm("_vt$8MnuDiary");
+
 #ifdef NON_MATCHING
 extern "C" int X_func_00198420_8318(void *, int) asm("func_00198420");
 extern "C" int func_00198318(MnuPBook *arg0, int arg1)
@@ -252,44 +186,44 @@ extern "C" void func_0019844C(MnuPBook *arg0, int arg1, int arg2, int arg3)
     int page = (arg1 >= 0) ? (arg1 * 2) : -1;
     int var_a1 = 2;
     if (arg2 != 0 && e->m_leftTex == -1 && !(e->m_flags & 4)) {
-        e->m_leftTex = X_func_00194404_844C(arg0, 2, 0x21);
+        e->m_leftTex = func_00194404(arg0, 2, 0x21);
         if (e->m_flags & 0x10) {
-            X_func_00279C98_844C(buf, "pb_pagebrk%02d_tcc", page);
+            func_00279C98(buf, "pb_pagebrk%02d_tcc", page);
         } else {
-            X_func_00279C98_844C(buf, "pb_page%02d_tcc", page);
+            func_00279C98(buf, "pb_page%02d_tcc", page);
         }
-        X_func_0019397C_844C(arg0, buf, 4, e->m_leftTex);
+        func_0019397C(arg0, buf, 4, e->m_leftTex);
         var_a1 = e->m_leftTex + 1;
     }
     if (arg3 != 0 && e->m_rightTex == -1 && !(e->m_flags & 8)) {
-        e->m_rightTex = X_func_00194404_844C(arg0, var_a1, 0x21);
+        e->m_rightTex = func_00194404(arg0, var_a1, 0x21);
         if (e->m_flags & 0x20) {
-            X_func_00279C98_844C(buf, "pb_pagebrk%02d_tcc", page + 1);
+            func_00279C98(buf, "pb_pagebrk%02d_tcc", page + 1);
         } else {
-            X_func_00279C98_844C(buf, "pb_page%02d_tcc", page + 1);
+            func_00279C98(buf, "pb_page%02d_tcc", page + 1);
         }
-        X_func_0019397C_844C(arg0, buf, 4, e->m_rightTex);
+        func_0019397C(arg0, buf, 4, e->m_rightTex);
     }
 }
 
 extern "C" void func_001985B0(MnuPBook *arg0, int arg1) {
     int idx = (arg1 >= 0) ? (arg1 / 2) : -1;
     MnuBookPage *e = &arg0->m_pages[idx];
-    X_memset_85B0(arg0->m_textBuf, 0, 0x200);
+    memset(arg0->m_textBuf, 0, 0x200);
     __builtin_memcpy(arg0->m_textBuf, "#r#L#T#f00#w001#F20", 20);
     if (arg1 >= 0 && !(e->m_flags & 0x28)) {
-        char *s1 = X_func_001832E8_85B0(arg0->m_info->m_msgBase + arg1);
-        char *dst = arg0->m_textBuf + X_strlen_85B0(arg0->m_textBuf);
-        X_memcpy_85B0(dst, s1, X_strlen_85B0(s1));
+        char *s1 = (char *)func_001832E8(arg0->m_info->m_msgBase + arg1);
+        char *dst = arg0->m_textBuf + strlen(arg0->m_textBuf);
+        memcpy(dst, s1, strlen(s1));
     }
     arg1++;
     e++;
     if (arg1 >= 0 && !(e->m_flags & 0x14)) {
-        char *s2 = X_func_001832E8_85B0(arg0->m_info->m_msgBase + arg1);
-        char *dst = arg0->m_textBuf + X_strlen_85B0(arg0->m_textBuf);
-        X_memcpy_85B0(dst, s2, X_strlen_85B0(s2));
+        char *s2 = (char *)func_001832E8(arg0->m_info->m_msgBase + arg1);
+        char *dst = arg0->m_textBuf + strlen(arg0->m_textBuf);
+        memcpy(dst, s2, strlen(s2));
     }
-    X_func_001874F4_85B0(arg0->m_msgWin, arg0->m_msgId, arg0->m_textBuf, 0);
+    func_001874F4((int)arg0->m_msgWin, arg0->m_msgId, (int)arg0->m_textBuf, 0);
 }
 
 MnuDiary::MnuDiary()
@@ -313,17 +247,17 @@ extern "C" void MnuDiary__vfunc_01(char *arg0, int arg1)
 {
     char *start = arg0 + 0x13C;
     *(void **)(arg0 + 0x10C) = &vtbl_MnuDiary_v1;
-    X_MnuDiary__vfunc_03_v1(arg0);
+    MnuDiary__vfunc_03((MnuDiary *)arg0);
     if (start != 0) {
         char *p = arg0 + 0x8B4;
         if (start != p) {
             do {
                 p -= 0x3BC;
-                X_func_00183B24_v1(p, 2);
+                func_00183B24(p, 2);
             } while (start != p);
         }
     }
-    X_mnuBase__vfunc_01_v1(arg0, 0);
+    mnuBase__vfunc_01(arg0, 0);
     if (arg1 & 1) {
         return X___builtin_delete_v1(arg0);
     }
@@ -332,57 +266,57 @@ extern "C" void MnuDiary__vfunc_01(char *arg0, int arg1)
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuDiary", D_002F8190);
 
 extern "C" void MnuDiary__vfunc_02(MnuDiary *arg0, int arg1) {
-    X_func_00192BA4_v2(arg0, arg1, 0x10, 6, 2, 0x13);
-    arg0->m_unk118 = X_func_001D83D0_v2(&D_007812C0_v2, 1, arg0->m_diaryId, 0);
-    int v = sysWork_v2()[X_func_001D83D0_v2(&D_007812C0_v2, 1, arg0->m_diaryId, 4)];
+    func_00192BA4(arg0, arg1, 0x10, 6, 2, 0x13);
+    arg0->m_unk118 = func_001D83D0(&D_007812C0, 1, arg0->m_diaryId, 0);
+    int v = sysWork()[func_001D83D0(&D_007812C0, 1, arg0->m_diaryId, 4)];
     arg0->m_flags |= 0x40000;
     arg0->m_unk11C = v;
-    arg0->m_curPage = sysWork_v2()[X_func_001D83D0_v2(&D_007812C0_v2, 1, arg0->m_diaryId, 7)] & ~1;
-    arg0->m_texPageMap = (int *)X_func_00194588_v2(0x4C);
-    X_memset_v2(arg0->m_texPageMap, -1, 0x4C);
+    arg0->m_curPage = sysWork()[func_001D83D0(&D_007812C0, 1, arg0->m_diaryId, 7)] & ~1;
+    arg0->m_texPageMap = (int *)func_00194588(0x4C);
+    memset(arg0->m_texPageMap, -1, 0x4C);
     int pages = (arg0->m_info->m_pageCount / 2) + 1;
     arg0->m_unk8B4 = 0;
     arg0->m_flags |= 2;
     arg0->m_unk120 = 0;
     arg0->m_state = 0;
     arg0->m_paperNum = pages;
-    arg0->m_textBuf = (char *)X_func_00194588_v2(0x4C8);
+    arg0->m_textBuf = (char *)func_00194588(0x4C8);
     __builtin_memcpy(arg0->m_rpkPath, "data/mnurpk/mnupbook/mnupbook.rpk", 34);
     arg0->vfunc10();
-    X_func_0019397C_v2(arg0, "ehonbg", 4, 1);
-    X_func_0019397C_v2(arg0, "ehontex01_tcc", 4, 0);
+    func_0019397C(arg0, "ehonbg", 4, 1);
+    func_0019397C(arg0, "ehontex01_tcc", 4, 0);
 }
 
 extern "C" void MnuDiary__vfunc_03(MnuDiary *arg0)
 {
     if (arg0->m_textBuf != 0) {
-        X_func_00194688_v3(arg0->m_textBuf);
+        func_00194688(arg0->m_textBuf);
         arg0->m_textBuf = 0;
     }
     if (arg0->m_slots != 0) {
-        X_func_00194688_v3(arg0->m_slots);
+        func_00194688(arg0->m_slots);
         arg0->m_slots = 0;
     }
     arg0->m_paperNum = 0;
     if (arg0->m_texPageMap != 0) {
-        X_func_00194688_v3(arg0->m_texPageMap);
+        func_00194688(arg0->m_texPageMap);
         arg0->m_texPageMap = 0;
     }
-    X_func_00193868_v3(arg0);
+    func_00193868(arg0);
     if (arg0->m_unk130 != -1) {
-        X_func_001348B0_v3(arg0->m_scene, arg0->m_unk130);
+        func_001348B0(arg0->m_scene, arg0->m_unk130);
         arg0->m_unk130 = -1;
     }
     if (arg0->m_msgId != -1) {
-        X_func_001348B0_v3(arg0->m_scene, arg0->m_msgId);
+        func_001348B0(arg0->m_scene, arg0->m_msgId);
         arg0->m_msgId = -1;
     }
-    X_func_00187464_v3(arg0->m_msgs);
+    func_00187464(arg0->m_msgs);
     arg0->m_info = 0;
     arg0->m_diaryId = -1;
     arg0->m_unk118 = -1;
     arg0->m_unk11C = -1;
-    X_mnuBase__vfunc_03_v3(arg0);
+    mnuBase__vfunc_03(arg0);
 }
 
 extern "C" int func_00198B04(MnuDiary *arg0, int arg1)
@@ -402,7 +336,7 @@ extern "C" int func_00198B04(MnuDiary *arg0, int arg1)
 extern "C" void func_00198B54(MnuDiary *arg0)
 {
     char buf[32];
-    arg0->m_slots = (MnuBookPage *)X_func_00194588_v2(0xA0);
+    arg0->m_slots = (MnuBookPage *)func_00194588(0xA0);
     MnuBookPage *p = arg0->m_slots;
     int i = 4;
     do {
@@ -414,18 +348,18 @@ extern "C" void func_00198B54(MnuDiary *arg0)
         p->m_frame = 0;
         p++;
     } while (i >= 0);
-    X_func_0019397C_v2(arg0, "a_diary", 4, 2);
-    X_func_00279C98(buf, "%s_base.i3s", arg0->m_info->m_prefix);
-    X_func_0019397C_v2(arg0, buf, 1, 5);
+    func_0019397C(arg0, "a_diary", 4, 2);
+    func_00279C98(buf, "%s_base.i3s", arg0->m_info->m_prefix);
+    func_0019397C(arg0, buf, 1, 5);
     int paper = (arg0->m_curPage + 1) / 2;
-    Xiii_func_0019A290((int)arg0, paper - 1);
-    Xiii_func_0019A290((int)arg0, paper);
-    X_func_00279C98(buf, "%s01_base.i3s", arg0->m_info->m_prefix);
-    X_func_0019397C_v2(arg0, buf, 1, 0);
-    X_func_00279C98(buf, "%s01_turn_r.i3s", arg0->m_info->m_prefix);
-    X_func_0019397C_v2(arg0, buf, 2, 0);
-    X_func_00279C98(buf, "%s01_turn_l.i3s", arg0->m_info->m_prefix);
-    X_func_0019397C_v2(arg0, buf, 2, 1);
+    func_0019A290(arg0, paper - 1);
+    func_0019A290(arg0, paper);
+    func_00279C98(buf, "%s01_base.i3s", arg0->m_info->m_prefix);
+    func_0019397C(arg0, buf, 1, 0);
+    func_00279C98(buf, "%s01_turn_r.i3s", arg0->m_info->m_prefix);
+    func_0019397C(arg0, buf, 2, 0);
+    func_00279C98(buf, "%s01_turn_l.i3s", arg0->m_info->m_prefix);
+    func_0019397C(arg0, buf, 2, 1);
 }
 
 extern "C" void func_00192E94(MnuBase *, float, float);
@@ -505,31 +439,31 @@ extern "C" void func_00198EB4(MnuDiary *arg0)
     temp_s2 = (int)arg0->m_msgs;
     temp_v0 = (int)arg0->m_textBuf;
     *(DiaryRGB *)temp_v0 = *(DiaryRGB *)&D_002F8228;
-    Xii_func_0018741C(temp_s2);
-    temp_v0_2 = Xiiiiii_func_00134730(arg0->m_scene, 0x200, 0x100, 0, -1);
+    func_0018741C(temp_s2);
+    temp_v0_2 = func_00134730(arg0->m_scene, 0x200, 0x100, 0, -1);
     arg0->m_msgId = temp_v0_2;
-    Xiiuiii_func_00134A00(arg0->m_scene, (unsigned int) temp_v0_2, 0, 0x20, 0x7FFF);
-    Xiiuiiii_func_00134CD0(arg0->m_scene, (unsigned int) arg0->m_msgId, 0, 0, 0x200, 0x100);
-    Xiiuii_func_00134AB8(arg0->m_scene, (unsigned int) arg0->m_msgId, 0x200, 0x100);
-    Xiiui_func_00135494(arg0->m_scene, (unsigned int) arg0->m_msgId, 1);
-    Xiiui_func_00135418(arg0->m_scene, (unsigned int) arg0->m_msgId, 0);
-    Xiiui_func_001351B0(arg0->m_scene, (unsigned int) arg0->m_msgId, 0);
-    Xiiu_func_00135594(arg0->m_scene, (unsigned int) arg0->m_msgId);
-    Xiii_func_0019A3C0((int)arg0, arg0->m_curPage);
-    Xiiiii_func_001C5168((int) (int)&D_007812C0, (int) 4, 0xDC, 0x198);
-    Xiiii_func_001C51E0((int) (int)&D_007812C0, (int) 4, 0);
-    Xiiiii_func_001C5094((int) (int)&D_007812C0, (int) 4, 0, 0);
-    Xii_func_0018741C(temp_s2);
-    temp_v0_3 = Xiiiiii_func_00134730(arg0->m_scene, 0x40, 0x20, 0, -1);
+    func_00134A00(arg0->m_scene, (unsigned int) temp_v0_2, 0, 0x20, 0x7FFF);
+    func_00134CD0(arg0->m_scene, (unsigned int) arg0->m_msgId, 0, 0, 0x200, 0x100);
+    func_00134AB8(arg0->m_scene, (unsigned int) arg0->m_msgId, 0x200, 0x100);
+    func_00135494(arg0->m_scene, (unsigned int) arg0->m_msgId, 1);
+    func_00135418(arg0->m_scene, (unsigned int) arg0->m_msgId, 0);
+    func_001351B0(arg0->m_scene, (unsigned int) arg0->m_msgId, 0);
+    func_00135594(arg0->m_scene, (unsigned int) arg0->m_msgId);
+    func_0019A3C0(arg0, arg0->m_curPage);
+    func_001C5168((int)&D_007812C0, (int) 4, 0xDC, 0x198);
+    func_001C51E0((int)&D_007812C0, (int) 4, 0);
+    func_001C5094((int)&D_007812C0, (int) 4, 0, 0);
+    func_0018741C(temp_s2);
+    temp_v0_3 = func_00134730(arg0->m_scene, 0x40, 0x20, 0, -1);
     arg0->m_unk130 = temp_v0_3;
-    Xiiuiii_func_00134A00(arg0->m_scene, (unsigned int) temp_v0_3, 0xF6, 0x19A, 0x7FFF);
-    Xiiuiiii_func_00134CD0(arg0->m_scene, (unsigned int) arg0->m_unk130, 0, 0, 0x40, 0x20);
-    Xiiui_func_00135494(arg0->m_scene, (unsigned int) arg0->m_unk130, 1);
-    Xiiui_func_00135418(arg0->m_scene, (unsigned int) arg0->m_unk130, 0);
-    Xiiui_func_001351B0(arg0->m_scene, (unsigned int) arg0->m_unk130, 1);
-    Xiiu_func_00135594(arg0->m_scene, (unsigned int) arg0->m_unk130);
-    int texture = Xiu_func_001832E8(0x1AU);
-    diaryAttach(temp_s2, arg0->m_unk130, texture, 0);
+    func_00134A00(arg0->m_scene, (unsigned int) temp_v0_3, 0xF6, 0x19A, 0x7FFF);
+    func_00134CD0(arg0->m_scene, (unsigned int) arg0->m_unk130, 0, 0, 0x40, 0x20);
+    func_00135494(arg0->m_scene, (unsigned int) arg0->m_unk130, 1);
+    func_00135418(arg0->m_scene, (unsigned int) arg0->m_unk130, 0);
+    func_001351B0(arg0->m_scene, (unsigned int) arg0->m_unk130, 1);
+    func_00135594(arg0->m_scene, (unsigned int) arg0->m_unk130);
+    int texture = (int)func_001832E8(0x1AU);
+    func_001874F4(temp_s2, arg0->m_unk130, texture, 0);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MnuDiary", D_002F8228);
@@ -538,9 +472,6 @@ INCLUDE_RODATA("asm/nonmatchings/unk/MnuDiary", D_002F8228);
 #ifdef NON_MATCHING
 
 extern int diaryV5Sound asm("D_007B2580");
-extern int diaryV5Work asm("D_007A4440");
-extern "C" int diaryV5X_func_00279C98(...) asm("func_00279C98");
-extern "C" int diaryV5Xii_func_00131550(int) asm("func_00131550");
 extern "C" int diaryV5Xii_func_00192F3C(int) asm("func_00192F3C");
 extern "C" int diaryV5Xii_func_00193A1C(int) asm("func_00193A1C");
 extern "C" int diaryV5Xii_func_00198B54(int) asm("func_00198B54");
@@ -548,14 +479,10 @@ extern "C" int diaryV5Xii_func_00198CA8(int) asm("func_00198CA8");
 extern "C" int diaryV5Xii_func_00198EB4(int) asm("func_00198EB4");
 extern "C" int diaryV5Xii_func_00199714(int) asm("func_00199714");
 extern "C" int diaryV5Xii_func_001D44E4(int) asm("func_001D44E4");
-extern "C" int diaryV5Xiii_func_0017F8FC(int, int) asm("func_0017F8FC");
 extern "C" int diaryV5Xiii_func_0019946C(int, int) asm("func_0019946C");
 extern "C" int diaryV5Xiiiii_func_00131184(int, int, int, int) asm("func_00131184");
 extern "C" int diaryV5Xiiiii_func_001311BC(int, int, int, int) asm("func_001311BC");
-extern "C" int diaryV5Xiiiii_func_001C5094(int, int, int, int) asm("func_001C5094");
-extern "C" int diaryV5Xiiiii_func_001D83D0(int, int, int, int) asm("func_001D83D0");
-extern "C" int diaryV5Xiiui_func_001351B0(int, unsigned int, int) asm("func_001351B0");
-inline bool diaryV5Ready(int p) { return diaryV5Xii_func_00131550(p) >= 5; }
+inline bool diaryV5Ready(int p) { return func_00131550(p) >= 5; }
 inline int diaryV5SlotA(char *p) { return *(int *)(p+0xDC1C); }
 inline int diaryV5SlotB(char *p) { return *(int *)(p+0xDC20); }
 inline void diaryV5Clear(int *p, int mask) { *p &= ~mask; }
@@ -588,7 +515,7 @@ extern "C" int MnuDiary__vfunc_05(MnuDiary *arg0, int arg1)
         if (!(temp_v1_2 & 0x10000) && (arg0->m_resUsed == 0)) {
             arg0->m_flags = (int) (temp_v1_2 | 0x10000);
             arg0->vfunc11();
-            diaryV5X_func_00279C98(arg0->m_rpkPath, (int) "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
+            func_00279C98(arg0->m_rpkPath, "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
             arg0->vfunc10();
             diaryV5Xii_func_00198B54((int)arg0);
             arg0->m_flags = (int) (arg0->m_flags | 0x20000);
@@ -631,9 +558,9 @@ extern "C" int MnuDiary__vfunc_05(MnuDiary *arg0, int arg1)
     case 3:
         if (diaryV5Xiii_func_0019946C((int)arg0, arg1) == 0) {
             diaryV5Xiiiii_func_001311BC((int) arg0->m_scene, 0xF, 7, 0);
-            diaryV5Xiii_func_0017F8FC((int) (int)&diaryV5Sound, 2);
-            diaryV5Xiiiii_func_001C5094((int) (int)&D_007812C0, (int) 4, 0, 0);
-            diaryV5Xiiui_func_001351B0((int) arg0->m_scene, (unsigned int)arg0->m_unk130, 1);
+            func_0017F8FC((int)&diaryV5Sound, 2);
+            func_001C5094((int)&D_007812C0, (int) 4, 0, 0);
+            func_001351B0((int) arg0->m_scene, (unsigned int)arg0->m_unk130, 1);
             arg0->m_state = 4U;
         }
         break;
@@ -643,14 +570,14 @@ extern "C" int MnuDiary__vfunc_05(MnuDiary *arg0, int arg1)
         }
         break;
     case 5:
-        M2C_FIELD(diaryV5SlotA((char *)&diaryV5Work), int *, 0x44) = diaryV5Xiiiii_func_001D83D0((int) (int)&D_007812C0, 1, arg0->m_diaryId, 2);
-        M2C_FIELD(diaryV5SlotA((char *)&diaryV5Work), int *, 0x194) = (int) arg0->m_unk118;
-        diaryV5Clear((int *)(diaryV5SlotB((char *)&diaryV5Work)+4), 0x04000000);
+        M2C_FIELD(diaryV5SlotA((char *)&D_007A4440), int *, 0x44) = func_001D83D0(&D_007812C0, 1, arg0->m_diaryId, 2);
+        M2C_FIELD(diaryV5SlotA((char *)&D_007A4440), int *, 0x194) = (int) arg0->m_unk118;
+        diaryV5Clear((int *)(diaryV5SlotB((char *)&D_007A4440)+4), 0x04000000);
         if (diaryV5Xii_func_001D44E4((int)&D_007812C0) != 0) {
-            diaryV5Set((int *)(diaryV5SlotB((char *)&diaryV5Work)+4), 0x02000000);
+            diaryV5Set((int *)(diaryV5SlotB((char *)&D_007A4440)+4), 0x02000000);
         }
-        temp_v0_3 = diaryV5Xiiiii_func_001D83D0((int) (int)&D_007812C0, 1, arg0->m_diaryId, 6);
-        temp_a1 = ((temp_v0_3 >> 5) * 4) + diaryV5SlotB((char *)&diaryV5Work);
+        temp_v0_3 = func_001D83D0(&D_007812C0, 1, arg0->m_diaryId, 6);
+        temp_a1 = ((temp_v0_3 >> 5) * 4) + diaryV5SlotB((char *)&D_007A4440);
         var_s2 = 1;
         (*(int *)(temp_a1)) &= ~(1 << (temp_v0_3 & 0x1F));
         diaryV5Xii_func_00192F3C((int)arg0);
@@ -665,10 +592,6 @@ INCLUDE_ASM("asm/nonmatchings/unk/MnuDiary", MnuDiary__vfunc_05);
 
 inline int diaryPressed(unsigned int bits) { return (bits >> 13) & 1; }
 inline void diaryTick(unsigned int *counter) { *counter = (*counter + 1) % 300U; }
-extern "C" float Xfi_getLeftX__C6BedPad(int) asm("getLeftX__C6BedPad");
-extern "C" int Xiii_func_0017F8FC(int, int) asm("func_0017F8FC");
-extern "C" int Xiii_func_0019A054(int, int) asm("func_0019A054");
-extern "C" int Xiiii_func_00199B3C(int, int, int) asm("func_00199B3C");
 extern int D_007B2580;
 extern "C" int func_0019946C(MnuDiary *arg0, int arg1)
 {
@@ -678,8 +601,8 @@ extern "C" int func_0019946C(MnuDiary *arg0, int arg1)
     unsigned int temp_a1;
 
     if (arg0->m_flags & 0x40000) {
-        Xiiiii_func_001C5094((int) (int)&D_007812C0, (int) 4, 1, 0);
-        Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk130, 0);
+        func_001C5094((int)&D_007812C0, (int) 4, 1, 0);
+        func_001351B0(arg0->m_scene, (unsigned int)arg0->m_unk130, 0);
     }
     temp_v0 = arg0->m_unk120;
 
@@ -688,36 +611,36 @@ extern "C" int func_0019946C(MnuDiary *arg0, int arg1)
         arg0->m_unk120 = temp_v0;
         if (temp_v0 == 0) {
             arg0->m_flags = (int) (arg0->m_flags & 0xFFE7FFFD);
-            Xiii_func_0019A3C0((int)arg0, arg0->m_curPage);
+            func_0019A3C0(arg0, arg0->m_curPage);
             if ((arg0->m_curPage + 1) >= arg0->m_unk11C) {
                 arg0->m_flags = (int) (arg0->m_flags | 0x40000);
             }
         }
     }
-    Xii_func_001874AC((int)arg0->m_msgs);
+    func_001874AC((int)arg0->m_msgs);
     temp_v1 = arg0->m_flags;
     if (temp_v1 & 2) goto tick;
     {
         if (diaryPressed(M2C_FIELD(arg1, unsigned short *, 0x7A)) && (temp_v1 & 0x40000)) {
-            Xiiui_func_001351B0(arg0->m_scene, (unsigned int)arg0->m_msgId, 1);
+            func_001351B0(arg0->m_scene, (unsigned int)arg0->m_msgId, 1);
             arg0->m_flags = (int) (arg0->m_flags | 2);
             return 0;
         }
         if (arg0->m_unk120 == 0) {
-            if (((((unsigned short) M2C_FIELD(arg1, unsigned short *, 0x78) >> 5) & 1 & 0xFFFF) || (Xfi_getLeftX__C6BedPad((int) arg1) >= 0.75f)) && (Xiii_func_0019A054((int)arg0, 1) != 0)) {
+            if (((((unsigned short) M2C_FIELD(arg1, unsigned short *, 0x78) >> 5) & 1 & 0xFFFF) || (((BedPad *)arg1)->getLeftX() >= 0.75f)) && (func_0019A054(arg0, 1) != 0)) {
                 temp_v0_3 = arg0->m_curPage;
                 temp_a1 = temp_v0_3 + 3;
                 arg0->m_curPage = (int) (temp_v0_3 + 2);
-                Xiiii_func_00199B3C((int)arg0, ((int) (temp_a1 + (temp_a1 >> 0x1F)) >> 1) - 1, 1);
+                func_00199B3C(arg0, ((int) (temp_a1 + (temp_a1 >> 0x1F)) >> 1) - 1, 1);
                 arg0->m_flags = (int) (arg0->m_flags | 0x100002);
-                Xiii_func_0017F8FC((int) (int)&D_007B2580, 8);
-                Xiii_func_0019A3C0((int)arg0, -1);
-            } else if (((((unsigned short) M2C_FIELD(arg1, unsigned short *, 0x78) >> 7) & 1 & 0xFFFF) || (Xfi_getLeftX__C6BedPad((int) arg1) <= -0.75f)) && (Xiii_func_0019A054((int)arg0, 0) != 0)) {
-                Xiiii_func_00199B3C((int)arg0, ((int) (arg0->m_curPage + 1) / 2) - 1, 0);
+                func_0017F8FC((int)&D_007B2580, 8);
+                func_0019A3C0(arg0, -1);
+            } else if (((((unsigned short) M2C_FIELD(arg1, unsigned short *, 0x78) >> 7) & 1 & 0xFFFF) || (((BedPad *)arg1)->getLeftX() <= -0.75f)) && (func_0019A054(arg0, 0) != 0)) {
+                func_00199B3C(arg0, ((int) (arg0->m_curPage + 1) / 2) - 1, 0);
                 arg0->m_curPage = (int) (arg0->m_curPage - 2);
                 arg0->m_flags = (int) (arg0->m_flags | 0x80002);
-                Xiii_func_0017F8FC((int) (int)&D_007B2580, 8);
-                Xiii_func_0019A3C0((int)arg0, -1);
+                func_0017F8FC((int)&D_007B2580, 8);
+                func_0019A3C0(arg0, -1);
             }
         }
 
@@ -807,17 +730,17 @@ INCLUDE_ASM("asm/nonmatchings/unk/MnuDiary", func_00199714);
 
 extern "C" void func_00199A08(MnuDiary *arg0, int arg1, int arg2, int arg3)
 {
-    int idx1 = X_func_0019A20C_9A08(arg0, arg1);
-    int idx2 = X_func_0019A24C_A290(arg0, arg2);
-    UnkHdr_9AB4 **p = X_func_0022AED8_9AB4(arg0->m_models[idx1].m_data + 0x10, arg3 != 0);
+    int idx1 = func_0019A20C(arg0, arg1);
+    int idx2 = func_0019A24C(arg0, arg2);
+    UnkHdr_9AB4 **p = (UnkHdr_9AB4 **)func_0022AED8(arg0->m_models[idx1].m_data + 0x10, arg3 != 0);
     (*func_0022AAD0(p, 0))->unk1C = arg0->m_texSlots[idx2].m_texId;
     (*p)->unk08++;
 }
 
 extern "C" void func_00199AB4(MnuDiary *arg0, int arg1, int arg2)
 {
-    int idx = X_func_0019A24C_A290(arg0, arg1);
-    UnkHdr_9AB4 **p = X_func_0022AED8_9AB4(arg0->m_models[5].m_data + 0x10, arg2 != 0);
+    int idx = func_0019A24C(arg0, arg1);
+    UnkHdr_9AB4 **p = (UnkHdr_9AB4 **)func_0022AED8(arg0->m_models[5].m_data + 0x10, arg2 != 0);
     (*func_0022AAD0(p, 0))->unk1C = arg0->m_texSlots[idx].m_texId;
     (*p)->unk08++;
 }
@@ -973,20 +896,19 @@ extern "C" void MnuDiary__vfunc_07(MnuDiary *arg0, int arg1)
     q.unk0C = 0;
     q.unk10 = 0;
     q.unk14 = 0;
-    v = X_func_00223558_v7(arg1, &q);
+    v = func_00223558(arg1, &q);
     arg0->m_unkAC = v;
-    X_func_00223228_v7(arg1, v);
+    func_00223228(arg1, v);
 }
 
 // NON_MATCHING: 13/72 differ, 1 reloc differs, 15 edits
 #ifdef NON_MATCHING
 extern "C" int X_func_0019A1D0_A054(void *) asm("func_0019A1D0");
 extern "C" int X_func_0019A174_A054(void *, int) asm("func_0019A174");
-extern "C" int X_func_0019A24C_A054(void *, int) asm("func_0019A24C");
 extern "C" int X_func_001943D8_A054(void *, int) asm("func_001943D8");
 static inline int tail_A054(MnuDiary *arg0, int id)
 {
-    int i = X_func_0019A24C_A054(arg0, id);
+    int i = func_0019A24C(arg0, id);
     if (i != -1) {
         if (X_func_001943D8_A054(arg0, i) != 0) {
             return 1;
@@ -1038,7 +960,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/MnuDiary", func_0019A054);
 
 extern "C" int func_0019A174(MnuDiary *arg0)
 {
-    int idx = X_func_0019A20C();
+    int idx = ((int (*)())func_0019A20C)(); /* no args in the original call */
     if (idx != -1) {
         MnuBookPage *p = &arg0->m_slots[idx];
         return p->m_frame < arg0->m_animSlots[p->m_animIdx].m_len;
@@ -1099,18 +1021,18 @@ extern "C" void func_0019A290(MnuDiary *arg0, int arg1)
     int idx;
 
     page = arg0->getPageByPaper(arg1);
-    if (page >= 0 && page < arg0->m_info->m_pageCount && X_func_0019A24C_A290(arg0, page) == -1) {
-        idx = X_func_00194404_844C(arg0, 3, 0x12);
+    if (page >= 0 && page < arg0->m_info->m_pageCount && func_0019A24C(arg0, page) == -1) {
+        idx = func_00194404(arg0, 3, 0x12);
         arg0->m_texPageMap[idx] = page;
-        X_func_00279C98_844C(buf, "dy_page%02d_tcc", page);
-        X_func_0019397C_v2(arg0, buf, 4, idx);
+        func_00279C98(buf, "dy_page%02d_tcc", page);
+        func_0019397C(arg0, buf, 4, idx);
     }
     page++;
-    if (page >= 0 && page < arg0->m_info->m_pageCount && X_func_0019A24C_A290(arg0, page) == -1) {
-        idx = X_func_00194404_844C(arg0, 3, 0x12);
+    if (page >= 0 && page < arg0->m_info->m_pageCount && func_0019A24C(arg0, page) == -1) {
+        idx = func_00194404(arg0, 3, 0x12);
         arg0->m_texPageMap[idx] = page;
-        X_func_00279C98_844C(buf, "dy_page%02d_tcc", page);
-        X_func_0019397C_v2(arg0, buf, 4, idx);
+        func_00279C98(buf, "dy_page%02d_tcc", page);
+        func_0019397C(arg0, buf, 4, idx);
     }
 }
 
@@ -1119,20 +1041,20 @@ extern "C" void func_0019A3C0(MnuDiary *arg0, int arg1)
     memset(arg0->m_textBuf, 0, 0x4C8);
     __builtin_memcpy(arg0->m_textBuf, "#r#L#T#[50#]50#f00#w001#F20", 28);
     if (arg1 >= -1) {
-        char *s1 = X_func_001832E8_85B0(arg0->m_info->m_msgBase + arg1 - 1);
+        char *s1 = (char *)func_001832E8(arg0->m_info->m_msgBase + arg1 - 1);
         if (s1 != 0 && strcmp(s1, D_002F8228) != 0) {
             strlen(s1);
             char *dst = arg0->m_textBuf + strlen(arg0->m_textBuf);
             memcpy(dst, s1, strlen(s1));
         }
-        char *s2 = X_func_001832E8_85B0(arg0->m_info->m_msgBase + arg1);
+        char *s2 = (char *)func_001832E8(arg0->m_info->m_msgBase + arg1);
         if (s2 != 0) {
             strlen(s2);
             char *dst = arg0->m_textBuf + strlen(arg0->m_textBuf);
             memcpy(dst, s2, strlen(s2));
         }
     }
-    X_func_001874F4_85B0(arg0->m_msgs, arg0->m_msgId, arg0->m_textBuf, 0);
+    func_001874F4((int)arg0->m_msgs, arg0->m_msgId, (int)arg0->m_textBuf, 0);
 }
 
 extern "C" void func_0019A52C(int arg0)
@@ -1146,20 +1068,20 @@ extern "C" void func_0019A52C(int arg0)
     do {
         temp_a0 = var_s0;
         var_s0 += 0x3BC;
-        X_func_0018330C(temp_a0);
+        new ((MnuMsgWin *)temp_a0) MnuMsgWin;
         var_s2 -= 1;
     } while (var_s2 != -1);
-    X_func_0018BB8C(arg0 + 0x7D0);
+    new ((void *)(arg0 + 0x7D0)) MnuRpk;
     (*(int *)(int *)((char *)(arg0) + 0x0)) = 0;
-    X_func_0019AE20(arg0);
+    func_0019AE20((MnuStock *)arg0);
     (*(int *)(int *)((char *)(arg0) + 0x1540)) = 0;
 }
 
 
 Obj_9A598::~Obj_9A598() {
-    Xvp_func_0019A7D8(this);
+    func_0019A7D8((MnuStock *)this);
     if (m_1540 == 1) {
-        Xvp_func_0019A6B8(this);
+        func_0019A6B8((MnuStock *)this);
     }
 }
 
@@ -1170,9 +1092,9 @@ extern "C" void func_0019A650(MnuStock *arg0, int arg1)
     if (arg0->m_active == 0) {
         arg0->m_cursor[1] = 0;
         arg0->m_cursor[3] = 0;
-        Xiii_func_0018BCC0((int)&arg0->m_rpk, 0x8A);
+        func_0018BCC0(&arg0->m_rpk, 0x8A);
         arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
-        Xii_func_0019A780((int)arg0);
+        func_0019A780(arg0);
         arg0->m_active = var_s2;
         arg0->m_flg2B = var_s2;
     }
@@ -1183,13 +1105,13 @@ extern "C" void func_0019A6B8(MnuStock *arg0)
     int temp_s0;
 
     if (arg0->m_active != 0) {
-        Xii_func_0018C130((int)&arg0->m_rpk);
+        func_0018C130(&arg0->m_rpk);
         temp_s0 = (int)&D_006E9840;
         temp_s0 += 0x12540;
-        Xiiu_func_00135594(temp_s0, (unsigned int)arg0->m_unk1580);
-        Xiiu_func_001348B0(temp_s0, (unsigned int)arg0->m_unk1580);
-        Xii_func_00187464((int)arg0->m_msgs);
-        Xii_func_0019A7D8((int)arg0);
+        func_00135594(temp_s0, (unsigned int)arg0->m_unk1580);
+        func_001348B0(temp_s0, (unsigned int)arg0->m_unk1580);
+        func_00187464(arg0->m_msgs);
+        func_0019A7D8(arg0);
         arg0->m_active = 0;
     }
 }
@@ -1205,7 +1127,7 @@ extern "C" void func_0019A738(void) {
 
 extern "C" int func_0019A740()
 {
-    return X_func_0019A824();
+    return func_0019A824();
 }
 
 
@@ -1215,7 +1137,7 @@ extern "C" void func_0019A754(MnuStock *arg0, int arg1)
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
         rpk->setRenderCtx((void *)arg1);
-        X_func_0018BD94(rpk);
+        func_0018BD94(rpk);
     }
 }
 
@@ -1232,7 +1154,7 @@ extern "C" int func_0019A780(MnuStock *arg0)
     arg0->m_unk44 = 0;
     arg0->m_equipIdx = -1;
     arg0->m_findIdx = -1;
-    Xii_func_0018741C((int)arg0->m_msgs);
+    func_0018741C((int)arg0->m_msgs);
     return 0;
 }
 
@@ -1241,7 +1163,7 @@ extern "C" int func_0019A7D8(MnuStock *arg0)
     if (arg0->m_open == 0) {
         return -1;
     }
-    Xiii_func_0019C0E4((int)arg0, 1);
+    func_0019C0E4(arg0, 1);
     arg0->m_open = 0;
     return 0;
 }
@@ -1316,11 +1238,6 @@ struct MagGameFlags_AE78 {
     int m_unk00;
     int m_flags;
 };
-struct MagGameGlobals_AE78 {
-    char m_unk0000[0xDC20];
-    MagGameFlags_AE78 *m_flags;
-};
-extern MagGameGlobals_AE78 D_007A4440;
 static inline bool hasFlag_AE78(int mask) {
     return D_007A4440.m_flags->m_flags & mask;
 }
@@ -1369,7 +1286,7 @@ extern "C" int func_0019AF34(MnuStock *arg0, int arg1)
         return 0;
     }
     char *base = (char *)&D_007812C0;
-    X_func_001DC48C_DBC8(base + 0x22220, arg1 & 0xFFFF, 0xD, &stack);
+    func_001DC48C(base + 0x22220, arg1 & 0xFFFF, 0xD, &stack);
     if (stack.sp0 != 0) {
         stack.sp0 += 0xFFFF;
     }
@@ -1511,8 +1428,6 @@ extern char D_002A2DA8[];
 extern int D_002A42A8;
 extern "C" void B384_func_0018C448(MnuRpk *, int, int) asm("func_0018C448");
 extern "C" void B384_func_0018C4D8(MnuRpk *, int, int) asm("func_0018C4D8");
-extern "C" int B384_func_001DD00C(void *, int, int) asm("func_001DD00C");
-extern "C" int B384_sprintf(char *, const char *, ...) asm("func_00279C98");
 extern "C" void func_0019B384(MnuStock *self, int idx)
 {
     GamItemHave *have = D_007812C0.getItemHavePtr();
@@ -1557,8 +1472,8 @@ extern "C" void func_0019B384(MnuStock *self, int idx)
             rpk->m_sprTbl[num].m_rgba[1] = 0x80;
             rpk->m_sprTbl[num].m_rgba[2] = 0x80;
             rpk->m_sprTbl[num].m_rgba[3] = 0x80;
-            if (B384_func_001DD00C(gamSub22220_DEDC(), item->m_uid, 0x20000) != 0) {
-                B384_sprintf(text = D_002A4500[i], "%2d", item->m_num);
+            if (func_001DD00C(gamSub22220(), item->m_uid, 0x20000) != 0) {
+                func_00279C98(text = D_002A4500[i], "%2d", item->m_num);
                 rpk->m_sprTbl[num].m_unk144 = 0;
                 rpk->m_sprTbl[num].m_unk148 = 0;
                 rpk->m_sprTbl[num].m_text = text;
@@ -1567,12 +1482,12 @@ extern "C" void func_0019B384(MnuStock *self, int idx)
             if (item->m_uid != 0xA3E && item->m_uid != 0xA43) {
                 rpk->m_sprTbl[num].m_vis0C = 0;
                 rpk->m_sprTbl[num].m_vis10 = 0;
-                B384_sprintf(text = D_002A4500[i], "  ");
+                func_00279C98(text = D_002A4500[i], "  ");
                 rpk->m_sprTbl[num].m_unk144 = 0;
                 rpk->m_sprTbl[num].m_unk148 = 0;
                 rpk->m_sprTbl[num].m_text = text;
             } else {
-                B384_sprintf(text = D_002A4500[i], "%2d", item->m_num);
+                func_00279C98(text = D_002A4500[i], "%2d", item->m_num);
                 rpk->m_sprTbl[num].m_unk144 = 0;
                 rpk->m_sprTbl[num].m_unk148 = 0;
                 rpk->m_sprTbl[num].m_text = text;
@@ -1584,7 +1499,7 @@ extern "C" void func_0019B384(MnuStock *self, int idx)
             rpk->m_sprTbl[icon].m_vis10 = 0;
             rpk->m_sprTbl[num].m_vis0C = 0;
             rpk->m_sprTbl[num].m_vis10 = 0;
-            B384_sprintf(text = D_002A4500[i], "  ");
+            func_00279C98(text = D_002A4500[i], "  ");
             rpk->m_sprTbl[num].m_unk144 = 0;
             rpk->m_sprTbl[num].m_unk148 = 0;
             rpk->m_sprTbl[num].m_text = text;
@@ -1669,26 +1584,26 @@ extern "C" int func_0019BEB0(MnuStock *arg0, int arg1, int arg2) {
     if (p1110->m_uid == 0xA00) {
         GamItem *p1510 = arg0->m_haveItems[arg1];
         if (p1510->m_uid != 0xA00) {
-            X_func_001C9198_BEB0(&D_007812C0, *p1510);
+            func_001C9198(&D_007812C0, *p1510);
             ret = 1;
-            X_func_001C8214_BEB0(&D_007812C0, arg1);
+            func_001C8214(&D_007812C0, arg1);
         }
     } else {
         GamItem item = *p1110;
         GamItem *p1510 = arg0->m_haveItems[arg1];
         if (p1510->m_uid != 0xA00) {
             if (p1110->m_uid != p1510->m_uid) {
-                X_func_001C9198_BEB0(&D_007812C0, *p1510);
-                X_func_001C8214_BEB0(&D_007812C0, arg1);
+                func_001C9198(&D_007812C0, *p1510);
+                func_001C8214(&D_007812C0, arg1);
             }
         }
         ret = 1;
-        X_func_001C94D8_BEB0(&D_007812C0, arg0->m_stockItems[arg2]->m_uid, 0);
-        X_func_001C812C_BEB0(&D_007812C0, arg1, &item);
+        func_001C94D8(&D_007812C0, arg0->m_stockItems[arg2]->m_uid, 0);
+        func_001C812C(&D_007812C0, arg1, &item);
     }
-    X_func_0019B020_BEB0(arg0, arg0->m_cursor[0]);
-    X_func_0019B384_BEB0(arg0, arg0->m_cursor[2]);
-    X_func_0019BD6C_BEB0(arg0);
+    func_0019B020(arg0, arg0->m_cursor[0]);
+    func_0019B384(arg0, arg0->m_cursor[2]);
+    func_0019BD6C((Obj_BD6C *)arg0);
     return ret;
 }
 
@@ -1739,7 +1654,7 @@ extern "C" void func_0019C0E4(MnuStock *arg0, int arg1)
         return;
     }
     char *base = (char *)&D_007812C0;
-    X_func_0019B384_BEB0(arg0, -1);
+    func_0019B384(arg0, -1);
     arg0->m_equipIdx = func_0019C048(arg0, *(unsigned short *)(base + 0x2220C));
     arg0->m_findIdx = func_0019C048(arg0, *(unsigned short *)(base + 0x2220E));
     return func_0019B020(arg0, 0);
@@ -1751,11 +1666,11 @@ INCLUDE_ASM("asm/nonmatchings/unk/MnuDiary", func_0019C630);
 
 extern "C" int func_0019CEAC(MnuStock *arg0)
 {
-    Xii_func_0018C068((int)&arg0->m_rpk);
-    Xii_func_001874AC((int)arg0->m_msgs);
-    bool ok = Xii_func_00131550((int)(arg0->m_magSys + 0x12540)) >= 5;
+    func_0018C068(&arg0->m_rpk);
+    func_001874AC((int)arg0->m_msgs);
+    bool ok = func_00131550((int)(arg0->m_magSys + 0x12540)) >= 5;
     if (ok == 1) {
-        int *p = &D_007B2060_CEAC->m_flags;
+        int *p = &D_007B2060->m_flags;
         *p |= 0x40000000;
     }
     if (arg0->m_timer < 0x7FFF) {
@@ -1778,7 +1693,7 @@ extern "C" void func_0019DBC8(MnuStock *arg0, int arg1, int arg2)
         if (arg2 == 0) {
             str = (char *)arg0->m_stockItems[0]->m_unq;
         } else {
-            X_func_001DC48C_DBC8(gamSub22220_DBC8(), arg0->m_stockItems[arg2]->m_uid, 0xC, &str);
+            func_001DC48C(gamSub22220(), arg0->m_stockItems[arg2]->m_uid, 0xC, &str);
         }
         spr->setText(arg1, str);
     }
@@ -1789,7 +1704,6 @@ extern "C" void func_0019DBC8(MnuStock *arg0, int arg1, int arg2)
 inline int diaryDiv(int n,int d) { return n/d; }
 inline int diaryMod(int n,int d) { return n%d; }
 extern char D_006E9408[][4];
-extern "C" int diaryCount(void *,int,int) asm("func_001DD00C");
 extern "C" void func_0019DCBC(MnuStock *self, int spr, int buf, int idx) {
     int temp_hi;
     int temp_hi_2;
@@ -1816,7 +1730,7 @@ extern "C" void func_0019DCBC(MnuStock *self, int spr, int buf, int idx) {
     if (idx != 0) {
         GamItem *item = self->m_stockItems[idx];
         num = item->m_num;
-        num = (diaryCount(gamSub22220_DEDC(), item->m_uid, 0x20000) == 0) ? 0 : num;
+        num = (func_001DD00C(gamSub22220(), item->m_uid, 0x20000) == 0) ? 0 : num;
         num = ((int)num >= 100) ? 99 : num;
         temp_hi = diaryMod(num, hundred);
         temp_lo = diaryDiv(num, hundred);
@@ -1857,10 +1771,10 @@ INCLUDE_ASM("asm/nonmatchings/unk/MnuDiary", func_0019DCBC);
 extern "C" char *func_0019DEDC(MnuStock *arg0, unsigned short arg1)
 {
     char *p = 0;
-    void *base = gamSub22220_DBC8();
+    void *base = gamSub22220();
     (void)arg0;
-    if (X_func_001DD00C_DEDC(base, arg1, 4) != 0) {
-        X_func_001DC48C_DBC8(base, arg1, 0xC, &p);
+    if (func_001DD00C(base, arg1, 4) != 0) {
+        func_001DC48C(base, arg1, 0xC, &p);
     } else {
         p = D_002A42E0;
     }
@@ -1895,8 +1809,6 @@ extern "C" void func_0019DF78(char *dst, char *src)
 
 extern char diaryEBlank[] asm("D_002A42D0");
 inline char *diaryEUnq(char *p) { return p+0x22220; }
-extern "C" int diaryE_func_001DC48C(char *,int,int,void *) asm("func_001DC48C");
-extern "C" void * diaryE_memset(void *,int,unsigned int) asm("memset");
 extern "C" void diaryE_func_0019DF78(char *,char *) asm("func_0019DF78");
 extern "C" void diaryE_func_0018EBA4(int,char *,char *,int) asm("func_0018EBA4");
 extern "C" char * diaryE_func_0019DEDC(int,int) asm("func_0019DEDC");
@@ -1927,9 +1839,9 @@ extern "C" void func_0019E010(char *arg0, char *arg1) {
     if (arg1 != 0) {
         temp_v0 = diaryEId(arg1);
         if (temp_v0 != 0xA00) {
-            diaryE_func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) temp_v0, 0x25, &sp4);
+            func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) temp_v0, 0x25, &sp4);
             one = 1;
-            diaryE_memset(sp10, 0, 0x100);
+            memset(sp10, 0, 0x100);
             temp_s5 = arg0 + 0xE38;
             temp_s6 = arg0 + 0xEB8;
             temp_s7 = arg0 + 0xF38;
@@ -1937,7 +1849,7 @@ extern "C" void func_0019E010(char *arg0, char *arg1) {
             diaryE_func_0018EBA4((int) temp_s4, (char *) sp10, arg0 + 0xCB8, 0);
             diaryE_func_0018EBA4((int) temp_s4, (char *) sp10, arg0 + 0xD38, 1);
             diaryE_func_0018EBA4((int) temp_s4, (char *) sp10, arg0 + 0xDB8, 2);
-            diaryE_func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 0x10, &sp0);
+            func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 0x10, &sp0);
             if (((MnuStock *)arg0)->m_flg2B == one) {
                 if (sp0 != 0xA00) {
                     temp_v0_2 = func_0019DEDC((MnuStock *)arg0, (unsigned short)sp0);
@@ -1946,7 +1858,7 @@ extern "C" void func_0019E010(char *arg0, char *arg1) {
                 } else {
                     diaryE_func_0018EBA4((int)temp_s4, (char *)" ", temp_s5, 0);
                 }
-                diaryE_func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 17, &sp0);
+                func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 17, &sp0);
                 if (sp0 != 0xA00) {
                     temp_v0_3 = func_0019DEDC((MnuStock *)arg0, (unsigned short)sp0);
                     sp4 = temp_v0_3;
@@ -1954,7 +1866,7 @@ extern "C" void func_0019E010(char *arg0, char *arg1) {
                 } else {
                     diaryE_func_0018EBA4((int)temp_s4, (char *)" ", temp_s6, 0);
                 }
-                diaryE_func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 18, &sp0);
+                func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 18, &sp0);
                 temp_s0 = diaryESub(arg0);
                 if (sp0 != 0xA00) {
                     temp_v0_4 = func_0019DEDC((MnuStock *)arg0, (unsigned short)sp0);
@@ -1979,7 +1891,7 @@ extern "C" void func_0019E010(char *arg0, char *arg1) {
             ((MnuRpk *)temp_s0)->m_sprTbl[0x40].m_unk144 = 0;
             ((MnuRpk *)temp_s0)->m_sprTbl[0x40].m_unk148 = 0;
             ((MnuRpk *)temp_s0)->m_sprTbl[0x40].m_text = (char *) (arg0 + 0xF38);
-            diaryE_func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 0xC, &sp4);
+            func_001DC48C(diaryEUnq((char *)&D_007812C0), (int) diaryEId(arg1), 0xC, &sp4);
             diaryE_func_0018EC58((int) temp_s0, (char *) sp4);
             ((MnuRpk *)temp_s0)->m_sprTbl[0x42].m_unk144 = 0;
             ((MnuRpk *)temp_s0)->m_sprTbl[0x42].m_unk148 = 0;
@@ -2038,7 +1950,7 @@ extern "C" int func_0019FB88(MnuStock *self, int uid, int arg2)
     register int ret PS2_REG("$2") = 0;
     (void)self;
     if (uid != 0xA00) {
-        ret = X_func_001DD00C_DEDC(gamSub22220_DBC8(), (unsigned short)uid, arg2);
+        ret = func_001DD00C(gamSub22220(), (unsigned short)uid, arg2);
     }
     return ret;
 }
