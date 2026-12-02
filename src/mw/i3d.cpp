@@ -2,6 +2,7 @@
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
+extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
 extern int func_0022A8D8(I3rItem *);
 extern I3rItemData *func_0022A8C8(I3rItem *);
 extern int func_0022A8B8(I3rItem *);
@@ -667,7 +668,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223290);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223298);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002232D0);
+unsigned int func_002232D0(I3dRenderStage *theStage, unsigned int theSortKey)
+{
+    return func_00223C10(theStage->m_unk818, theSortKey, 0);
+}
 
 int func_002232F0(I3dRenderStage *theStage, void *thePacketEnd)
 {
