@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern unsigned int func_0021F320(I3dDraw *);
 extern unsigned long long *func_002190C8(unsigned long long *, int, int, int, int);
 extern void func_00237180(I3dVector);
 extern void func_00227B70(I3dTextureCacheNode *);
@@ -1090,7 +1091,13 @@ unsigned int func_0021F2A0(I3dDraw *theDraw, unsigned int theCount)
     return start;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2C0);
+unsigned int func_0021F2C0(I3dDraw *theDraw)
+{
+    unsigned int start = func_0021F320(theDraw);
+    unsigned int aligned = (start + 0x7FU) & ~0x7FU;
+
+    return (aligned << 4) >> 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2F0);
 
