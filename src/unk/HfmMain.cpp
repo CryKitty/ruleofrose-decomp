@@ -1,5 +1,16 @@
 #include "include_asm.h"
+#include "game/gamtrg.h"
+#include "game/gamman.h"
 #include "emy/emy.h"
+struct HfmMain;
+struct HfmOutBitten;
+extern "C" int func_001693EC(EmyOut *out, int a, int b, int c);
+extern "C" int func_00145814(HfmMain *self);
+extern "C" void func_0016947C(EmyOut *out);
+extern "C" int func_0016649C(EmyMain *owner, int v);
+extern "C" int func_001D10D0(void *world, unsigned int oid, int flg);
+extern "C" int func_001D1410(void *world, unsigned int oid, int flg);
+extern "C" int func_001FAC60(unsigned int kind, int oid, int a, int b, int c, unsigned int target, int d);
 struct HfmOutRide;
 extern "C" int func_001442DC(int id);
 extern "C" void func_00144308(int v);
@@ -126,6 +137,7 @@ struct HfmOutWin : EmyOut {
 STATIC_ASSERT(sizeof(HfmOutWin) == 0x3C, HfmOutWin_size);
 
 struct HfmOutBitten : EmyOut {
+    int m_unk38;                        // +0x38
 };
 
 struct HfmOutCounter : EmyOut {
@@ -145,7 +157,6 @@ extern int D_006E9840;
 extern int D_006FBD80;
 extern int D_00727AE4;
 extern int D_00727B1C;
-extern int D_007812C0;
 extern HfmActorPtr *D_007A3350;
 extern int D_007B2580;
 
@@ -1595,7 +1606,47 @@ extern "C" void HfmOutBitten__vfunc_02(HfmOutBitten *self)
     X_func_001680A0(self, 0xD, 0x100);
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/HfmMain", HfmOutBitten__vfunc_03);
+extern "C" int HfmOutBitten__vfunc_03(HfmOutBitten *self)
+{
+    int ret = -1;
+    if (func_001442DC(self->m_unk00) == -1 && self->m_unk04 == 0) {
+        func_00144308(1);
+        return 7;
+    }
+    switch (self->m_unk04) {
+    case 0:
+        func_001693EC(self, 0xA, 0x19, 0x32);
+        if (func_00145814((HfmMain *)self->m_owner) == 0) {
+            func_0016947C(self);
+            func_0016649C(self->m_owner, 0);
+            func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+            func_001680A0(self, 0xE, 0);
+            self->m_unk38 = 0x19;
+            func_001694CC(self, 0x12);
+            self->m_unk04 = 1;
+        }
+        break;
+    case 1:
+        func_0016649C(self->m_owner, 0);
+        func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+        if (--self->m_unk38 == 0) {
+            func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x2D, (unsigned int)D_007812C0.m_dog->m_oid, 0);
+            func_00144308(0);
+            self->m_unk04 = 2;
+        }
+        break;
+    case 2:
+        func_0016649C(self->m_owner, 0);
+        func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+        if (HfmAnimDone(self, &D_007812C0) != 0) {
+            ret = 7;
+            func_0016649C(self->m_owner, 1);
+            func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+        }
+        break;
+    }
+    return ret;
+}
 
 extern "C" void HfmOutBitten__vfunc_04(void)
 {
