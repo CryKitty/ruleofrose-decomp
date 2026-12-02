@@ -4,6 +4,14 @@
 #include "mag/maglifepc.h"
 #include "mag/magsystem.h"
 #include "dog/dogcamera.h"
+static inline unsigned int padTriggerU(const BedPad *p)
+{
+    return p->m_trigger;
+}
+static inline int padTriggerI(const BedPad *p)
+{
+    return p->m_trigger;
+}
 static inline void normAngle(float *a)
 {
     if (*a < -DOG_PI) {
@@ -579,10 +587,6 @@ extern "C" int func_0011B2C4(MagLifePC *self, BedPad *thePad)
 }
 
 
-// NON_MATCHING: 56 of 181 instructions. The choice among the three buttons
-// (bits 12, 13 and 15) is two conditional moves in the game, with an
-// `xori $v1, $v1, 0` before the second: probably accessors of BedPad.
-#ifdef NON_MATCHING
 extern "C" void MagLifePC__vfunc_16(MagLifePC *self, BedPad *thePad)
 {
     self->m_unkF8 = 1;
@@ -609,7 +613,7 @@ extern "C" void MagLifePC__vfunc_16(MagLifePC *self, BedPad *thePad)
         }
     }
     if (mode < 0xB) {
-        if (self->m_unk54 != 1 && self->m_unk54 != 3 && ((thePad->m_trigger >> BEDPAD_BIT_CROSS) & 1) && (mode == 5 || mode == 6)) {
+        if (self->m_unk54 != 1 && self->m_unk54 != 3 && ((padTriggerU(thePad) >> BEDPAD_BIT_CROSS) & 1) && (mode == 5 || mode == 6)) {
             func_0011C1E8(self, 0xA, 0, 0);
             return;
         }
@@ -619,17 +623,19 @@ extern "C" void MagLifePC__vfunc_16(MagLifePC *self, BedPad *thePad)
                 m->pad(*self, *thePad);
             }
         } else if (mode < 0xA) {
-            if (((thePad->m_trigger >> BEDPAD_BIT_L1) & 1) && func_0011D044(self) != 0) {
+            if (((padTriggerI(thePad) >> BEDPAD_BIT_L1) & 1) && func_0011D044(self) != 0) {
                 func_0011C1E8(self, 0x14, 0, 0);
                 return;
             }
             if (self->m_unk54 != 1 && func_0010346C() != 0 && ((MagLifeBwnCtrl *)&self->m_scene->m_unk2BD20)->m_unk6C == 0) {
                 unsigned int btn = thePad->m_trigger;
-                int no;
+                int no = -1;
                 if ((btn >> BEDPAD_BIT_TRIANGLE) & 1) {
                     no = 0;
-                } else {
-                    if ((btn >> BEDPAD_BIT_CIRCLE) & 1) { no = 1; } else if (btn >> BEDPAD_BIT_SQUARE) { no = 2; } else { no = -1; }
+                } else if ((btn >> BEDPAD_BIT_CIRCLE) & 1) {
+                    no = 1;
+                } else if ((btn >> BEDPAD_BIT_SQUARE) & 1) {
+                    no = 2;
                 }
                 if (no >= 0) {
                     if (mode == 9) {
@@ -643,16 +649,18 @@ extern "C" void MagLifePC__vfunc_16(MagLifePC *self, BedPad *thePad)
                     return;
                 }
             }
-            int r;
-            do {
-                r = func_0011B2C4(self, thePad);
-            } while (r != 1 && r >= 2);
+            while (1) {
+                int r = func_0011B2C4(self, thePad);
+                if (r == 1) {
+                    break;
+                }
+                if (r < 2) {
+                    break;
+                }
+            }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", MagLifePC__vfunc_16);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepc", message__9MagLifePCiiPv);
 
