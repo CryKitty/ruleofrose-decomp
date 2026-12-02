@@ -65,17 +65,36 @@ typedef struct I3dPacketEntry {
     unsigned int m_unk0C;
 } I3dPacketEntry;
 
+typedef struct I3dPacketContext I3dPacketContext;
+
+typedef struct I3dPacketCommand {
+    unsigned int m_sortKey;
+    struct I3dPacketCommand *m_next;
+    unsigned int m_unk08;
+    int (*m_callback)(I3dPacketContext *, struct I3dPacketCommand *);
+} I3dPacketCommand;
+
+typedef struct I3dPacketDmaCall {
+    I3dPacketCommand m_command;
+    unsigned int m_unk10;
+    const void *m_unk14;
+    unsigned long long *m_unk18;
+    unsigned int m_pad1C;
+} I3dPacketDmaCall;
+
 typedef struct I3dPacketBuffer {
     unsigned char m_pad00[0xF4];
     unsigned int m_unkF4;
 } I3dPacketBuffer;
 
 typedef struct I3dPacketState {
-    unsigned char m_pad00[0x10];
+    unsigned char m_pad00[0xC];
+    I3dPacketCommand *m_tail;
     I3dPacketBuffer *m_unk10;
     unsigned char m_pad14[0xC];
+    unsigned char *m_unkF8;
     I3dPacketEntry *m_unk20;
-    unsigned char m_pad24[0x4];
+    unsigned int m_unk24;
     unsigned int m_unk28;
 } I3dPacketState;
 
