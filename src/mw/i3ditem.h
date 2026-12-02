@@ -242,6 +242,14 @@ typedef struct I3dPacketDmaCall {
     unsigned int m_pad1C;
 } I3dPacketDmaCall;
 
+typedef struct I3dPacketDmaPair {
+    I3dPacketCommand m_command;
+    unsigned int m_unk10;
+    unsigned int m_unk14;
+    const void *m_unk18;
+    unsigned long long *m_unk1C;
+} I3dPacketDmaPair;
+
 typedef struct I3dPacketCall {
     I3dPacketCommand m_command;
     struct I3dPacketState *m_unk10;
