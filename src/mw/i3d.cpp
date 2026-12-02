@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern int func_0021F328(I3dDraw *, unsigned int);
 extern unsigned int func_0021F320(I3dDraw *);
 extern unsigned long long *func_002190C8(unsigned long long *, int, int, int, int);
 extern void func_00237180(I3dVector);
@@ -1099,7 +1100,12 @@ unsigned int func_0021F2C0(I3dDraw *theDraw)
     return (aligned << 4) >> 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2F0);
+int func_0021F2F0(I3dDraw *theDraw, unsigned int theAddress)
+{
+    unsigned int aligned = (theAddress + 0x7FU) & ~0x7FU;
+
+    return func_0021F328(theDraw, ((aligned << 4) >> 4) | 0x30000000U);
+}
 
 unsigned int func_0021F320(I3dDraw *theDraw)
 {
