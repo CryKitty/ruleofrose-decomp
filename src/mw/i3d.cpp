@@ -80,7 +80,20 @@ extern int func_00223D18(I3dPacketState *, void *);
 extern int func_00223C78(I3dPacketState *, void *);
 void *func_00219D10(I3dClut *, void *, int);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218500);
+unsigned int func_00218500(const unsigned char *theData, unsigned int theIndex)
+{
+    register const unsigned char *data PS2_REG("$4") = theData;
+    register unsigned int offset PS2_REG("$15") = theIndex >> 1;
+    register const unsigned char *pair PS2_REG("$15") = data + offset;
+
+    if ((theIndex & 1) == 0) {
+        register unsigned int value PS2_REG("$15") = *pair;
+        return value & 0xFU;
+    } else {
+        register unsigned int value PS2_REG("$15") = *pair;
+        return value >> 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218528);
 
