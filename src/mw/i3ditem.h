@@ -116,7 +116,8 @@ typedef struct tag_I3rRoot_s {
 
 typedef struct I3mNode {
     const char *m_name;
-    unsigned int m_unk04;
+    unsigned short m_unk04;
+    unsigned short m_unk06;
     const void *m_unk08;
 } I3mNode;
 

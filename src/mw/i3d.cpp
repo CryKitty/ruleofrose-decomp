@@ -3390,7 +3390,18 @@ I3mNode *func_0022B820(const I3mRoot *theRoot, unsigned short theIndex)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B820);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B878);
+unsigned int func_0022B878(const I3mRoot *theRoot, unsigned short theIndex)
+{
+    int status = func_0022B4B8(theRoot);
+    register unsigned int value PS2_REG("$4") = 0xFFFF;
+
+    if (status == 0 && theIndex < theRoot->m_nodeCount) {
+        register const I3mNode *nodes PS2_REG("$15") = theRoot->m_nodes;
+
+        value = nodes[theIndex].m_unk06;
+    }
+    return value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B8D8);
 
