@@ -45,7 +45,7 @@ extern "C" int X_func_0013FE64__8MagSceneii(int, int, int) asm("func_0013FE64__8
 extern "C" float X_func_0010DA4C__8DogActor(void *) asm("func_0010DA4C__8DogActor");
 extern "C" int X_func_0010BCC8__8DogActoriff(void *, int, float, float) asm("func_0010BCC8__8DogActoriff");
 extern "C" float X_func_0016FC20(EffVec4A8 *) asm("func_0016FC20");
-extern "C" float X_func_0016FF18(int, void *) asm("func_0016FF18");
+extern "C" float func_0016FF18(int, void *);
 extern "C" EffRetSub **X_func_001700B0(char *, float *, int *) asm("func_001700B0");
 extern "C" int X_func_001702E4(EffFoot1CheckArg *) asm("func_001702E4");
 extern "C" void X_func_001703C0(EffFoot1CheckArg *) asm("func_001703C0");
@@ -80,9 +80,12 @@ extern "C" int func_0021E688(int);
 extern "C" int func_0021E690(int, void *, void *);
 extern "C" void func_00237A40(void *, void *, void *);
 extern "C" void func_0016AF20(void *);
+extern "C" void func_0016AE00(void *, float);
+extern "C" float func_0026CB30(float, float);
 extern "C" void func_0016FF78(void *, void *, void *, float);
 extern const EffVec4A8 D_002F2760;
 extern const EffVec4A8 D_002F2770;
+extern const EffVec4A8 D_002F28C0;
 
 extern int D_00298E08;
 extern int D_006E9800;
@@ -277,7 +280,7 @@ extern "C" int EffFoot1Prim__vfunc_08(EffFoot1Prim *self, int arg1, int arg2, in
 
 extern "C" void updateZDepth__12EffFoot1Prim(EffFoot1Prim *self)
 {
-    self->m_zDepth = X_func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos);
+    self->m_zDepth = func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos);
 }
 
 extern "C" int func_00173380(EffFoot1Prim *self)
@@ -798,7 +801,31 @@ extern "C" void render__9EffLight2PQ24Eff011RENDERPARAM(EffLight2Render *self, E
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", EffLight2__vfunc_08);
+extern "C" int EffLight2__vfunc_08(EffLight2 *self, EffRenderParam *arg1, int arg2, int arg3)
+{
+    int s3 = func_0021B5A0(func_0021B550(arg3, 0x42, 0x48), arg1->m_unk08);
+    s3 = func_0021B4F8(s3, func_0021B260(arg2, self->m_unk70));
+    int q = arg1->m_unk08;
+    EffVec4A8 vec = D_002F28C0;
+    s3 = func_0021E488(func_0021E5A0(s3, q, 1), &vec);
+    EffCamView *cam = (EffCamView *)(D_00298E08 + 0x2AB70);
+    cam->transform();
+    EffMat4 mat = cam->m_mat;
+    func_00237A40(&mat, &mat, &self->m_unk40);
+    vec = *(EffVec4A8 *)&self->m_color;
+    float alpha = ((float)(((unsigned int)self->m_frame >> 2) & 1) * 0.024999998975545168f + 0.5f) * self->m_alpha;
+    if (!(self->m_dist <= self->m_unk64)) {
+        alpha *= 1.0f - func_0026CB30((self->m_dist - self->m_unk64) / (self->m_unk68 - self->m_unk64), 2.0f);
+    }
+    vec.w = alpha;
+    if (self->m_flags & 0x8000) {
+        func_0016AE00(&vec, func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos));
+    }
+    if (self->m_flags & 8) {
+        vec.w = (vec.w * (float)self->m_fade) / 5.0f;
+    }
+    return func_0021E688(func_0021E690(func_0021E428(s3, &mat), &self->m_pos, &vec));
+}
 
 extern "C" void liveActivateExec__9EffLight2(EffLight2 *self)
 {
@@ -972,7 +999,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", EffFindItem1__vfunc_08);
 
 extern "C" void updateZDepth__12EffFindItem1(EffFindItem1 *self)
 {
-    self->m_zDepth = X_func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos) - self->m_zBias;
+    self->m_zDepth = func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos) - self->m_zBias;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EffLight2", D_002F2A18);
