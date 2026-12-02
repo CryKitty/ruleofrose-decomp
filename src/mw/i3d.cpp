@@ -3,6 +3,9 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+extern const I3dVector D_003026C0;
+extern void func_0021B740(int theOut[4], const I3dVector theIn);
+extern void func_0021B790(int theOut[4], const I3dVector theIn, const I3dVector theScale);
 extern int func_00235BE8(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern int func_00235228(const I3dVector, const I3dVector, const I3dVector, float *, float *);
 void func_002369B8(I3dMatrix);
@@ -422,7 +425,16 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B740);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B790);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B7C8);
+unsigned long long *func_0021B7C8(unsigned long long *thePacket, const I3dVector theVertex0,
+                                  const I3dVector theVertex1, const I3dVector theColor)
+{
+    thePacket[2] = 0x3023400000008001ULL;
+    thePacket[3] = 0x551;
+    func_0021B790((int *)&thePacket[4], theColor, D_003026C0);
+    func_0021B740((int *)&thePacket[6], theVertex0);
+    func_0021B740((int *)&thePacket[8], theVertex1);
+    return func_0021B4D0(thePacket, 4, 0x10, 0) + 8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B860);
 
