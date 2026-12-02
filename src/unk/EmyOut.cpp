@@ -4,8 +4,18 @@
 #include "sdk/string.h"
 #include "game/gamman.h"
 #include "game/gamtrg.h"
+extern EmyManager D_007B2140;
 extern "C" void func_001DA228(void *, int, void *);
-extern "C" void func_001DA740(void *, int, void *);
+extern "C" void func_001DA740(void *, int, ...);
+extern "C" void func_001D890C(void *, float *);
+extern "C" void func_001D89C4(void *, float *);
+extern "C" void func_001D10D0(GamMan *, unsigned int, int);
+extern "C" void func_001D1410(GamMan *, unsigned int, int);
+extern "C" void func_001D23F8(GamMan *, int, int);
+extern "C" void func_00162B50(EmyManager *, int);
+extern "C" void func_001F5680(int, unsigned int);
+extern "C" void func_00202FBC(void *);
+extern "C" void func_00203A00(void *);
 extern "C" int func_001C6FE0(GamMan *, int, unsigned int, int);
 extern "C" int func_001DC48C(void *, int, int, unsigned short *);
 extern "C" int func_001CA8E8(GamMan *, unsigned short, int, unsigned short, int, int, int);
@@ -64,9 +74,7 @@ extern "C" void X_func_0016A6B4(void *) asm("func_0016A6B4");
 extern "C" int X_func_001CBEDC(void *, int) asm("func_001CBEDC");
 extern "C" void X_func_001DA130(void *, int, int) asm("func_001DA130");
 extern "C" void X_func_00202F60(void *) asm("func_00202F60");
-extern "C" void X_func_00202FBC(void *) asm("func_00202FBC");
 extern "C" void X_func_002039A4(void *) asm("func_002039A4");
-extern "C" void X_func_00203A00(void *) asm("func_00203A00");
 
 extern "C" void func_00165010(EmyMain *self)
 {
@@ -92,12 +100,66 @@ extern "C" void func_00165060(EmyMain *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EmyOut", func_00165074);
+extern "C" int func_00165074(EmyMain *self, float angle)
+{
+    int ret = 0;
+    float rot[4];
+    float pos[4];
+    int i;
+
+    switch (self->m_unk1CC) {
+    case 1:
+        if (self->m_unk1D0 == 0) {
+            self->m_unk1CC = 2;
+        } else {
+            self->m_unk1D0--;
+        }
+        break;
+    case 2:
+        ret = 1;
+        func_001DA740(self->m_objStat, 5);
+        rot[0] = rot[2] = rot[3] = 0.0f;
+        rot[1] = angle;
+        func_001DA740(self->m_objStat, 6, rot);
+        func_001D10D0(&D_007812C0, (unsigned int)self->m_id, 0x40);
+        func_001D1410(&D_007812C0, (unsigned int)self->m_id, 0x10000000);
+        func_001D1410(&D_007812C0, (unsigned int)self->m_id, 0x400);
+        func_001DA740(self->m_objStat, 0x1B, &self->m_unk1D8);
+        self->m_unk1CC = 3;
+        self->m_nextState = 0;
+        func_00162B50(&D_007B2140, self->m_unk1C8);
+        func_00202FBC(self->m_unk1F0);
+        func_00203A00(self->m_unk1F8);
+        break;
+    case 4:
+        func_001D890C(self->m_objStat, pos);
+        pos[1] += 0.5f;
+        func_001D89C4(self->m_objStat, pos);
+        self->m_unk1D2++;
+        if (self->m_unk1D2 >= 0x1AU) {
+            func_001D23F8(&D_007812C0, self->m_id, 1);
+            for (i = 0; i < 5; i++) {
+                func_001F5680(self->m_id, i);
+            }
+            ((EmyObjStatView *)self->m_objStat)->m_flags |= 0x2000;
+            ((EmyObjStatView *)self->m_objStat)->m_flags |= 0x400;
+            func_001DA740(self->m_objStat, 0x1B, &self->m_unk1D8);
+            self->m_unk1CC = 1;
+        }
+        break;
+    case 0:
+        func_001D23F8(&D_007812C0, self->m_id, 1);
+        break;
+    case 3:
+    case 5:
+        break;
+    }
+    return ret;
+}
 
 extern DogActor D_006FE6A0[];
 extern "C" float *func_001D2B8C(void *, unsigned int);
 extern "C" int func_001CBE38(void *, unsigned int);
-extern "C" void func_001D890C(float *, float *);
 
 static inline float *getBone_5280(const char *name, float (*mat)[4], DogActor *actor)
 {
@@ -392,8 +454,8 @@ extern "C" void func_001664A4(EmyMain *self, int arg1)
         X_func_00202F60(self->m_unk1F0);
         return X_func_002039A4(self->m_unk1F8);
     }
-    X_func_00202FBC(self->m_unk1F0);
-    X_func_00203A00(self->m_unk1F8);
+    func_00202FBC(self->m_unk1F0);
+    func_00203A00(self->m_unk1F8);
 }
 
 extern "C" void func_00166518(EmyMain *self)

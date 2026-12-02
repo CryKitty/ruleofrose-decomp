@@ -83,8 +83,8 @@ struct EmyMain {
     float m_unk1C4;                     // +0x1C4
     int m_unk1C8;                       // +0x1C8
     int m_unk1CC;                       // +0x1CC
-    short m_unk1D0;                     // +0x1D0
-    short m_pad1D2;                     // +0x1D2
+    unsigned short m_unk1D0;            // +0x1D0
+    unsigned short m_unk1D2;            // +0x1D2
     int m_unk1D4;                       // +0x1D4
     int m_unk1D8;                       // +0x1D8 (low ushort = max HP)
     EmyMemFn m_callback;                // +0x1DC..+0x1E3
