@@ -1007,7 +1007,15 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030366C);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228CE8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F10);
+void func_00228F10(I3dRenderNode *theNode, I3dRenderNode *theAnchor)
+{
+    I3dRenderNode *next = theAnchor->m_next;
+
+    next->m_prev = theNode;
+    theNode->m_next = next;
+    theNode->m_prev = theAnchor;
+    theAnchor->m_next = theNode;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228F28);
 
