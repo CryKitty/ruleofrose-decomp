@@ -28,6 +28,14 @@ typedef struct I3rAnimationEntry {
     unsigned int m_unkC;
 } I3rAnimationEntry;
 
+typedef struct I3rAnimationState {
+    float m_unk0;
+    unsigned char m_pad04[4];
+    unsigned short m_unk8;
+    unsigned char m_pad0A[2];
+    unsigned char m_unkC;
+} I3rAnimationState;
+
 typedef struct I3dScalarCurve I3dScalarCurve;
 typedef struct I3dVectorCurve I3dVectorCurve;
 

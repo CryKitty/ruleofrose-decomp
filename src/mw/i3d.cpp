@@ -462,7 +462,38 @@ int func_0021A888(I3rRoot *theRoot, float theAmount)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A888);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A8E0);
+int func_0021A8E0(I3rRoot *theRoot)
+{
+    const I3rItem *item;
+    register I3rItemData *list PS2_REG("$14");
+    int count;
+    register int index PS2_REG("$11");
+
+    item = (I3rItem *)&theRoot->m_unk10;
+    list = item->m_data;
+    count = I3D_U24(list->m_unk4);
+    index = 0;
+
+    if (count != 0) {
+        goto process;
+        do {
+            register I3rAnimationEntry *entry PS2_REG("$15");
+            register I3rAnimationState *animation PS2_REG("$13");
+            register unsigned int active PS2_REG("$14");
+
+            list = item->m_data;
+        process:
+            entry = (I3rAnimationEntry *)list->m_entries + index;
+            animation = (I3rAnimationState *)entry->m_unk0;
+            ++index;
+            active = animation->m_unkC;
+            if (active != 0) {
+                ++animation->m_unk8;
+            }
+        } while (index < count);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A938);
 
