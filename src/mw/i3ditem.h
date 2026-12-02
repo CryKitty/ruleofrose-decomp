@@ -116,7 +116,10 @@ typedef struct I3dClut {
     I3dTextureResource m_resource;
     unsigned int m_unk10;
     unsigned int m_unk14;
-    unsigned char m_pad18[0x30 - sizeof(I3dTextureResource)];
+    unsigned char m_pad18[0x2C - sizeof(I3dTextureResource) - 2 * sizeof(unsigned int)];
+    int m_unk2C;
+    int m_unk30;
+    int m_unk34;
 } I3dClut;
 
 typedef struct I3dTextureCacheLink {

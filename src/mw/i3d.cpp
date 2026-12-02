@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern unsigned long long *func_002190C8(unsigned long long *, int, int, int, int);
 extern void func_00237180(I3dVector);
 extern void func_00227B70(I3dTextureCacheNode *);
 extern unsigned long long *func_0021B600(unsigned long long *, unsigned int);
@@ -186,7 +187,11 @@ int func_00219C70(I3dClut *theClut)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219C88);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D10);
+void *func_00219D10(I3dClut *theClut, void *thePacket, int theSize)
+{
+    return func_002190C8((unsigned long long *)thePacket, theSize, theClut->m_unk2C,
+                         theClut->m_unk30, theClut->m_unk34);
+}
 
 unsigned long long *func_00219D40(const I3dTextureResource *theResource, unsigned long long *thePacket,
                                   unsigned int theSource, unsigned int theDestination)
