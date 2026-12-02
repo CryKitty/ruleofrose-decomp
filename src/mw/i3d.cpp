@@ -1978,7 +1978,43 @@ int func_00223D18(I3dPacketState *theState, void *thePacketEnd)
     return 0;
 }
 
+// NON_MATCHING: 6/22 differ, 4 edits
+#ifdef NON_MATCHING
+int func_00223D48(I3dPacketState *theDestination, I3dPacketState *theSource)
+{
+    register unsigned int sourceCount PS2_REG("$15") = theSource->m_unk24;
+
+    if (sourceCount != 0) {
+        register I3dPacketCommand *first PS2_REG("$15") = theSource->m_unk04;
+        register I3dPacketCommand *last PS2_REG("$14") = theSource->m_tail;
+        register I3dPacketCommand *tail PS2_REG("$13") = theDestination->m_tail;
+        I3dPacketCommand *head = first;
+        I3dPacketCommand *newTail = last;
+        register unsigned int count PS2_REG("$15");
+        register unsigned int addedCount PS2_REG("$13");
+        register unsigned int used PS2_REG("$14");
+        register unsigned int addedBytes PS2_REG("$12");
+
+        __builtin_memcpy(&tail->m_next, &head, sizeof(head));
+        __builtin_memcpy(&theDestination->m_tail, &newTail, sizeof(newTail));
+        count = theDestination->m_unk24;
+        addedCount = theSource->m_unk24;
+        used = theDestination->m_unk28;
+        addedBytes = theSource->m_unk28;
+        count += addedCount;
+        theDestination->m_unk24 = count;
+        used += addedBytes;
+        theSource->m_unk04 = 0;
+        theDestination->m_unk28 = used;
+        theSource->m_tail = (I3dPacketCommand *)theSource;
+        theSource->m_unk28 = 0;
+        theSource->m_unk24 = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223D48);
+#endif
 
 void func_00223DA0(I3dPacketBucket *theBuckets, I3dPacketCommand *theCommand, unsigned int theShift)
 {
