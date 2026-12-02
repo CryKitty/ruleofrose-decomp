@@ -15,7 +15,12 @@ struct I3dDraw {
     I3dDrawEndCallback m_unk12120;
     void *m_unk12124;
     float m_unk12128;
-    unsigned char m_pad1212C[0x12168 - 0x1212C];
+    int m_unk1212C;
+    unsigned int m_unk12130;
+    unsigned int m_unk12134;
+    unsigned int m_unk12138;
+    unsigned int m_unk1213C;
+    unsigned char m_pad12140[0x12168 - 0x12140];
 };
 
 #ifndef __cplusplus

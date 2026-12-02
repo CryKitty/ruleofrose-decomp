@@ -5,6 +5,8 @@
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
+extern int func_00237CC8(void);
+extern int func_00224798(I3dDraw *);
 #ifdef TARGET_PS2
 extern struct _reent *D_002DFCE0;
 #endif
@@ -1513,7 +1515,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F370);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F6A0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F760);
+int func_0021F760(I3dDraw *theDraw)
+{
+    theDraw->m_unk12130 = 0;
+    theDraw->m_unk12134 = 0;
+    theDraw->m_unk12138 = 0;
+    theDraw->m_unk1213C = 0;
+    func_00237CC8();
+    theDraw->m_unk1212C = 0;
+    func_00224798(theDraw);
+    func_00237CC8();
+    return theDraw->m_unk1212C != 0 ? 9 : 0;
+}
 
 int func_0021F7C8(I3dDraw *theDraw, float value)
 {
