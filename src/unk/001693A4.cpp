@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "sdk/math.h"
 #include "sdk/stddef.h"
+#include "emy/emy.h"
 extern "C" float X_func_001D4A3C_16A424(void *, unsigned int, int) asm("func_001D4A3C");
 extern "C" int X_func_00169A98_16A424(const float *, const float *, float) asm("func_00169A98");
 extern "C" void X_ror_assert_16A594(const char *, int, const char *) asm("ror_assert");
@@ -49,6 +50,17 @@ struct MagSceneStub_169F94 {
 extern MagSceneStub_169F94 D_006FBD80;
 extern const char *D_00298DE8[];
 extern "C" int func_00169B0C(const float *, const float *, float);
+extern int D_006E9840;
+extern int D_007B2140;
+extern "C" int func_001D046C(void *, unsigned int);
+extern "C" void *func_001D2BA8(void *, unsigned int);
+extern "C" int func_001D1720(void *, unsigned int, int);
+extern "C" void func_001DB520(void *, int, float *);
+extern "C" void attachActor__9MagSystemiii(void *, int, int, int);
+extern "C" void func_001D10D0(void *, unsigned int, int);
+extern "C" void func_00133144(void *, int, int, int, int, unsigned int, float);
+extern "C" EmyMain *func_001636A4(void *, unsigned int);
+extern "C" int func_001CBEDC(void *, unsigned int);
 extern "C" int *X_func_001D7F48_16976C(void *, int, int) asm("func_001D7F48");
 extern "C" int X_func_001D81C4_16976C(void *, int, int, int, int, int, int) asm("func_001D81C4");
 extern "C" void X_builtin_delete(void *) asm("__builtin_delete");
@@ -231,7 +243,43 @@ extern "C" int func_0016976C(int arg0, int arg1)
 
 INCLUDE_RODATA("asm/nonmatchings/unk/001693A4", D_002F1DF0);
 
+// NON_MATCHING: 2/129 differ, 2 edits
+#ifdef NON_MATCHING
+extern "C" int func_00169810(unsigned int arg0, unsigned int arg1)
+{
+    if (func_001D046C(&D_007812C0, arg1) != 0) {
+        int idx1 = X_func_001CBE38_16A594(&D_007812C0, arg1);
+        void *obj = func_001D2BA8(&D_007812C0, arg1);
+        if (obj != 0 && func_001D1720(&D_007812C0, arg1, 0x04000000) == 0) {
+            float vec[4];
+            vec[0] = vec[1] = vec[2] = vec[3] = 0.0f;
+            func_001DB520(obj, 5, vec);
+            func_001DB520(obj, 6, vec);
+            int idx0 = X_func_001CBE38_16A594(&D_007812C0, arg0);
+            const char *bone = "p_hn_r";
+            unsigned int actorAddr = idx0 * sizeof(DogActorStub_16A594) + (unsigned int)&D_006FBD80;
+            actorAddr += offsetof(MagSceneStub_169F94, m_actors);
+            DogActorStub_16A594 *actor0 = (DogActorStub_16A594 *)actorAddr;
+            int node = actor0->getNodeIndexByName(bone);
+            attachActor__9MagSystemiii(&D_006E9840, idx1, idx0, node);
+            func_001D10D0(&D_007812C0, arg1, 0x04000000);
+            func_00133144(&D_006FBD80, idx1, 2, 0, 0, arg1, 0.016666694f);
+            EmyMain *emy = func_001636A4(&D_007B2140, arg0);
+            if (func_001CBEDC(&D_007812C0, arg1) == 0xA2E) {
+                ((int *)emy->m_padEC)[0] = 0xA;
+                ((int *)emy->m_padEC)[2] = 0xB;
+                ((int *)emy->m_padEC)[11] = 0xE;
+                ((int *)emy->m_padEC)[12] = 0xF;
+            }
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/001693A4", func_00169810);
+#endif
 
 extern "C" float vecLength_00169A14(const float *v) asm("func_00169A14");
 extern "C" float vecLength_00169A14(const float *v)
