@@ -430,7 +430,14 @@ void func_0021B238(I3dRenderNode *theNode, I3dRenderNode *theAnchor)
     theAnchor->m_next = theNode;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B260);
+unsigned long long *func_0021B260(I3dRenderNode *theNode, unsigned int theIndex)
+{
+    unsigned long long **slots;
+
+    ++theNode->m_unk14[theIndex];
+    __builtin_memcpy(&slots, &theNode->m_unk10, sizeof(slots));
+    return slots[theIndex];
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B288);
 

@@ -200,6 +200,8 @@ typedef struct I3dRenderNode {
     struct I3dRenderNode *m_next;
     struct I3dRenderNode *m_prev;
     I3dPacketState *m_unk0C;
+    unsigned long long **m_unk10;
+    unsigned int *m_unk14;
 } I3dRenderNode;
 
 typedef struct I3dRenderNodeParams {
