@@ -3431,7 +3431,25 @@ float func_00236B10(const I3dVector theLeft, const I3dVector theRight)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B10);
 #endif
 
+// NON_MATCHING: 27/27 differ, 43 edits
+#ifdef NON_MATCHING
+void func_00236B38(I3dVector theOut, const I3dVector theIn)
+{
+    float x = theIn[0], y = theIn[1], z = theIn[2];
+    float xSq = x * x;
+    float ySq = y * y;
+    float zSq = z * z;
+    float lengthSq = (xSq + ySq) + zSq;
+    float invLength = lengthSq == 0.0f ? 0.0f : 1.0f / __builtin_sqrtf(lengthSq);
+
+    theOut[3] = 0.0f;
+    theOut[0] = x * invLength;
+    theOut[1] = y * invLength;
+    theOut[2] = z * invLength;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B38);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B60);
 
