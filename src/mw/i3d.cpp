@@ -4,6 +4,10 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+#include "sdk/stdio.h"
+#ifdef TARGET_PS2
+extern struct _reent *D_002DFCE0;
+#endif
 extern void func_00237438(I3dVector, const I3dVector, const I3dVector);
 extern void func_002373D8(I3dVector, const I3dVector, const I3dVector);
 extern int func_00234A50(const I3dVector, const I3dVector, const I3dVector);
@@ -6037,7 +6041,22 @@ const I3dMatrix *func_00237C58(void)
     return &D_00303C60;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C68);
+int func_00237C68(const char *theFormat, ...)
+{
+    char message[1024];
+    va_list args;
+
+    va_start(args, theFormat);
+    vsprintf(message, theFormat, args);
+    va_end(args);
+    printf(message);
+#ifdef TARGET_PS2
+    fflush(D_002DFCE0->_stdout);
+#else
+    fflush(stdout);
+#endif
+    return 0;
+}
 
 int func_00237CC8(void)
 {
