@@ -138,6 +138,28 @@ def blk_hard():
     return out
 
 
+def blk_health():
+    """tools/health.py (run here every 30 min, cached data only): files where
+    a tool stopped working (no m2c draft, candidates that do not build,
+    Sektor preparing nothing, assembler errors)."""
+    bars.run([bars.PY, os.path.join(bars.MAIN, "tools", "health.py"), "--json"])
+    try:
+        rep = json.load(open(os.path.join(ST, "health.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return [bars.col(" health.json no disponible", "yellow")]
+    bad = sorted((r for r in rep if r["flags"]), key=lambda r: -r["todo"])
+    left = [r for r in rep if r["todo"]]
+    drafted = [r for r in left if r["drafts"] is not None]
+    out = [f" {len(rep)} archivos empezados · borradores m2c: "
+           + bars.col(f"{sum(r['drafts'] for r in drafted)} de {sum(r['todo'] for r in drafted)}", "green")
+           + " funciones · " + (bars.col(f"{len(bad)} con avisos", "red") if bad else bars.col("sin avisos", "green"))]
+    for r in bad[:8]:
+        out.append(f"   {r['file']:26} {r['todo']:3} pend.  " + bars.col("; ".join(r["flags"]), "red"))
+    if len(bad) > 8:
+        out.append(bars.col(f"   ... y {len(bad) - 8} más (tools/health.py)", "dim"))
+    return out
+
+
 def blk_session():
     rows = bars.stats()
     s = bars.session(False)
@@ -171,6 +193,7 @@ BLOCKS = [("header", "PROGRESO", 300, blk_header),
           ("workers", "WORKERS", 20, blk_workers),
           ("background", "EN SEGUNDO PLANO", 20, blk_background),
           ("hard", "DIFÍCILES E IMPOSIBLES", 120, blk_hard),
+          ("health", "SALUD DE LAS HERRAMIENTAS", 1800, blk_health),
           ("coord", "COORDINADOR (Claude)", 60, blk_coord),
           ("session", "SESIÓN", 180, blk_session)]
 
