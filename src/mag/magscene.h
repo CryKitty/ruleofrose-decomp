@@ -195,7 +195,7 @@ public:
     unsigned char m_unk84AA8[0x90C];  // +0x84AA8
     int m_unk853B4;                 // +0x853B4
     int m_unk853B8;                 // +0x853B8
-    unsigned char m_unk853BC[0x70]; // +0x853BC
+    int m_unk853BC[0x1C];           // +0x853BC..+0x8542B: focus state
     SctMap m_sctMap;                // +0x8542C
     int m_unk85494;                 // +0x85494
     unsigned char m_unk85498[0x48]; // +0x85498

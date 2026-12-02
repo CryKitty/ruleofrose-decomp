@@ -1,85 +1,36 @@
 #include "include_asm.h"
 #include "ror.h"
 #include "sdk/string.h"
-#include "dog/dogtexinfo.h"
+#include "mag/magscenefocus.h"
 extern "C" int strncmp(const char *, const char *, size_t);
-extern "C" void func_00237830(void *, void *, float);
-struct MagSceneFocusTexName {
-    unsigned short m_data[0x0F];
-};
 extern const MagSceneFocusTexName D_002EEB10;
 extern const char D_002EEB40[];
 extern const char D_002EEB58[];
-struct MagSceneFocusGif {
-    unsigned long long m_tag0;
-    unsigned long long m_tag1;
-    unsigned long long m_prim;
-    unsigned long long m_nop;
-    unsigned long long m_v0;
-    unsigned long long m_v1;
-    unsigned long long m_v2;
-    unsigned long long m_v3;
-};
 extern "C" MagSceneFocusGif *func_0021B4D0(void *, int, int, int);
-struct MagSceneFocusObj {
-    unsigned char m_pad00[0x508];
-    float (*m_unk508)[4][4];
-    float *m_unk50C;
-    int m_unk510;
-    unsigned char m_pad514[0xC];
-};
-struct MagSceneFocusLerp {
-    float m_unk00;
-    float m_unk04;
-    int m_unk08;
-    int m_unk0C;
-};
-struct MagSceneFocus {
-    unsigned char m_pad00[0x29520];
-    DogTexInfo m_tex_info;
-    MagSceneFocusObj m_unk29540[4];
-    unsigned char m_pad2A9C0[0x853BC - 0x2A9C0];
-    int m_unk853BC;
-    int m_unk853C0;
-    float m_unk853C4;
-    float m_unk853C8;
-    float m_unk853CC;
-    float m_unk853D0;
-    int m_unk853D4;
-    int m_unk853D8;
-    int m_unk853DC;
-    int m_unk853E0;
-    int m_unk853E4;
-    unsigned char m_pad853E8[0x14];
-    MagSceneFocusLerp m_unk853FC;
-    MagSceneFocusLerp m_unk8540C;
-    MagSceneFocusLerp m_unk8541C;
-};
 extern "C" MagSceneFocusGif *func_00140990(void *, int, int, int, int, int, int, int, int, int);
-extern "C" void func_00140B20(MagSceneFocus *, int);
-extern "C" void func_00140FDC(MagSceneFocus *, int, int);
-extern "C" void func_00141184(MagSceneFocus *, int, int, float);
+extern "C" void func_00140B20(MagScene *, int);
+extern "C" float func_00140D40(MagScene *, MagSceneFocusLerp *);
+extern "C" float func_00140E60(MagScene *, MagSceneFocusLerp *, int, float, float);
+extern "C" void func_00140FDC(MagScene *, int, int);
+extern "C" void func_00141184(MagScene *, int, int, float);
 extern "C" int func_0021F7E0(int, float);
 extern "C" void *func_00223298(int, float);
 extern "C" void *func_0021B550(void *, int, unsigned long long);
 extern "C" void func_002232F0(int, void *);
-extern "C" int Xiiii_memset(int, int, int) asm("memset");
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" float Xfii_func_00140D40(int, int) asm("func_00140D40");
-extern "C" void func_0014186C(MagSceneFocus *);
-extern "C" int func_001419D8(MagSceneFocus *, char *);
+extern "C" void func_0014186C(MagScene *);
+extern "C" int func_001419D8(MagScene *, char *);
 extern "C" char *strlwr(char *);
 extern "C" int strcmp(const char *, const char *);
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_00140390);
 
-extern "C" void func_0014062C(MagSceneFocus *arg0)
+extern "C" void func_0014062C(MagScene *arg0)
 {
-    MagSceneFocusObj *obj = arg0->m_unk29540;
+    MagSceneFocusObj *obj = (MagSceneFocusObj *)arg0->m_unk29540;
     for (int i = 0; i < 4; i++, obj++) {
         for (int j = 0; j < obj->m_unk510; j++) {
-            func_00237830(&obj->m_unk508[j], &obj->m_unk508[j], obj->m_unk50C[j]);
+            func_00237830(obj->m_unk508[j], obj->m_unk508[j], obj->m_unk50C[j]);
         }
     }
 }
@@ -104,59 +55,59 @@ extern "C" MagSceneFocusGif *func_00140990(void *arg0, int arg1, int arg2, int a
 INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_00140990);
 #endif
 
-extern "C" void func_00140A84(int arg0)
+extern "C" void func_00140A84(MagScene *arg0)
 {
-    Xiiii_memset(arg0 + 0x853BC, 0, 0x70);
-    M2C_FIELD(arg0, int *, 0x853C0) = -1;
-    M2C_FIELD(arg0, float *, 0x853C8) = 1.0f;
-    M2C_FIELD(arg0, float *, 0x853CC) = 300.0f;
-    M2C_FIELD(arg0, float *, 0x853D0) = 600.0f;
-    M2C_FIELD(arg0, int *, 0x853D4) = 0;
-    M2C_FIELD(arg0, int *, 0x853DC) = 0;
+    memset(arg0->m_unk853BC, 0, sizeof(arg0->m_unk853BC));
+    MAG_FOCUS_I(arg0, MAG_FOCUS_TEX) = -1;
+    MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) = 1.0f;
+    MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) = 300.0f;
+    MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) = 600.0f;
+    MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) = 0;
+    MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_POS) = 0;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenefocus", D_002EEB10);
 
-extern "C" void func_00140B20(MagSceneFocus *arg0, int arg1) {
-    int tex = arg0->m_unk853C0;
+extern "C" void func_00140B20(MagScene *arg0, int arg1) {
+    int tex = MAG_FOCUS_I(arg0, MAG_FOCUS_TEX);
     if (arg1 == 0) {
         if (tex != -1) {
             arg0->m_tex_info.releaseTex(tex);
-            arg0->m_unk853C0 = -1;
+            MAG_FOCUS_I(arg0, MAG_FOCUS_TEX) = -1;
         }
-        arg0->m_unk853BC = 0;
-        arg0->m_unk853D4 = 0;
-        arg0->m_unk853DC = 0;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_MODE) = 0;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) = 0;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_POS) = 0;
         return;
     }
     if (tex == -1) {
         MagSceneFocusTexName buf = D_002EEB10;
         int idx = arg0->m_tex_info.func_00116B5C(&buf, "efffocus");
-        arg0->m_unk853C0 = idx;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_TEX) = idx;
         if (idx == tex) {
             ror_assert(D_002EEB40, 0x89, D_002EEB58);
         }
     }
-    arg0->m_unk853BC = arg1;
+    MAG_FOCUS_I(arg0, MAG_FOCUS_MODE) = arg1;
 }
 
-extern "C" void func_00140C68(int arg0)
+extern "C" void func_00140C68(MagScene *arg0)
 {
-    if (M2C_FIELD(arg0, int *, 0x85408) > 0) {
-        M2C_FIELD(arg0, float *, 0x853C8) = Xfii_func_00140D40((int) arg0, arg0 + 0x853FC);
+    if (MAG_FOCUS_I(arg0, MAG_FOCUS_LERP_STR_MAX) > 0) {
+        MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) = func_00140D40(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_STRENGTH));
     }
-    if (M2C_FIELD(arg0, int *, 0x85418) > 0) {
-        M2C_FIELD(arg0, float *, 0x853CC) = Xfii_func_00140D40((int) arg0, arg0 + 0x8540C);
+    if (MAG_FOCUS_I(arg0, MAG_FOCUS_LERP_FAR1_MAX) > 0) {
+        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) = func_00140D40(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR1));
     }
-    if (M2C_FIELD(arg0, int *, 0x85428) > 0) {
-        M2C_FIELD(arg0, float *, 0x853D0) = Xfii_func_00140D40((int) arg0, arg0 + 0x8541C);
+    if (MAG_FOCUS_I(arg0, MAG_FOCUS_LERP_FAR2_MAX) > 0) {
+        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) = func_00140D40(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR2));
     }
-    if (M2C_FIELD(arg0, int *, 0x853D4) != 0) {
-        func_0014186C((MagSceneFocus *)arg0);
+    if (MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) != 0) {
+        func_0014186C(arg0);
     }
 }
 
-extern "C" float func_00140D40(void *arg0, MagSceneFocusLerp *arg1)
+extern "C" float func_00140D40(MagScene *arg0, MagSceneFocusLerp *arg1)
 {
     int count = arg1->m_unk08 + 1;
     int max = arg1->m_unk0C;
@@ -171,17 +122,16 @@ extern "C" float func_00140D40(void *arg0, MagSceneFocusLerp *arg1)
 
 // NON_MATCHING: 4/51 differ, 6 edits
 #ifdef NON_MATCHING
-extern "C" float func_00140E60(int, int, int, float, float);
-extern "C" void func_00140D94(MagSceneFocus *arg0, int arg1, int arg2, float fparg0, float fparg1)
+extern "C" void func_00140D94(MagScene *arg0, int arg1, int arg2, float fparg0, float fparg1)
 {
     switch (arg1) {
     case 1:
-        arg0->m_unk853CC = func_00140E60((int)arg0, (int)&arg0->m_unk8540C, arg2,
-                                         (fparg0 < 0.0f) ? arg0->m_unk853CC : fparg0, fparg1);
+        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR1), arg2,
+                                                          (fparg0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) : fparg0, fparg1);
         break;
     case 2:
-        arg0->m_unk853D0 = func_00140E60((int)arg0, (int)&arg0->m_unk8541C, arg2,
-                                         (fparg0 < 0.0f) ? arg0->m_unk853D0 : fparg0, fparg1);
+        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR2), arg2,
+                                                          (fparg0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) : fparg0, fparg1);
         break;
     default:
         break;
@@ -191,50 +141,50 @@ extern "C" void func_00140D94(MagSceneFocus *arg0, int arg1, int arg2, float fpa
 INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_00140D94);
 #endif
 
-extern "C" float func_00140E60(int arg0, int arg1, int arg2, float fparg0, float fparg1)
+extern "C" float func_00140E60(MagScene *arg0, MagSceneFocusLerp *arg1, int arg2, float fparg0, float fparg1)
 {
     if (arg2 == 0) {
-        M2C_FIELD(arg1, int *, 0xC) = 0;
+        arg1->m_unk0C = 0;
         return fparg1;
     }
-    M2C_FIELD(arg1, int *, 0xC) = arg2;
-    M2C_FIELD(arg1, float *, 4) = fparg1;
-    M2C_FIELD(arg1, int *, 8) = 0;
-    M2C_FIELD(arg1, float *, 0) = fparg0;
+    arg1->m_unk0C = arg2;
+    arg1->m_unk04 = fparg1;
+    arg1->m_unk08 = 0;
+    arg1->m_unk00 = fparg0;
     return fparg0;
 }
 
-extern "C" void func_00140E88(MagSceneFocus *arg0, int arg1, int arg2)
+extern "C" void func_00140E88(MagScene *arg0, int arg1, int arg2)
 {
-    if (arg0->m_unk853C0 != -1) {
-        float temp = arg0->m_unk853C8;
+    if (MAG_FOCUS_I(arg0, MAG_FOCUS_TEX) != -1) {
+        float temp = MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH);
         int flag = (arg2 & 1) ? 0 : 0x70;
         float f;
-        arg0->m_unk853C4 = 0.0f;
+        MAG_FOCUS_F(arg0, MAG_FOCUS_ZBIAS) = 0.0f;
         if (temp <= 0.0f) {
             f = 0.01f;
         } else {
             f = temp;
         }
-        arg0->m_unk853C8 = f;
-        if (arg0->m_unk853BC & 2) {
+        MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) = f;
+        if (MAG_FOCUS_I(arg0, MAG_FOCUS_MODE) & 2) {
             func_00140FDC(arg0, arg1, flag);
-            func_00141184(arg0, arg1, flag, arg0->m_unk853D0);
+            func_00141184(arg0, arg1, flag, MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2));
             func_00140FDC(arg0, arg1, flag);
-            func_00141184(arg0, arg1, flag, arg0->m_unk853D0);
+            func_00141184(arg0, arg1, flag, MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2));
         }
-        if (arg0->m_unk853BC & 1) {
+        if (MAG_FOCUS_I(arg0, MAG_FOCUS_MODE) & 1) {
             func_00140FDC(arg0, arg1, flag);
-            func_00141184(arg0, arg1, flag, arg0->m_unk853CC);
+            func_00141184(arg0, arg1, flag, MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1));
         }
-        arg0->m_unk853C8 = temp;
+        MAG_FOCUS_F(arg0, MAG_FOCUS_STRENGTH) = temp;
     }
 }
 
-extern "C" void func_00140FDC(MagSceneFocus *arg0, int arg1, int arg2)
+extern "C" void func_00140FDC(MagScene *arg0, int arg1, int arg2)
 {
-    int temp_s2 = func_0021F7E0(arg1, arg0->m_unk853C4 + 860.0f);
-    arg0->m_unk853C4 += 0.01f;
+    int temp_s2 = func_0021F7E0(arg1, MAG_FOCUS_F(arg0, MAG_FOCUS_ZBIAS) + 860.0f);
+    MAG_FOCUS_F(arg0, MAG_FOCUS_ZBIAS) += 0.01f;
     void *p = func_00223298(temp_s2, 0.0f);
     p = func_0021B550(p, 0x4C, 0x40138ULL);
     p = func_0021B550(p, 0x18, 0ULL);
@@ -325,23 +275,23 @@ extern "C" int func_00141770(const char *arg0)
     return (strcmp(arg0, "far2") == 0) ? 2 : 0;
 }
 
-extern "C" void func_001417E4(MagSceneFocus *arg0, int arg1, int arg2)
+extern "C" void func_001417E4(MagScene *arg0, int arg1, int arg2)
 {
     if (arg1 != 0) {
         func_00140B20(arg0, 3);
-        arg0->m_unk853D4 = arg1;
-        arg0->m_unk853D8 = arg2;
-        arg0->m_unk853DC = 0;
-        arg0->m_unk853E0 = -1;
-        arg0->m_unk853E4 = -1;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) = arg1;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_SIZE) = arg2;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_POS) = 0;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_COUNT) = -1;
+        MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_MAX) = -1;
     }
 }
 
-extern "C" void func_0014186C(MagSceneFocus *arg0)
+extern "C" void func_0014186C(MagScene *arg0)
 {
-    int n = arg0->m_unk853E0 + 1;
-    int max = arg0->m_unk853E4;
-    arg0->m_unk853E0 = n;
+    int n = MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_COUNT) + 1;
+    int max = MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_MAX);
+    MAG_FOCUS_I(arg0, MAG_FOCUS_WAIT_COUNT) = n;
     if (n >= max) {
         int len;
         char buf[0x80];
@@ -351,20 +301,20 @@ extern "C" void func_0014186C(MagSceneFocus *arg0)
             if (!func_001419D8(arg0, buf)) {
                 return;
             }
-            arg0->m_unk853DC += len;
+            MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_POS) += len;
         next:
             buf[0] = '\r';
             buf[1] = '\n';
             buf[2] = '\0';
-            len = func_0014159C((const char *)(arg0->m_unk853D4 + arg0->m_unk853DC), buf);
-            register int off PS2_REG("$5") = arg0->m_unk853DC; // pin $a1 so base+off stays in each branch
-            if (len >= 0 && arg0->m_unk853D8 >= off + len) {
-                memcpy(buf, (void *)(arg0->m_unk853D4 + off), len);
+            len = func_0014159C((const char *)(MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) + MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_POS)), buf);
+            register int off PS2_REG("$5") = MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_POS); // pin $a1 so base+off stays in each branch
+            if (len >= 0 && MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_SIZE) >= off + len) {
+                memcpy(buf, (void *)(MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) + off), len);
                 buf[len] = '\0';
                 len += 2;
             } else {
-                len = arg0->m_unk853D8 - off;
-                memcpy(buf, (void *)(arg0->m_unk853D4 + off), len);
+                len = MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_SIZE) - off;
+                memcpy(buf, (void *)(MAG_FOCUS_I(arg0, MAG_FOCUS_SCRIPT_BUF) + off), len);
                 buf[len] = '\0';
             }
         } while (strlen(buf) != 0);
