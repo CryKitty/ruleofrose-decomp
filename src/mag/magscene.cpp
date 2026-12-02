@@ -344,7 +344,56 @@ extern "C" void func_0013233C(MagScene *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00132430);
+extern "C" void func_0017C340(float, float, SctMap *, DogVector *, SctCell **, int);
+extern "C" int func_0010254C(int, DogVector *);
+
+static inline SctGroup *getSctGroup(SctLayer *layer, int idx)
+{
+    SctGroup *g = 0;
+    if (layer->m_layer && layer->m_groups) {
+        g = &layer->m_groups[idx];
+    }
+    return g;
+}
+
+extern "C" void func_00132430(MagScene *self, int theNo)
+{
+#line 887
+    ASSERT_S(self->m_unk29120[theNo + 0x80], "m_actor_snd[theNo]");
+    DogActor *actor = &self->m_actor[theNo];
+    float f = actor->func_0010DA4C();
+    if (f < 0.0f) {
+        return;
+    }
+    float spd = actor->func_0010DAD8();
+    if (spd > -0.1f && spd < 0.1f) {
+        return;
+    }
+    if (actor->func_0010BCC8(-1, f, f + spd) & 1) {
+        DogVector pos = actor->m_unk40;
+        SctCell *cell;
+        func_0017C340(40.0f, 0.0f, &self->m_sctMap, &pos, &cell, 0);
+        int sndid = -1;
+        if (cell) {
+            SctGroup *g = getSctGroup(&self->m_sctMap.m_layers[0], cell->m_groupId);
+            if (g) {
+                sndid = g->m_unk48;
+            }
+        }
+        if (sndid < 0) {
+            sndid = ((int *)self->m_unk85498)[3];
+        }
+        if (sndid > 0) {
+#line 933
+            ASSERT(sndid < 12);
+            int se = ((int *)self->m_unk29120[theNo + 0x80])[sndid];
+            if (se >= 0) {
+                DogVector sePos = self->m_actor[theNo].m_unk40;
+                func_0010254C(se, &sePos);
+            }
+        }
+    }
+}
 
 extern "C" void func_00132430(MagScene *self, int);
 static inline bool isAliveModel2(const DogModel *m)
