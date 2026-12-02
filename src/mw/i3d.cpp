@@ -1442,7 +1442,15 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224F58);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224FB0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224FF0);
+unsigned char *func_00224FF0(struct Tm2Picture *thePicture)
+{
+    unsigned char *clut = 0;
+
+    if (thePicture->ClutColors != 0) {
+        clut = (unsigned char *)thePicture + thePicture->HeaderSize + thePicture->ImageSize;
+    }
+    return clut;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225018);
 
