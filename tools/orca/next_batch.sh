@@ -152,7 +152,31 @@ fi
 STATE="Your last commits were not merged yet; keep your branch as it is."
 H0=$(git rev-parse HEAD); out=""
 if [ -n "$MERGE" ]; then
-  out=$(runcopy merge_worker.sh "$NAME" --defer) || { echo "$out"; exit 1; }
+  if ! out=$(runcopy merge_worker.sh "$NAME" --defer); then
+    echo "$out"
+    # A refused merge (a file that matched no longer does, usually through a
+    # header the worker changed) went back to the coordinator by hand and
+    # stopped the loop (2026-12-01). In a loop: tell the worker what broke,
+    # wait for its fix, and merge again on the next round; twice at most.
+    fixn=${NB_FIXN:-0}
+    if [ -n "$LOOP" ] && [ "$fixn" -lt 2 ] && printf '%s' "$out" | grep -q "not merged"; then
+      bad=$(printf '%s' "$out" | grep -E "^ *[A-Za-z0-9_/]+: MISMATCH" | sed -E 's/^ *//; s/: MISMATCH.*//' | sort -u | tr '\n' ' ')
+      [ -n "$bad" ] || bad="a file that matched before (see the merge output)"
+      msg="Your last commits were not merged: they break $bad(it matched before; check any header you changed: every file that includes it must still match). Fix it in this worktree: & \$py tools\\match.py <file> must print OK: object matches for $bad and for every file including a header you changed (grep -rl the header in src). Commit the fix and report."
+      echo "$NAME: merge refused; asking the worker to fix $bad(try $((fixn + 1)) of 2)"
+      if runcopy orca/send_brief.sh "$HANDLE" "$msg"; then
+        STATUS=busy; SENT=$(date +%s); save
+        set +e; runcopy orca/watch_agent.sh "$HANDLE" "$BUSY"; code=$?; set -e
+        [ $code -eq 0 ] || exit $code
+        export NB_FIXN=$((fixn + 1))
+        next=$(echo " $ARGS " | sed -e 's/ --new / /g' -e 's/ --file [^ ]* / /g' -e 's/ --round / /g')
+        # shellcheck disable=SC2086
+        export NB_COPY=""; exec sh "$MAIN/tools/orca/next_batch.sh" "$NAME" $next --round
+      fi
+    fi
+    exit 1
+  fi
+  export NB_FIXN=0
   echo "$out"
   case $out in
     *"reset to"*) STATE="Verified with match.py and merged; your branch was reset to the merged result." ;;
@@ -371,6 +395,17 @@ if [ $code -eq 3 ]; then
     if [ -z "$secs" ] && [ -n "$long" ]; then
       echo "$NAME: out of quota until $(date -d "@$(( $(date +%s) + long ))" '+%F %H:%M' 2>/dev/null) ($((long / 3600)) h); loop stopped"
       exit 3
+    fi
+    # An old quota message left on screen stopped Codex twice on 2026-12-01
+    # with a full quota: ask /status before giving up.
+    if [ -z "$secs" ] && [ "${AGENT:-}" = codex ]; then
+      runcopy orca/send_brief.sh "$HANDLE" "/status" >/dev/null 2>&1 || true
+      sleep 8
+      left5=$(screen | grep -oE "5h limit:.*[0-9]+% left" | grep -oE "[0-9]+% left" | tail -1 | grep -oE "^[0-9]+")
+      if [ -n "$left5" ] && [ "$left5" -gt 0 ]; then
+        echo "$NAME: the quota message on screen was old (/status: ${left5}% of the 5 h window left); going on"
+        secs=1
+      fi
     fi
     [ -n "$secs" ] || { echo "$NAME: out of quota, no reset time on screen; loop stopped"; exit 3; }
     echo "$NAME: out of quota; waiting $((secs / 60)) min for the reset"

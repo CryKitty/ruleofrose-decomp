@@ -171,10 +171,19 @@ def tick(dry):
                             errors="replace").read().rstrip().splitlines()[-1]
             except (OSError, IndexError):
                 pass
+            cmd = f'nohup sh tools/orca/next_batch.sh {name} {env["LOOPARGS"]} --new >> build/workers/{name}-loop.log 2>&1 &'
             if "out of quota" in last and resume_passed(env.get("RESUME", "")):
-                cmd = f'nohup sh tools/orca/next_batch.sh {name} {env["LOOPARGS"]} --new >> build/workers/{name}-loop.log 2>&1 &'
                 log(f"{name}: loop stopped on quota, reset passed: restarting{' (dry run)' if dry else ''}")
                 if not dry:
+                    subprocess.Popen([SH, "-c", cmd], cwd=MAIN)
+            elif "cannot read its terminal" in last or "stale handle" in last:
+                # Orca gave the agent a new terminal (a restart, an update):
+                # resume.sh looks the handle up again by worktree; then the
+                # loop goes on (Codex sat stopped for hours on 2026-12-01)
+                log(f"{name}: loop stopped on a stale terminal handle: refreshing it and restarting"
+                    f"{' (dry run)' if dry else ''}")
+                if not dry:
+                    run([SH, os.path.join(MAIN, "tools", "orca", "resume.sh")])
                     subprocess.Popen([SH, "-c", cmd], cwd=MAIN)
             continue
         if not now_task:
