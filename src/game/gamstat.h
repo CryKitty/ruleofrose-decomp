@@ -71,7 +71,7 @@ struct GamSaveDoor {
 struct GamSaveVFchr1 {
     unsigned int m_oid;             // +0x00
     unsigned short m_uid;           // +0x04
-    short m_flg;                    // +0x06
+    unsigned short m_flg;           // +0x06
     int m_area;                     // +0x08
     int m_unk0C;                    // +0x0C
     float m_pos[4];                 // +0x10
@@ -84,11 +84,16 @@ struct GamSaveVFchr2 {
 
 // Script system work block pointed to by D_007A4440.m_varBufA.
 struct GamSysWork {
-    unsigned char m_pad00[0x98];
+    unsigned char m_pad00[0x7C];
+    int m_unk7C;                    // +0x7C
+    unsigned char m_pad80[0x18];
     int m_chapter;                  // +0x98
     unsigned char m_pad9C[0x28];
     int m_unkC4;                    // +0xC4
     int m_unkC8;                    // +0xC8
+    unsigned char m_padCC[0x78];
+    int m_unk144;                   // +0x144
+    int m_unk148;                   // +0x148
 };
 
 // Global objects accessed by game/gamstat.cpp.
@@ -113,17 +118,27 @@ int func_0017D298(SctLayer *, SctPathReq *);
 float func_0017DD5C(float, SctLayer *, int, float *);
 int func_0017DED0(SctLayer *, int, float *, float);
 int func_001C6C98(GamMan *);
+void func_001C845C(GamMan *);
+void func_001CC044(GamMan *, int, unsigned int, int, unsigned short, void *);
+void func_001CEA44(GamMan *, int);
 int func_001D046C(GamMan *, unsigned int);
 int func_001D1720(GamMan *, unsigned int, int);
 ACHRstat *func_001D2B8C(GamMan *, unsigned int);
 ObjStat *func_001D2BA8(GamMan *, unsigned int);
+ObjStat *func_001D2D00(GamMan *, unsigned int);
 float func_001D4A3C(GamMan *, unsigned int, int);
 void func_001D890C(ObjStat *, float *);
 void func_001D8DC4(ObjStat *);
 int func_001D96EC(ObjStat *, void *);
+int func_001D9830(ObjStat *, const void *);
+void func_001DB520(ObjStat *, int, void *);
 GamUnq200 *func_001DBFA0(GamUnqMan *, unsigned short);
+int func_001DD00C(GamUnqMan *, int, int);
+void func_0020F1A8(ScrMan *);
 int func_00214E98(ScrMan *, void *);
 int func_002150B0(ScrMan *, void *);
+int func_002152B8(ScrMan *, void *);
+int func_00215430(ScrMan *, void *);
 void func_0021838C(char *, const char *, int);
 
 // Functions defined in game/gamstat.cpp.
@@ -135,7 +150,7 @@ void func_001D5BC8(GamMan *, int, unsigned int);
 void func_001D5DA0(GamMan *, unsigned int);
 void func_001D5EC4(GamMan *, int);
 int func_001D6078(GamMan *, void *);
-void func_001D68A0(GamMan *, void *);
+int func_001D68A0(GamMan *, void *);
 void func_001D7B00(void);
 int func_001D7B08(GamMan *, unsigned int, int);
 int func_001D7C20(GamMan *, void *, unsigned int, GamStatOut *, unsigned int);

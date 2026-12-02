@@ -393,7 +393,234 @@ extern "C" int func_001D6078(GamMan *arg0, void *arg1)
 INCLUDE_ASM("asm/nonmatchings/game/gamstat", func_001D6078);
 #endif
 
+// NON_MATCHING: 14/1176 differ, 1 reloc differs, 7 edits
+#ifdef NON_MATCHING
+static inline GamItem *itemAt_68A0(GamItem *base, int idx)
+{
+    return base + idx;
+}
+
+extern "C" int func_001D68A0(GamMan *arg0, void *arg1)
+{
+    char *p = (char *)arg1;
+    GamSaveHeader *hdr = (GamSaveHeader *)p;
+    char *start = p;
+    if (hdr->m_unk28 < 7) {
+        return 0;
+    }
+
+    arg0->m_chapter = hdr->m_chapter;
+    arg0->m_inuMode = hdr->m_inuMode;
+    arg0->m_playTime = hdr->m_unk1C;
+    arg0->m_pcEquipItem = (unsigned short)hdr->m_pcEquipItem;
+    arg0->m_findTargetItem = (unsigned short)hdr->m_findTargetItem;
+    arg0->m_sysFlg2 |= 0x200000;
+    p += sizeof(GamSaveHeader);
+
+    p += func_002152B8(&D_007A4440, p);
+    p += func_00215430(&D_007A4440, p);
+    p += 8;
+
+    arg0->m_chapter = -1;
+    arg0->m_unk21F7C = -1;
+    arg0->m_unk21F80 = -1;
+
+    memcpy(arg0->m_unk220A0, p, 0xB0);
+    p += func_001D9830(arg0->m_pc, p);
+
+    memcpy(arg0->m_unk22150, p, 0xB0);
+    p += func_001D9830(arg0->m_dog, p);
+
+    arg0->m_sysFlg2 |= 0x40;
+    arg0->m_pc->getPosParam(arg0->m_unk22060);
+    arg0->m_dog->getPosParam(arg0->m_unk22070);
+
+    float rot[4];
+    arg0->m_pc->getRotParam(rot);
+    if ((double)rot[1] < -3.141592653589793 || (double)rot[1] > 3.141592653589793) {
+        rot[1] = 0.0f;
+    }
+    arg0->m_unk22060[3] = rot[1];
+    arg0->m_dog->getRotParam(rot);
+    arg0->m_unk22070[3] = rot[1];
+
+    func_001C845C(arg0);
+    for (int i = 0; i < 12; i++) {
+        GamItemStock tmp;
+        GamSaveItem *si = (GamSaveItem *)p;
+        tmp.m_item.m_uid = si->m_uid;
+        tmp.m_item.m_num = si->m_num;
+        tmp.m_item.m_unq = (int)func_001DBFA0((GamUnqMan *)arg0->m_unq, si->m_uid);
+        p += sizeof(GamSaveItem);
+        *itemAt_68A0(arg0->m_itemHave.m_begin, i) = tmp.m_item;
+    }
+
+    char *base = p;
+    int stockNum = *(int *)p;
+    p += 8;
+    if (hdr->m_unk28 < 0xD) {
+        base = 0;
+    }
+    arg0->m_itemStock.clearUsed();
+    for (int i = 0; i < stockNum; i++) {
+        GamItemStock tmp;
+        GamSaveItem *si = (GamSaveItem *)p;
+        tmp.m_item.m_uid = si->m_uid;
+        tmp.m_item.m_num = si->m_num;
+        tmp.m_item.m_unq = (int)func_001DBFA0((GamUnqMan *)arg0->m_unq, si->m_uid);
+        p += sizeof(GamSaveItem);
+        arg0->m_itemStock.push_back(tmp);
+    }
+
+    if (hdr->m_unk28 >= 0xF) {
+        p = base + 0x538;
+    } else if (hdr->m_unk28 >= 0xD) {
+        p = base + 0x4B0;
+    }
+
+    if (hdr->m_unk28 >= 0x10) {
+        arg0->m_unk1F244 = 0x169;
+        p += 0x14;
+    } else if (hdr->m_unk28 >= 0xF) {
+        arg0->m_unk1F244 = 0x14E;
+        p += 0x14;
+    } else {
+        arg0->m_unk1F244 = *p;
+        p += 0x10;
+    }
+
+    if (hdr->m_unk28 >= 0x10) {
+        memcpy(arg0->m_unk1F240, p, 0x5A4);
+        p += 0x5A4;
+    } else if (hdr->m_unk28 >= 0xF) {
+        memcpy(arg0->m_unk1F240, p, 0x538);
+        p += 0x538;
+    } else if (hdr->m_unk28 >= 0xB) {
+        memcpy(arg0->m_unk1F240, p, 0x500);
+        p += 0x500;
+    } else {
+        memcpy(arg0->m_unk1F240, p, 0x200);
+        p += 0x200;
+    }
+
+    for (int i = 0; i <= 0x167; i += 4) {
+    }
+
+    if (hdr->m_unk28 >= 0xD) {
+        memcpy(arg0->m_unk18BC0, p, 0x3C0);
+        p += 0x3C0;
+    } else if (hdr->m_unk28 >= 0xC) {
+        memcpy(arg0->m_unk18BC0, p, 0x280);
+        p += 0x280;
+    } else {
+        memcpy(arg0->m_unk18BC0, p, 0x600);
+        p += 0x600;
+    }
+
+    func_001CEA44(arg0, 0);
+    p += 8;
+    int i;
+    if (hdr->m_unk28 >= 0xA) {
+        int vfMax = 0x26;
+        if (hdr->m_unk28 < 0x10) {
+            vfMax = 0x2A;
+            if (hdr->m_unk28 < 0xF) {
+                vfMax = (hdr->m_unk28 >= 0xC) ? 0x30 : 0x40;
+            }
+        }
+        base = p;
+        for (i = 0; i < vfMax; i++) {
+            GamSaveVFchr1 *vf = (GamSaveVFchr1 *)p;
+            if (vf->m_oid == 0) {
+                break;
+            }
+            func_001CC044(arg0, -1, vf->m_oid, vf->m_area, vf->m_uid, vf->m_pos);
+            int tmp = -1;
+            ObjStat *obj = func_001D2D00(arg0, vf->m_oid);
+            if (vf->m_flg & 4) {
+                obj->setFlg(4);
+            } else {
+                obj->unsetFlg(4);
+            }
+            if (vf->m_flg & 1) {
+                obj->setFlg(1);
+            } else {
+                obj->unsetFlg(1);
+            }
+            if (vf->m_flg & 0x40) {
+                obj->setFlg(0x40);
+            } else {
+                obj->unsetFlg(0x40);
+            }
+            if (vf->m_flg & 0x80) {
+                obj->setFlg(0x80);
+            } else {
+                obj->unsetFlg(0x80);
+            }
+            func_001DB520(obj, 3, &tmp);
+            func_001DB520(obj, 0x1000, &vf->m_unk0C);
+            func_001DB520(obj, 0x43, vf->m_pos);
+            if (func_001DD00C((GamUnqMan *)arg0->m_unq, vf->m_uid, 0x200000) != 0) {
+                obj->setFlg(1);
+            }
+            p += sizeof(GamSaveVFchr1);
+        }
+        p = base + vfMax * sizeof(GamSaveVFchr1);
+    }
+
+    memcpy(arg0->m_unk18BC4, p, 0xC00);
+    p += 0xC00;
+
+    if (!(arg0->m_sysFlg2 & 0x400)) {
+        memcpy(&arg0->m_unk21F8C, p, 0x30);
+    }
+    p += 0x30;
+
+    memcpy(&arg0->m_unk22A5C, p, 0x24);
+    p += 0x24;
+
+    if (((MagGameFlags *)D_007A4440.m_varBufB)->m_words[8] & 0x1000) {
+        func_0020F1A8(&D_007A4440);
+        func_001C845C(arg0);
+        arg0->m_itemStock.clearUsed();
+        ((MagGameFlags *)D_007A4440.m_varBufB)->m_words[0] |= 0x80000000;
+        ((GamSysWork *)D_007A4440.m_varBufA)->m_chapter = 1;
+        ((MagGameFlags *)D_007A4440.m_varBufB)->m_words[0] &= ~0x8000;
+        memset(arg0->m_unk1F240, 0, 0x5A4);
+        arg0->m_playTime = 0;
+        arg0->m_sysFlg2 &= ~0x40;
+        GamUnq200 *unq = func_001DBFA0((GamUnqMan *)arg0->m_unq, 0xA00);
+        for (i = 0; i < 0x1C7; i++) {
+            unq->m_flg &= ~0xD5;
+            p++;
+            unq++;
+        }
+        p += 0x39;
+    } else {
+        GamUnq200 *unq = func_001DBFA0((GamUnqMan *)arg0->m_unq, 0xA00);
+        for (i = 0; i < 0x1C7; i++) {
+            unq->m_flg &= ~0xD5;
+            unq->m_flg |= *p++;
+            unq++;
+        }
+        p += 0x39;
+        unsigned int *f = &((MagGameFlags *)D_007A4440.m_varBufB)->m_words[7];
+        *f |= 0x80000000;
+    }
+
+    int unk7C = ((GamSysWork *)D_007A4440.m_varBufA)->m_unk7C;
+    if ((((MagGameFlags *)D_007A4440.m_varBufB)->m_words[0] & 0x8000) && unk7C != 1 && unk7C != 5 && unk7C != 7) {
+        arg0->m_sysFlg2 |= 0x10000000;
+        ((MagGameFlags *)D_007A4440.m_varBufB)->m_words[0] &= ~0x8000;
+        arg0->m_pcCostume = ((GamSysWork *)D_007A4440.m_varBufA)->m_unk144;
+        arg0->m_pcCostume2 = ((GamSysWork *)D_007A4440.m_varBufA)->m_unk148;
+    }
+
+    return p - start;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/game/gamstat", func_001D68A0);
+#endif
 
 extern "C" void func_001D7B00(void)
 {

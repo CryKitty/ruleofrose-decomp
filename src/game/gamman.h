@@ -229,10 +229,8 @@ public:
     float m_pcRot[4] __attribute__((aligned(16)));  // +0x22030: getPcRot
     float m_dogPos[4] __attribute__((aligned(16))); // +0x22040: getDogPos
     float m_pcPosAMJ[4] __attribute__((aligned(16)));// +0x22050: setPCPosAMJ
-    unsigned char m_pad22060[0xC];
-    float m_unk2206C;                               // +0x2206C
-    unsigned char m_pad22070[0xC];
-    float m_unk2207C;                               // +0x2207C
+    float m_unk22060[4];                            // +0x22060
+    float m_unk22070[4];                            // +0x22070
     unsigned char m_pad22080[0x10];
     ACHRstat *m_pc;                                 // +0x22090: getPCPtr
     ACHRstat *m_dog;                                // +0x22094: getDogPtr
