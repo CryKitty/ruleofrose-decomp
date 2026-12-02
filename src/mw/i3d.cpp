@@ -2421,7 +2421,16 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B518);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B5F8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B6F8);
+int func_0022B6F8(const I3mRoot *theRoot)
+{
+    int status = func_0022B4B8(theRoot);
+    int count = -1;
+
+    if (status == 0) {
+        count = theRoot->m_nodeCount;
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B730);
 
