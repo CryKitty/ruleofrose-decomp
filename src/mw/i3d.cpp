@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern unsigned long long *func_002192C8(unsigned long long *, unsigned int, unsigned int, unsigned int);
 extern int func_0022B1B0(const char *const *, unsigned int, const char *);
 extern int func_00237C68(const char *, ...);
 extern int func_002246C8(I3dPacketContext *, I3dPacketState *);
@@ -183,7 +184,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219C88);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D10);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219D40);
+unsigned long long *func_00219D40(const I3dTextureResource *theResource, unsigned long long *thePacket,
+                                  unsigned int theSource, unsigned int theDestination)
+{
+    register unsigned int count PS2_REG("$15") = theResource->m_unk04;
+
+    return func_002192C8(thePacket, theSource, theDestination, count);
+}
 
 void *func_00219D68(I3dClut *theClut, void *thePacket, int theUnused, int theSize)
 {
