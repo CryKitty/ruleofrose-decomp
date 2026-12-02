@@ -89,6 +89,11 @@ def start(name, fn, path):
         shown = m2c_ctx.typed_draft(name, fn)
     except Exception:
         shown = None
+    # whichever reads fewer raw offsets: a hand-made context
+    # (tools/m2c_context/gamman.c) can beat the generated one
+    if shown and found and (shown[1].count("M2C_FIELD"), -shown[1].count("->")) \
+            >= (found[1].count("M2C_FIELD"), -found[1].count("->")):
+        shown = None
     if shown or found:
         h, b = shown or found
         comment = ("// (typed with the file's headers: tools/m2c_ctx.py)\n" if shown else "") + \
