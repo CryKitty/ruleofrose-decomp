@@ -701,6 +701,7 @@ extern "C" int func_00135B64(MagScene *);
 extern "C" void func_00135B78(MagScene *);
 extern "C" int func_0011AF10(MagLifePC *);
 extern "C" void MagLifeBwnCtrl__vfunc_09(void *, BedPad *);
+extern "C" int func_0013F114(MagScene *);
 
 class MagLifeMenuPad : public MagLife {
 public:
@@ -779,7 +780,7 @@ void MagScene::func_001327DC(BedPad *thePad0, BedPad *thePad1)
                 return;
             }
         } else if ((repeat >> BEDPAD_BIT_SELECT) & 1) {
-            if (func_0013F114()) {
+            if (::func_0013F114(this)) {
                 func_0013F1E4();
                 func_001357B0(this, 0x10001, 0);
             }
