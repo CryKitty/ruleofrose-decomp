@@ -2,6 +2,10 @@
 #include "mw/i3ditem.h"
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
+extern int func_0022A988(I3rItem *);
+extern I3rItemData *func_0022A978(I3rItem *);
+extern int func_0022A898(I3rItem *);
+extern I3rItemData *func_0022A890(I3rItem *);
 extern float func_00234390(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern float func_00234050(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
 extern float func_00233C10(const I3dVector, const I3dVector, const I3dVector, const I3dVector, float *, float *);
@@ -199,7 +203,20 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AA70);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AAD0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AB30);
+int func_0021AB30(I3rItem *theTexture, float *theRect)
+{
+    I3rItem *item;
+
+    if (!func_0022A988(theTexture)) {
+        return 1;
+    }
+    item = (I3rItem *)func_0022A978(theTexture);
+    if (!func_0022A898(item)) {
+        return 1;
+    }
+    func_0022A890(item)->m_unk0 = (unsigned long)theRect;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ABA0);
 
