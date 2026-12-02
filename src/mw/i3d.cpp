@@ -3552,7 +3552,29 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B80);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B90);
 
+// NON_MATCHING: 15/22 differ, 23 edits
+#ifdef NON_MATCHING
+void func_00236BA0(I3dMatrix theOut, const I3dMatrix theIn, const I3dVector theTranslation)
+{
+    int axis;
+
+    if (theOut != theIn) {
+        u_long128 row0 = *(const u_long128 *)theIn[0];
+        u_long128 row1 = *(const u_long128 *)theIn[1];
+        u_long128 row2 = *(const u_long128 *)theIn[2];
+
+        *(u_long128 *)theOut[0] = row0;
+        *(u_long128 *)theOut[1] = row1;
+        *(u_long128 *)theOut[2] = row2;
+    }
+    for (axis = 0; axis < 3; ++axis) {
+        theOut[3][axis] = theIn[3][axis] + theTranslation[axis];
+    }
+    theOut[3][3] = theIn[3][3];
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236BA0);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236BD8);
 
