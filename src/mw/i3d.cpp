@@ -414,7 +414,34 @@ int func_0021A858(I3rRoot *theRoot, int theIndex, float theAmount)
     return 0;
 }
 
+// NON_MATCHING: 7/21 differ, 7 edits
+#ifdef NON_MATCHING
+int func_0021A888(I3rRoot *theRoot, float theAmount)
+{
+    register I3rItem *item PS2_REG("$4") = (I3rItem *)&theRoot->m_unk10;
+    register I3rItemData *list PS2_REG("$14") = item->m_data;
+    unsigned int field = list->m_unk4;
+    unsigned int count = I3D_U24(field);
+    register unsigned int index PS2_REG("$13") = 0;
+
+    if (count != 0) {
+        do {
+            register I3rAnimationEntry *entry PS2_REG("$15") = (I3rAnimationEntry *)list->m_entries + index;
+            register float *value PS2_REG("$15") = entry->m_unk0;
+
+            ++index;
+
+            if (value != 0) {
+                *value += theAmount;
+            }
+            list = item->m_data;
+        } while (__builtin_expect(index < count, 1));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A888);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A8E0);
 
