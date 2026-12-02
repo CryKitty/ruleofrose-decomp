@@ -343,7 +343,34 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A270);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A3E8);
 
+// NON_MATCHING: 2/21 differ, 2 edits
+#ifdef NON_MATCHING
+extern I3rItemData *func_0022B170(I3rItem *);
+int func_0021A558(I3rRoot *theRoot)
+{
+    I3rItemData *itemData = func_0022B170((I3rItem *)&theRoot->m_unk10);
+    register I3rQuadwordList *list PS2_REG("$15") = (I3rQuadwordList *)(__SIZE_TYPE__)itemData->m_unk0;
+    unsigned int index;
+    unsigned int count = list->m_count;
+    register u_long128 *entries PS2_REG("$15") = list->m_entries;
+    u_long128 *entry = entries;
+#ifdef TARGET_PS2
+    const u_long128 zero = 0;
+#else
+    const u_long128 zero = {{0, 0, 0, 0}};
+#endif
+
+    index = 0;
+    if (__builtin_expect(count != 0, 1)) {
+        do {
+            *entry++ = zero;
+        } while (++index < count);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A558);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A5B0);
 

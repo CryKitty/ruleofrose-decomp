@@ -16,6 +16,11 @@ typedef struct I3rItemEntry {       /* 0x10 */
     int m_unkC;
 } I3rItemEntry;
 
+typedef struct I3rQuadwordList {
+    u_long128 *m_entries;
+    unsigned int m_count;
+} I3rQuadwordList;
+
 typedef struct I3rAnimationEntry {
     float *m_unk0;
     unsigned int m_unk4;
