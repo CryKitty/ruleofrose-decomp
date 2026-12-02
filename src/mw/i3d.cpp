@@ -541,7 +541,11 @@ unsigned long long *func_0021B4F8(unsigned long long *thePacket, const unsigned 
     return func_0021B4D0(thePacket, 6, 0x30, theNextPacket);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B518);
+unsigned long long *func_0021B518(unsigned long long *thePacket, I3dRenderNode *theNode,
+                                  unsigned int theIndex)
+{
+    return func_0021B4F8(thePacket, func_0021B260(theNode, theIndex));
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B550);
 
