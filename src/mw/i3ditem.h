@@ -179,7 +179,8 @@ struct I3dTextureCacheNode {
 typedef struct I3dTextureCache {
     int m_unk00;
     int m_unk04;
-    unsigned char m_pad08[8];
+    unsigned int m_unk08;
+    unsigned char m_pad0C[4];
     I3dTextureCacheNode *m_unk10;
     unsigned int m_unk14;
     I3dTextureCacheNode m_sentinel;
