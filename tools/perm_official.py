@@ -793,7 +793,7 @@ WEIGHTS = {
 }
 # What a score-0 variant must not contain (the merge refuses it anyway).
 FAKE = re.compile(r"\bvolatile\b|[+\-|^]\s*0\b(?!\.|x)|\*\s*1\b(?!\.)|&\s*-1\b")
-LEADS = ROOT / "build/workers/sektor-leads.tsv"
+LEADS = permute_queue.main_checkout() / "build/workers/sektor-leads.tsv"   # the main checkout: bars and hard.py read it
 
 
 GPRS = [f"${n}" for n in range(2, 26)]            # v0-v1, a0-a3, t0-t7, s0-s7, t8-t9
