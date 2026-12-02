@@ -1726,7 +1726,20 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226C58);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002273D8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227A98);
+void func_00227A98(I3dTextureCacheNode *theNode, int theList)
+{
+    __SIZE_TYPE__ offset = theList * sizeof(I3dTextureCacheLink);
+    I3dTextureCacheLink *nodeLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)theNode->m_links);
+    I3dTextureCacheNode *prev = nodeLink->m_prev;
+    I3dTextureCacheLink *prevLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)prev->m_links);
+    I3dTextureCacheLink *nextLink;
+
+    prevLink->m_next = nodeLink->m_next;
+    nextLink = (I3dTextureCacheLink *)(offset + (__SIZE_TYPE__)nodeLink->m_next->m_links);
+    nodeLink->m_next = theNode;
+    nextLink->m_prev = prev;
+    nodeLink->m_prev = theNode;
+}
 
 void func_00227AC8(I3dTextureCacheNode *theNode, int theList, I3dTextureCacheNode *theAnchor)
 {
