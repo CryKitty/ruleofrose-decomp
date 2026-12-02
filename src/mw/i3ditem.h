@@ -165,6 +165,14 @@ typedef struct I3dPacketEntry {
     unsigned int m_unk0C;
 } I3dPacketEntry;
 
+typedef struct I3dDmaBuffer {
+    unsigned int m_unk00;
+    unsigned int m_unk04;
+    unsigned int m_unk08;
+    unsigned int m_unk0C;
+    unsigned int m_unk10;
+} I3dDmaBuffer;
+
 typedef struct I3dPacketContext I3dPacketContext;
 
 typedef struct I3dPacketCommand {

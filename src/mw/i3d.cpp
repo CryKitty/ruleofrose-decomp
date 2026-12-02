@@ -1706,7 +1706,27 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225460);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225498);
 
+// NON_MATCHING: 2/13 differ, 4 edits
+#ifdef NON_MATCHING
+unsigned int func_00225638(I3dDmaBuffer *theBuffer, unsigned int theAddress)
+{
+    unsigned int end = theAddress;
+
+    if (theBuffer->m_unk10 == 0) {
+        register unsigned int count PS2_REG("$15") = theBuffer->m_unk08;
+        register unsigned int initialized PS2_REG("$13") = 1;
+
+        theBuffer->m_unk10 = initialized;
+        theBuffer->m_unk00 = theAddress;
+        theBuffer->m_unk0C = 0;
+        end = theAddress + count * 16;
+        theBuffer->m_unk04 = count;
+    }
+    return end;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225638);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225670);
 
