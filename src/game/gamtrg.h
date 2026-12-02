@@ -95,12 +95,16 @@ struct GamUnq200 {
     unsigned char m_unkB4[0x14C];
 };
 
-// Small lookup table helper at the start of game/gamtrg.cpp (0x001D859C-0x001D8778).
+// Small lookup table helper (ctor func_001D84C8 in game/gamstat.cpp; methods
+// func_001D859C-0x001D8778 in game/gamtrg.cpp; 0x20 bytes in emy/emy_main.cpp).
 struct GamTrg0 {
     unsigned int m_count;           // +0x00
     unsigned short *m_keys;         // +0x04
     unsigned short *m_vals;         // +0x08
     int m_defaultVal;               // +0x0C
+    int m_unk10;                    // +0x10
+    int m_unk14;                    // +0x14
+    unsigned char m_pad18[0x8];     // +0x18..+0x1F
 };
 
 // 0xB0-byte snapshot of ObjStat +0x100..+0x1AF (func_001D96EC / func_001D9830).

@@ -113,6 +113,15 @@ struct GamElem22540 {
     char m_unk04[28];
 } __attribute__((aligned(8)));
 
+// m_unk2246C's element, 16 bytes (game/gamstat.cpp: func_001D5BC8, func_001D5DA0,
+// func_001D5EC4, func_001D7C20).
+struct GamStatElem {
+    unsigned int m_oid;
+    int m_unk04;
+    int m_unk08;
+    int m_unk0C;
+};
+
 // m_unk225D0's 8-byte callback/entry (ldl/ldr aligned to 4).
 struct GamCb225D0 {
     int m_w0;
@@ -261,17 +270,21 @@ public:
     unsigned int m_emyParam;                        // +0x22364: setEmyParam
     unsigned int m_unk22368;                        // +0x22368
     char m_unk2236C[4][0x40];                       // +0x2236C: four strings: func_001C143C clears the first byte of each
-    int m_unk2246C;                                 // +0x2246C
+    GamList<GamStatElem> *m_unk2246C;               // +0x2246C
     GamElem22470 m_unk22470[3];                     // +0x22470..+0x224FF
     unsigned char m_pad22500[0x30];
     int m_unk22530;                                 // +0x22530
     unsigned char m_pad22534[0xC];
     GamElem22540 m_unk22540[3];                     // +0x22540: func_001C6470 copies one in from D_006FBD80+0x2AAE0; m_val -1.0f means unused
     float m_unk225A0;                               // +0x225A0
-    unsigned char m_pad225A4[0xC];
+    float m_unk225A4;                               // +0x225A4
+    unsigned char m_pad225A8[0x8];
     float m_unk225B0[4];                            // +0x225B0
-    unsigned char m_pad225C0[0x10];
-    GamCb225D0 m_unk225D0;                          // +0x225D0
+    float m_unk225C0[4];                            // +0x225C0
+    union {
+        GamCb225D0 m_unk225D0;                      // +0x225D0
+        int (GamMan::*m_statCb)(unsigned int, void *);
+    };
     int m_msgMode;                                  // +0x225D8: chgMsgMode (MSG_MODE)
     unsigned int m_realMemSize;                     // +0x225DC: get_real_mem_size, reveal_mem_size
     unsigned char m_pad225E0[0x4];

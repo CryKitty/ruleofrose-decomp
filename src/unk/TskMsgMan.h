@@ -291,6 +291,8 @@ public:
     int (TskAvoidMove::*m_func)();      // +0x7C
     unsigned char m_pad84[0x3C];
 
+    TskAvoidMove() {}
+    TskAvoidMove(unsigned int, void *, int, int, int, int) asm("func_001EF184");
     virtual int get_task_type() { return 0; }
     virtual void init() {}
     virtual int exec(int, int, void *);

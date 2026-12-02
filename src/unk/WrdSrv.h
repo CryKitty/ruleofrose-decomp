@@ -101,7 +101,14 @@ struct SctLayer {
 
     SctLayerHeader *getLayer() { return m_layer; }
     SctGroup *getGroup(int i) { return (m_layer && m_groups) ? &m_groups[i] : 0; }
-    SctCell *getCell(int i) { return (m_layer && m_cells) ? &m_cells[i] : 0; }
+    SctCell *getCell(int i)
+    {
+        SctCell *ret = 0;
+        if (m_layer != 0 && m_cells != 0) {
+            ret = &m_cells[i];
+        }
+        return ret;
+    }
 }; // size 0x18
 
 struct SctMapHeader {
