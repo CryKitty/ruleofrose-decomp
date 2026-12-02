@@ -297,34 +297,31 @@ extern "C" void func_0013233C(MagScene *self)
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00132430);
 
-// NON_MATCHING: close, not identical yet.
-#ifdef NON_MATCHING
+extern "C" void func_00132430(MagScene *self, int);
+static inline bool isAliveModel2(const DogModel *m)
+{
+    if (m->m_i3r_root) {
+        ((I3D_OK == I3rRoot__CheckIdString(m->m_i3r_root)) ? (void)0 : ror_assert(D_002ED570, 248, D_002ED580));
+    }
+    return m->m_i3r_root != 0;
+}
 extern "C" void func_0013262C(MagScene *self, int theA)
 {
-    int *flag = self->m_unk29120;
     for (int i = 0; i < 128; i++) {
-        DogActor *actor = &self->m_actor[i];
-        if (actor->m_i3r_root && I3rRoot__CheckIdString(actor->m_i3r_root) != 0) {
-            ror_assert(D_002ED570, 248, D_002ED580);
-        }
-        if (actor->m_i3r_root) {
+        if (isAliveModel2(&self->m_actor[i])) {
             if (theA == 0) {
-                if (!(*flag & 8)) {
+                if (!(self->m_unk29120[i] & 8)) {
                     self->m_actor[i].func_0010D388();
-                    if (flag[0x80]) {
+                    if (self->m_unk29120[i + 0x80]) {
                         func_00132430(self, i);
                     }
                 }
-            } else if (*flag & 8) {
+            } else if (self->m_unk29120[i] & 8) {
                 self->m_actor[i].func_0010D388();
             }
         }
-        flag++;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_0013262C);
-#endif
 
 
 extern "C" void func_00132744(MagScene *self)
