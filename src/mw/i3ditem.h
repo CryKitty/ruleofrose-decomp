@@ -88,7 +88,9 @@ typedef struct I3cNode {
 } I3cNode;
 
 typedef struct I3cRoot {
-    unsigned char m_pad00[0x14];
+    unsigned char m_pad00[0x12];
+    unsigned char m_unk12;
+    unsigned char m_pad13;
     unsigned short m_nodeCount;
     unsigned short m_unk16; /* Group count. */
     I3cNode *m_nodes;

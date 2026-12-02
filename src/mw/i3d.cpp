@@ -2021,7 +2021,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C158);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C188);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1C8);
+int func_0022C1C8(const I3cRoot *theRoot)
+{
+    return theRoot->m_unk12 == 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1D8);
 
