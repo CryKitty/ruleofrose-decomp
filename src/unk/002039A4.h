@@ -16,14 +16,15 @@
 #include "ror.h"
 #include "sdk/math.h"
 #include "sdk/sifdev.h"
-#include "dog/dogactor.h"
+#include "bed/bedmemory.h"
 #include "task/cmnitask.h"
-#include "game/gamsnd.h"
+#include "dog/dogactor.h"
+#include "mag/magsystem.h"
+#include "mag/magscene.h"
+#include "game/gamtrg.h"
 #include "game/gamman.h"
-
-class BedMemory;
-class MagSystem;
-struct SndMan;
+#include "game/gamsnd.h"
+#include "snd/sndman.h"
 
 class TskEnemyTurn : public CmnITask {
 public:
@@ -63,11 +64,9 @@ extern SndMan D_007B2580;
 extern int D_007B40C0;
 
 extern "C" {
-void __builtin_delete(void *) ASM_NOTHROW;
 void __9BedMemory(BedMemory *);
 void destroy__9BedMemory(BedMemory *);
 void __9MagSystem(MagSystem *);
-void _$_9MagSystem(MagSystem *, int);
 void func_0016265C(void *);
 void func_0017F0D0(SndMan *);
 void func_001810F4(void *);
@@ -100,8 +99,6 @@ void func_002039A4(TskEnemyTurn *);
 void func_00203A00(TskEnemyTurn *);
 void func_00203A28(TskEnemyTurn *, const float *);
 void func_00203B44(TskEnemyTurn *, int, float *);
-void func_00203D94(GamTaskBase *);
-void func_00203DA8(GamTaskBase *, int);
 void func_00203DD0(GamTaskBase *);
 void func_00203EA8(GamTaskBase *);
 void func_00203EFC(GamTaskBase *);

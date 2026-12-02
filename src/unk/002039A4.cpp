@@ -66,18 +66,62 @@ extern "C" void func_00203A28(TskEnemyTurn *self, const float *pos)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/002039A4", func_00203B44);
-
-extern "C" void func_00203D94(GamTaskBase *arg0)
+extern "C" void func_00203B44(TskEnemyTurn *self, int oid, float *outPos)
 {
-    return func_00203DD0(arg0);
+    float pos[4];
+    int pcOid = D_007812C0.getPCPtr() ? D_007812C0.getPCPtr()->getOID() : 0;
+    if (oid != pcOid) {
+        func_0016A594(oid, outPos);
+        return;
+    }
+    func_001D05F4(&D_007812C0, oid, outPos);
+    {
+        float mtx[4][4];
+        const char *nodeName = "Bip01 Spine1";
+        DogActor *actor = &D_006FE6A0[func_001CBE38(&D_007812C0, oid)];
+        actor->vfunc17(mtx, actor->getNodeIndexByName(nodeName));
+        pos[0] = mtx[3][0];
+        pos[1] = mtx[3][1];
+        pos[2] = mtx[3][2];
+        outPos[0] = pos[0];
+        outPos[2] = pos[2];
+    }
+    float speed;
+    switch (D_006E9840.func_00118FEC()) {
+    case 6:
+        if (D_006E9840.func_00118FDC() != 0) {
+            speed = 2.575f;
+        } else {
+            speed = 26.0f / 7.0f;
+        }
+        break;
+    case 7:
+        if (D_006E9840.func_00118FDC() != 0) {
+            speed = 2.575f;
+        } else {
+            speed = 90.0f / 13.0f;
+        }
+        break;
+    case 8:
+        speed = 2.5f;
+        break;
+    default:
+        speed = 0.0f;
+        break;
+    }
+    float lead = speed * 3.0f;
+    float yaw = self->m_actor->func_0010A650();
+    outPos[0] += sinf(yaw) * lead;
+    outPos[2] += cosf(yaw) * lead;
 }
 
-extern "C" void func_00203DA8(GamTaskBase *arg0, int arg1)
+GamTaskBase::GamTaskBase()
 {
-    if (arg1 & 1) {
-        return __builtin_delete(arg0);
-    }
+    func_00203DD0(this);
+}
+
+GamTaskBase::~GamTaskBase()
+{
 }
 
 extern "C" void func_00203DD0(GamTaskBase *arg0)
@@ -196,6 +240,8 @@ extern "C" void func_002041A0()
     rxGsVSync(0);
     LoadExecPS2(path, 0, 0);
 }
+
+extern "C" void _$_9MagSystem(MagSystem *, int);
 
 extern "C" void func_002041F8(int arg0, int arg1)
 {
