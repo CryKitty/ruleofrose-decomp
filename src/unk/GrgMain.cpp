@@ -117,7 +117,9 @@ extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
 extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
 extern "C" int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
+extern "C" int func_001679B4(EmyOut *, int, int, float, float);
 extern "C" int func_0016976C(const float *, const float *);
+extern "C" int *func_001D7F48(void *, float *, int);
 extern "C" void func_001E9A3C(void *, int, int, float *, int, float, float);
 extern "C" int X_func_00154408(GrgMain *) asm("func_00154408");
 extern "C" int X_func_00154668(...) asm("func_00154668");
@@ -490,7 +492,62 @@ extern "C" void GrgOutCatch__vfunc_02(GrgOutCatch *self)
     self->m_unk04 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", GrgOutCatch__vfunc_03);
+extern "C" int GrgOutCatch__vfunc_03(GrgOutCatch *self)
+{
+    GrgWrdActor *pc = D_007812C0.m_unk22090;
+    int ret = -1;
+    switch (self->m_unk04) {
+    case 0:
+        switch (func_001679B4(self, self->m_unk14, 0, 80.0f, 3.1415926218032837f)) {
+        case 0:
+            break;
+        case 1: {
+            float selfPos[4];
+            float pcPos[4];
+            X_func_001D890C(pc, pcPos);
+            X_func_001D890C((void *)self->m_unk08, selfPos);
+            int *sect = func_001D7F48(&D_007812C0, selfPos, 0);
+            if (sect == 0) {
+                return 0xA;
+            }
+            int anim;
+            if (sect[2] & 0x20000) {
+                anim = (selfPos[1] > pcPos[1]) ? 0xB : 0xC;
+            } else {
+                anim = 0xD;
+            }
+            if (X_func_00169BAC(50.0f, 0.7853981405496597f, 0, (void *)self->m_unk14, (void *)self->m_unk08) != 0) {
+                X_func_001680A0(self, anim, 0);
+                ret = 9;
+                self->m_unk04 = 1;
+            } else {
+                X_func_001680A0(self, 0xE, 0);
+                self->m_unk04 = 3;
+            }
+            break;
+        }
+        case 2:
+            ret = 0xA;
+            break;
+        }
+        break;
+    case 1:
+        if (GrgAnimDone(&D_007812C0, self)) {
+            X_func_001680A0(self, 0xF, 0x100);
+            self->m_unk04 = 2;
+        }
+        break;
+    case 2:
+        break;
+    case 3:
+        if (GrgAnimDone(&D_007812C0, self)) {
+            X_func_00166F50(self, self->m_unk14, 10.0f);
+            self->m_unk04 = 0;
+        }
+        break;
+    }
+    return ret;
+}
 
 extern "C" void GrgOutCatch__vfunc_04(void)
 {
