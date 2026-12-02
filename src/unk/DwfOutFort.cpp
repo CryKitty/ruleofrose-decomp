@@ -432,7 +432,97 @@ INCLUDE_RODATA("asm/nonmatchings/unk/DwfOutFort", D_002F11A8);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/DwfOutFort", D_002F11B8);
 
+// NON_MATCHING: 125/163 differ, 15 relocs differ (size 0x28C, game 0x29C), 32 edits
+#ifdef NON_MATCHING
+extern int D_002F11F8[];
+extern int *D_007B205C;
+extern "C" void func_001DA740(ACHRstat *obj, int kind, void *val);
+extern "C" void func_001D10D0(void *world, unsigned int oid, unsigned int flg);
+extern "C" void func_001D1410(void *world, unsigned int oid, unsigned int flg);
+extern "C" void func_001687BC(EmyOut *out, int mtn, int flg);
+extern "C" void func_001689E8(EmyOut *out);
+extern "C" int DwfOutDead__vfunc_03(DwfOutDead *self)
+{
+    int ret = -1;
+    int motion;
+    int nextState;
+    int flags;
+    switch (self->m_unk04) {
+    case 4:
+        break;
+    case 0:
+        if (self->m_unk3C-- == 1) {
+            int val;
+            ((EmyObjStatView *)self->m_unk08)->m_flags &= ~0x2000;
+            val = self->m_owner->m_unk1D8;
+            func_001DA740((ACHRstat *)self->m_unk08, 0x1B, &val);
+            EmyMain *owner = self->m_owner;
+            if (owner->m_unk18 != 0) {
+                nextState = 1;
+                motion = 0x34;
+                goto set_state;
+            }
+            flags = ((DwfObjStatView *)self->m_unk08)->m_partsFlags;
+            if (flags & 8) {
+                if (flags & 0x10) {
+                    owner->m_unk0C = 1;
+                    ((EmyObjStatView *)self->m_unk08)->m_flags &= ~0x400;
+                    func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x40);
+                    func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x10000000);
+                    func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+                    ret = D_002F11F8[self->m_unk38];
+                    motion = 0xA;
+                    goto call_87BC;
+                }
+            }
+            goto set_30;
+        }
+        break;
+    case 1:
+        if (DwfAnimDone(&D_007812C0, self)) {
+            flags = ((DwfObjStatView *)self->m_unk08)->m_partsFlags;
+            if (flags & 8) {
+                if (flags & 0x10) {
+                    self->m_owner->m_unk0C = 1;
+                    ((EmyObjStatView *)self->m_unk08)->m_flags &= ~0x400;
+                    func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x40);
+                    func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x10000000);
+                    func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+                    ret = D_002F11F8[self->m_unk38];
+                    motion = 0xA;
+                    goto call_87BC;
+                }
+            }
+        set_30:
+            nextState = 2;
+            motion = 0x30;
+        set_state:
+            self->m_unk04 = nextState;
+        call_87BC:
+            func_001687BC(self, motion, 0);
+        }
+        break;
+    case 2:
+        if (DwfAnimDone(&D_007812C0, self)) {
+            self->m_owner->m_unk0C = 1;
+            ((EmyObjStatView *)self->m_unk08)->m_flags &= ~0x400;
+            func_001D10D0(&D_007812C0, (unsigned int)self->m_unk00, 0x40);
+            func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x10000000);
+            func_001D1410(&D_007812C0, (unsigned int)self->m_unk00, 0x400);
+            ret = D_002F11F8[self->m_unk38];
+        }
+        break;
+    case 3:
+        func_001689E8(self);
+        D_007B205C[self->m_owner->m_unk04 + 0x33]++;
+        self->m_unk04 = 4;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutFort", DwfOutDead__vfunc_03);
+#endif
 
 extern "C" void DwfOutDead__vfunc_04(EmyOut *self)
 {
