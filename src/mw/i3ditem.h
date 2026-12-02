@@ -74,6 +74,13 @@ typedef struct I3dPacketCommand {
     int (*m_callback)(I3dPacketContext *, struct I3dPacketCommand *);
 } I3dPacketCommand;
 
+typedef struct I3dPacketExtendedEntry {
+    I3dPacketCommand m_command;
+    unsigned char m_pad10[8];
+    unsigned int m_unk18;
+    unsigned int m_unk1C;
+} I3dPacketExtendedEntry;
+
 typedef struct I3dPacketDmaCall {
     I3dPacketCommand m_command;
     unsigned int m_unk10;
