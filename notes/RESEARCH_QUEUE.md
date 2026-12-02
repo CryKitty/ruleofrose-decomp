@@ -59,20 +59,38 @@ judgement and go to Sonnet.
   include/ when rx/ is decompiled). Appendix A lists Arc's static function
   and variable names per RX file (SlotAlloc, gFileMgr...): candidates for
   our unnamed rx/ functions by size and call graph, not yet applied.
-- [ ] R27 Where to pay the readability debt cheapest (2026-11-23; partly
-  answered by tools/retype.py: only ~150 raw offsets sit on a class-typed
-  base, and their headers lack those members; the rest are int arg0 in
-  m2c code, i.e. G-task work. Keep R27 for ranking those).
-  tools/rules_check.py --list gives 2,395 raw offsets and 3,501 alias
-  declarations in matched code (config/rules_check.tsv). Rank files by
-  offsets that a header already names (the class header exists and has a
-  member at that offset) vs offsets that need a new member; group by
-  class; estimate the effort per file; list the alias declarations that a
-  real prototype could replace without changing the bytes (same arg types
-  in registers). Exclude the G8-G14 files reserved for Neon/Argon
-  (build/workers/fable-tasks.tsv) and files a worker owns
-  (build/workers/codex-owns.txt). Output
-  notes/research/R27-readability-debt.md: a per-file plan, top 15 first.
+- [ ] R34 A policy for VU0 / hand-written code (2026-12-01; [web]).
+  tools/impossible.py finds 157 functions with VU0 macro code (99 in
+  mw/i3d, the rest in sdk/libvu0, libdev, libgraph, one in game/gamman)
+  and 161 with COP0/kernel code; our rules forbid inline asm with
+  instructions, so they cannot match. How do other matching PS2 decomps
+  (sotc-decomp's handwritten_asm.txt, gt4/tt-decomp, bokura, kh1, sly1/2)
+  and N64/GC ones treat them: inline asm accepted, separate .s files kept as
+  "matched", a macro per instruction, or left as INCLUDE_ASM forever? Does
+  progress reporting (objdiff) count them? Propose the cleanest rule for us
+  that keeps a portable C version for the PC/Vita port (TARGET_PS2), with
+  the cost for tools/rules_check.py and host_check.py.
+  Output notes/research/R34-vu0-policy.md; nothing applied (owner decides).
+- [ ] R35 Why Sektor cannot prepare some C++ near misses (2026-12-01;
+  coordinator, script only). tools/perm_official.py --prepare on every
+  near miss (permute_queue.near_misses, max-off 40): classify the failures
+  ("parser rejects", "base.c does not compile": incomplete type, undeclared
+  function, ...) and count them, to pick the next fixes in raw_source /
+  keep_parsable. Output notes/research/R35-sektor-prepare.md.
+- [ ] R27 Where to pay the readability debt cheapest (2026-11-23, refreshed
+  2026-12-01; [flash]). `tools/rules_check.py --list` prints every raw
+  offset ("offset src/<file>.cpp:<line>: <code>") and alias declaration in
+  matched code: 542 offsets and 2,284 aliases today. For the offsets: per
+  file, how many have a class-typed base whose header (src/**/*.h) already
+  has a member at that offset (a pure rename, cheapest), how many need a new
+  `m_unkXX` member in an existing header, and how many sit on `int arg0` /
+  `void *` bases (need the class first: expensive). For the aliases: how
+  many are `X_func_... asm("func_...")` or `(...)` prototypes of a function
+  that already has a real declaration elsewhere in src/ (just delete and
+  use it), vs ones needing a new prototype. Skip mw/i3d (a worker holds it).
+  Output: a table of the top 15 files by cheap fixes (file, renames, new
+  members, hard, alias deletions), with 2-3 example lines each.
+
 - [x] R29 What rule-of-rose-recomp knows (2026-11-24; [web]).
   https://github.com/ptfpinho23/rule-of-rose-recomp (MIT, Pedro Pinho):
   a static recompiler of the PAL release (SLES-542.18) to x86-64, with a

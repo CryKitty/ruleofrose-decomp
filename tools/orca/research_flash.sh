@@ -5,15 +5,17 @@
 #
 #   tools/orca/research_flash.sh R9 [model]
 #
-# It runs `opencode run` non-interactively in ../ror-wt-perm (an idle
-# worktree, reset to the main branch first), so it can never touch the main
+# It runs `opencode run` non-interactively in ../ror-wt-research (a throwaway
+# worktree made on first use, reset to the main branch first), so it can never touch the main
 # checkout; any change it leaves there is reported and thrown away. The
 # report goes to build/workers/research-<item>.md. Model: the free DeepSeek
 # V4.1 Flash by default (its own daily limit, not OpenCode Go's).
 set -eu
 MAIN="$(cd "$(git -C "$(dirname "$0")" rev-parse --path-format=absolute --git-common-dir)/.." && pwd)"
 ITEM=$1; MODEL=${2:-opencode/deepseek-v4.1-flash-free}
-WT="$(dirname "$MAIN")/ror-wt-perm"
+# its own throwaway worktree (ror-wt-perm kept old uncommitted tool edits)
+WT="$(dirname "$MAIN")/ror-wt-research"
+[ -d "$WT" ] || git -C "$MAIN" worktree add -q --detach "$WT" HEAD
 OUT="$MAIN/build/workers/research-$ITEM.md"
 text=$(awk -v id="$ITEM" 'index($0, "- [ ] " id " ") == 1 {f = 1; print; next} f && index($0, "- [") == 1 {exit} f' "$MAIN/notes/RESEARCH_QUEUE.md")
 [ -n "$text" ] || { echo "no open item $ITEM in notes/RESEARCH_QUEUE.md"; exit 1; }
