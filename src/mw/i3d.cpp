@@ -398,7 +398,32 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A558);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A5B0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A700);
+int func_0021A700(const I3rRoot *theRoot, I3dMatrix *theOut)
+{
+    const I3rItemData *lists = theRoot->m_unk18;
+    unsigned int index = 0;
+    const I3rRootInfo *info = theRoot->m_unk10;
+    unsigned int count = I3D_U24(lists[3].m_unk4);
+    const I3dMatrix *matrices = info->m_unk10;
+
+    if (count != 0) {
+        do {
+            const I3dMatrix *source = &matrices[index];
+            I3dMatrix *destination = &theOut[index];
+            u_long128 row0 = *(const u_long128 *)(*source)[0];
+            u_long128 row1 = *(const u_long128 *)(*source)[1];
+            u_long128 row2 = *(const u_long128 *)(*source)[2];
+            u_long128 row3 = *(const u_long128 *)(*source)[3];
+
+            ++index;
+            *(u_long128 *)(*destination)[0] = row0;
+            *(u_long128 *)(*destination)[1] = row1;
+            *(u_long128 *)(*destination)[2] = row2;
+            *(u_long128 *)(*destination)[3] = row3;
+        } while (index < count);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A760);
 
