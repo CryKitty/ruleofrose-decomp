@@ -5,6 +5,9 @@
 #include "game/gamman.h"
 #include "game/gamtrg.h"
 #include "mag/magsystem.h"
+extern ACHRstat *D_007A3354;
+extern "C" int func_00144244();
+extern "C" void func_0016A7AC(float *);
 extern EmyManager D_007B2140;
 extern "C" void func_001DA228(void *, int, void *);
 extern "C" void func_001DA740(void *, int, ...);
@@ -71,7 +74,7 @@ extern int D_007A3350;
 extern int vtbl_EmyOut asm("_vt$6EmyOut");
 
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
+extern "C" int func_0010423C(int, int);
 extern "C" int X_func_00104394(int, int, int) asm("func_00104394");
 extern "C" int X_func_00118FEC__9MagSystem(void *) asm("func_00118FEC__9MagSystem");
 extern "C" int X_func_001442D4() asm("func_001442D4");
@@ -81,7 +84,7 @@ extern "C" void X_func_00166AD0(EmyOut *) asm("func_00166AD0");
 extern "C" void X_func_00168478(EmyOut *) asm("func_00168478");
 extern "C" void X_func_00168520(EmyOut *) asm("func_00168520");
 extern "C" void X_func_0016913C(EmyOut *) asm("func_0016913C");
-extern "C" void X_func_00169A98(void *, void *, float) asm("func_00169A98");
+extern "C" int func_00169A98(void *, void *, float);
 extern "C" void func_0016A6B4(void *);
 extern "C" float func_0026CB00(float, float);
 extern "C" int X_func_001CBEDC(void *, int) asm("func_001CBEDC");
@@ -294,25 +297,33 @@ extern "C" int func_00165734(EmyMain *self)
     return a == b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EmyOut", func_00165794);
+extern "C" int func_00165794(EmyMain *self)
+{
+    float selfPos[4];
+    float targetPos[4];
+    float targetRot[4];
 
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1520);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1528);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1530);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1538);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1540);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1548);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1550);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1558);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/EmyOut", D_002F1560);
+    if (self->m_unk38 >= 0) {
+        self->m_unk38--;
+        return 0;
+    }
+    if (func_00144244() != 0) {
+        func_0016A7AC(targetPos);
+        func_00165280(self, selfPos);
+        self->m_unk34--;
+        if (self->m_unk34 < 0 && func_00169A98(selfPos, targetPos, 300.0f) != 0) {
+            float yaw = func_0026CB00(selfPos[0] - targetPos[0], selfPos[2] - targetPos[2]);
+            targetRot[1] = D_006FE6A0[D_007A3354->m_chrID].func_0010A650();
+            float diff = yaw - targetRot[1];
+            if (ABS_F(wrap_angle(diff)) < 3.14159265358979323846 / 4.0) {
+                self->m_unk34 = func_0010423C(0, 0x14);
+                self->m_unk38 = func_0010423C(0x3C, 0x78);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 extern "C" int func_00165A68()
 {
@@ -389,7 +400,7 @@ extern "C" void func_00166004(EmyMain *self)
 
     func_00165280(self, (float *)&stack);
     func_0016A6B4(&stack.sp10);
-    X_func_00169A98(&stack, &stack.sp10, 60.0f);
+    func_00169A98(&stack, &stack.sp10, 60.0f);
 }
 
 extern "C" int func_00166048(EmyMain *self)
@@ -555,7 +566,7 @@ extern "C" int func_00166568(EmyMain *self, int *tbl)
     unsigned char idx = self->m_unk06;
 
     if (idx == 2) {
-        int t = X_func_0010423C(0, 0x63) < 0x32;
+        int t = func_0010423C(0, 0x63) < 0x32;
         idx = !t;
     }
     return tbl[idx];
@@ -604,7 +615,7 @@ extern "C" int func_00166A1C(EmyOut *self, int arg1, int arg2, EmyMain *owner)
     self->m_vtbl = &vtbl_EmyOut;
     self->m_unk1C = 0;
     self->m_unk20 = 0;
-    self->m_unk30 = X_func_0010423C(8, 0x18);
+    self->m_unk30 = func_0010423C(8, 0x18);
 }
 
 extern "C" void dtor_6EmyOut(EmyOut *self, int flags) asm("_$_6EmyOut");
