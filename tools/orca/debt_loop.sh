@@ -27,7 +27,8 @@ busy() { sed -n "s/^BUSY='\(.*\)'$/\1/p" "$ENV"; }
 aliases() { "$PY" tools/rules_check.py "$1" 2>/dev/null | sed -n 's/.* \([0-9][0-9]*\) alias declarations.*/\1/p' | tail -1; }
 
 pick() {
-  held=$(sed -n "s/^FILE='\(.*\)'$/\1/p" "$ST"/*.env 2>/dev/null | sort -u)
+  # files a worker holds (FILE=) or reserves for its header tasks (AVOID=)
+  held=$( { sed -n "s/^FILE='\(.*\)'$/\1/p" "$ST"/*.env; sed -n "s/^AVOID='\(.*\)'$/\1/p" "$ST"/*.env | tr ',' '\n'; } 2>/dev/null | sort -u)
   recent=$(awk -F'\t' -v t="$(date -d '7 days ago' '+%F' 2>/dev/null || echo 0000)" 'NR>1 && $1 >= t {print $3}' "$LOG")
   grep -v '^#' config/rules_check.tsv | sort -t"$(printf '\t')" -k3 -n -r | while IFS="$(printf '\t')" read -r f _ a; do
     [ "${a:-0}" -ge 15 ] || continue
