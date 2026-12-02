@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern int func_00234A50(const I3dVector, const I3dVector, const I3dVector);
 extern float func_00233628(const I3dVector, const I3dVector);
 extern const unsigned char D_002949F0[];
 extern void *__tf9type_info(void);
@@ -4599,7 +4600,17 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234AE8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234B38);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234BE8);
+int func_00234BE8(const I3dVector theCapsule, const I3dVector theAxis, const I3dVector theHalfExtents)
+{
+    I3dVector expanded ALIGNED(16);
+    float radius = theCapsule[3];
+    int axis;
+
+    for (axis = 0; axis < 3; ++axis) {
+        expanded[axis] = theHalfExtents[axis] + radius;
+    }
+    return func_00234A50(theCapsule, theAxis, expanded);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00234C30);
 
