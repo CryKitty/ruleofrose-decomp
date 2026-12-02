@@ -730,7 +730,47 @@ extern "C" int EffLight1__vfunc_05(EffLight1 *self)
     return 1;
 }
 
+// NON_MATCHING: 152/158 differ, 15 relocs differ (size 0x278, game 0x27C), 20 edits
+#ifdef NON_MATCHING
+static inline EffVec4A8 makeVec4A8_L1(float x, float y, float z, float w)
+{
+    EffVec4A8 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    r.w = w;
+    return r;
+}
+
+extern "C" int EffLight1__vfunc_08(EffLight1 *self, EffRenderParam *arg1, int arg2, int arg3)
+{
+    if ((self->m_flags & 0xC) == 4) {
+        return arg3;
+    }
+    int s3 = func_0021B5A0(func_0021B550(arg3, 0x42, 0x48), arg1->m_unk08);
+    s3 = func_0021B4F8(s3, func_0021B260(arg2, 0));
+    int q = arg1->m_unk08;
+    EffVec4A8 vec = D_002F28C0;
+    s3 = func_0021E488(func_0021E5A0(s3, q, 1), &vec);
+    EffCamView *cam = (EffCamView *)(D_00298E08 + 0x2AB70);
+    cam->transform();
+    EffMat4 mat = cam->m_mat;
+    EffVec4A8 scale = makeVec4A8_L1(self->m_size.x, self->m_size.y, 1.0f, 1.0f);
+    EffVec4A8 color = *(EffVec4A8 *)&self->m_color;
+    if (self->m_flags & 8) {
+        color.w = (float)self->m_fade / 5.0f;
+    }
+    color.w *= (float)((((unsigned int)self->m_frame / 3) & 1) * 8 + 0x40) * 0.0078125f;
+    if (self->m_flags & 0x8000) {
+        func_0016AE00(&color, func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos));
+    }
+    func_0016FF78(&vec, &self->m_pos, mat.m[3], self->m_unk60);
+    func_00237A40(&mat, &mat, &scale);
+    return func_0021E688(func_0021E690(func_0021E428(s3, &mat), &vec, &color));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", EffLight1__vfunc_08);
+#endif
 
 extern "C" void liveActivateExec__9EffLight1(EffLight1 *self)
 {
