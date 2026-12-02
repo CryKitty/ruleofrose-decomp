@@ -3411,7 +3411,11 @@ int func_0022E830(I3rItem *theItem) { return theItem->m_data[4].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E840);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E958);
+float func_0022E958(void *theRoot)
+{
+    const I3mRoot *root = (const I3mRoot *)theRoot;
+    return root->m_unk18;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E960);
 
