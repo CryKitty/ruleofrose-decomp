@@ -2122,7 +2122,13 @@ int func_0022C1C8(const I3cRoot *theRoot)
     return theRoot->m_unk12 == 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1D8);
+int func_0022C1D8(I3cRoot *theRoot, unsigned char enabled)
+{
+    unsigned char previous = theRoot->m_unk12;
+
+    theRoot->m_unk12 = enabled != 0;
+    return previous == 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1F8);
 
