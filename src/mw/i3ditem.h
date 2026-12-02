@@ -65,6 +65,23 @@ typedef struct I3dClut {
 } I3dClut;
 typedef struct I3dTextureResource I3dTextureResource;
 
+typedef struct I3dTextureCacheNode I3dTextureCacheNode;
+
+typedef struct I3dTextureCacheLink {
+    I3dTextureCacheNode *m_prev;
+    I3dTextureCacheNode *m_next;
+} I3dTextureCacheLink;
+
+struct I3dTextureCacheNode {
+    I3dTextureCacheLink m_links[6];
+    unsigned int m_unk30;
+};
+
+typedef struct I3dTextureCache {
+    unsigned char m_pad00[0x18];
+    I3dTextureCacheNode m_sentinel;
+} I3dTextureCache;
+
 typedef struct I3dPacketEntry {
     unsigned char m_pad00[0x8];
     unsigned int m_unk08;
