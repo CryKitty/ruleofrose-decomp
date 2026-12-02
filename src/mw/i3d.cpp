@@ -404,7 +404,7 @@ int func_0021A700(const I3rRoot *theRoot, I3dMatrix *theOut)
     unsigned int index = 0;
     const I3rRootInfo *info = theRoot->m_unk10;
     unsigned int count = I3D_U24(lists[3].m_unk4);
-    const I3dMatrix *matrices = info->m_unk10;
+    const I3dMatrix *matrices = (const I3dMatrix *)info->m_unk10;
 
     if (count != 0) {
         do {
@@ -2716,7 +2716,19 @@ int func_00227CA8(I3dTextureResource *theResource)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227CC8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227D58);
+int func_00227D58(I3dTextureCache *theCache, I3dTextureCacheNode *theNode)
+{
+    unsigned int index;
+    I3dTextureCacheNode **entries;
+
+    func_00227B70(theNode);
+    func_00227C08(theNode);
+    index = theCache->m_unk60;
+    entries = theCache->m_unk5C;
+    __builtin_memcpy(&entries[index], &theNode, sizeof(theNode));
+    ++theCache->m_unk60;
+    return 0;
+}
 
 void func_00227DB8(I3dTextureCache *theCache, I3dTextureCacheNode *theNode)
 {
