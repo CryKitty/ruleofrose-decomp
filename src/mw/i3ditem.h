@@ -187,6 +187,13 @@ typedef struct I3dPacketPrint {
     const char *m_format;
 } I3dPacketPrint;
 
+typedef struct I3dPacketCallback {
+    I3dPacketCommand m_command;
+    int (*m_unk10)(int, int);
+    int m_unk14;
+    int m_unk18;
+} I3dPacketCallback;
+
 typedef struct I3dPacketState {
     unsigned int m_unk00;
     I3dPacketCommand *m_unk04;

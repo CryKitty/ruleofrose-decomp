@@ -1468,7 +1468,12 @@ int func_00224670(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224698);
+int func_00224698(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    I3dPacketCallback *callback = (I3dPacketCallback *)theCommand;
+
+    return callback->m_unk10(callback->m_unk14, callback->m_unk18) != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002246C8);
 
