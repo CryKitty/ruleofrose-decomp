@@ -584,7 +584,13 @@ unsigned long long *func_0021E428(unsigned long long *thePacket, const I3dMatrix
     return payload + 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E488);
+unsigned long long *func_0021E488(unsigned long long *thePacket, const I3dVector theVector)
+{
+    unsigned long long *payload = func_0021B490(thePacket, 1, 0x10, 0, 0x10000000, 0x6C0103F1);
+
+    func_002372D0((float *)payload, theVector);
+    return payload + 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E4E8);
 
