@@ -194,6 +194,15 @@ typedef struct I3dRenderNode {
     I3dPacketState *m_unk0C;
 } I3dRenderNode;
 
+typedef struct I3dRenderNodeParams {
+    float m_unk00;
+    const unsigned int *m_unk04;
+    unsigned int m_unk08;
+    unsigned int m_unk0C;
+    unsigned int m_unk10;
+    unsigned int m_unk14;
+} I3dRenderNodeParams;
+
 typedef struct I3dRenderStageEntry {
     unsigned long long m_unk0;
     unsigned long long m_unk8;

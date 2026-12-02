@@ -405,7 +405,15 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B260);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B288);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B300);
+void func_0021B300(I3dRenderNodeParams *theParams)
+{
+    theParams->m_unk00 = 0.0f;
+    theParams->m_unk04 = 0;
+    theParams->m_unk08 = 0;
+    theParams->m_unk0C = 0;
+    theParams->m_unk10 = 0;
+    theParams->m_unk14 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B320);
 
