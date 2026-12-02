@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern const I3dMatrix D_00303C60;
 extern const I3dMatrix D_00303C10;
 extern unsigned char D_002DB634;
 extern float D_002DB630;
@@ -4499,7 +4500,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237AB0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237BA0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C58);
+const I3dMatrix *func_00237C58(void)
+{
+    return &D_00303C60;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237C68);
 
