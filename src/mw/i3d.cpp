@@ -716,7 +716,15 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C8C8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C900);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C928);
+unsigned long long func_0021C928(unsigned long long low, int high)
+{
+    register unsigned long long lowBits PS2_REG("$4") = low;
+    register unsigned long long packed PS2_REG("$5") = (unsigned long long)high;
+
+    packed <<= 16;
+    packed = lowBits | packed;
+    return packed;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C940);
 
