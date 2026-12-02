@@ -59,7 +59,7 @@ judgement and go to Sonnet.
   include/ when rx/ is decompiled). Appendix A lists Arc's static function
   and variable names per RX file (SlotAlloc, gFileMgr...): candidates for
   our unnamed rx/ functions by size and call graph, not yet applied.
-- [ ] R34 A policy for VU0 / hand-written code (2026-12-01; [web]).
+- [x] R34 A policy for VU0 / hand-written code (2026-12-01; [web]).
   tools/impossible.py finds 157 functions with VU0 macro code (99 in
   mw/i3d, the rest in sdk/libvu0, libdev, libgraph, one in game/gamman)
   and 161 with COP0/kernel code; our rules forbid inline asm with
@@ -71,6 +71,9 @@ judgement and go to Sonnet.
   that keeps a portable C version for the PC/Vita port (TARGET_PS2), with
   the cost for tools/rules_check.py and host_check.py.
   Output notes/research/R34-vu0-policy.md; nothing applied (owner decides).
+  Done (Sonnet, ~66k tokens): keep them INCLUDE_ASM, list them as
+  "handwritten" (config/handwritten.tsv), portable C under #else of
+  TARGET_PS2 for the port, progress shown with and without them. Owner decides.
 - [ ] R35 Why Sektor cannot prepare some C++ near misses (2026-12-01;
   coordinator, script only). tools/perm_official.py --prepare on every
   near miss (permute_queue.near_misses, max-off 40): classify the failures
