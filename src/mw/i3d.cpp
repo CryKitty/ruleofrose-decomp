@@ -3929,7 +3929,10 @@ void func_00236968(I3dMatrix theMatrix)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236968);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236980);
+void func_00236980(I3dVector theOut, const I3dVector theIn)
+{
+    *(u_long128 *)theOut = *(const u_long128 *)theIn;
+}
 
 void func_00236990(I3dMatrix theOut, const I3dMatrix theIn)
 {
