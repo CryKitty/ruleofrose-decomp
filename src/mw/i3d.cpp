@@ -4,6 +4,7 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern void func_00225148(const I3dVectorCurve *, I3dVector, float);
 extern float func_00225080(const I3dScalarCurve *, float);
 extern int func_00227EA8(I3dTextureCache *);
 extern void func_00227C58(I3dTextureResource *, I3dTextureCacheNode *);
@@ -1797,7 +1798,16 @@ float func_00225108(const I3dAnimatedValue *theValue, float theTime)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225148);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002251F0);
+void func_002251F0(const I3dAnimatedValue *theValue, I3dVector theOut, float theTime)
+{
+    const I3dVectorCurve *curve = (const I3dVectorCurve *)theValue->m_unk08->m_unk00;
+
+    if (curve == 0) {
+        func_00236980(theOut, (const float *)theValue->m_unk00);
+        return;
+    }
+    func_00225148(curve, theOut, theTime);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225230);
 

@@ -24,6 +24,7 @@ typedef struct I3rAnimationEntry {
 } I3rAnimationEntry;
 
 typedef struct I3dScalarCurve I3dScalarCurve;
+typedef struct I3dVectorCurve I3dVectorCurve;
 
 typedef struct I3dAnimationCurveRef {
     const void *m_unk00;
