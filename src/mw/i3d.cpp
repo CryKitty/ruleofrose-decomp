@@ -833,7 +833,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2C0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F2F0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F320);
+unsigned int func_0021F320(I3dDraw *theDraw)
+{
+    return theDraw->m_unkF4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F328);
 
