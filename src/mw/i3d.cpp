@@ -858,7 +858,13 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D310);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021D378);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021DB18);
+void *func_0021DB18(void *thePacket, const I3dMatrix *theMatrix, int theCount,
+                   const I3dVector *theTexCoords, const I3dVector *theNormals,
+                   const I3dVector *thePositions, const unsigned char *theFlags)
+{
+    return func_0021C960(thePacket, theMatrix, theCount, theTexCoords,
+                         0, theNormals, thePositions, theFlags);
+}
 
 void *func_0021DB40(void *thePacket, const I3dMatrix *theMatrix, int theCount,
                    const I3dVector *theTexCoords, const I3dVector *theColor,
