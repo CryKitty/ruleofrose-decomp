@@ -193,7 +193,8 @@ typedef struct tag_I3dRenderStage_s {
     I3dPacketState *m_unk81C;
     unsigned char m_pad820[4];
     I3dRenderNode *m_unk824;
-    unsigned char m_pad828[0xC];
+    I3dRenderNode *m_unk828;
+    unsigned char m_pad82C[8];
     I3dViewState *m_unk834;
     I3dRenderStageEntry m_unk838[0x62];
 } I3dRenderStage;
