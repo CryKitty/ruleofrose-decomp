@@ -3,7 +3,10 @@
 #define MW_I3DPICTURE_H
 
 struct I3dPicture {
-    unsigned char m_pad00[0x18];
+    unsigned char m_pad00[8];
+    unsigned char m_pad08[8];
+    unsigned int m_unk10;
+    unsigned int m_unk14;
     unsigned long long m_tex0;      // +0x18: GS TEX0 register
     unsigned long long m_tex1;      // +0x20: GS TEX1 register
     unsigned char m_pad28[0x28];

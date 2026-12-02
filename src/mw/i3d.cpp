@@ -3,6 +3,7 @@
 #include "sdk/libvu0.h"
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
+extern int func_00227C90(void *);
 extern int func_00228AE0(I3dViewport *);
 extern unsigned int func_00223CC0(I3dPacketState *, unsigned int, unsigned int);
 extern unsigned int func_00223C10(I3dPacketState *, unsigned int, unsigned int);
@@ -167,7 +168,14 @@ void func_00219E30(struct I3dPicture *thePicture, int theLodBias)
     thePicture->m_tex1 = (thePicture->m_tex1 & ~(0xFFFULL << 32)) | lodBias;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219E58);
+int func_00219E58(struct I3dPicture *thePicture)
+{
+    __builtin_memset(thePicture, 0, sizeof(*thePicture));
+    func_00227C90(thePicture);
+    thePicture->m_unk10 = 0;
+    thePicture->m_unk14 = 0;
+    return 0;
+}
 
 int func_00219E98(struct I3dPicture *thePicture)
 {
