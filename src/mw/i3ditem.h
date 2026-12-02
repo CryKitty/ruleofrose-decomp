@@ -177,7 +177,10 @@ typedef struct I3dPacketState {
 typedef struct I3dViewport {
     int m_unk00;
     int m_unk04;
-    unsigned char m_pad08[0x68];
+    unsigned char m_pad08[0x5C];
+    unsigned int m_unk64;
+    unsigned int m_unk68;
+    unsigned int m_unk6C;
 } I3dViewport;
 
 typedef struct I3dRenderList {

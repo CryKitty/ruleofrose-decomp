@@ -1556,7 +1556,13 @@ int func_00228958(I3dViewport *theViewport, int theY)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228970);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002289E0);
+int func_002289E0(I3dViewport *theViewport)
+{
+    theViewport->m_unk64 = 0;
+    theViewport->m_unk68 = 0;
+    theViewport->m_unk6C = 0;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002289F8);
 
