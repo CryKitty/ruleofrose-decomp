@@ -71,7 +71,7 @@ extern "C" float X_modff(float, float *) asm("modff");
 extern "C" void X_render__4Eff0PQ24Eff011RENDERPARAM(...) asm("render__4Eff0PQ24Eff011RENDERPARAM");
 extern "C" int func_0021B260(int, int);
 extern "C" int func_0021B4F8(int, int);
-extern "C" int func_0021B550(int, int, int);
+extern "C" int func_0021B550(int, int, unsigned long long);
 extern "C" int func_0021B5A0(int, int);
 extern "C" int func_0021E428(int, void *);
 extern "C" int func_0021E488(int, void *);
@@ -79,12 +79,14 @@ extern "C" int func_0021E5A0(int, int, int);
 extern "C" int func_0021E688(int);
 extern "C" int func_0021E690(int, void *, void *);
 extern "C" void func_00237A40(void *, void *, void *);
+extern "C" void func_0016FDA0(void *, void *);
 extern "C" void func_0016AF20(void *);
 extern "C" void func_0016AE00(void *, float);
 extern "C" float func_0026CB30(float, float);
 extern "C" void func_0016FF78(void *, void *, void *, float);
 extern const EffVec4A8 D_002F2760;
 extern const EffVec4A8 D_002F2770;
+extern "C" const EffVec4A8 D_002F27E0;
 extern const EffVec4A8 D_002F28C0;
 
 extern int D_00298E08;
@@ -481,7 +483,50 @@ extern "C" int EffFoot2Prim__vfunc_05(EffFoot2Prim *self)
     return frame < 0xB4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", EffFoot2Prim__vfunc_08);
+extern "C" int EffFoot2Prim__vfunc_08(EffFoot2Prim *self, EffRenderParam *arg1, int arg2, int arg3)
+{
+    EffMat4 mat;
+    EffVec4A8 color = D_002F27E0;
+    EffVec4A8 vec;
+    int s2 = func_0021B550(func_0021B5A0(arg3, arg1->m_unk08), 0x42, 0x44);
+    s2 = func_0021B550(func_0021B4F8(s2, func_0021B260(arg2, 0)), 0x47, 0x51001);
+    float f20;
+    if (self->m_unk24 & 0x10) {
+        vec.w = 1.0f;
+        f20 = 1.0f;
+        vec.y = 0.75f;
+    } else {
+        vec.y = 0.0f;
+        vec.w = 0.75f;
+        f20 = 3.0f;
+    }
+    int idx = (self->m_unk24 & 0x10) << 4;
+    vec.x = (float)idx * 0.015625f;
+    vec.z = (float)(idx + 0x10) * 0.015625f;
+    s2 = func_0021E488(func_0021E5A0(s2, arg1->m_unk08, 1), &vec);
+    vec.x = vec.z = vec.w = 0.0f;
+    vec.y = 1.0f;
+    func_0016FDA0(&mat, &vec);
+    func_00237830(mat.m, mat.m, self->m_unk40);
+    vec.x = self->m_unk44;
+    vec.w = 1.0f;
+    vec.z = 1.0f;
+    vec.y = self->m_unk44 * f20;
+    func_00237A40(&mat, &mat, &vec);
+    *(EffVec4A8 *)mat.m[3] = *(EffVec4A8 *)&self->m_pos;
+    float dist = func_0016FF18(D_00298E08 + 0x2AB70, &self->m_pos);
+    func_0016AF20(&color);
+    func_0016AE00(&color, dist);
+    int frame = self->m_frame;
+    if (frame < 15) {
+        color.w = (float)frame / 15.0f;
+    } else if (frame < 165) {
+        color.w = 1.0f;
+    } else {
+        color.w = (float)(180 - frame) / 15.0f;
+    }
+    return func_0021B550(func_0021E688(func_0021E690(func_0021E428(s2, &mat), mat.m[3], &color)), 0x47, 0x5000D);
+}
 
 EffGeneric1::EffGeneric1()
 {
@@ -530,7 +575,7 @@ extern "C" void EffGeneric1_dtor(EffGeneric1 *self, int flags)
 }
 
 // The following vector is 16-aligned in the original read-only data.
-extern "C" const float D_002F27E0[4] __attribute__((section(".rodata"), aligned(16))) = {1.0f, 1.0f, 1.0f, 1.0f};
+extern "C" const EffVec4A8 D_002F27E0 __attribute__((section(".rodata"), aligned(16))) = {1.0f, 1.0f, 1.0f, 1.0f};
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EffLight2", D_002F27F0);
 
