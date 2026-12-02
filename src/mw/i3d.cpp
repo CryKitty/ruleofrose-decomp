@@ -1367,7 +1367,10 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227BC0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C08);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C58);
+void func_00227C58(I3dTextureResource *theResource, I3dTextureCacheNode *theNode)
+{
+    theResource->m_cacheNode = theNode;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00227C60);
 

@@ -90,9 +90,13 @@ typedef struct I3dClut {
     unsigned int m_unk14;
     unsigned char m_pad18[0x20];
 } I3dClut;
-typedef struct I3dTextureResource I3dTextureResource;
 
 typedef struct I3dTextureCacheNode I3dTextureCacheNode;
+
+typedef struct I3dTextureResource {
+    unsigned char m_pad00[8];
+    I3dTextureCacheNode *m_cacheNode;
+} I3dTextureResource;
 
 typedef struct I3dTextureCacheLink {
     I3dTextureCacheNode *m_prev;
