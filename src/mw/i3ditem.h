@@ -70,6 +70,12 @@ typedef struct I3dRenderList {
     int m_unk10;
 } I3dRenderList;
 
+typedef struct I3dRenderNode {
+    unsigned int m_unk0;
+    struct I3dRenderNode *m_next;
+    struct I3dRenderNode *m_prev;
+} I3dRenderNode;
+
 typedef struct I3dRenderStageEntry {
     unsigned long long m_unk0;
     unsigned long long m_unk8;

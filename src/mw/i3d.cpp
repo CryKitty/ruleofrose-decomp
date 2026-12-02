@@ -244,7 +244,15 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B110);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B148);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B220);
+void func_0021B220(I3dRenderNode *theNode, I3dRenderNode *theAnchor)
+{
+    I3dRenderNode *next = theAnchor->m_next;
+
+    next->m_prev = theNode;
+    theNode->m_next = next;
+    theNode->m_prev = theAnchor;
+    theAnchor->m_next = theNode;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B238);
 
