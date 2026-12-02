@@ -3612,7 +3612,28 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235BE8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236168);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236228);
+int func_00236228(const I3dVector theLinePoint, const I3dVector theLineDir,
+                  const I3dVector theCapsule, const I3dVector theAxis,
+                  float *theNear, float *theFar)
+{
+    float near;
+    float far;
+    int hit = func_00236168(theLinePoint, theLineDir, theCapsule, theAxis, &near, &far);
+
+    if (!hit || far < 0.0f) {
+        return 0;
+    }
+    if (near < 0.0f) {
+        hit ^= 1;
+    }
+    if (theNear) {
+        *theNear = near;
+    }
+    if (theFar) {
+        *theFar = far;
+    }
+    return hit;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002362A8);
 
