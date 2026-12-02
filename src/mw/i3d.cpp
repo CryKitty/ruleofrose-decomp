@@ -163,11 +163,29 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302038);
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302078);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218D58);
-
-int func_00218DB0(void)
+int func_00218D58(unsigned int theFormat)
 {
-    return 4;
+    register int result PS2_REG("$2") = 0;
+
+    switch (theFormat) {
+    case 0:
+        return 32;
+    case 1:
+        return 24;
+    case 2:
+    case 10:
+        return 16;
+    case 19:
+    case 27:
+        return 8;
+    case 20:
+    case 36:
+        return 4;
+    default:
+        return result;
+    case 44:
+        return 4;
+    }
 }
 
 int func_00218DB8(unsigned int theFormat)
