@@ -813,22 +813,19 @@ extern "C" void func_001348B0(MagScene *self, int winNo)
 }
 
 
-// NON_MATCHING: the float registers come out in another order.
-#ifdef NON_MATCHING
 void MagScene::func_00134944(int theN, int *theParam)
 {
 #line 2156
     ASSERT_S(theN >= 0 && theN < MAX_WINDOW, D_002ED6A8);
     if (m_window[theN]) {
-        DogVector pos((float)theParam[0], (float)theParam[1], (float)theParam[2], 1.0f);
+        DogVector pos;
+        pos.m_x = (float)theParam[0];
+        pos.m_y = (float)theParam[1];
+        pos.m_z = (float)theParam[2];
         m_window[theN]->m_pos = pos;
-        m_window[theN]->m_h = theParam[4];
-        m_window[theN]->m_w = theParam[3];
+        m_window[theN]->setSize(theParam[3], theParam[4]);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00134944__8MagSceneiPi);
-#endif
 
 
 extern "C" void func_00134A00(MagScene *self, int winNo, int theX, int theY, int theZ)

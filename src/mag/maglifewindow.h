@@ -75,6 +75,7 @@ public:
     MagLifeWindow() asm("func_001308BC");
 
     virtual int processPad(const BedPad &thePad0, const BedPad &thePad1);
+    void setSize(int theW, int theH) { m_h = theH; m_w = theW; }
     void func_0012FE30(int theW, int theH) asm("func_0012FE30");
     void func_00130778(MagFntMan *thefontManager) asm("func_00130778");
 };
