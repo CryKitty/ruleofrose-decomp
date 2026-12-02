@@ -1916,7 +1916,15 @@ void func_0022A910(I3rItemOffsetPair *theData)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A938);
+void func_0022A938(I3rItemOffsetPair *theData)
+{
+    if (theData->m_unk14 != 0) {
+        theData->m_unk14 += (__SIZE_TYPE__)theData;
+    }
+    if (theData->m_unk18 != 0) {
+        theData->m_unk18 += (__SIZE_TYPE__)theData;
+    }
+}
 
 I3rItemData *func_0022A960(I3rItem *theItem) { return theItem->m_data; }
 
