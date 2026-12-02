@@ -4,6 +4,8 @@
 #include "mw/i3dpicture.h"
 #include "sdk/eekernel.h"
 #include "utl/utltm2.h"
+extern const unsigned char D_002949F0[];
+extern void *__tf9type_info(void);
 extern void func_00225148(const I3dVectorCurve *, I3dVector, float);
 extern float func_00225080(const I3dScalarCurve *, float);
 extern int func_00227EA8(I3dTextureCache *);
@@ -1120,7 +1122,21 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED90);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F028);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F098);
+unsigned long long *func_0021F098(unsigned long long *thePacket)
+{
+    register const unsigned char *start PS2_REG("$14") = D_002949F0;
+    /* This text symbol marks the end of the VU program. */
+    const unsigned char *end = (const unsigned char *)__tf9type_info + 15;
+    unsigned long long *next = thePacket + 2;
+    unsigned int count = (unsigned int)((__SIZE_TYPE__)end - (__SIZE_TYPE__)start) >> 4;
+    register unsigned long long tag PS2_REG("$14") = (unsigned long long)(__PTRDIFF_TYPE__)start << 32;
+
+    tag |= (unsigned long long)count;
+    tag |= 0x30000000ULL;
+    thePacket[1] = 0;
+    thePacket[0] = tag;
+    return next;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F0D8);
 
