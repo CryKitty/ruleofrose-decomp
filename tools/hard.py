@@ -6,7 +6,8 @@
 
 A function still in asm (or under NON_MATCHING) counts as hard when any of:
 
-- tools/attempt.py stopped it (25 tries, or 4 in a row without gain):
+- tools/attempt.py stopped it (25 tries, or 4 in a row without gain),
+  or Sektor (tools/perm_official.py) left a better variant (a lead):
   build/workers/hard.tsv, with the last diff in build/hard/<file>/<fn>.txt;
 - two or more workers skipped it (build/workers/skipped.txt);
 - a commit kept it as NON_MATCHING with a "Blocker:" line.
@@ -89,6 +90,14 @@ def collect():
             k = (c["file"], c["func"])
             if rows[k]["blocker"] is None:          # newest first
                 rows[k]["blocker"] = (techniques.blocker_kind(b), b)
+    # tools/perm_official.py's (Sektor's) best variants that did not reach 0:
+    # leads to read before trying by hand
+    lp = ROOT / "build/workers/sektor-leads.tsv"
+    if lp.exists():
+        for ln in lp.read_text(encoding="utf8").splitlines():
+            p = ln.split("\t")
+            if len(p) >= 6:
+                rows[(p[1], p[2])]["why"].append(f"Sektor lead {p[3]}->{p[4]}: {p[5]}")
     never = impossible.impossible_set()
     states = {}
     out = []

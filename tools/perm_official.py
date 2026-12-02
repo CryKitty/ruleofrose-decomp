@@ -773,6 +773,33 @@ cp out.o "$out"
 """
 
 
+# Pass weights (2026-12-01). Zero: passes whose results the merge refuses
+# (tools/rules_check.py, docs/WORKER_CHEATSHEET.md "no fake matches": x + 0,
+# x ^ 0, masks, dummy commas or locals, self-assignments) or that find false
+# bests by deleting real code (R28: Smoke's remove_stmt). Raised: the
+# passes behind what closed functions by hand (tools/techniques.py over
+# 2051 commits: statement order 43, inline helper 41, width/type 27,
+# branch/condition 22, locals/temps 19, addu operand order).
+WEIGHTS = {
+    **{k: 0 for k in ("perm_xor_zero", "perm_mult_zero", "perm_add_mask", "perm_dummy_comma_expr",
+                      "perm_add_self_assignment", "perm_empty_stmt", "perm_pad_var_decl", "perm_remove_ast",
+                      "perm_remove_var", "perm_duplicate_assignment", "perm_add_sub", "perm_sameline",
+                      "perm_alias_array")},
+    "perm_reorder_stmts": 40, "perm_reorder_decls": 20, "perm_temp_for_expr": 100, "perm_split_assignment": 20,
+    "perm_refer_to_var": 15, "perm_randomize_internal_type": 20, "perm_randomize_external_type": 10,
+    "perm_randomize_function_type": 10, "perm_cast_simple": 15, "perm_condition": 20, "perm_reverse_cond": 10,
+    "perm_inequalities": 10, "perm_commutative": 15, "perm_inline": 15, "perm_chain_assignment": 10,
+    "perm_compound_assignment": 10, "perm_var_cond_block": 5, "perm_ins_block": 5,
+}
+# What a score-0 variant must not contain (the merge refuses it anyway).
+FAKE = re.compile(r"\bvolatile\b|[+\-|^]\s*0\b(?!\.|x)|\*\s*1\b(?!\.)|&\s*-1\b")
+LEADS = ROOT / "build/workers/sektor-leads.tsv"
+
+
+def weights_toml():
+    return "\n[weight_overrides]\n" + "".join(f"{k} = {v}\n" for k, v in WEIGHTS.items())
+
+
 def is_c(name):
     """True for a file the build compiles as plain C (its own toolchain)."""
     comp, flags = configure.toolchain(name)
@@ -799,7 +826,8 @@ def prepare(name, fn):
         cflags = configure.CFLAGS.replace("-I. -I../include -Wa,-I..", "")
         (d / "compile.sh").write_text(COMPILE.replace("@COMPILER@", configure.COMPILER).replace("@CFLAGS@", cflags),
                                       encoding="utf8", newline="\n")
-    (d / "settings.toml").write_text(f'func_name = "{fn}"\ncompiler_type = "gcc"\n', encoding="utf8", newline="\n")
+    (d / "settings.toml").write_text(f'func_name = "{fn}"\ncompiler_type = "gcc"\n' + weights_toml(),
+                                     encoding="utf8", newline="\n")
     rel = d.relative_to(ROOT).as_posix()
     # preprocess (C, line markers off) and build the target in src/, as the build
     # (in the container's own filesystem: the old compiler trips on the
@@ -851,6 +879,12 @@ def run(name, fn, minutes, jobs):
     best = f"base {base.group(1) if base else '?'}" + (f", best {min(scores)}" if scores else "")
     zero = [p for p in outs if p.name.startswith("output-0-")]
     if not zero:
+        # the best variant is a lead for a human or a model (R28: Codex's hand
+        # match of func_001420F8 was Smoke's best output); tools/hard.py shows it
+        if scores and base and min(scores) < int(base.group(1)) and outs:
+            with open(LEADS, "a", encoding="utf8", newline="\n") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{name}\t{fn}\t{base.group(1)}\t{min(scores)}\t"
+                        f"{outs[0].relative_to(ROOT).as_posix()}/source.c\n")
         return "no match", best
     status, why = apply_output(name, fn, zero[0])
     return status, best + (f" ({why})" if why else "")
@@ -862,6 +896,11 @@ def apply_output(name, fn, out_dir):
     and the permuter's function, as extern "C"; checked by work.py, then
     --done and a commit. ("MATCH", None) or ("no match", why)."""
     src = (out_dir / "source.c").read_text(encoding="utf8", errors="replace")
+    body = next((it for kind, it in top_items(src) if kind == "func"
+                 and re.search(rf"\b{re.escape(fn)}\s*\(", it.split("{", 1)[0])), "")
+    fake = FAKE.search(re.sub(r"0x[0-9A-Fa-f]+|\d+\.\d*f?", "N", body.split("{", 1)[-1]))
+    if fake:
+        return "no match", f"score 0, but a fake match ({fake.group(0).strip()!r}): the merge refuses it"
     func = next((it for kind, it in top_items(src) if kind == "func"
                  and re.search(rf"\b{re.escape(fn)}\s*\(", it.split("{", 1)[0])), None)
     if not func:
@@ -936,7 +975,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("name", nargs="?")
     ap.add_argument("function", nargs="?")
-    ap.add_argument("--minutes", type=float, default=10)
+    ap.add_argument("--minutes", type=float, default=4, help="per function (R28: every hit came within 2.5)")
     ap.add_argument("--jobs", type=int, default=14)
     ap.add_argument("--queue", action="store_true", help="every attempt within --max-off, closest first")
     ap.add_argument("--max-off", type=int, default=12)
