@@ -4,6 +4,8 @@
 #include "game/gamman.h"
 #include "mag/magscene.h"
 #include "unk/0020ED9C.h"
+extern const unsigned short D_002EA340[][4];
+extern const int D_002EA378[][2];
 extern "C" int func_00163BE4(void *theEmy);
 struct EmyDistEntry {
     const char *m_name;
@@ -35,7 +37,7 @@ extern "C" void func_001CB4F0(GamMan *, int, int *);
 extern "C" void func_001CB460(GamMan *, int, int *);
 extern "C" void func_001C89E4(GamMan *);
 extern "C" int func_001C8CA4(GamMan *, int, int);
-extern "C" void func_001C898C(GamMan *);
+extern "C" int func_001C898C(GamMan *);
 extern "C" void func_001C899C(GamMan *);
 extern "C" int func_001C8604(GamMan *, int);
 extern "C" void func_001639B4(void *);
@@ -496,7 +498,7 @@ extern "C" void func_0011D06C(MagLifePC *self)
     }
 }
 
-extern "C" void func_0011D15C()
+extern "C" int func_0011D15C(MagLifePC *self)
 {
     return func_001C898C(&D_007812C0);
 }
@@ -515,7 +517,61 @@ extern "C" void func_0011D1B0()
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifepc2", func_0011D1CC);
+extern "C" int func_0011D1CC(MagLifePC *self, int theHeight, int theCombo, int theHit)
+{
+    if (!(theHeight >= 0 && theHeight <= 4)) {
+        ror_assert(D_002EA208, 0x2BA, "theHeight >= ATK_HEIGHT_NORMAL && theHeight <= ATK_HEIGHT_STOMP");
+    }
+    if (!(theCombo >= 0 && theCombo < 3)) {
+        ror_assert(D_002EA208, 0x2BB, "theCombo >= 0 && theCombo < 3");
+    }
+
+    if (theHit) {
+        if (theHeight == 4) {
+            return 0x44;
+        }
+        int weapon = func_0011C520(self);
+        if (weapon == 0 || weapon == 0xA00) {
+            return (theHeight == 2) ? 0x44 : 0x42;
+        }
+        if (weapon == 0xA3E || weapon == 0xA43) {
+            return 0x83;
+        }
+        int i;
+        for (i = 0; D_002EA378[i][0] >= 0; i++) {
+            if (D_002EA378[i][0] == weapon) {
+                break;
+            }
+        }
+        int group = D_002EA378[i][1];
+        if (group >= 0) {
+            return D_002EA340[group][3];
+        }
+        return D_002EA340[0][3];
+    } else {
+        if (theHeight == 4) {
+            return 0x1C;
+        }
+        int weapon = func_0011C520(self);
+        if (weapon == 0 || weapon == 0xA00) {
+            return (theHeight == 2) ? 0x43 : 0x41;
+        }
+        if (weapon == 0xA3E || weapon == 0xA43) {
+            return (func_0011D15C(self) > 0) ? 0x7F : 0x80;
+        }
+        int i;
+        for (i = 0; D_002EA378[i][0] >= 0; i++) {
+            if (D_002EA378[i][0] == weapon) {
+                break;
+            }
+        }
+        int group = D_002EA378[i][1];
+        if (group >= 0) {
+            return D_002EA340[group][theCombo];
+        }
+        return D_002EA340[0][theCombo];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifepc2", D_002EA340);
 
