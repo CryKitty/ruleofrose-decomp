@@ -219,6 +219,21 @@ typedef struct I3dPacketState {
     unsigned int m_unk28;
 } I3dPacketState;
 
+typedef struct I3dRenderData {
+    u_long128 m_unk00;
+    unsigned int m_unk10;
+    void *m_unk14;
+    unsigned int m_unk18;
+    void *m_unk1C;
+    unsigned int m_unk20;
+    void *m_unk24;
+    unsigned int m_unk28;
+    void *m_unk2C;
+    unsigned int m_unk30;
+    void *m_unk34;
+    I3dDraw *m_unk38;
+} I3dRenderData;
+
 typedef struct I3dRenderList {
     int m_unk00;
     int m_unk04;

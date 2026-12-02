@@ -451,7 +451,28 @@ int func_0021B100(void *theOut, const void *theIn)
     return 0;
 }
 
+// NON_MATCHING: 14/14 differ, 4 edits
+#ifdef NON_MATCHING
+void func_0021B110(I3dRenderData *theData)
+{
+    register u_long128 zero PS2_REG("$0") = {0};
+
+    theData->m_unk00 = zero;
+    theData->m_unk38 = 0;
+    theData->m_unk10 = 0;
+    theData->m_unk14 = 0;
+    theData->m_unk18 = 0;
+    theData->m_unk1C = 0;
+    theData->m_unk20 = 0;
+    theData->m_unk24 = 0;
+    theData->m_unk28 = 0;
+    theData->m_unk2C = 0;
+    theData->m_unk34 = 0;
+    theData->m_unk30 = 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B110);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B148);
 
