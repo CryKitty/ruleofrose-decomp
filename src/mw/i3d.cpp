@@ -2276,7 +2276,31 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224AD8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224B28);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224D88);
+void func_00224D88(unsigned long long thePacket[12])
+{
+    register unsigned long long word15 PS2_REG("$15");
+    register unsigned long long word14 PS2_REG("$14");
+
+    word15 = 0x36;
+    thePacket[2] = 0;
+    thePacket[11] = word15;
+    word14 = 0x1000000000008005ULL;
+    thePacket[4] = 0;
+    thePacket[6] = 0;
+    word15 = 0xE;
+    thePacket[0] = word14;
+    thePacket[1] = word15;
+    word14 = 6;
+    thePacket[8] = 0;
+    word15 = 0x14;
+    thePacket[3] = word14;
+    thePacket[5] = word15;
+    word14 = 0x16;
+    thePacket[10] = 0;
+    word15 = 0x34;
+    thePacket[7] = word14;
+    thePacket[9] = word15;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224DE0);
 
