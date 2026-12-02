@@ -10,7 +10,7 @@ extern "C" MagSceneFocusGif *func_0021B4D0(void *, int, int, int);
 extern "C" MagSceneFocusGif *func_00140990(void *, int, int, int, int, int, int, int, int, int);
 extern "C" void func_00140B20(MagScene *, int);
 extern "C" float func_00140D40(MagScene *, MagSceneFocusLerp *);
-extern "C" float func_00140E60(MagScene *, MagSceneFocusLerp *, int, float, float);
+extern "C" float func_00140E60(MagScene *, MagSceneFocusLerp *, float, float, int);
 extern "C" void func_00140FDC(MagScene *, int, int);
 extern "C" void func_00141184(MagScene *, int, int, float);
 extern "C" int func_0021F7E0(int, float);
@@ -120,28 +120,23 @@ extern "C" float func_00140D40(MagScene *arg0, MagSceneFocusLerp *arg1)
     return res;
 }
 
-// NON_MATCHING: 4/51 differ, 6 edits
-#ifdef NON_MATCHING
-extern "C" void func_00140D94(MagScene *arg0, int arg1, int arg2, float fparg0, float fparg1)
+extern "C" void func_00140D94(MagScene *arg0, int arg1, float fparg0, float fparg1, int arg2)
 {
     switch (arg1) {
     case 1:
-        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR1), arg2,
-                                                          (fparg0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) : fparg0, fparg1);
+        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR1),
+                                                          (fparg0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_FAR1) : fparg0, fparg1, arg2);
         break;
     case 2:
-        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR2), arg2,
-                                                          (fparg0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) : fparg0, fparg1);
+        MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) = func_00140E60(arg0, MAG_FOCUS_LERP(arg0, MAG_FOCUS_LERP_FAR2),
+                                                          (fparg0 < 0.0f) ? MAG_FOCUS_F(arg0, MAG_FOCUS_FAR2) : fparg0, fparg1, arg2);
         break;
     default:
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscenefocus", func_00140D94);
-#endif
 
-extern "C" float func_00140E60(MagScene *arg0, MagSceneFocusLerp *arg1, int arg2, float fparg0, float fparg1)
+extern "C" float func_00140E60(MagScene *arg0, MagSceneFocusLerp *arg1, float fparg0, float fparg1, int arg2)
 {
     if (arg2 == 0) {
         arg1->m_unk0C = 0;
