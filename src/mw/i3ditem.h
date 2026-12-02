@@ -106,7 +106,9 @@ typedef struct I3mTrack {
 
 typedef struct I3cNode {
     const char *m_name;
-    unsigned char m_pad04[8];
+    unsigned char m_pad04[2];
+    unsigned short m_unk06;
+    unsigned char m_pad08[4];
 } I3cNode;
 
 typedef struct I3cRoot {

@@ -2435,7 +2435,15 @@ int func_0022C048(const I3cRoot *theRoot, const char *theName)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C0D8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C158);
+unsigned short func_0022C158(const I3cRoot *theRoot, unsigned short theNode)
+{
+    unsigned short value = 0xFFFF;
+
+    if (theNode < theRoot->m_nodeCount) {
+        value = theRoot->m_nodes[theNode].m_unk06;
+    }
+    return value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C188);
 
