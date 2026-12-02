@@ -93,9 +93,11 @@ typedef struct I3rRootInfo {
 } I3rRootInfo;
 
 typedef struct tag_I3rRoot_s {
-    unsigned char m_pad00[0x10];
+    char m_idString[8];
+    unsigned char m_pad08[8];
     I3rRootInfo *m_unk10;
-    unsigned char m_pad14[4];
+    unsigned char m_pad14[3];
+    unsigned char m_unk17;
     I3rItemData *m_unk18;
 } I3rRoot;
 

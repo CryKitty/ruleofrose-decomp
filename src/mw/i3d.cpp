@@ -2898,7 +2898,21 @@ int func_0022B1A0(I3rItem *theItem) { return theItem->m_data[7].m_unk0 != 0; }
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B1B0);
 
+// NON_MATCHING: D_003039D0 also contains the adjacent .rodata table.
+#ifdef NON_MATCHING
+int I3rRoot__CheckIdString(I3rRoot *theRoot)
+{
+    int comparison = __builtin_memcmp(theRoot->m_idString, "I3D_BIN", sizeof(theRoot->m_idString));
+    int result = 0;
+
+    if (comparison != 0 || (theRoot->m_unk17 & 0x7F) != 'R') {
+        result = 3;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", I3rRoot__CheckIdString);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B280);
 
