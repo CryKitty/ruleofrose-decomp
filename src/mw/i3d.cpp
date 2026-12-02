@@ -3403,7 +3403,19 @@ void func_00236AF0(I3dVector theOut, const I3dVector theLeft, const I3dVector th
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236AF0);
 #endif
 
+// NON_MATCHING: 10/10 differ, 10 edits
+#ifdef NON_MATCHING
+float func_00236B10(const I3dVector theLeft, const I3dVector theRight)
+{
+    float x = theLeft[0] * theRight[0];
+    float y = theLeft[1] * theRight[1];
+    float z = theLeft[2] * theRight[2];
+
+    return (x + y) + z;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B10);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236B38);
 
