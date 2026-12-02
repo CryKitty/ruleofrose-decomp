@@ -722,24 +722,18 @@ extern "C" int func_001342BC(MagScene *self, int arg1, unsigned int arg2)
     return -1;
 }
 
-// NON_MATCHING: 4/25 differ, 4 edits
-#ifdef NON_MATCHING
 extern "C" int func_00134460(MagScene *self, int arg1, float fparg0)
 {
     for (int i = 0; i < 0x2000; i++) {
-        MagUnk437E0Sub *sub = &self->m_unk437E0[i].m_sub;
-        if (sub->m_unk0E == -1) {
-            sub->m_unk0E = 5;
-            sub->m_unk04 = arg1;
+        if (self->m_unk437E0[i].m_sub.m_unk0E == -1) {
+            self->m_unk437E0[i].m_sub.m_unk0E = 5;
+            self->m_unk437E0[i].m_sub.m_unk04 = arg1;
             self->m_unk437E0[i].m_unk00 = fparg0;
             return i;
         }
     }
     return -1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscene", func_00134460);
-#endif
 
 extern "C" int func_001344C4(MagScene *self, int arg1, unsigned int arg2)
 {
