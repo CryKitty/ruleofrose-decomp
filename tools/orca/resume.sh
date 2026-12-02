@@ -45,17 +45,30 @@ echo "build: ok"
 "$PY" tools/match.py --server start | tail -1
 "$PY" -c "import sys; sys.path.insert(0, 'tools'); import auto_m2c as a; a.write_context(a.signatures(1))"
 for d in ../ror-wt-*/build/auto; do [ -d "$d" ] && cp build/auto/context.c build/auto/sigs.json "$d/"; done
+# The raw-word asm pieces of files built with their own toolchain (mw/i3d,
+# tools/asm_words.py): asm/ is not in git, so each worktree needs its own.
+for w in . ../ror-wt-*; do
+  [ -d "$w/asm/nonmatchings/mw/i3d" ] && "$PY" tools/asm_words.py --root "$w" mw/i3d >/dev/null
+done
 
 # 4 and 5. Workers.
 terms=$(orca terminal list --json 2>/dev/null | "$PY" -c '
 import json, sys
 for t in json.load(sys.stdin)["result"]["terminals"]:
     if t.get("agentIdentity") and t.get("connected"):
-        print(t["worktreePath"].rstrip("/").split("/")[-1], t["handle"])')
+        print(t["worktreePath"].rstrip("/").split("/")[-1], t["handle"], t.get("lastOutputAt") or 0)')
 for env in "$ST"/*.env; do
   [ -e "$env" ] || continue
   name=$(basename "$env" .env)
-  h=$(echo "$terms" | awk -v w="ror-wt-$name" '$1 == w {print $2; exit}')
+  # A worktree can hold several agent terminals (old sessions): keep the
+  # saved one while it is connected, else take the one with the latest
+  # output. The first one listed was often a stale session (2026-12-01:
+  # a brief went to an old OpenCode tab, Codex got a second session).
+  cur=$(sed -n "s/^HANDLE='\(.*\)'$/\1/p" "$env")
+  h=$(echo "$terms" | awk -v w="ror-wt-$name" -v c="$cur" '$1 == w && $2 == c {print $2; exit}')
+  [ -n "$h" ] || h=$(echo "$terms" | awk -v w="ror-wt-$name" '$1 == w' | sort -k3 -n -r | awk '{print $2; exit}')
+  n=$(echo "$terms" | awk -v w="ror-wt-$name" '$1 == w' | grep -c . || true)
+  [ "${n:-0}" -le 1 ] || echo "$name: $n agent terminals in ror-wt-$name; using $h (close the others: orca terminal close)"
   if [ -z "$h" ]; then echo "$name: no agent terminal in ror-wt-$name (launch one: orca agent launch ...)"; continue; fi
   sed -i "s/^HANDLE=.*/HANDLE='$h'/" "$env"
   args=$(sed -n "s/^LOOPARGS='\(.*\)'$/\1/p" "$env")
