@@ -3114,7 +3114,25 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002367A0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236960);
 
+// NON_MATCHING: 6/6 differ, 6 edits
+#ifdef NON_MATCHING
+void func_00236968(I3dMatrix theMatrix)
+{
+    u_long128 *rows = (u_long128 *)theMatrix;
+#ifdef TARGET_PS2
+    const u_long128 zero = 0;
+#else
+    const u_long128 zero = {{0, 0, 0, 0}};
+#endif
+
+    rows[1] = zero;
+    rows[2] = zero;
+    rows[3] = zero;
+    rows[0] = zero;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236968);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236980);
 
