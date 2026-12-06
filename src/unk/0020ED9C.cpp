@@ -9,8 +9,8 @@ extern ScrSlotTable D_007B4850[];
 extern ScrBlock80 D_007B4920[];
 extern int (*D_002D90F8[])(int, int, int, int, int, int);
 extern int D_002D9950;
-extern int (*D_002D9958[64])(unsigned, unsigned, unsigned, unsigned, unsigned);
-extern int (*D_002D9A58[64])(unsigned, unsigned, unsigned, unsigned, unsigned);
+extern int (*D_002D9958[64])(unsigned, unsigned, unsigned, unsigned);
+extern int (*D_002D9A58[64])(unsigned, unsigned, unsigned, unsigned);
 extern ScrBlock780 *D_002D9E08[];
 extern int D_007A3210;
 extern ScrMan D_007A4440;
@@ -46,7 +46,7 @@ extern "C" void func_001C6A40(GamMan *, int);
 extern "C" void func_001CD25C(GamMan *);
 extern "C" void func_0020F428(ScrMan *, ScrCtx *);
 extern "C" void func_0020F4FC(ScrMan *);
-extern "C" void func_0020FF34(void);
+extern "C" void func_0020FF34(int, int, int, int);
 extern "C" void func_00211830(ScrMan *, unsigned int, int, int, int, int);
 extern "C" void func_00211E84(ScrMan *, int, int);
 extern "C" void func_002120AC(ScrMan *, int, int, int, int, int, const char *);
@@ -381,7 +381,7 @@ extern "C" void func_0020F98C(ScrMan *arg0)
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_0020F98C);
 #endif
 
-extern "C" void func_0020FF34(void) {
+extern "C" void func_0020FF34(int, int, int, int) {
 }
 
 extern "C" void func_0020FF3C(int arg0, int arg1, int arg2)
@@ -1974,8 +1974,6 @@ extern "C" void func_00214BCC(int arg0)
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00214BCC);
 #endif
 
-// NON_MATCHING: 88/160 differ, 11 relocs differ (size 0x280, game 0x274), 23 edits
-#ifdef NON_MATCHING
 extern "C" int func_00214C24(int pcInt)
 {
     int *pc = (int *)(long)pcInt;
@@ -1987,32 +1985,45 @@ extern "C" int func_00214C24(int pcInt)
         if (insn == 0x0C102031) return 0;
         unsigned op = insn >> 26;
         if (op == 0) {
-            if (insn == 0) func_0020FF34();
-            else D_002D9A58[insn & 63]((insn >> 21) & 31, (insn >> 16) & 31, (insn >> 11) & 31, (insn >> 6) & 31, insn);
-        } else D_002D9958[op]((insn >> 21) & 31, (insn >> 16) & 31, insn & 65535, insn, insn);
+            if (insn == 0) func_0020FF34(0, 0, 0, 0);
+            else {
+                unsigned rs = (insn >> 21) & 31;
+                unsigned rt = (insn >> 16) & 31;
+                unsigned rd = (insn >> 11) & 31;
+                unsigned sh = (insn >> 6) & 31;
+                D_002D9A58[insn & 63](rs, rt, rd, sh);
+            }
+        } else D_002D9958[op]((insn >> 21) & 31, (insn >> 16) & 31, insn & 65535, insn);
         if (D_007B47B0) {
             if ((unsigned)D_007B47B0 <= 0x815F) {
                 int *regs = (int *)&D_007B4700;
                 regs[2] = D_002D90F8[((unsigned)(D_007B47B0 - 0x144) >> 6) & 65535](regs[4], regs[5], regs[6], regs[7], regs[8], regs[9]);
                 D_007B47C0 = 0;
                 D_007B4640->m_ctx.m_state = 1;
-                if (regs[2] == 0) ++pc;
-                else if ((unsigned)regs[2] == 0xCCCCCCCC) {
-                    regs[31] = 0;
-                    func_002147E0(&D_007A4440);
-                    return (int)(long)(pc - 1);
-                } else if ((unsigned)regs[2] == 0xCCCCCCCD) {
-                    regs[31] = 0;
-                    func_002147E0(&D_007A4440);
-                    return (int)(long)pc;
-                } else if ((unsigned)regs[2] == 0xCCCCCCCE) {
-                    func_002147E0(&D_007A4440);
-                    return D_007B47B0;
-                } else if ((unsigned)regs[2] == 0xCCCCCCCA) {
-                    D_007B47B0 = 0;
-                    return 0;
-                } else if ((unsigned)regs[2] == 0xCCCCCCC9) pc = (int *)(long)(D_007B4DB0 + 4);
-                else ++pc;
+                if (regs[2] != 0) {
+                    if ((unsigned)regs[2] == 0xCCCCCCCC) {
+                        regs[31] = 0;
+                        func_002147E0(&D_007A4440);
+                        return (int)(long)(pc - 1);
+                    } else if ((unsigned)regs[2] == 0xCCCCCCCD) {
+                        regs[31] = 0;
+                        func_002147E0(&D_007A4440);
+                        return (int)(long)pc;
+                    } else if ((unsigned)regs[2] == 0xCCCCCCCE) {
+                        func_002147E0(&D_007A4440);
+                        return D_007B47B0;
+                    } else if ((unsigned)regs[2] == 0xCCCCCCCA) {
+                        D_007B47B0 = 0;
+                        return 0;
+                    } else if ((unsigned)regs[2] == 0xCCCCCCC9) {
+                        pc = (int *)(long)D_007B4DB0;
+                        ++pc;
+                    } else {
+                        ++pc;
+                    }
+                } else {
+                    ++pc;
+                }
             } else pc = (int *)(long)(D_007B47D0 + D_007B47B0 - 0x8160);
             D_007B47B0 = 0;
         } else ++pc;
@@ -2024,9 +2035,6 @@ extern "C" int func_00214C24(int pcInt)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00214C24);
-#endif
 
 extern "C" int func_00214E98(ScrMan *arg0, ScrBlock544 *arg1)
 {
