@@ -101,8 +101,11 @@ for env in "$ST"/*.env; do
     continue
   fi
   cmd="sh tools/orca/next_batch.sh $name $args --new"
-  if [ -n "$START" ]; then
-    nohup sh -c "$cmd > $ST/$name-loop.log 2>&1" >/dev/null 2>&1 &
+  if [ -n "$START" ] && powershell -NoProfile -Command "Get-CimInstance Win32_Process | ForEach-Object { (\$_.CommandLine -replace '[\r\n]+', ' ') }" 2>/dev/null |
+       grep -v ' -c ' | grep -qE "next_batch(\.$name)?\.sh\"? +$name( |\$)"; then
+    echo "$name: its loop already runs"
+  elif [ -n "$START" ]; then
+    nohup sh -c "$cmd >> $ST/$name-loop.log 2>&1" >/dev/null 2>&1 &
     echo "$name: started ($h): $cmd"
   else
     echo "$name: $h -> $cmd"
