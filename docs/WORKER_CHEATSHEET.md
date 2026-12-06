@@ -10,7 +10,8 @@ whole. Compiler: ee-gcc 2.96, `-Os -G0 -fno-exceptions -fno-strict-aliasing`.
 ```
 $py = "..\ruleofrose-decomp-main\tools\.venv\Scripts\python.exe"
 & $py tools\match.py --server start          # once per session
-& $py tools\work.py <file> <func>            # diff of one function (edits = distance)
+& $py tools\attempt.py <file> <func>         # each check: 1 summary line + short diff; refuses repeats; STOP
+& $py tools\work.py <file> <func> --full     # the whole diff, only when you need it
 & $py tools\work.py <file> <func> --done     # only on MATCH of the function AND the object
 & $py tools\work.py <file> <func> --keep     # keep your best try as NON_MATCHING
 & $py tools\match.py <file>                  # whole object: "OK: object matches" required
