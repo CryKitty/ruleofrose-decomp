@@ -550,7 +550,57 @@ extern "C" void func_001D2FF0(GamMan *arg0, GamVec3 *arg1, GamList<ACHRstat *> *
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D327C);
+extern "C" int func_001D327C(GamMan *arg0, GamList<ObjStat *> *arg1, int arg2, unsigned int arg3, unsigned int arg4)
+{
+    GamList<ObjStat *>::iterator it;
+    GamList<ObjStat *>::iterator last;
+    int count;
+
+    if (arg1 == 0 && arg2 == -1 && arg3 == 0) {
+        return arg0->getFchrListPtr()->size();
+    }
+    if (arg1 != 0 && arg1->size() != 0) {
+        arg1->clearUsed();
+    }
+
+    count = 0;
+    it = ((GamList<ObjStat *> *)arg0->getFchrListPtr())->begin();
+    last = ((GamList<ObjStat *> *)arg0->getFchrListPtr())->end();
+    while (it != last) {
+        if (arg2 != -1 && arg2 != (int)(((unsigned int)(*it)->getOID() >> 23) & 0x1F)) {
+            ++it;
+        } else if (arg3 != 0 && !(*it)->checkFlg(arg3)) {
+            ++it;
+        } else if (arg4 != 0 && (*it)->checkFlg(arg4)) {
+            ++it;
+        } else {
+            if (arg1 != 0) {
+                arg1->push_back(*it);
+            }
+            count++;
+            ++it;
+        }
+    }
+
+    it = arg0->getAVFchrListPtr()->begin();
+    last = arg0->getAVFchrListPtr()->end();
+    while (it != last) {
+        if (arg2 != -1 && arg2 != (int)(((unsigned int)(*it)->getOID() >> 23) & 0x1F)) {
+            ++it;
+        } else if (arg3 != 0 && !(*it)->checkFlg(arg3)) {
+            ++it;
+        } else if (arg4 != 0 && (*it)->checkFlg(arg4)) {
+            ++it;
+        } else {
+            if (arg1 != 0) {
+                arg1->push_back(*it);
+            }
+            count++;
+            ++it;
+        }
+    }
+    return count;
+}
 
 extern "C" void func_001D3588(GamMan *arg0)
 {
