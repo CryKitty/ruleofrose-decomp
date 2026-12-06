@@ -165,6 +165,8 @@ def nightly(dry):
         with open(path, "a", encoding="utf-8") as f:
             f.write(f"{today} {time.strftime('%H:%M')} nightly: started\n")
         subprocess.Popen([SH, "-c", "nohup sh tools/nightly_check.sh >/dev/null 2>&1 &"], cwd=MAIN)
+        # what the workers learned back into what they read (technique digest, HARD.md)
+        subprocess.Popen([SH, "-c", "nohup sh tools/orca/nightly_docs.sh >/dev/null 2>&1 &"], cwd=MAIN)
         # and the tools' health with fresh m2c drafts (tools/health.py --refresh)
         subprocess.Popen([SH, "-c", f'nohup "{PY}" tools/health.py --refresh >/dev/null 2>&1 &'], cwd=MAIN)
 

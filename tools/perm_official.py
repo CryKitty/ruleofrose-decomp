@@ -1129,11 +1129,11 @@ def run(name, fn, minutes, jobs):
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{name}\t{fn}\t{base.group(1)}\t{min(scores)}\t"
                         f"{outs[0].relative_to(ROOT).as_posix()}/source.c\n")
         return "no match", best
-    status, why = apply_output(name, fn, zero[0])
+    status, why = apply_output(name, fn, zero[0], best)
     return status, best + (f" ({why})" if why else "")
 
 
-def apply_output(name, fn, out_dir):
+def apply_output(name, fn, out_dir, note=""):
     """A score-0 variant (out_dir/source.c) into work.py's scratch file:
     the attempt's own declarations (its NON_MATCHING block's extern lines)
     and the permuter's function, as extern "C"; checked by work.py, then
@@ -1210,7 +1210,10 @@ def apply_output(name, fn, out_dir):
     dn = subprocess.run([sys.executable, "tools/work.py", name, fn, "--done"], cwd=ROOT, capture_output=True, text=True)
     if dn.returncode:
         return "no match", "MATCH, but work.py --done refused it"
-    subprocess.run(["git", "commit", "-q", "-m", f"{name}: {fn} (permuter)", "--", f"src/{name}.cpp"], cwd=ROOT)
+    # a Technique line like the workers' (tools/techniques.py learns from them):
+    # what the permuter changed, from the diff of the function it wrote
+    tech = f"Technique: decomp-permuter (Sektor){', ' + note if note else ''}; weighted passes, PS2_REG pins, PERM_IGNORE"
+    subprocess.run(["git", "commit", "-q", "-m", f"{name}: {fn} (permuter)", "-m", tech, "--", f"src/{name}.cpp"], cwd=ROOT)
     return "MATCH", None
 
 

@@ -28,6 +28,7 @@ import glob
 import os
 import re
 import subprocess
+import time
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -192,15 +193,84 @@ def digest(tagged, kind="Technique", top=25):
             break
 
 
+BEGIN, END = "<!-- techniques:begin (tools/techniques.py --refresh-docs) -->", "<!-- techniques:end -->"
+
+
+def recent_block(tagged, prefix=None, days=14, top=6, title="Last 14 days"):
+    """A short section from the Technique lines of the last days: the
+    families that closed functions, with one real example each (the shortest
+    line of the family), and the commonest Blocker kinds. Kept small: every
+    worker reads it at the start of a session."""
+    cut = time.time() - days * 86400
+    rows = [c for c in tagged if c["time"] >= cut and (prefix is None or c["file"].startswith(prefix))]
+    fams, ex, blk = collections.Counter(), {}, collections.Counter()
+    for c in rows:
+        for kind, text in c["tags"]:
+            if kind == "Technique":
+                f = family(text)
+                fams[f] += 1
+                # an example that teaches: the newest one of 30-110 characters
+                # ("first draft" alone says nothing); git_log is newest first
+                if 30 <= len(text) <= 110 and (f not in ex or ex[f][1] == "short"):
+                    ex[f] = (text, "ok")
+                elif f not in ex:
+                    ex[f] = (text[:107] + "..." if len(text) > 110 else text, "short")
+            else:
+                blk[blocker_kind(text).rstrip("?")] += 1
+    if not fams:
+        return ""
+    out = [f"{title} ({sum(fams.values())} matches{', ' + prefix if prefix else ''}; regenerated nightly):"]
+    for f, n in fams.most_common(top):
+        out.append(f"- {f} ({n}): e.g. \"{ex[f][0]}\"")
+    if blk:
+        out.append("Still blocking: " + ", ".join(f"{k} {n}" for k, n in blk.most_common(4)) + ".")
+    return "\n".join(out)
+
+
+def replace_block(path, block):
+    """Put block between BEGIN/END in path (appended the first time)."""
+    text = open(path, encoding="utf-8").read()
+    new = f"{BEGIN}\n{block}\n{END}"
+    if BEGIN in text and END in text:
+        a, b = text.index(BEGIN), text.index(END) + len(END)
+        text = text[:a] + new + text[b:]
+    else:
+        text = text.rstrip("\n") + "\n\n" + new + "\n"
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def refresh_docs(tagged):
+    """docs/WORKER_CHEATSHEET.md and docs/briefs/files/mw/i3d.txt: their
+    automatic section from the recent Technique/Blocker lines (2026-12-06:
+    the hand-written digest was 12 days old and the i3d note still said
+    "55 matches")."""
+    done = []
+    blk = recent_block(tagged, None, title="### Last 14 days, all files")
+    if blk:
+        replace_block(os.path.join(ROOT, "docs", "WORKER_CHEATSHEET.md"), blk)
+        done.append("docs/WORKER_CHEATSHEET.md")
+    blk = recent_block(tagged, "mw/", top=5, title="Recent mw/i3d")
+    if blk:
+        replace_block(os.path.join(ROOT, "docs", "briefs", "files", "mw", "i3d.txt"), blk)
+        done.append("docs/briefs/files/mw/i3d.txt")
+    print("refreshed: " + (", ".join(done) or "nothing (no recent Technique lines)"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", help="git --since value, e.g. 2026-11-24")
     ap.add_argument("--list", action="store_true", help="print every tagged commit")
     ap.add_argument("--digest", action="store_true", help="most repeated Technique/Blocker phrases")
+    ap.add_argument("--refresh-docs", action="store_true",
+                    help="rewrite the automatic sections of the cheat sheet and the mw/i3d note")
     a = ap.parse_args()
     stats = load_stats()
     commits = list(git_log(a.since))
     tagged = [c for c in commits if c["tags"]]
+    if a.refresh_docs:
+        refresh_docs(tagged)
+        return
     print(f"{len(commits)} function commits, {len(tagged)} with a Technique/Blocker line"
           + (f" (since {a.since})" if a.since else ""))
     fam = {"Technique": collections.Counter(), "Blocker": collections.Counter()}
