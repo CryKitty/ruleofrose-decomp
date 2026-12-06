@@ -5217,7 +5217,41 @@ I3rItemData *func_0022DEA0(I3rItem *theItem) { return &theItem->m_data[16]; }
 
 int func_0022DEB0(I3rItem *theItem) { return theItem->m_data[16].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DEC0);
+void func_0022DEC0(I3rItemPointerTable *theTable)
+{
+    unsigned int count = theTable->m_count;
+    unsigned int index = 0;
+    __SIZE_TYPE__ base = (__SIZE_TYPE__)theTable;
+
+    if (count != 0) {
+        do {
+            unsigned int slot = index++;
+            register void **list PS2_REG("$15") = theTable->m_unk04;
+            void **entry = &list[slot];
+            register void **otherEntry PS2_REG("$15");
+            void *relative;
+
+            if (*entry != 0) {
+                relative = (void *)((__SIZE_TYPE__)*entry - base);
+                __builtin_memcpy(entry, &relative, sizeof(relative));
+            }
+
+            otherEntry = (void **)theTable->m_unk00;
+            otherEntry += slot;
+            if (*otherEntry != 0) {
+                relative = (void *)((__SIZE_TYPE__)*otherEntry - base);
+                __builtin_memcpy(otherEntry, &relative, sizeof(relative));
+            }
+        } while (index < count);
+    }
+
+    if (theTable->m_unk00 != 0) {
+        theTable->m_unk00 = (void *)((__SIZE_TYPE__)theTable->m_unk00 - base);
+    }
+    if (theTable->m_unk04 != 0) {
+        theTable->m_unk04 = (void **)((__SIZE_TYPE__)theTable->m_unk04 - base);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022DF38);
 
