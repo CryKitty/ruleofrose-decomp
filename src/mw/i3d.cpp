@@ -4321,7 +4321,22 @@ unsigned int func_0022B878(const I3mRoot *theRoot, unsigned short theIndex)
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B8D8);
+float func_0022B8D8(const I3mRoot *theRoot, unsigned short theNode, unsigned short theKeyframe)
+{
+    int status = func_0022B4B8(theRoot);
+    float value = 0.0f;
+
+    if (status == 0 && theNode < theRoot->m_nodeCount) {
+        __SIZE_TYPE__ nodeOffset = theNode * sizeof(*theRoot->m_nodes);
+        const I3mNode *node = (const I3mNode *)(nodeOffset + (__SIZE_TYPE__)theRoot->m_nodes);
+
+        if (theKeyframe < node->m_unk06) {
+            unsigned int index = (unsigned int)theRoot->m_unk12 * theKeyframe;
+            value = theRoot->m_unk24[node->m_unk08[index]];
+        }
+    }
+    return value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B970);
 

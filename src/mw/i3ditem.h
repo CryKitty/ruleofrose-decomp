@@ -126,17 +126,20 @@ typedef struct I3mNode {
     const char *m_name;
     unsigned short m_unk04;
     unsigned short m_unk06;
-    const void *m_unk08;
+    const unsigned short *m_unk08;
 } I3mNode;
 
 typedef struct I3mRoot {
     unsigned char m_pad00[8];
     unsigned int m_version;
-    unsigned char m_pad0C[8];
+    unsigned char m_pad0C[6];
+    unsigned short m_unk12;
     unsigned short m_nodeCount;
     unsigned char m_pad16[2];
     float m_unk18; /* Length in frames. */
     I3mNode *m_nodes;
+    unsigned int m_unk20;
+    const float *m_unk24;
 } I3mRoot;
 
 typedef struct I3mTrack {
