@@ -1953,7 +1953,43 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002234A8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223558);
 
+// NON_MATCHING: 13/28 differ, 12 edits
+#ifdef NON_MATCHING
+int func_00223808(I3dRenderStage *theStage, float theDepth)
+{
+    union {
+        float value;
+        int bits;
+    } depth;
+    register I3dRenderStage *stage PS2_REG("$16") = theStage;
+    register int bits PS2_REG("$17");
+    I3dPacketCommand *command;
+    I3dPacketCommand *currentTail;
+    const unsigned int zero = 0;
+    register I3dPacketCommand *tail PS2_REG("$11");
+    register unsigned int mask PS2_REG("$14");
+    unsigned int sortKey;
+    unsigned int count;
+
+    depth.value = theDepth;
+    bits = depth.bits;
+    command = (I3dPacketCommand *)func_0021F280(stage->m_draw, 1);
+    mask = bits >> 31;
+    mask |= 0x80000000U;
+    __builtin_memcpy(&currentTail, &stage->m_tail, sizeof(currentTail));
+    tail = currentTail;
+    __builtin_memcpy(&command->m_unk08, &zero, sizeof(zero));
+    __builtin_memcpy(&tail->m_next, &command, sizeof(command));
+    sortKey = bits ^ mask;
+    __builtin_memcpy(&command->m_sortKey, &sortKey, sizeof(sortKey));
+    __builtin_memcpy(&stage->m_tail, &command, sizeof(command));
+    __builtin_memcpy(&count, &stage->m_unk10, sizeof(count));
+    stage->m_unk10 = count + 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223808);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223878);
 

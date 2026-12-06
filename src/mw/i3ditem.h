@@ -369,7 +369,11 @@ typedef struct I3dFogState {
 
 /* Render-stage prefix used by the packet wrappers. */
 typedef struct tag_I3dRenderStage_s {
-    unsigned char m_pad00[0x818];
+    unsigned char m_pad00[0xC];
+    I3dPacketCommand *m_tail;
+    unsigned int m_unk10;
+    unsigned char m_pad14[0x800];
+    I3dDraw *m_draw;
     I3dPacketState *m_unk818;
     I3dPacketState *m_unk81C;
     unsigned char m_pad820[4];
