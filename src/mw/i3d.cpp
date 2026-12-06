@@ -3791,7 +3791,20 @@ I3rItemData *func_0022B190(I3rItem *theItem) { return &theItem->m_data[7]; }
 
 int func_0022B1A0(I3rItem *theItem) { return theItem->m_data[7].m_unk0 != 0; }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B1B0);
+int func_0022B1B0(const char *const *theNames, unsigned int theCount, const char *theName)
+{
+    unsigned int index = 0;
+
+    if (theCount != 0) {
+        const char *const *entry = theNames;
+        do {
+            if (__builtin_strcmp(*entry++, theName) == 0) {
+                return index;
+            }
+        } while (++index < theCount);
+    }
+    return -1;
+}
 
 // NON_MATCHING: D_003039D0 also contains the adjacent .rodata table.
 #ifdef NON_MATCHING
