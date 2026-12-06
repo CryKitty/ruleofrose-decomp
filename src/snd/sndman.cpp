@@ -586,7 +586,33 @@ extern "C" int func_00180168(SndMan *arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_00180168);
 #endif
 
+// NON_MATCHING: 5/26 differ, 5 edits
+#ifdef NON_MATCHING
+extern "C" int func_001801C8(SndMan *arg0, int arg1)
+{
+    SndSlot *p = func_0017F584(arg0, arg1);
+    if (p == 0) {
+        return -1;
+    }
+    if (p->m_unk00 != 1) {
+        return -1;
+    }
+    switch (p->m_unk10) {
+    case 2:
+    case 5:
+        if (p->m_adpcm.m_fileHandle < 0) {
+            return -1;
+        }
+        p->m_unk10 = 7;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_001801C8);
+#endif
 
 // D_002F3148: the end of unk/WrdSrv's .rodata now (config/splits_manual.tsv)
 
