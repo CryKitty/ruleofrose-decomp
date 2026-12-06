@@ -5,6 +5,7 @@
 #include "game/gamsnd.h"
 
 int sndConvertId(int);
+struct TskSnd;
 
 extern "C" {
 void __builtin_delete(void *);
@@ -13,6 +14,8 @@ void rxSndSetMasterVolume(int, int);
 void rxSndSeStop(int, int);
 void rxSndProc(void);
 void rxSysTerm(void);
+int rxFileClose(int);
+int rxSndAdpcmClose(int);
 void func_00237D80(void);
 void func_00237DB0(void);
 
@@ -21,6 +24,7 @@ int func_00180A90(SndMan *, int);
 void func_0018120C(RxMpegPlayer *);
 void func_00181494(RxMpegPlayer *);
 int func_001E435C(GamSndMan *, int);
+void func_001F8FC0(TskSnd *, unsigned int, GamSndMessage *);
 
 void func_0017F3B8(SndMan *);
 void func_0017F514(SndMan *, SndSlot *);
@@ -31,11 +35,13 @@ void func_0017FB00(SndMan *, SndSlot *);
 void func_0017FBA4(SndMan *, SndSlot *);
 void func_0017FC74(SndMan *, SndSlot *);
 int func_0017FD58(SndMan *, const char *, int, int, int);
+int func_001801C8(SndMan *, int);
 int func_00180230(SndMan *, SndSlot *);
 }
 
 extern unsigned char D_006689BF;
 extern unsigned char D_006A8DBF;
+extern GamTaskMan D_007A3D80;
 extern RxMpegPlayer D_007B40C0;
 
 static inline GamSndMan *getSnd(GamMan *g) { return (GamSndMan *)g->m_snd; }
@@ -469,7 +475,75 @@ extern "C" int func_0017FD3C(SndMan *arg0, const char *arg1, int arg2)
     return func_0017FD58(arg0, arg1, arg2, -1, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FD58);
+extern "C" int func_0017FD58(SndMan *arg0, const char *arg1, int arg2, int arg3, int arg4)
+{
+    GamSndMessage msg;
+    int slotId = -1;
+    int reuse = 0;
+    SndSlot *slot;
+
+    if (arg3 == -1) {
+        slotId = func_0017F9AC(arg0, 0);
+        if (slotId < 0) {
+            slotId = 1;
+            reuse = 1;
+        }
+    } else {
+        slotId = func_0017FA5C(arg0, 0, arg3);
+        if (slotId < 0) {
+            slotId = arg3;
+            reuse = 1;
+        }
+    }
+
+    if (reuse == 1) {
+        slot = func_0017F584(arg0, slotId);
+        if (slot == 0) {
+            return -1;
+        }
+        if (strcmp(slot->m_adpcm.m_name, arg1) == 0) {
+            rxFileClose(slot->m_adpcm.m_fileHandle);
+            rxSndAdpcmClose(slot->m_adpcm.m_adpcmHandle);
+            slot->m_adpcm.m_adpcmHandle = -1;
+            slot->m_adpcm.m_unk20 = 0;
+        } else if (slot->m_adpcm.m_adpcmHandle != -1) {
+            func_001801C8(arg0, slotId);
+            msg.m_unk1C = (int)arg1;
+            msg.m_unk2C = arg2;
+            msg.m_unk28 = arg4;
+            msg.m_unk0C = slotId;
+            msg.m_unk30 = slotId;
+            if (func_001E7D7C(&D_007A3D80, arg0->m_unk1B14) == 0) {
+                TskSnd *task = (TskSnd *)operator new(0xC0);
+                func_001F8FC0(task, 7, &msg);
+                func_001E71FC(&D_007A3D80, 1, -1, 1, 0, (CmnITask *)task, 0, &arg0->m_unk1B14, 0x11);
+            }
+            return slotId;
+        }
+    } else {
+        slot = func_0017FBC4(arg0, slotId);
+        if (slot == 0) {
+            return -1;
+        }
+    }
+
+    if (arg2 == 0) {
+        slot->m_adpcm.m_unk28 = 0;
+    } else if (arg2 == 1) {
+        slot->m_adpcm.m_unk28 = 2;
+    }
+
+    if (strlen(arg1) < 0x40) {
+        strcpy(slot->m_adpcm.m_name, arg1);
+    } else {
+        slot->m_adpcm.m_name[0] = 0;
+    }
+
+    func_0017FA90(arg0, slotId);
+    slot->m_unk04 = slotId;
+    slot->m_unk10 = 0;
+    return slotId;
+}
 
 extern "C" int func_0017FF58(SndMan *arg0, int arg1, int arg2, int arg3, int arg4, float fparg0)
 {
