@@ -171,35 +171,6 @@ typedef struct I3dClut {
     int m_unk34;
 } I3dClut;
 
-typedef struct I3dTextureCacheLink {
-    I3dTextureCacheNode *m_prev;
-    I3dTextureCacheNode *m_next;
-} I3dTextureCacheLink;
-
-struct I3dTextureCacheNode {
-    I3dTextureCacheLink m_links[6];
-    unsigned int m_unk30;
-    unsigned int m_unk34;
-    unsigned int m_unk38;
-    unsigned int m_unk3C;
-    I3dTextureResource *m_unk40;
-};
-
-typedef struct I3dTextureCache {
-    int m_unk00;
-    int m_unk04;
-    unsigned int m_unk08;
-    unsigned char m_pad0C[4];
-    I3dTextureCacheNode *m_unk10;
-    unsigned int m_unk14;
-    I3dTextureCacheNode m_sentinel;
-    I3dTextureCacheNode **m_unk5C;
-    unsigned int m_unk60;
-    unsigned int m_unk64;
-    unsigned int m_unk68;
-    unsigned int m_unk6C;
-} I3dTextureCache;
-
 typedef struct I3dPacketEntry {
     unsigned int m_sortKey;
     struct I3dPacketCommand *m_next;

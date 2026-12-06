@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+int func_00228940(I3dTextureCache *theCache, int value);
+int func_00228958(I3dTextureCache *theCache, int value);
 extern void func_00237360(I3dVector, const I3dVector, float);
 extern void *func_0021F280(I3dDraw *, unsigned int);
 extern int func_002243A0(I3dPacketState *, I3dDraw *, int, int, int);
@@ -1549,7 +1551,21 @@ I3dDmaEndTag *func_0021ECF8(I3dDmaEndTag *thePacket, void *theContext)
     return ++packet;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED10);
+int func_0021ED10(I3dDraw *theDraw, int theX, unsigned int theY)
+{
+    unsigned int rows = (theY >> 4) + 1;
+    unsigned int remaining = theY - rows;
+
+    theDraw->m_unk108 = remaining;
+    theDraw->m_unk104 = theX;
+    theDraw->m_unk110 = rows * 8;
+    theDraw->m_unk10C = (theX + remaining) * 8;
+    func_00228940(&theDraw->m_unk00, theX);
+    func_00228958(&theDraw->m_unk00, theDraw->m_unk108);
+    func_00228940(&theDraw->m_unk70, theDraw->m_unk10C);
+    func_00228958(&theDraw->m_unk70, theDraw->m_unk110);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ED90);
 

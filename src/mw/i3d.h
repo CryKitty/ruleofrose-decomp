@@ -93,7 +93,7 @@ void func_00232508(I3cQuery *theQuery, float *theSegment, float (*theMat)[4][4])
 int func_0021EB28();                                     // 0 if not set up yet
 int func_0021F1A8(int theType);                          // sizeof of an i3d type
 void func_0021F900(I3dDraw *theDraw, void *theBuf, int theSize, int theN);
-void func_0021ED10(I3dDraw *theDraw, int theX, int theY);
+int func_0021ED10(I3dDraw *theDraw, int theX, unsigned int theY);
 void func_0021F8C8(I3dDraw *theDraw);
 void func_0021F6A0(I3dDraw *theDraw);
 int func_0021F200(I3dDraw *theDraw);                     // packet bytes used
