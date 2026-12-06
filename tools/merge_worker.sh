@@ -151,7 +151,26 @@ else
   # shellcheck disable=SC2086
   # --empty=drop: a function another route (twin sweep, permuter) already
   # matched leaves the worker's commit empty
-  git cherry-pick --empty=drop $COMMITS >/dev/null || { git cherry-pick --abort; echo "cherry-pick failed; nothing merged"; exit 1; }
+  # A conflict only in config/rules_check.tsv (two workers paying debt in
+  # files on adjacent lines: Neon's 001D1BEC next to OpenCode's 001BE2CC,
+  # 2026-12-06) is resolved, not refused: keep this branch's table, set the
+  # rows of the commit's own files to their counts now (rules_check.py
+  # --update; verify() checks none got worse), and go on.
+  if ! git cherry-pick --empty=drop $COMMITS >/dev/null 2>&1; then
+    while :; do
+      cf="$(git diff --name-only --diff-filter=U)"
+      [ "$cf" = "config/rules_check.tsv" ] || { git cherry-pick --abort; echo "cherry-pick failed (${cf:-?}); nothing merged"; exit 1; }
+      git checkout -q --ours config/rules_check.tsv
+      own="$(git diff --cached --name-only -- 'src/*.cpp' | sed 's|^src/||; s|\.cpp$||')"
+      # shellcheck disable=SC2086
+      [ -z "$own" ] || "$PY" tools/rules_check.py --update $own >/dev/null
+      git add config/rules_check.tsv
+      echo "  rules_check.tsv conflict resolved (rows of: ${own:-none})"
+      GIT_EDITOR=true git cherry-pick --continue >/dev/null 2>&1 && break
+      # the next commit of the batch may conflict the same way
+      [ -n "$(git diff --name-only --diff-filter=U)" ] || { git cherry-pick --abort; echo "cherry-pick failed; nothing merged"; exit 1; }
+    done
+  fi
   verify HEAD
   [ "$FAIL" = 0 ] || { undo_merge; echo "not merged"; exit 1; }
   # Still valid C++ for a PC (tools/host_check.py): no file may get worse
