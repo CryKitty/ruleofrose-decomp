@@ -3655,7 +3655,32 @@ int func_00227F98(I3dTextureCache *theCache)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228000);
+int func_00228000(I3dTextureCache *theCache, I3dTextureCacheNode *theNode,
+                  I3dTextureResource *theResource)
+{
+    register int result PS2_REG("$13") = 0xF;
+    unsigned int resourceSize = theResource->m_unk04;
+    unsigned int nodeSize = theNode->m_unk38;
+
+    if (nodeSize < resourceSize) {
+        goto done;
+    }
+    if (resourceSize < nodeSize) {
+        I3dTextureCacheNode *remainder = func_00227CC8(theCache, nodeSize - resourceSize, theNode);
+
+        result = 1;
+        if (remainder == 0) {
+            goto done;
+        }
+        theNode->m_unk38 = resourceSize;
+    }
+    func_00227B38(theNode, theResource);
+    theNode->m_unk30 |= 0x10000;
+    func_00227AC8(theNode, 4, &theCache->m_sentinel);
+    result = 0;
+done:
+    return result;
+}
 
 I3dTextureCacheNode *func_002280A8(I3dTextureCache *theCache, I3dTextureCacheNode *theAnchor,
                                   I3dTextureCacheNode *theEnd)
