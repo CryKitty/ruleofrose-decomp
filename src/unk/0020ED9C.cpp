@@ -1798,29 +1798,30 @@ extern "C" int func_00213E78(ScrMan *arg0, const char *arg1)
     return 1;
 }
 
-// NON_MATCHING: 84/224 differ, 14 relocs differ (size 0x380, game 0x378), 85 edits
+// NON_MATCHING: 73/222 differ, 9 relocs differ, 81 edits
 #ifdef NON_MATCHING
 extern "C" void func_00213F48(ScrMan *self, void *arg1, int arg2)
 {
     ScrBinHdr *hdr = (ScrBinHdr *)arg1;
-    long base = (long)arg1 + 0x30;
-    D_007B47D0 = (int)base;
+    char *raw = (char *)arg1;
+    char *base = raw + 0x30;
+    D_007B47D0 = (int)(long)base;
     D_007B4820 = hdr->m_unk20;
     D_007B4830 = hdr->m_unk24;
-    D_007B47E0 = (int)((long)arg1 + hdr->m_unk14 + hdr->m_unk18);
-    D_007B4800 = (int)((long)arg1 + hdr->m_unk14);
+    D_007B47E0 = (int)(long)(raw + hdr->m_unk14 + hdr->m_unk18);
+    D_007B4800 = (int)(long)(raw + hdr->m_unk14);
     D_007B47F0 = D_007B4800 - hdr->m_unk1C + 8;
     *(char **)(long)(D_007B47E0 - 0x20) = self->m_varBufA;
     *(char **)(long)(D_007B47E0 - 0x10) = self->m_varBufB;
-    D_007B47D0 = (int)base;
+    D_007B47D0 = (int)(long)base;
     D_007B47E0 = hdr->m_unk10;
-    D_007B4800 = (int)((long)arg1 + hdr->m_unk14);
+    D_007B4800 = (int)(long)(raw + hdr->m_unk14);
     D_007B47F0 = D_007B4800 + hdr->m_unk1C + 8;
     D_007B4820 = hdr->m_unk20;
     D_007B4830 = hdr->m_unk24;
-    long tail = (long)arg1 + hdr->m_unk0C + (hdr->m_unk18 + hdr->m_unk14);
+    char *tail = raw + hdr->m_unk0C + (hdr->m_unk18 + hdr->m_unk14);
     D_007B4700.m_stackBuf = (ScrBlock780 *)(tail + 0x8000);
-    D_007B4700.m_rest[0] = (int)(tail + 0x8780);
+    D_007B4700.m_rest[0] = (int)(long)(tail + 0x8780);
     D_002D9C08[arg2] = *(ScrBlock80 *)&D_007B4700;
     *D_002D9E08[arg2] = *D_007B4700.m_stackBuf;
     D_007B4850[arg2].m_unk00 = D_007B47D0;
