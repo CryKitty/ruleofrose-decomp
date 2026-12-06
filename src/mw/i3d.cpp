@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern unsigned long long *func_00218FA8(unsigned long long *, unsigned long long, unsigned long long, unsigned long long, const void *, int);
 int func_00228940(I3dTextureCache *theCache, int value);
 int func_00228958(I3dTextureCache *theCache, int value);
 extern void func_00237360(I3dVector, const I3dVector, float);
@@ -262,7 +263,19 @@ int func_00219C70(I3dClut *theClut)
     return func_00227C60(&theClut->m_resource);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219C88);
+unsigned long long *func_00219C88(const struct I3dPicture *thePicture, unsigned long long *thePacket,
+                                  unsigned long long theDestination)
+{
+    unsigned int level;
+
+    for (level = 0; level < thePicture->m_unk120; ++level) {
+        const I3dPictureLevel *image = &thePicture->m_levels[level];
+
+        thePacket = func_00218FA8(thePacket, (theDestination << 32) + image->m_bitbltbuf,
+                                  0, image->m_trxreg, image->m_pixels, image->m_qwordCount);
+    }
+    return thePacket;
+}
 
 void *func_00219D10(I3dClut *theClut, void *thePacket, int theSize)
 {

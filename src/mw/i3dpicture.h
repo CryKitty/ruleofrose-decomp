@@ -11,6 +11,15 @@ typedef struct I3dTextureResource {
     I3dTextureCacheNode *m_cacheNode;
     unsigned int m_unk0C;
 } I3dTextureResource;
+
+typedef struct I3dPictureLevel {
+    unsigned long long m_bitbltbuf;
+    unsigned long long m_trxreg;
+    void *m_pixels;
+    int m_qwordCount;
+    unsigned int m_unk18;
+    unsigned int m_unk1C;
+} I3dPictureLevel;
 #endif
 
 struct I3dPicture {
@@ -27,11 +36,20 @@ struct I3dPicture {
     unsigned long long m_tex1;      // +0x20: GS TEX1 register
 #if defined(__cplusplus) && !defined(TARGET_PC)
     unsigned char m_pad28[0x28];
-#else
-    unsigned char m_pad28[0x38 - sizeof(I3dTextureResource)];
-#endif
     void *m_pixels;                 // +0x50: the picture's pixel data (asserted non-null in MagScene::func_00131A28)
     unsigned char m_pad54[0xDC];
+#else
+    unsigned char m_pad28[0x28 - sizeof(I3dTextureResource)];
+    union {
+        I3dPictureLevel m_levels[7];
+        struct {
+            unsigned char m_pad40[0x10];
+            void *m_pixels;
+        };
+    };
+    unsigned int m_unk120;
+    unsigned char m_pad124[0xC];
+#endif
 }; // size 0x130
 
 typedef char I3dPicture_size_check[sizeof(struct I3dPicture) == 0x130 ? 1 : -1];
