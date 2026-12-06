@@ -124,6 +124,16 @@ def start(name, fn, path):
                     "// with this function's names, offsets and constants is the best start.\n"
                     + "".join(f"// {ln}\n" for ln in body.split("\n")))
         print(f"twin: {twin[0]} {twin[1]} (its C++ is in the scratch file)")
+    else:
+        # no exact twin: the nearest matched functions' C++ (tools/neighbors.py)
+        try:
+            import neighbors
+            near = neighbors.hint(name, fn)
+        except Exception:
+            near = ""
+        if near:
+            comment += near
+            print("alike: the C++ of matched functions like this one is in the scratch file")
     lay = class_layout(fn)
     if lay:
         comment += ("//\n// No header declares this function's class yet. Its layout as its methods'\n"
