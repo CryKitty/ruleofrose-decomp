@@ -2857,7 +2857,47 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003031F0);
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030336C);
 
+// NON_MATCHING: 3/33 differ, 3 edits
+#ifdef NON_MATCHING
+int func_00224ED0(const struct Tm2Picture *thePicture, unsigned int theLevel,
+                  int *theWidth, int *theHeight)
+{
+    int width = (int)thePicture->ImageWidth >> theLevel;
+    int height = (int)thePicture->ImageHeight >> theLevel;
+    unsigned int bytes;
+
+    if (theWidth) {
+        *theWidth = width;
+    }
+    if (theHeight) {
+        *theHeight = height;
+    }
+
+    bytes = (unsigned int)width * height;
+    switch (thePicture->ImageType) {
+    case 0:
+    case 5:
+        break;
+    case 1:
+        bytes *= 2;
+        break;
+    case 2:
+        bytes *= 3;
+        break;
+    case 3:
+        bytes *= 4;
+        break;
+    case 4:
+        bytes = (int)bytes / 2;
+        break;
+    default:
+        break;
+    }
+    return ((bytes + 0xF) >> 4) << 4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224ED0);
+#endif
 
 unsigned char *func_00224F58(struct Tm2Picture *thePicture, int theLevel)
 {
