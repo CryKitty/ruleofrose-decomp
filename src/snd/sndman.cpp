@@ -184,7 +184,21 @@ extern "C" void func_0017F530(SndMan *arg0)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F584);
+extern "C" SndSlot *func_0017F584(SndMan *arg0, int arg1)
+{
+    if (arg1 < 0) {
+        return 0;
+    }
+    if (arg1 >= 0x30) {
+        return 0;
+    }
+    for (int i = 0; i < 0x30; i++) {
+        if (arg1 == arg0->m_slots[i].m_unk04) {
+            return &arg0->m_slots[i];
+        }
+    }
+    return 0;
+}
 
 extern "C" void func_0017F5E8(SndMan *arg0, int arg1)
 {
