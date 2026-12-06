@@ -83,11 +83,18 @@ COMMITS="$(git cherry "$BRANCH" "wt/$NAME" | sed -n 's/^+ //p')"
 # and re-picking it conflicts (2026-12-06, OpenCode's debt commits). Drop a
 # commit when every file it touches, rules_check.tsv aside, is already as
 # it left it on the target branch.
+# Also a commit whose subject ("<file>: <func>") the target branch already has
+# since the worker's branch left it: a run of commits on one file merged that
+# way (Neon's G30) fails the file test for all but its last one.
 kept=""
+since="$(git merge-base "$BRANCH" "wt/$NAME" 2>/dev/null)"
+onbranch="$( [ -n "$since" ] && git log --format=%s "$since..$BRANCH" || true)"
 for c in $COMMITS; do
   files="$(git show --name-only --format= "$c" | grep -vxF 'config/rules_check.tsv' || true)"
+  subj="$(git log -1 --format=%s "$c")"
   # shellcheck disable=SC2086
-  if [ -n "$files" ] && git diff --quiet "$c" "$BRANCH" -- $files 2>/dev/null; then
+  if printf '%s\n' "$onbranch" | grep -qxF "$subj" ||
+     { [ -n "$files" ] && git diff --quiet "$c" "$BRANCH" -- $files 2>/dev/null; }; then
     echo "  $(git log -1 --format=%s "$c"): already on $BRANCH; skipped"
   else
     kept="$kept $c"
