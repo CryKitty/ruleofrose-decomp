@@ -442,8 +442,6 @@ extern "C" int func_001D2D7C(GamMan *arg0, int arg1, int arg2)
     return 0;
 }
 
-// NON_MATCHING: 1/113 differ, 1 edits
-#ifdef NON_MATCHING
 extern "C" int func_001D2E2C(GamMan *arg0, GamList<ACHRstat *> *arg1, int arg2, unsigned int arg3, unsigned int arg4)
 {
     GamList<ACHRstat *>::iterator it;
@@ -461,22 +459,12 @@ extern "C" int func_001D2E2C(GamMan *arg0, GamList<ACHRstat *> *arg1, int arg2, 
     count = 0;
     it = arg0->getAchrListPtr()->begin();
     last = arg0->getAchrListPtr()->end();
-    goto test;
-    do {
-        if (arg2 != -1) {
-            const unsigned int oid = (*it)->getOID();
-            if (arg2 != (int)((oid >> 23) & 0x1F)) {
-                ++it;
-                continue;
-            }
-        }
-        if (arg3 != 0) {
-            if (!(*it)->checkFlg(arg3)) {
-                ++it;
-                continue;
-            }
-        }
-        if (arg4 != 0 && (*it)->checkFlg(arg4)) {
+    while (it != last) {
+        if (arg2 != -1 && arg2 != (int)(((unsigned int)(*it)->getOID() >> 23) & 0x1F)) {
+            ++it;
+        } else if (arg3 != 0 && !(*it)->checkFlg(arg3)) {
+            ++it;
+        } else if (arg4 != 0 && (*it)->checkFlg(arg4)) {
             ++it;
         } else {
             if (arg1 != 0) {
@@ -485,13 +473,9 @@ extern "C" int func_001D2E2C(GamMan *arg0, GamList<ACHRstat *> *arg1, int arg2, 
             count++;
             ++it;
         }
-    test:;
-    } while (it != last);
+    }
     return count;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D2E2C);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D2FF0);
 
