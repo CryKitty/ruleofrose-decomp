@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern int func_002243A0(I3dPacketState *, I3dDraw *, int, int, int);
 extern void func_00224D88(unsigned long long [12]);
 extern int func_00223878(I3dRenderStage *, I3dDraw *);
 extern void func_00224878(I3dPacketState *, unsigned int, I3dPacketState *);
@@ -1714,7 +1715,13 @@ I3dRenderStage *func_0021F7E0(I3dDraw *theDraw, float theDepth)
     return stage;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F850);
+I3dPacketState *func_0021F850(I3dDraw *theDraw, int theMode, int theArg2, int theArg3)
+{
+    I3dPacketState *state = (I3dPacketState *)func_0021F280(theDraw, 3);
+
+    func_002243A0(state, theDraw, theMode, theArg2, theArg3);
+    return state;
+}
 
 int func_0021F8C8(I3dTextureCache *theCaches)
 {
