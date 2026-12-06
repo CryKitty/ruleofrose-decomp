@@ -103,6 +103,23 @@ def fill_incomplete_uses_header_offsets():
 
 
 @case
+def oracle_tells_same_from_mutated():
+    # the behaviour oracle must see a one-constant mutation, and see a
+    # function as equal to itself (needs the ROM and asm/: skipped without)
+    import oracle
+    o = oracle.original("mw/i3d", "func_002371E0")
+    if o is None or not (oracle.ROOT / "build/SLUS_214.48.rom").exists():
+        return
+    addr, game, _ = o
+    words = [int.from_bytes(game[i:i + 4], "little") for i in range(0, len(game), 4)]
+    k = next(i for i, w in enumerate(words) if (w & 0xFFFF0000) in (0x24020000, 0x34020000) and (w & 0xFFFF) == 1)
+    words[k] = (words[k] & 0xFFFF0000) | 2
+    bad = b"".join(w.to_bytes(4, "little") for w in words)
+    assert all(oracle.run_once(game, addr, t) == oracle.run_once(game, oracle.OURS, t) for t in range(8))
+    assert any(oracle.run_once(game, addr, t) != oracle.run_once(bad, oracle.OURS, t) for t in range(8))
+
+
+@case
 def attempt_normalizes_code():
     import attempt
     a = "// ---- declarations\nint f(void) { return 1; } // note"
