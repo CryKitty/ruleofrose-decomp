@@ -316,7 +316,36 @@ extern "C" void func_001D2724(GamMan *arg0, unsigned int arg1, int arg2)
     getMagScene(&D_006E9840)->func_0013FB3C(arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D27DC);
+static inline float wrapAngle(float a)
+{
+    if (a < -3.14159265358979323846) {
+        a += 6.28318530717958647692;
+    }
+    if (a > 3.14159265358979323846) {
+        a -= 6.28318530717958647692;
+    }
+    return a;
+}
+
+extern "C" void func_001D27DC(GamMan *arg0, unsigned int arg1, GamVec3 *arg2)
+{
+    GamVec3 rot;
+    float x = arg2->x;
+    float y = arg2->y;
+    float z = arg2->z;
+
+    if (((arg1 >> 0x1C) & 3) == 1) {
+        ACHRstat *obj = func_001D2B8C(arg0, arg1);
+        func_001D8964(obj, &rot.x);
+        rot.x += x;
+        rot.y += y;
+        rot.z += z;
+        rot.x = wrapAngle(rot.x);
+        rot.y = wrapAngle(rot.y);
+        rot.z = wrapAngle(rot.z);
+        func_001D8A8C(obj, &rot.x);
+    }
+}
 
 extern "C" void func_001D2A14(GamMan *arg0, unsigned int arg1, GamVec3 *arg2)
 {
@@ -561,18 +590,3 @@ extern "C" void func_001D3AC8(GamMan *arg0, int arg1)
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0B8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0C0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0C8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0D0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0D8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0E0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0E8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/001D1BEC", D_002FC0F0);
