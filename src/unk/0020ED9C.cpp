@@ -1986,7 +1986,19 @@ extern "C" int func_00214AC4(void)
     return i;
 }
 
+// NON_MATCHING: 12/22 differ, 2 relocs differ, 20 edits
+#ifdef NON_MATCHING
+extern "C" void func_00214BCC(int arg0)
+{
+    D_007B4700.m_r[4] = ((int *)&D_007B4920[arg0])[6];
+    D_007B4700.m_r[5] = ((int *)&D_007B4920[arg0])[7];
+    D_007B4700.m_r[6] = ((int *)&D_007B4920[arg0])[8];
+    D_007B4700.m_r[7] = ((int *)&D_007B4920[arg0])[9];
+    ((int *)&D_007B4920[arg0])[0] = 0xCCCCCCCC;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00214BCC);
+#endif
 
 // NON_MATCHING: 88/160 differ, 11 relocs differ (size 0x280, game 0x274), 23 edits
 #ifdef NON_MATCHING
