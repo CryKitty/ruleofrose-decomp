@@ -366,7 +366,21 @@ extern "C" void func_0017FA90(SndMan *arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FA90);
 #endif
 
+// NON_MATCHING: 12/14 differ (size 0x38, game 0x3C), 6 edits
+#ifdef NON_MATCHING
+extern "C" void func_0017FAC4(SndMan *arg0, int arg1)
+{
+    register SndMan *s PS2_REG("$6") = arg0;
+    unsigned int mask = ~(1 << arg1);
+    if (arg1 < 0x20) {
+        s->m_unk24[0] &= mask;
+    } else {
+        s->m_unk24[1] &= mask;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FAC4);
+#endif
 
 extern "C" void func_0017FB00(SndMan *arg0, SndSlot *arg1)
 {
