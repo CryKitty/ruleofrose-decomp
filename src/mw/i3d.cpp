@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern unsigned long long *func_0021E8F8(unsigned long long *, I3dRenderStage *, const I3dMatrix,
+                                         const I3dVector, const I3dVector, const I3dVector);
 extern void func_0022F358(I3dVector (*)[3], int, const I3dVector (*)[3], const float *);
 extern void func_0022F240(I3dVector (*)[3], int, const I3dVector (*)[3], float);
 extern void func_0022F478(I3dVector (*)[3], int);
@@ -1979,7 +1981,18 @@ int func_00223050(I3dRenderStage *theStage, const I3dMatrix theMatrix,
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002230E8);
+int func_002230E8(I3dRenderStage *theStage, const I3dMatrix theMatrix,
+                  const I3dVector theCenter, const I3dVector theHalfExtents, const I3dVector theColor)
+{
+    unsigned long long *packet;
+
+    func_00223228(theStage, func_00223270(theStage));
+    packet = (unsigned long long *)(__SIZE_TYPE__)func_00223340(theStage, 0);
+    packet = func_00222F50(packet, theStage);
+    packet = func_0021E8F8(packet, theStage, theMatrix, theCenter, theHalfExtents, theColor);
+    func_00223360(theStage, packet);
+    return 0;
+}
 
 int func_00223190(I3dRenderStage *theStage, const I3dMatrix theLocalMatrix,
                   const I3dMatrix theWorldMatrix, const I3dVector theColor)
