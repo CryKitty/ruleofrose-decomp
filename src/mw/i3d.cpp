@@ -6104,7 +6104,28 @@ void func_0022E960(void *theRoot, I3dVector (*theOut)[3], int theFlags, float th
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EA08);
+void func_0022EA08(void *theRoot, I3dVector (*theOut)[3], const float *theTimes, int theFlags)
+{
+    const I3mRoot *root = (const I3mRoot *)theRoot;
+    unsigned short count = root->m_nodeCount;
+
+    if (count != 0) {
+        I3dVector (*posture)[3] = theOut;
+        const float *time = theTimes;
+        int remaining = count;
+        int index = 0;
+
+        do {
+            const unsigned short *keyframe;
+
+            --remaining;
+            keyframe = func_00230380(&root->m_nodes[index++], root->m_unk24, *time);
+            func_00230160(keyframe, posture, theFlags, root, *time);
+            ++posture;
+            ++time;
+        } while (remaining != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EAB0);
 
