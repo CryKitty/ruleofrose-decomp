@@ -40,7 +40,19 @@ extern RxMpegPlayer D_007B40C0;
 
 static inline GamSndMan *getSnd(GamMan *g) { return (GamSndMan *)g->m_snd; }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F0D0);
+extern "C" void func_0017F0D0(SndMan *arg0)
+{
+    arg0->m_unk00 = 0;
+    arg0->m_unk24[0] = 0;
+    arg0->m_unk24[1] = 0;
+    arg0->m_masterLeft = 0x80;
+    arg0->m_masterRight = 0x80;
+    func_0017F530(arg0);
+    for (int i = 0; i < 0x41; i++) {
+        arg0->m_vabHandles[i] = -1;
+        arg0->m_unk130[i] = 0;
+    }
+}
 
 extern "C" void func_0017F13C(SndMan *arg0, int arg1)
 {
