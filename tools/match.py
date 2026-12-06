@@ -708,6 +708,8 @@ def main():
     ap.add_argument("--src", help="compile this file (anywhere in the repo, e.g. under build/) "
                     "instead of src/<name>.cpp (variant testing)")
     ap.add_argument("--extra", default="", help="extra compiler flags (flag experiments)")
+    ap.add_argument("--all", action="store_true",
+                    help="every function's row (default: only those that do not match, and the result; R36)")
     ap.add_argument("--server", choices=("start", "stop", "status"),
                     help="compile server: about a second per compile instead of a minute on Windows")
     a = ap.parse_args()
@@ -721,6 +723,15 @@ def main():
         ok, lines = compare(name, a.src, a.extra, a.diff)
     except CompileError as e:
         sys.exit(str(e))
+    if not (a.all or a.diff):
+        # a worker reads this after every edit: the matching rows of a big file
+        # (mw/i3d: ~1,100) are thousands of tokens that say nothing (R36)
+        fn_row = re.compile(r"^  0x[0-9A-F]+ \S+\s+0x[0-9a-f]+\s+(.*)$")
+        kept = [ln for ln in lines if not (fn_row.match(ln) and re.search(r"(MATCH|asm)$", ln.rstrip()))]
+        hidden = len(lines) - len(kept)
+        if hidden and len(kept) > 1:
+            kept.insert(len(kept) - 1, f"  ({hidden} matching or asm rows not shown; --all shows them)")
+        lines = kept
     print("\n".join(lines))
     sys.exit(0 if ok else 1)
 

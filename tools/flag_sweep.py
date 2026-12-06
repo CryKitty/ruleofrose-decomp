@@ -37,7 +37,7 @@ LINE = re.compile(r"^\s+0x([0-9A-Fa-f]{8}) (\S+)\s+0x[0-9a-f]+\s+(.*)$")
 
 
 def run(name, extra):
-    p = subprocess.run([sys.executable, str(ROOT / "tools/match.py"), name, f"--extra={extra}"],
+    p = subprocess.run([sys.executable, str(ROOT / "tools/match.py"), name, f"--extra={extra}", "--all"],
                        cwd=ROOT, capture_output=True, text=True)
     funcs = {}
     for ln in p.stdout.splitlines():
