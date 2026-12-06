@@ -45,6 +45,8 @@ struct EffReload1 : public Eff0 {
     unsigned char m_pad3C[0x4];         // +0x3C..+0x3F
     EffMat4 m_mat;                      // +0x40..+0x7F (row 3 at +0x70 = pos)
     int m_frame;                        // +0x80
+
+    ~EffReload1();
 }; // size 0x84 (padded to 0x88 for align 8)
 
 struct EffSteam1Arg : public Eff0Arg {
@@ -162,6 +164,8 @@ struct EffWater1 : public Eff0 {
     float m_unk78;                      // +0x78
     float m_unk7C;                      // +0x7C
     int m_fade;                         // +0x80
+
+    ~EffWater1();
 }; // size 0x84 (padded to 0x88 for align 8)
 
 struct EffWater3Entry {
@@ -177,6 +181,8 @@ struct EffWater3 : public Eff0 {
     float m_maxY;                       // +0x30
     unsigned char m_pad34[0x4];         // +0x34..+0x37
     float m_speedY;                     // +0x38
+
+    ~EffWater3();
 }; // size 0x3C
 
 typedef char EffMuzzleFlash1_size_check[sizeof(EffMuzzleFlash1) == 0x68 ? 1 : -1];

@@ -1,11 +1,12 @@
 #include "include_asm.h"
 #include "unk/EffWater1.h"
+#include "mw/i3d.h"
+#include "bed/bedmemory.h"
+#include "dog/dogtexinfo.h"
 
-extern "C" int X_88EC_func_0013FE64__8MagSceneii(int, int, int) asm("func_0013FE64__8MagSceneii");
-extern "C" int X_9C30_func_0016AD94() asm("func_0016AD94");
-extern "C" void X_9C30_func_00176CC8(int, void *) asm("func_00176CC8");
-extern "C" void X_9C30_func_00237340(void *) asm("func_00237340");
-extern "C" void X_9C30_func_00237830(void *, void *, float) asm("func_00237830");
+extern "C" int func_0013FE64__8MagSceneii(int, int, int);
+extern "C" int func_0016AD94();
+extern "C" void func_00176CC8(void *, void *);
 
 struct Steam2Param {
     int unk00;
@@ -88,65 +89,45 @@ struct Stack8E68 {
     short unk14;
 };
 
-extern "C" void X_func_0021A5B0(int, int, int) asm("func_0021A5B0");
-extern "C" void X_func_0021A700(int, int) asm("func_0021A700");
-extern "C" int X_func_0022B370(int) asm("func_0022B370");
-extern "C" void *Xiii_func_0016FFEC(int, int) asm("func_0016FFEC");
-extern "C" void *Xiiii_alloc__9BedMemoryii(void *, int, int) asm("alloc__9BedMemoryii");
-extern "C" int X_func_0022AEC0(void *) asm("func_0022AEC0");
-extern "C" EffTexWrap **X_func_0022AED8(void *, int) asm("func_0022AED8");
-extern "C" int X_func_0022AAD0(void *, int) asm("func_0022AAD0");
-extern "C" int X_func_0021AB30(int, void *) asm("func_0021AB30");
-extern "C" int Xip_func_0021E488(int, void *) asm("func_0021E488");
+extern "C" void *func_0016FFEC(void *, void *);
+extern "C" int func_0021E488(int, void *);
+extern "C" int func_0021E5A0(int, int, int);
+extern "C" int func_0021B260(int, int);
+extern "C" int func_0021B4F8(int, int);
+extern "C" int func_0021B5A0(int, int);
+extern "C" int func_0021B550(int, int, int);
+extern "C" void func_0021E688(int);
+extern "C" int func_00223290(int);
+extern "C" void func_0016A914(Eff0 *);
+extern "C" float func_0016FF18(int, void *);
+extern "C" int Eff0__vfunc_02(Eff0 *, Eff0Arg *);
+extern "C" void func_002378B0(void *, void *, void *);
+extern "C" void func_0017A410(EffCloud1 *);
+extern "C" void func_0016FD4C(void *, float);
+extern "C" void func_00237A40(void *, void *, void *);
+extern "C" int func_0021E428(int, void *);
+extern "C" int func_0021E690(int, void *, void *);
+struct SctCell;
+extern "C" void func_0017B7CC(const float *, float *, const float *);
+extern "C" void func_0017B918(const char *, float *, const float *);
+extern "C" int func_0017BA54(const SctCell *, const float *, int);
+extern "C" int func_0017BB50(EffWater3 *, int, EffWater3Entry *);
+extern "C" void func_00237360(float *, float *, float);
+extern "C" void func_002373D8(float *, float *, float *);
+struct MfArg1;
+extern "C" void func_00178EEC(EffMuzzleFlash1 *, MfArg1 *);
+int i3dCallLocked(void *, void *, void *, void *, void *);
 extern "C" int func_00178DD8(EffMuzzleFlash1 *, EffRenderParam *, int, int);
 extern "C" int func_00178E68(EffMuzzleFlash1 *, EffRenderParam *, int, int);
 extern MfVec D_002F2E70;
-extern "C" void Xppp_func_002378B0(void *, void *, void *) asm("func_002378B0");
-extern "C" void Xp_func_00237340(void *) asm("func_00237340");
-extern "C" void Xpp_func_00237830(void *, void *, float) asm("func_00237830");
-extern "C" void Xpp_func_00237818(void *, void *, float) asm("func_00237818");
 extern float D_002F2FB0;
-extern "C" int X_func_0021B260(int, int) asm("func_0021B260");
-extern "C" int X_func_0021B4F8(int, int) asm("func_0021B4F8");
-extern "C" int X_func_0021B5A0(int, int) asm("func_0021B5A0");
-extern "C" int X_func_0021E5A0(int, int, int) asm("func_0021E5A0");
-extern "C" void X_func_0021E688(int) asm("func_0021E688");
-extern "C" int X_func_00223290(int) asm("func_00223290");
-extern "C" int Xiiii_func_0017BA54(EffWater3 *, EffWater3Entry *, int) asm("func_0017BA54");
-extern "C" int Xiiii_func_0017BB50(EffWater3 *, int, EffWater3Entry *) asm("func_0017BB50");
-extern "C" int Xiiii_func_0017B7CC(EffWater3 *, EffVec4 *, EffWater3Entry *) asm("func_0017B7CC");
-extern "C" int Xiiii_func_0017B918(EffWater3 *, EffVec4 *, EffWater3Entry *) asm("func_0017B918");
-extern "C" int Xiii_free__9BedMemoryPv(void *, void *) asm("free__9BedMemoryPv");
-extern "C" int Xiii_releaseTex__10DogTexInfoi(int, int) asm("releaseTex__10DogTexInfoi");
-extern "C" int X_func_00237360(void *, void *, float) asm("func_00237360");
-extern "C" int X_func_002373D8(void *, void *, void *) asm("func_002373D8");
-extern "C" void Xii_func_0017A410(EffCloud1 *) asm("func_0017A410");
-extern "C" int X_func_0021A760(int, int, int) asm("func_0021A760");
-extern "C" int X_func_0022E960(int, void *, int, float) asm("func_0022E960");
-extern "C" int X_func_0022F7A0(void *, int, void *) asm("func_0022F7A0");
-extern "C" int Xiiiiii_i3dCallLocked__FPvN40(int, int, int, void *, int) asm("i3dCallLocked__FPvN40");
-extern "C" int Xi_func_0016AD94() asm("func_0016AD94");
-extern "C" void X_func_00178EEC(EffMuzzleFlash1 *, Stack8DD8 *) asm("func_00178EEC");
-extern "C" int X_func_0021B550(int, int, int) asm("func_0021B550");
-extern "C" void X_8E68_func_00178EEC(EffMuzzleFlash1 *, Stack8E68 *) asm("func_00178EEC");
-extern "C" int X_8E68_func_0021B550(int, int, int) asm("func_0021B550");
-extern "C" float Xf_func_0022E958(int) asm("func_0022E958");
-extern "C" int Xiiii_func_001787B0(int, int, int) asm("func_001787B0");
-extern "C" int Xiii_Eff0__vfunc_02(Eff0 *, Eff0Arg *) asm("Eff0__vfunc_02");
-extern "C" int Xii_func_0016A914(Eff0 *) asm("func_0016A914");
-extern "C" float Xii_func_0016FF18(int, void *) asm("func_0016FF18");
 extern int D_00298E08;
 extern "C" char vtbl_9EffWater1[] asm("_vt$9EffWater1");
 extern "C" char vtbl_10EffReload1[] asm("_vt$10EffReload1");
 extern "C" char vtbl_9EffWater3[] asm("_vt$9EffWater3");
-extern int D_006E9800;
+extern BedMemory D_006E9800;
 extern int D_00298E1C;
-extern "C" void X_free__9BedMemoryPv(void *, void *) asm("free__9BedMemoryPv");
-extern "C" void X_dtor_4Eff0(Eff0 *, int) asm("_$_4Eff0");
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" void dtor_9EffWater1(EffWater1 *, int) asm("_$_9EffWater1");
-extern "C" void dtor_10EffReload1(EffReload1 *, int) asm("_$_10EffReload1");
-extern "C" void dtor_9EffWater3(EffWater3 *, int) asm("_$_9EffWater3");
+extern "C" void dtor_4Eff0(Eff0 *, int) asm("_$_4Eff0");
 
 extern "C" void func_001787B0(int arg0, int arg1, int arg2)
 {
@@ -171,13 +152,13 @@ extern "C" void func_001787B0(int arg0, int arg1, int arg2)
     temp_s0->unk54 = 0;
     if (temp_s0->unk58 > 0) {
         do {
-            Xiii_releaseTex__10DogTexInfoi(temp_s3, *var_s1++);
+            ((DogTexInfo *)temp_s3)->releaseTex(*var_s1++);
             var_s2++;
         } while (var_s2 < temp_s0->unk58);
     }
     temp_s0->unk58 = 0;
     if (temp_s0->unk28 != 0) {
-        Xiii_free__9BedMemoryPv(&D_006E9800, temp_s0->unk28);
+        D_006E9800.free(temp_s0->unk28);
         temp_s0->unk28 = 0;
     }
     temp_s0->unk00 = 0;
@@ -191,16 +172,16 @@ extern "C" void func_00178894(int arg0, int arg1)
     int i;
 
     for (i = 0; i < 16; i++) {
-        Xiiii_func_001787B0(arg0, i, arg1);
+        func_001787B0(arg0, i, arg1);
     }
 }
 
 extern "C" int EffMuzzleFlash1__vfunc_02(EffMuzzleFlash1 *arg0, EffMuzzleFlash1Arg *arg1)
 {
-    if (!Xiii_Eff0__vfunc_02(arg0, arg1)) {
+    if (!Eff0__vfunc_02(arg0, arg1)) {
         return 0;
     }
-    unsigned char rnd = (unsigned int)Xi_func_0016AD94() % 18U;
+    unsigned char rnd = (unsigned int)func_0016AD94() % 18U;
     *(m2c_block12 *)&arg0->m_pos = *(m2c_block12 *)&arg1->m_pos;
     arg0->m_flash.m_alpha = 0x7F00;
     arg0->m_pos.w = 1.0f;
@@ -213,7 +194,7 @@ extern "C" int EffMuzzleFlash1__vfunc_02(EffMuzzleFlash1 *arg0, EffMuzzleFlash1A
     *(int *)&arg0->m_smoke.m_offsetY = 0;
     arg0->m_flash.m_angle = ((float)(rnd * 17) * 3.14159265f) / 180.0f;
     arg0->m_smoke.m_angle = ((float)(rnd * 20) * 3.14159265f) / 180.0f;
-    int id = X_88EC_func_0013FE64__8MagSceneii(D_00298E08, 2, 3);
+    int id = func_0013FE64__8MagSceneii(D_00298E08, 2, 3);
     arg0->m_lightId = id;
     MfLightPool *pool = (MfLightPool *)(D_00298E08 + 0x2050);
     MfLightPoint *pt = pool->getPoint(id);
@@ -266,17 +247,17 @@ extern "C" void EffMuzzleFlash1__vfunc_08(EffMuzzleFlash1 *arg0, EffRenderParam 
     int x;
     int t;
 
-    t = X_func_0021B5A0(arg3, arg1->m_unk08);
+    t = func_0021B5A0(arg3, arg1->m_unk08);
     int q = arg1->m_unk08;
     v = D_002F2E70;
-    x = Xip_func_0021E488(X_func_0021E5A0(t, q, 1), &v);
+    x = func_0021E488(func_0021E5A0(t, q, 1), &v);
     long long lo = ((long long *)&arg0->m_pos)[0];
     long long hi = ((long long *)&arg0->m_pos)[1];
     ((long long *)&v)[0] = lo;
     ((long long *)&v)[1] = hi;
-    f20 = Xii_func_0016FF18(D_00298E08 + 0x2AB70, &v);
+    f20 = func_0016FF18(D_00298E08 + 0x2AB70, &v);
     ((float *)&v)[1] += arg0->m_smoke.m_offsetY;
-    f0 = Xii_func_0016FF18(D_00298E08 + 0x2AB70, &v);
+    f0 = func_0016FF18(D_00298E08 + 0x2AB70, &v);
     if (f20 < f0) {
         x = func_00178DD8(arg0, arg1, arg2, x);
         x = func_00178E68(arg0, arg1, arg2, x);
@@ -284,7 +265,7 @@ extern "C" void EffMuzzleFlash1__vfunc_08(EffMuzzleFlash1 *arg0, EffRenderParam 
         x = func_00178E68(arg0, arg1, arg2, x);
         x = func_00178DD8(arg0, arg1, arg2, x);
     }
-    X_func_0021E688(x);
+    func_0021E688(x);
 }
 
 extern "C" int func_00178DD8(EffMuzzleFlash1 *arg0, EffRenderParam *arg1, int arg2, int arg3)
@@ -296,11 +277,11 @@ extern "C" int func_00178DD8(EffMuzzleFlash1 *arg0, EffRenderParam *arg1, int ar
     }
     stack.unk08 = arg2;
     stack.unk04 = (*(int *)&D_00298E08) + 0x2AB70;
-    stack.unk0C = X_func_0021B550(arg3, 0x42, 0x44);
+    stack.unk0C = func_0021B550(arg3, 0x42, 0x44);
     stack.unk00 = &arg0->m_smoke;
     stack.unk10 = 1.0f;
     stack.unk14 = 1;
-    X_func_00178EEC(arg0, &stack);
+    func_00178EEC(arg0, (MfArg1 *)&stack);
     return stack.unk0C;
 }
 
@@ -313,11 +294,11 @@ extern "C" int func_00178E68(EffMuzzleFlash1 *arg0, EffRenderParam *arg1, int ar
     }
     stack.unk08 = arg2;
     stack.unk04 = (*(int *)&D_00298E08) + 0x2AB70;
-    stack.unk0C = X_8E68_func_0021B550(arg3, 0x42, 0x48);
+    stack.unk0C = func_0021B550(arg3, 0x42, 0x48);
     stack.unk00 = &arg0->m_flash;
     stack.unk10 = 0;
     stack.unk14 = 0;
-    X_8E68_func_00178EEC(arg0, &stack);
+    func_00178EEC(arg0, (MfArg1 *)&stack);
     return stack.unk0C;
 }
 
@@ -338,13 +319,6 @@ struct MfArg1 {
     short unk14;
 };
 
-extern "C" void X_8EEC_func_0016FD4C(void *, float) asm("func_0016FD4C");
-extern "C" void X_8EEC_func_00237A40(void *, void *, void *) asm("func_00237A40");
-extern "C" int X_8EEC_func_0021B260(int, int) asm("func_0021B260");
-extern "C" int X_8EEC_func_0021B4F8(int, int) asm("func_0021B4F8");
-extern "C" int X_8EEC_func_0021E428(int, void *) asm("func_0021E428");
-extern "C" int X_8EEC_func_0021E690(int, void *, void *) asm("func_0021E690");
-
 extern "C" void func_00178EEC(EffMuzzleFlash1 *arg0, MfArg1 *arg1)
 {
     EffMat4 mat;
@@ -357,17 +331,17 @@ extern "C" void func_00178EEC(EffMuzzleFlash1 *arg0, MfArg1 *arg1)
     EffMuzzleFlashLayer *p0 = arg1->unk00;
     EffVec4A8 scale = { p0->m_size, p0->m_size, 1.0f, 1.0f };
     EffVec4A8 color = { 1.0f, 1.0f, 1.0f, (float)p0->m_alpha * (1.0f / 32768.0f) };
-    X_8EEC_func_0016FD4C(&mat, p0->m_angle);
-    X_8EEC_func_00237A40(&mat, &mat, &scale);
+    func_0016FD4C(&mat, p0->m_angle);
+    func_00237A40(&mat, &mat, &scale);
 
     *(EffVec4A8 *)mat.m[3] = arg0->m_pos;
     mat.m[3][0] += mat.m[2][0] * arg1->unk10;
     mat.m[3][1] += mat.m[2][1] * arg1->unk10 + arg1->unk00->m_offsetY;
     mat.m[3][2] += mat.m[2][2] * arg1->unk10;
 
-    arg1->unk0C = X_8EEC_func_0021E690(
-        X_8EEC_func_0021E428(
-            X_8EEC_func_0021B4F8(ctx, X_8EEC_func_0021B260(arg1->unk08, arg1->unk14)),
+    arg1->unk0C = func_0021E690(
+        func_0021E428(
+            func_0021B4F8(ctx, func_0021B260(arg1->unk08, arg1->unk14)),
             &mat),
         mat.m[3],
         &color);
@@ -375,7 +349,7 @@ extern "C" void func_00178EEC(EffMuzzleFlash1 *arg0, MfArg1 *arg1)
 
 extern "C" void updateZDepth__15EffMuzzleFlash1(EffMuzzleFlash1 *arg0)
 {
-    arg0->m_zDepth = Xii_func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
+    arg0->m_zDepth = func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
 }
 
 extern "C" void func_001790E4(EffReload1 *);
@@ -385,25 +359,22 @@ struct EffReload1Ctor_1790E4 : EffReload1 {
 
 EffReload1Ctor_1790E4::EffReload1Ctor_1790E4()
 {
-    Xii_func_0016A914(this);
+    func_0016A914(this);
     m_vtbl = vtbl_10EffReload1;
     m_buf = 0;
     m_nodeMap = 0;
 }
 
-extern "C" void dtor_10EffReload1(EffReload1 *arg0, int arg1)
+EffReload1::~EffReload1()
 {
-    arg0->m_vtbl = vtbl_10EffReload1;
-    if (arg0->m_buf != 0) {
-        X_free__9BedMemoryPv(&D_006E9800, arg0->m_buf);
+    m_vtbl = vtbl_10EffReload1;
+    if (m_buf != 0) {
+        D_006E9800.free(m_buf);
     }
-    if (arg0->m_nodeMap != 0) {
-        X_free__9BedMemoryPv(&D_006E9800, arg0->m_nodeMap);
+    if (m_nodeMap != 0) {
+        D_006E9800.free(m_nodeMap);
     }
-    X_dtor_4Eff0(arg0, 0);
-    if (arg1 & 1) {
-        return X___builtin_delete(arg0);
-    }
+    dtor_4Eff0(this, 0);
 }
 
 extern "C" int EffReload1__vfunc_02(EffReload1 *arg0, EffReload1Arg *arg1)
@@ -418,7 +389,7 @@ extern "C" int EffReload1__vfunc_02(EffReload1 *arg0, EffReload1Arg *arg1)
     char *temp_v0_2;
     DogTexInfoStub *texInfo;
 
-    if (!Xiii_Eff0__vfunc_02(arg0, arg1)) {
+    if (!Eff0__vfunc_02(arg0, arg1)) {
         return 0;
     }
     n = arg1->m_bulletCount;
@@ -435,16 +406,16 @@ extern "C" int EffReload1__vfunc_02(EffReload1 *arg0, EffReload1Arg *arg1)
     arg0->m_model = temp_a0;
     res = (EffResEntry *)arg1->m_parent;
     arg0->m_motion = res->unk30[res->unk50 + n - 1];
-    X_func_0021A5B0(temp_a0, texInfo->unk08, texInfo->unk04);
-    arg0->m_nodeMap = Xiii_func_0016FFEC(arg0->m_model, arg0->m_motion);
-    temp_v0 = X_func_0022B370(arg0->m_model);
-    temp_v0_2 = (char *)Xiiii_alloc__9BedMemoryii(&D_006E9800, temp_v0 * 0xB0, -1);
+    func_0021A5B0((tag_I3rRoot_s *)temp_a0, (const tag_I3dTexInfo_s *)texInfo->unk08, texInfo->unk04);
+    arg0->m_nodeMap = func_0016FFEC((void *)arg0->m_model, (void *)arg0->m_motion);
+    temp_v0 = func_0022B370((tag_I3rRoot_s *)arg0->m_model);
+    temp_v0_2 = (char *)D_006E9800.alloc(temp_v0 * 0xB0, -1);
     temp_s0 = (int)(temp_v0_2 + (temp_v0 * 0x30));
     arg0->m_buf = temp_v0_2;
     arg0->m_posture = temp_s0;
     arg0->m_matrix = temp_s0 + (temp_v0 << 6);
-    X_func_0021A700(arg0->m_model, temp_s0);
-    Xp_func_00237340(temp_s2);
+    func_0021A700((tag_I3rRoot_s *)arg0->m_model, (void *)temp_s0);
+    func_00237340((float (*)[4])temp_s2);
     float fx = arg1->m_rotX;
     float fy = arg1->m_rotY;
     float fz = arg1->m_rotZ;
@@ -452,7 +423,7 @@ extern "C" int EffReload1__vfunc_02(EffReload1 *arg0, EffReload1Arg *arg1)
     stack.x = fx;
     stack.z = fz;
     stack.w = 0;
-    Xppp_func_002378B0(temp_s2, temp_s2, &stack);
+    func_002378B0(temp_s2, temp_s2, &stack);
     arg0->m_mat.m[3][0] = arg1->m_posX;
     arg0->m_mat.m[3][1] = arg1->m_posY;
     arg0->m_mat.m[3][2] = arg1->m_posZ;
@@ -467,7 +438,7 @@ extern "C" int EffReload1__vfunc_05(EffReload1 *arg0)
     if (arg0->m_model != 0) {
         temp_v0 = arg0->m_frame + 1;
         arg0->m_frame = temp_v0;
-        if (((float)temp_v0 / 60.0f) < Xf_func_0022E958(arg0->m_motion)) {
+        if (((float)temp_v0 / 60.0f) < func_0022E958((void *)arg0->m_motion)) {
             return 1;
         }
     }
@@ -477,10 +448,10 @@ extern "C" int EffReload1__vfunc_05(EffReload1 *arg0)
 extern "C" void renderPreMain__10EffReload1PQ24Eff011RENDERPARAM(EffReload1 *arg0, EffRenderParam *arg1)
 {
     if (arg0->m_model != 0) {
-        X_func_0022E960(arg0->m_motion, arg0->m_buf, 0x111, (float)arg0->m_frame / 60.0f);
-        X_func_0022F7A0(arg0->m_buf, arg0->m_posture, arg0->m_nodeMap);
-        X_func_0021A760(arg0->m_model, arg0->m_matrix, arg0->m_posture);
-        Xiiiiii_i3dCallLocked__FPvN40(arg1->m_unk08, arg0->m_model, arg0->m_matrix, &arg0->m_mat, 0);
+        func_0022E960((void *)arg0->m_motion, (tag_I3mPosture_s *)arg0->m_buf, 0x111, (float)arg0->m_frame / 60.0f);
+        func_0022F7A0((tag_I3mPosture_s *)arg0->m_buf, (void *)arg0->m_posture, (short *)arg0->m_nodeMap);
+        func_0021A760((void *)arg0->m_model, (const void *)arg0->m_matrix, (const void *)arg0->m_posture);
+        i3dCallLocked((void *)arg1->m_unk08, (void *)arg0->m_model, (void *)arg0->m_matrix, &arg0->m_mat, 0);
     }
 }
 
@@ -493,7 +464,7 @@ extern "C" int EffSteam1__vfunc_02(EffSteam1 *arg0, EffSteam1Arg *arg1)
     EffMat4 *temp_s2;
 
     temp_s2 = &arg0->m_mat;
-    if (Xiii_Eff0__vfunc_02(arg0, arg1) != 0) {
+    if (Eff0__vfunc_02(arg0, arg1) != 0) {
         arg0->m_unk70 = arg1->m_unk24;
         arg0->m_unk74 = arg1->m_unk28;
         temp_v0 = arg1->m_minTime;
@@ -502,7 +473,7 @@ extern "C" int EffSteam1__vfunc_02(EffSteam1 *arg0, EffSteam1Arg *arg1)
         temp_v0_2 = temp_v0 + arg1->m_addTime;
         arg0->m_minTime = lo;
         arg0->m_period = (temp_v0_2 >= 1) ? temp_v0_2 : 1;
-        int rnd = Xi_func_0016AD94();
+        int rnd = func_0016AD94();
         float c2 = (float)arg0->m_period;
         v.z = 0;
         v.w = 0;
@@ -513,8 +484,8 @@ extern "C" int EffSteam1__vfunc_02(EffSteam1 *arg0, EffSteam1Arg *arg1)
         v.x = fx;
         v.y = fy;
         *(long long *)&w.x = *(long long *)&v.x;
-        Xp_func_00237340(temp_s2);
-        Xppp_func_002378B0(temp_s2, temp_s2, &w);
+        func_00237340((float (*)[4])temp_s2);
+        func_002378B0(temp_s2, temp_s2, &w);
         *(m2c_block12 *)arg0->m_mat.m[3] = *(m2c_block12 *)&arg1->m_pos;
         *(m2c_block16 *)&arg0->m_color = *(m2c_block16 *)&arg1->m_color;
         return 1;
@@ -529,7 +500,7 @@ extern "C" int EffSteam1Prim__vfunc_02(EffSteam1Prim *arg0, EffSteam1PrimArg *ar
     float temp_f2;
     EffVec4 *temp_v1;
 
-    if (!Xiii_Eff0__vfunc_02(arg0, arg1)) {
+    if (!Eff0__vfunc_02(arg0, arg1)) {
         return 0;
     }
     arg0->m_scale = arg1->m_scale;
@@ -565,9 +536,9 @@ extern "C" int EffSteam1Prim__vfunc_05(EffSteam1Prim *arg0)
             arg0->m_alpha = 1.0f;
             arg0->m_alphaVel = arg0->m_fadeSpeed * -0.06999999471008778f;
         }
-        X_func_00237360(temp_s1, temp_s1, 0.95f);
+        func_00237360((float *)temp_s1, (float *)temp_s1, 0.95f);
         temp_a0 = &arg0->m_pos;
-        X_func_002373D8(temp_a0, temp_a0, temp_s1);
+        func_002373D8((float *)temp_a0, (float *)temp_a0, (float *)temp_s1);
         arg0->m_size = arg0->m_size + 4.5f;
         var_v0 = 1;
     }
@@ -630,18 +601,18 @@ INCLUDE_ASM("asm/nonmatchings/unk/EffWater1", EffSteam1Prim__vfunc_08);
 
 extern "C" void updateZDepth__13EffSteam1Prim(EffSteam1Prim *arg0)
 {
-    arg0->m_zDepth = Xii_func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
+    arg0->m_zDepth = func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
 }
 
 extern "C" int EffSteam2__vfunc_02(EffSteam2 *arg0, EffSteam2Arg *arg1)
 {
-    if (!Xiii_Eff0__vfunc_02(arg0, arg1)) {
+    if (!Eff0__vfunc_02(arg0, arg1)) {
         return 0;
     }
     *(m2c_block12 *)&arg0->m_pos = *(m2c_block12 *)&arg1->m_pos;
     arg0->m_scale = arg1->m_scale;
     arg0->m_alpha = arg1->m_alpha;
-    arg0->m_wait = (unsigned char)((Xi_func_0016AD94() * 0x96) / 255);
+    arg0->m_wait = (unsigned char)((func_0016AD94() * 0x96) / 255);
     return 1;
 }
 
@@ -652,9 +623,9 @@ extern "C" int EffSteam2__vfunc_05(EffSteam2 *arg0)
     if (arg0->m_wait == 0) {
         param.unk00 = 0x2C;
         param.unk08 = 0;
-        X_9C30_func_00237340(mat);
-        mat[12] = (arg0->m_scale * (float)X_9C30_func_0016AD94()) / 510.0f;
-        X_9C30_func_00237830(mat, mat, (((float)X_9C30_func_0016AD94() * 6.2831853f) / 255.0f) - 3.14159265f);
+        func_00237340((float (*)[4])mat);
+        mat[12] = (arg0->m_scale * (float)func_0016AD94()) / 510.0f;
+        func_00237830((float (*)[4])mat, (float (*)[4])mat, (((float)func_0016AD94() * 6.2831853f) / 255.0f) - 3.14159265f);
         float x = arg0->m_pos.x + mat[12];
         float s = arg0->m_scale;
         float y = arg0->m_pos.y + mat[13] + (-s * 0.5f);
@@ -663,10 +634,10 @@ extern "C" int EffSteam2__vfunc_05(EffSteam2 *arg0)
         param.pos[0] = x;
         param.pos[2] = z;
         param.pos[1] = y;
-        int rnd = X_9C30_func_0016AD94();
+        int rnd = func_0016AD94();
         param.unk20 = arg0->m_alpha * (1.0 - (float)rnd / 510.0f);
-        X_9C30_func_00176CC8(D_00298E08 + 0x837E0, &param);
-        arg0->m_wait = (X_9C30_func_0016AD94() * 0x1E) / 255 - 0x4C;
+        func_00176CC8((void *)(D_00298E08 + 0x837E0), &param);
+        arg0->m_wait = (func_0016AD94() * 0x1E) / 255 - 0x4C;
     } else {
         arg0->m_wait--;
     }
@@ -677,7 +648,7 @@ extern "C" int EffSteam2Prim__vfunc_02(EffSteam2Prim *arg0, EffSteam2PrimArg *ar
 {
     int var_v0;
 
-    var_v0 = Xiii_Eff0__vfunc_02(arg0, arg1);
+    var_v0 = Eff0__vfunc_02(arg0, arg1);
     if (var_v0 != 0) {
         *(m2c_block12 *)&arg0->m_pos = *(m2c_block12 *)&arg1->m_pos;
         var_v0 = 1;
@@ -706,7 +677,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/EffWater1", EffSteam2Prim__vfunc_08);
 
 extern "C" void updateZDepth__13EffSteam2Prim(EffSteam2Prim *arg0)
 {
-    arg0->m_zDepth = Xii_func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
+    arg0->m_zDepth = func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
 }
 
 extern "C" int EffCloud1__vfunc_02(EffCloud1 *arg0, EffCloud1Arg *arg1)
@@ -714,17 +685,17 @@ extern "C" int EffCloud1__vfunc_02(EffCloud1 *arg0, EffCloud1Arg *arg1)
     float mat[16];
     int t;
 
-    if (Xiii_Eff0__vfunc_02(arg0, arg1)) {
+    if (Eff0__vfunc_02(arg0, arg1)) {
         *(m2c_block12 *)&arg0->m_origin = *(m2c_block12 *)&arg1->m_origin;
         *(m2c_block16 *)&arg0->m_color = *(m2c_block16 *)&arg1->m_color;
         arg0->m_radius = arg1->m_radius;
-        Xp_func_00237340(mat);
+        func_00237340((float (*)[4])mat);
         float sc = arg1->m_speed;
         float rot = arg1->m_rotY;
         mat[10] = sc;
-        Xpp_func_00237830(mat, mat, rot);
+        func_00237830((float (*)[4])mat, (float (*)[4])mat, rot);
         *(m2c_block12 *)&arg0->m_vel = *(m2c_block12 *)(mat + 8);
-        Xii_func_0017A410(arg0);
+        func_0017A410(arg0);
         arg0->m_posW = 1.0f;
         t = (int)(arg1->m_dist / arg1->m_speed) + 1;
         arg0->m_moveDur = t;
@@ -741,10 +712,10 @@ extern "C" void func_0017A410(EffCloud1 *arg0)
 {
     float mat[16];
 
-    Xp_func_00237340(mat);
-    mat[12] = (arg0->m_radius * (float)Xi_func_0016AD94()) / 510.0f;
-    Xpp_func_00237818(mat, mat, (((float)Xi_func_0016AD94() * 6.283185124397278f) / 255.0f) - 3.141592562198639f);
-    Xpp_func_00237830(mat, mat, (((float)Xi_func_0016AD94() * 6.283185124397278f) / 255.0f) - 3.141592562198639f);
+    func_00237340((float (*)[4])mat);
+    mat[12] = (arg0->m_radius * (float)func_0016AD94()) / 510.0f;
+    func_00237818((float (*)[4])mat, (float (*)[4])mat, (((float)func_0016AD94() * 6.283185124397278f) / 255.0f) - 3.141592562198639f);
+    func_00237830((float (*)[4])mat, (float (*)[4])mat, (((float)func_0016AD94() * 6.283185124397278f) / 255.0f) - 3.141592562198639f);
     register float x PS2_REG("$f3") = arg0->m_origin.x;
     register float mx PS2_REG("$f0") = mat[12];
     register float my PS2_REG("$f4") = mat[13];
@@ -757,7 +728,7 @@ extern "C" void func_0017A410(EffCloud1 *arg0)
     arg0->m_pos.x = x;
     arg0->m_pos.y = y;
     arg0->m_pos.z = z;
-    arg0->m_seed = Xi_func_0016AD94();
+    arg0->m_seed = func_0016AD94();
 }
 
 extern "C" int EffCloud1__vfunc_05(EffCloud1 *arg0)
@@ -781,7 +752,7 @@ extern "C" int EffCloud1__vfunc_05(EffCloud1 *arg0)
         break;
     case 10:
         if (temp_a1 >= arg0->m_totalDur) {
-            Xii_func_0017A410(arg0);
+            func_0017A410(arg0);
             arg0->m_tick = 0;
             arg0->m_unk0C = 0;
         }
@@ -794,26 +765,23 @@ INCLUDE_ASM("asm/nonmatchings/unk/EffWater1", EffCloud1__vfunc_08);
 
 extern "C" void updateZDepth__9EffCloud1(EffCloud1 *arg0)
 {
-    arg0->m_zDepth = Xii_func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
+    arg0->m_zDepth = func_0016FF18(D_00298E08 + 0x2AB70, &arg0->m_pos);
 }
 
 extern "C" void func_0017A918(EffWater1 *arg0)
 {
-    Xii_func_0016A914(arg0);
+    func_0016A914(arg0);
     arg0->m_modelBuf = 0;
     arg0->m_vtbl = vtbl_9EffWater1;
 }
 
-extern "C" void dtor_9EffWater1(EffWater1 *arg0, int arg1)
+EffWater1::~EffWater1()
 {
-    arg0->m_vtbl = vtbl_9EffWater1;
-    if (arg0->m_modelBuf != 0) {
-        X_free__9BedMemoryPv(&D_006E9800, arg0->m_modelBuf);
+    m_vtbl = vtbl_9EffWater1;
+    if (m_modelBuf != 0) {
+        D_006E9800.free(m_modelBuf);
     }
-    X_dtor_4Eff0(arg0, 0);
-    if (arg1 & 1) {
-        return X___builtin_delete(arg0);
-    }
+    dtor_4Eff0(this, 0);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EffWater1", D_002F2E10);
@@ -863,7 +831,7 @@ extern "C" int EffWater1__vfunc_05(EffWater1 *arg0)
     float f;
 
     s4 = (char *)arg0->m_modelBuf + 0x10;
-    n = X_func_0022AEC0(s4);
+    n = func_0022AEC0(s4);
     float d = arg0->m_scrollU / 30.0f;
     f = arg0->m_uvU + d;
     arg0->m_uvU = f;
@@ -878,8 +846,8 @@ extern "C" int EffWater1__vfunc_05(EffWater1 *arg0)
     i = 0;
     if (n > 0) {
         do {
-            p = X_func_0022AED8(s4, i++);
-            X_func_0021AB30(X_func_0022AAD0(p, 0), &arg0->m_uvU);
+            p = (EffTexWrap **)func_0022AED8(s4, i++);
+            func_0021AB30(func_0022AAD0(p, 0), &arg0->m_uvU);
             (*p)->unk08 = (*p)->unk08 + 1;
         } while (i < n);
     }
@@ -973,11 +941,11 @@ extern "C" void renderPreMain__9EffWater1PQ24Eff011RENDERPARAM(EffWater1 *arg0, 
         }
 
         WaterMat4 mat;
-        Xp_func_00237340(&mat);
-        Xpp_func_00237830(&mat, &mat, arg0->m_rotY);
+        func_00237340((float (*)[4])&mat);
+        func_00237830((float (*)[4])&mat, (float (*)[4])&mat, arg0->m_rotY);
         X_AE04_func_00237A40(&mat, &mat, &scale);
         mat.row[3] = arg0->m_pos;
-        Xiiiiii_i3dCallLocked__FPvN40(arg1->m_unk08, (int)arg0->m_modelBuf, 0, &mat, 0);
+        i3dCallLocked((void *)arg1->m_unk08, (void *)arg0->m_modelBuf, 0, &mat, 0);
     }
 }
 #else
@@ -991,24 +959,21 @@ struct EffWater3Ctor_17AFD8 : EffWater3 {
 
 EffWater3Ctor_17AFD8::EffWater3Ctor_17AFD8()
 {
-    Xii_func_0016A914(this);
+    func_0016A914(this);
     m_vtbl = vtbl_9EffWater3;
     m_entries = 0;
     m_count = 0;
 }
 
-extern "C" void dtor_9EffWater3(EffWater3 *arg0, int arg1)
+EffWater3::~EffWater3()
 {
-    arg0->m_vtbl = vtbl_9EffWater3;
-    if (arg0->m_entries != 0) {
-        X_free__9BedMemoryPv(&D_006E9800, arg0->m_entries);
-        arg0->m_entries = 0;
+    m_vtbl = vtbl_9EffWater3;
+    if (m_entries != 0) {
+        D_006E9800.free(m_entries);
+        m_entries = 0;
     }
     D_00298E1C--;
-    X_dtor_4Eff0(arg0, 0);
-    if (arg1 & 1) {
-        return X___builtin_delete(arg0);
-    }
+    dtor_4Eff0(this, 0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/EffWater1", EffWater3__vfunc_02);
@@ -1028,14 +993,14 @@ extern "C" int EffWater3__vfunc_05(EffWater3 *arg0)
             for (var_s2 = 7; var_s2 >= 0; var_s2--, var_s0++) {
                 var_s0->y += arg0->m_speedY;
                 if (arg0->m_maxY < var_s0->y) {
-                    Xiiii_func_0017B7CC(arg0, var_s0, var_s3);
+                    func_0017B7CC((const float *)arg0, (float *)var_s0, (const float *)var_s3);
                 }
             }
             var_s0 = var_s3->m_ripples;
             for (var_s2 = 3; var_s2 >= 0; var_s2--, var_s0++) {
                 var_s0->y += -0.5f;
                 if (var_s0->y < -3.0f) {
-                    Xiiii_func_0017B918(arg0, var_s0, var_s3);
+                    func_0017B918((const char *)arg0, (float *)var_s0, (const float *)var_s3);
                 }
             }
             var_s4 += 1;
@@ -1053,18 +1018,18 @@ extern "C" void EffWater3__vfunc_08(EffWater3 *arg0, EffRenderParam *arg1, int a
     EffWater3Entry *var_s0;
 
     var_s4 = 0;
-    var_s2 = X_func_0021B5A0(X_func_0021B550(arg3, 0x42, 0x44), arg1->m_unk08);
-    var_s2 = X_func_0021E5A0(X_func_0021B4F8(var_s2, X_func_0021B260(arg2, 0)), arg1->m_unk08, 1);
-    temp_s1 = X_func_00223290(arg1->m_unk08);
+    var_s2 = func_0021B5A0(func_0021B550(arg3, 0x42, 0x44), arg1->m_unk08);
+    var_s2 = func_0021E5A0(func_0021B4F8(var_s2, func_0021B260(arg2, 0)), arg1->m_unk08, 1);
+    temp_s1 = func_00223290(arg1->m_unk08);
     var_s0 = arg0->m_entries;
     if (arg0->m_count > 0) {
         do {
-            if (Xiiii_func_0017BA54(arg0, var_s0, temp_s1) != 0) {
-                var_s2 = Xiiii_func_0017BB50(arg0, var_s2, var_s0);
+            if (func_0017BA54((const SctCell *)arg0, (const float *)var_s0, temp_s1) != 0) {
+                var_s2 = func_0017BB50(arg0, var_s2, var_s0);
             }
             var_s0 += 1;
             var_s4 += 1;
         } while (var_s4 < arg0->m_count);
     }
-    return X_func_0021E688(var_s2);
+    return func_0021E688(var_s2);
 }
