@@ -2,8 +2,6 @@
 #include "sdk/string.h"
 #include "game/gamman.h"
 #include "unk/0020ED9C.h"
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int X_func_00213ADC(...) asm("func_00213ADC");
 
 extern const char D_00301710[];
 extern ScrBlock80 D_002D9C08[];
