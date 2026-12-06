@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_0022F8D0(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
+extern void func_0022F9D8(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
 extern const unsigned short *func_00230380(const I3mNode *, const float *, float);
 extern int func_00230160(const unsigned short *, I3dVector (*)[3], int, const I3mRoot *, float);
 extern unsigned long long *func_0021E8F8(unsigned long long *, I3dRenderStage *, const I3dMatrix,
@@ -6188,7 +6190,22 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F8D0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F9D8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022FB90);
+void func_0022FB90(I3dVector (*theOut)[3], const unsigned short *theKeyframe,
+                   const I3mRoot *theRoot, unsigned int theFlags)
+{
+    register unsigned int flags PS2_REG("$16") = theFlags;
+
+    func_0022F9D8(theOut, theKeyframe, theRoot);
+    flags &= 0x222;
+    if (flags != 0) {
+        flags = theRoot->m_unk10;
+        flags >>= 1;
+        flags &= 1;
+
+        func_0022F8D0(theOut + 2, flags != 0 ? theKeyframe + 4 : theKeyframe + 6, theRoot);
+        return func_0022F8D0(theOut + 3, flags != 0 ? theKeyframe + 2 : theKeyframe + 3, theRoot);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303A80);
 
