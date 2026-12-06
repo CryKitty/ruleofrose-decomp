@@ -4101,7 +4101,17 @@ int func_0022C1D8(I3cRoot *theRoot, unsigned char enabled)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1F8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C2A0);
+int func_0022C2A0(unsigned int theType)
+{
+    if (theType == 0x04 || theType == 0x16 || theType == 0x24 ||
+        theType == 0x2C || theType == 0x2E || theType == 0x2F ||
+        theType == 0x36 || theType == 0x3F || theType == 0x40 ||
+        theType == 0x41 || theType == 0x48 || theType == 0x4E ||
+        theType == 0x51) {
+        return 0;
+    }
+    return 1;
+}
 
 void func_0022C318(void) {
 }
