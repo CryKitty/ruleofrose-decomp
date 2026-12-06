@@ -1395,14 +1395,9 @@ extern "C" void func_00211E84(ScrMan *self, int arg1, int arg2)
     temp_v1->m_num = temp_v1->m_num + 1;
 }
 
-// NON_MATCHING: 108/160 differ, 2 relocs differ (size 0x280, game 0x284), 18 edits
-#ifdef NON_MATCHING
 extern "C" void func_002120AC(ScrMan *self, int arg1, int arg2, int arg3, int arg4, int arg5, const char *arg6)
 {
     ScrCtx stack;
-    ScrCtxNode *temp_a1_2, *temp_v0;
-    ScrCtxChain *temp_s0, *temp_v1;
-    ScrCtx *var_a0;
     unsigned int index = (unsigned)arg1 >> 30;
     int var_a3 = arg2 + D_007B4850[index].m_unk00 - self->m_slotBase[index];
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000 &&
@@ -1422,7 +1417,6 @@ extern "C" void func_002120AC(ScrMan *self, int arg1, int arg2, int arg3, int ar
         }
     }
     stack.m_flags = arg4;
-    temp_s0 = &self->m_queueList.m_free;
     stack.m_id = arg1;
     stack.m_pc = var_a3;
     stack.m_timer = -1;
@@ -1435,28 +1429,8 @@ extern "C" void func_002120AC(ScrMan *self, int arg1, int arg2, int arg3, int ar
         stack.m_flags |= 0x80;
         stack.m_regSlot = func_00214AC4();
     }
-    temp_a1_2 = temp_s0->m_head.m_prev;
-    temp_v0 = temp_a1_2->m_prev;
-    var_a0 = &temp_a1_2->m_ctx;
-    temp_s0->m_head.m_prev = temp_v0;
-    temp_v0->m_next = &temp_s0->m_head;
-    temp_s0->m_num = temp_s0->m_num - 1;
-    *var_a0 = stack;
-    temp_v1 = temp_s0 + 1;
-    if (temp_v1->m_num == 0) {
-        temp_v1->m_head.m_next = temp_a1_2;
-        temp_a1_2->m_prev = &temp_v1->m_head;
-    } else {
-        temp_v1->m_head.m_prev->m_next = temp_a1_2;
-        temp_a1_2->m_prev = temp_v1->m_head.m_prev;
-    }
-    temp_a1_2->m_next = &temp_v1->m_head;
-    temp_v1->m_head.m_prev = temp_a1_2;
-    temp_v1->m_num = temp_v1->m_num + 1;
+    self->m_queueList.push_back(stack);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_002120AC);
-#endif
 
 extern "C" void func_00212330(ScrMan *arg0, ScrBindRec *arg1, int arg2, int arg3)
 {
