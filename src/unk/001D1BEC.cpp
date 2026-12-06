@@ -294,7 +294,24 @@ extern "C" void func_001D25E4(GamMan *arg0, int arg1)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D2724);
+extern "C" void func_001D2724(GamMan *arg0, unsigned int arg1, int arg2)
+{
+    switch (arg1) {
+    case 0:
+        arg0->m_sysFlg |= 0x02000000;
+        break;
+    case 1:
+        arg0->m_sysFlg |= 0x04000000;
+        break;
+    case 6:
+        arg0->m_sysFlg |= 0x08000000;
+        break;
+    case 7:
+        arg0->m_sysFlg |= 0x10000000;
+        break;
+    }
+    getMagScene(&D_006E9840)->func_0013FB3C(arg1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D27DC);
 
