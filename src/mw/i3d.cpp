@@ -64,6 +64,7 @@ extern float D_002DB630;
 /* The EE zero register supplies all 128 bits of the store. */
 register u_long128 i3dZeroQuadword PS2_REG("$0");
 #endif
+extern const I3dVector D_003026B0;
 extern const I3dVector D_003026C0;
 extern void func_0021B740(int theOut[4], const I3dVector theIn);
 extern void func_0021B790(int theOut[4], const I3dVector theIn, const I3dVector theScale);
@@ -955,7 +956,6 @@ unsigned long long *func_0021B7C8(unsigned long long *thePacket, const I3dVector
 
 // NON_MATCHING: 6/49 differ, 6 edits
 #ifdef NON_MATCHING
-extern const I3dVector D_003026B0;
 extern const unsigned long long D_00302850;
 unsigned long long *func_0021B860(unsigned long long *thePacket, const I3dVector theVertex0,
                                   const I3dVector theVertex1, const I3dVector theUv0,
@@ -1017,7 +1017,16 @@ unsigned long long *func_0021BFE8(unsigned long long *thePacket, const I3dVector
     return func_0021B4D0(thePacket, 3, 0x10, 0) + 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C068);
+unsigned long long *func_0021C068(unsigned long long *thePacket, const I3dVector theVertex,
+                                  const I3dVector theTexture, const I3dVector theColor)
+{
+    thePacket[2] = 0x30A8400000008001ULL;
+    thePacket[3] = 0x513;
+    func_002372D0((float *)&thePacket[4], theTexture);
+    func_0021B790((int *)&thePacket[6], theColor, D_003026B0);
+    func_0021B740((int *)&thePacket[8], theVertex);
+    return func_0021B4D0(thePacket, 4, 0x10, 0) + 8;
+}
 
 void func_0021C100(const float *theVector)
 {
