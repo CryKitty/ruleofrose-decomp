@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_00224D88(unsigned long long [12]);
 extern int func_00223878(I3dRenderStage *, I3dDraw *);
 extern void func_00224878(I3dPacketState *, unsigned int, I3dPacketState *);
 extern void *func_0021F1F8(I3dDraw *);
@@ -702,7 +703,19 @@ unsigned long long *func_0021B260(I3dRenderNode *theNode, unsigned int theIndex)
     return slots[theIndex];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B288);
+int func_0021B288(I3dRenderNode *theNode)
+{
+    register unsigned int i PS2_REG("$16") = 0;
+    register I3dRenderNode *node PS2_REG("$17") = theNode;
+    register unsigned int count PS2_REG("$18") = theNode->m_unk28;
+
+    for (; i < count; ++i) {
+        if (node->m_unk14[i] != 0) {
+            func_00224D88(node->m_unk10[i]);
+        }
+    }
+    return 0;
+}
 
 void func_0021B300(I3dRenderNodeParams *theParams)
 {
