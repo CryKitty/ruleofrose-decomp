@@ -69,10 +69,37 @@ for env in "$ST"/*.env; do
   [ -n "$h" ] || h=$(echo "$terms" | awk -v w="ror-wt-$name" '$1 == w' | sort -k3 -n -r | awk '{print $2; exit}')
   n=$(echo "$terms" | awk -v w="ror-wt-$name" '$1 == w' | grep -c . || true)
   [ "${n:-0}" -le 1 ] || echo "$name: $n agent terminals in ror-wt-$name; using $h (close the others: orca terminal close)"
+  # After a reboot the agents' terminals are gone: with --start, a worker
+  # that is not paused gets a new one (its AGENT, and its PRIMARY model)
+  st=$(sed -n "s/^STATUS='\(.*\)'$/\1/p" "$env"); ag=$(sed -n "s/^AGENT='\(.*\)'$/\1/p" "$env")
+  if [ -z "$h" ] && [ -n "$START" ] && [ "$st" != paused ] && [ -n "$ag" ] && [ -d "../ror-wt-$name" ]; then
+    wtp=$(cd "../ror-wt-$name" && pwd -W 2>/dev/null || pwd)
+    extra=""; [ "$ag" = opencode ] && extra="--model opencode/deepseek-v4.1-flash-free"
+    h=$(orca agent launch --agent "$ag" --worktree "path:$wtp" --surface terminal $extra --json 2>/dev/null |
+        sed -n 's/.*"handle": "\(term_[^"]*\)".*/\1/p' | head -1)
+    if [ -n "$h" ]; then
+      echo "$name: new $ag terminal $h"
+      sed -i "s/^HANDLE=.*/HANDLE='$h'/" "$env"
+      prim=$(sed -n "s/^PRIMARY='\(.*\)'$/\1/p" "$env")
+      if [ "$ag" = antigravity ] && [ -n "$prim" ]; then
+        sleep 20; MSYS_NO_PATHCONV=1 sh tools/orca/switch_model.sh "$name" "$prim" high >/dev/null 2>&1 || true
+      fi
+      sleep 10
+    fi
+  fi
   if [ -z "$h" ]; then echo "$name: no agent terminal in ror-wt-$name (launch one: orca agent launch ...)"; continue; fi
   sed -i "s/^HANDLE=.*/HANDLE='$h'/" "$env"
   args=$(sed -n "s/^LOOPARGS='\(.*\)'$/\1/p" "$env")
-  [ -n "$args" ] || args="--loop"
+  # a paused worker, or one without a batch loop (Neon's header loop and
+  # OpenCode's debt loop are tick.py's), gets no next_batch.sh loop
+  skip=""
+  [ "$st" = paused ] && skip=1
+  [ -z "$args" ] && skip=1
+  [ "$name" = opencode ] && skip=1
+  if [ -n "$skip" ]; then
+    echo "$name: $h (no batch loop: ${st:-?}${args:+, loop args kept})"
+    continue
+  fi
   cmd="sh tools/orca/next_batch.sh $name $args --new"
   if [ -n "$START" ]; then
     nohup sh -c "$cmd > $ST/$name-loop.log 2>&1" >/dev/null 2>&1 &
