@@ -333,7 +333,14 @@ extern "C" void func_001D2A14(GamMan *arg0, unsigned int arg1, GamVec3 *arg2)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D2AAC);
+extern "C" int func_001D2AAC(GamMan *arg0, unsigned int arg1)
+{
+    unsigned int idx = arg1 & 0x1FF;
+    if (idx >= 0x80) {
+        return 0;
+    }
+    return arg0->m_achrTbl[idx] != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D2ADC);
 
