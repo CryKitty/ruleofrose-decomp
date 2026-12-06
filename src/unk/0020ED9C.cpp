@@ -296,14 +296,13 @@ extern "C" void func_0020F788(ScrMan *arg0)
     func_002144C4(D_007B4DD0);
 }
 
-// NON_MATCHING: 342/360 differ, 16 relocs differ (size 0x5A0, game 0x5A8), 6 edits
+// NON_MATCHING: 335/361 differ, 16 relocs differ (size 0x5A4, game 0x5A8), 8 edits
 #ifdef NON_MATCHING
 extern "C" void func_0020F98C(ScrMan *arg0)
 {
     if (arg0->m_flags & 1) return;
     {
         ScrCtxList *pending = &arg0->m_doneList;
-        ScrCtxList *active = &arg0->m_queueList;
         if (pending->m_used.m_num != 0) {
             func_0020F4FC(arg0);
             if (pending->m_used.m_num != 0) {
@@ -316,19 +315,19 @@ extern "C" void func_0020F98C(ScrMan *arg0)
                     pending->m_free.m_head.m_prev = last;
                     last->m_next = &pending->m_free.m_head;
                     pending->m_free.m_num += used->m_num;
+                    used->m_head.m_next = &used->m_head;
                     used->m_num = 0;
                     used->m_head.m_prev = &used->m_head;
-                    used->m_head.m_next = &used->m_head;
-                    active = &arg0->m_queueList;
                 }
             }
         }
+        ScrCtxList *active = &arg0->m_queueList;
         if (active->m_used.m_num != 0) {
             ScrCtxChain *used = &arg0->m_queueList.m_used;
             ScrCtxList::iterator it;
             ScrCtxList::iterator end;
             it = active->begin();
-            end = active->end();
+            end = ScrCtxList::iterator(&arg0->m_queueList.m_used.m_head);
             for (; it != end; ++it) {
                 ScrCtx *data = &*it;
                 int kind = data->m_id >> 30;
@@ -337,7 +336,7 @@ extern "C" void func_0020F98C(ScrMan *arg0)
                 case 1: arg0->m_slot1->push_back(*data); break;
                 case 2: arg0->m_slot2->push_back(*data); break;
                 }
-                int id = data->m_trgId;
+                int id = (*it).m_trgId;
                 if (id) func_001E0C2C(getGamTrg(&D_007812C0), 3, id, 0x02000000);
             }
             if (active->m_used.m_num != 0 && used->m_num != 0) {
