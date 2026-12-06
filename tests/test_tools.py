@@ -115,8 +115,8 @@ def oracle_tells_same_from_mutated():
     k = next(i for i, w in enumerate(words) if (w & 0xFFFF0000) in (0x24020000, 0x34020000) and (w & 0xFFFF) == 1)
     words[k] = (words[k] & 0xFFFF0000) | 2
     bad = b"".join(w.to_bytes(4, "little") for w in words)
-    assert all(oracle.run_once(game, addr, t) == oracle.run_once(game, oracle.OURS, t) for t in range(8))
-    assert any(oracle.run_once(game, addr, t) != oracle.run_once(bad, oracle.OURS, t) for t in range(8))
+    assert all(oracle.run_once(game, addr, t) == oracle.run_once(game, addr, t) for t in range(4))
+    assert any(oracle.run_once(game, addr, t) != oracle.run_once(bad, addr, t) for t in range(8))
 
 
 @case

@@ -14,10 +14,15 @@ same random inputs: arguments pointing into random memory, random floats in
 $f12-$f15, and compares what comes out: $v0/$v1, $f0/$f1 and every byte of
 that memory.
 
-Only self-contained functions qualify: no call (jal/jalr), no global address
-(%hi/%lo, $gp) and no relocation in our object, so that each runs alone. An
-EE-only instruction the emulator does not know (MMI, lq/sq, VU0) makes it
-"unsupported". Results: build/oracle.tsv (same / different / unsupported /
+Both run at the game's address of the function with the game's load image
+(code, .rodata, .data; .bss zero) in memory, ours linked against the game's
+symbols as match.py links it, so globals read and write the same places.
+Calls are not followed: a jump outside the function is a call, recorded
+(target, $a0-$a3, $f12) and answered with 0, and both must make the same
+calls in the same order (2026-12-06: before, 266 of 300 near misses were left
+out for calling something). An EE-only instruction the emulator does not know
+(MMI, lq/sq, VU0) makes it "unsupported"; a symbol our object needs that the
+game's symbol lists lack, "skipped". Results: build/oracle.tsv (same / different / unsupported /
 skipped and why); 'same' over all trials is evidence, not proof.
 """
 import argparse
@@ -28,7 +33,7 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 from elftools.elf.relocation import RelocationSection
-from unicorn import Uc, UcError, UC_ARCH_MIPS, UC_MODE_MIPS64, UC_MODE_LITTLE_ENDIAN, UC_PROT_ALL
+from unicorn import Uc, UcError, UC_ARCH_MIPS, UC_MODE_MIPS64, UC_MODE_LITTLE_ENDIAN, UC_PROT_ALL, UC_HOOK_CODE
 from unicorn import mips_const as M
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,9 +43,10 @@ import permute_queue  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build/oracle.tsv"
 OURS = 0x00800000                     # where our version runs
-BUF, NBUF, BUFSZ = 0x01000000, 8, 0x4000
-STACK = 0x02000000
-RA = 0x03000000
+BUF, NBUF, BUFSZ = 0x04000000, 8, 0x4000
+STACK = 0x05000000
+RA = 0x06000000
+GAME_LO, GAME_HI = 0x00100000, 0x02000000   # the game's memory (load image, .bss)
 ARGS = [M.UC_MIPS_REG_4, M.UC_MIPS_REG_5, M.UC_MIPS_REG_6, M.UC_MIPS_REG_7,
         M.UC_MIPS_REG_8, M.UC_MIPS_REG_9, M.UC_MIPS_REG_10, M.UC_MIPS_REG_11]
 FARGS = [getattr(M, f"UC_MIPS_REG_F{n}") for n in (12, 13, 14, 15)]
@@ -82,13 +88,27 @@ def ours(obj, fn):
         return text.data()[lo:hi], rel
 
 
-def run_once(code, at, seed, limit=200000):
-    """{'regs': [...], 'mem': bytes} after running code at address at, or an
-    error string."""
+_IMAGE = None
+
+
+def image():
+    global _IMAGE
+    if _IMAGE is None:
+        _IMAGE = (ROOT / "build/SLUS_214.48.rom").read_bytes()
+    return _IMAGE
+
+
+def run_once(code, at, seed, limit=200000, game_mem=True):
+    """{'regs': [...], 'mem': bytes, 'calls': [...]} after running code at
+    address at (with the game's memory when game_mem), or an error string."""
     rng = random.Random(seed)
     mu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS64 + UC_MODE_LITTLE_ENDIAN)
-    page = at & ~0xFFF
-    mu.mem_map(page, ((at + len(code) - page) | 0xFFF) + 1, UC_PROT_ALL)
+    if game_mem and GAME_LO <= at < GAME_HI:
+        mu.mem_map(GAME_LO, GAME_HI - GAME_LO, UC_PROT_ALL)
+        mu.mem_write(match.BASE, image())
+    else:
+        page = at & ~0xFFF
+        mu.mem_map(page, ((at + len(code) - page) | 0xFFF) + 1, UC_PROT_ALL)
     mu.mem_write(at, code)
     mu.mem_map(BUF, NBUF * BUFSZ, UC_PROT_ALL)
     # four kinds of input in turn: random memory; every argument at one
@@ -117,6 +137,28 @@ def run_once(code, at, seed, limit=200000):
             mu.reg_write(r, bits)
         except UcError:
             pass
+    calls = []
+    lo, hi = at, at + len(code)
+
+    def on_code(uc, addr, size, _):
+        # a jump outside the function: a call (or a tail call). Record it,
+        # answer 0, and go back to the return address.
+        if (lo <= addr < hi) or addr == RA:
+            return
+        args = tuple(uc.reg_read(r) & 0xFFFFFFFF for r in ARGS[:4])
+        calls.append((addr, args))
+        if len(calls) > 2000:
+            uc.emu_stop()
+            return
+        for r in (M.UC_MIPS_REG_2, M.UC_MIPS_REG_3):
+            uc.reg_write(r, 0)
+        try:
+            uc.reg_write(M.UC_MIPS_REG_F0, 0)
+        except UcError:
+            pass
+        uc.reg_write(M.UC_MIPS_REG_PC, uc.reg_read(M.UC_MIPS_REG_31))
+
+    mu.hook_add(UC_HOOK_CODE, on_code)
     try:
         mu.emu_start(at, RA, count=limit)
     except UcError as e:
@@ -129,7 +171,53 @@ def run_once(code, at, seed, limit=200000):
             regs.append(mu.reg_read(r))
         except UcError:
             regs.append(None)
-    return {"regs": regs, "mem": bytes(mu.mem_read(BUF, NBUF * BUFSZ))}
+    out = bytes(mu.mem_read(BUF, NBUF * BUFSZ))
+    if game_mem and GAME_LO <= at < GAME_HI:
+        g = bytes(mu.mem_read(GAME_LO, GAME_HI - GAME_LO))
+        # the function's own code differs between the two versions: not data
+        out += g[:at - GAME_LO] + g[hi - GAME_LO:]
+    return {"regs": regs, "mem": out, "calls": calls}
+
+
+def linked(name, obj, fn):
+    """Our function's bytes as the linker writes them at the game's address
+    of the function (match.py's link), (address, bytes), or a reason."""
+    with open(obj, "rb") as f:
+        elf = ELFFile(f)
+        syms = match.link_symbols()[0]
+        rng = match.ranges(name)
+        text = elf.get_section_by_name(".text")
+        data = bytearray(text.data())
+        fns = match.functions(elf)
+        orig = match.original_functions(name)
+        start = rng[".text"][0]
+        if orig is None or len(orig) != len(fns):
+            orig = [(None, None)] * len(fns)
+        # each function of the object at the game's address of its name (the
+        # symbol lists), else at its index's address: sizes differ between a
+        # NON_MATCHING build and the game, so counting would drift (mw/i3d)
+        spans = [(off, size, syms.get(fname, addr if addr is not None else start + off), fname)
+                 for (off, size, fname, _), (addr, _) in zip(fns, orig)]
+
+        def place(sec, off):
+            if sec == ".text":
+                return next((a + off - o for o, n, a, _ in spans if o <= off < o + n), rng[".text"][0] + off)
+            return rng[sec][0] + off if sec in rng else None
+
+        def text_name(off):
+            return next((fname for o, n, _, fname in spans if o <= off < o + n), ".text")
+
+        relocs = match.link(elf, ".text", bytes(data), place, syms, text_name, set())
+        span = next(((o, n, a) for o, n, a, fname in spans if fname == fn), None)
+        if span is None:
+            return "not in our object"
+        o, n, a = span
+        for off, rr in relocs.items():
+            if o <= off < o + n:
+                if rr.word is None:
+                    return f"unresolved: {rr.label}"
+                data[off:off + 4] = rr.word.to_bytes(4, "little")
+        return a, bytes(data[o:o + n])
 
 
 def returns(name, fn):
@@ -155,20 +243,22 @@ def check(name, fn, obj, trials):
     if o is None:
         return "skipped", "no original"
     addr, game, asm = o
-    if re.search(r"\b(jal|jalr)\b|%hi|%lo|\$gp|\$28", asm):
-        return "skipped", "calls or globals (not self-contained)"
-    mine = ours(obj, fn)
-    if mine is None:
-        return "skipped", "not in our object"
-    code, rel = mine
-    if rel:
-        return "skipped", f"{rel} relocations in ours"
+    mine = linked(name, obj, fn)
+    if isinstance(mine, str):
+        return "skipped", mine
+    at, code = mine
+    if at != addr:
+        return "skipped", f"our function lands at {at:08X}, the game's at {addr:08X}"
     ret = returns(name, fn)
     keep = {"void": [], "int": [0], "wide": [0, 1], "float": [2]}[ret]
     for t in range(trials):
-        a, b = run_once(game, addr, t), run_once(code, OURS, t)
+        a, b = run_once(game, addr, t), run_once(code, addr, t)
         if isinstance(a, str) or isinstance(b, str):
             return "unsupported", (a if isinstance(a, str) else b)[:80]
+        if a["calls"] != b["calls"]:
+            k = next((i for i, (x, y) in enumerate(zip(a["calls"], b["calls"])) if x != y),
+                     min(len(a["calls"]), len(b["calls"])))
+            return "different", f"trial {t}: call {k} differs (game {len(a['calls'])} calls, ours {len(b['calls'])})"
         if a["mem"] != b["mem"]:
             return "different", f"trial {t}: memory differs"
         if any(a["regs"][k] != b["regs"][k] for k in keep):
