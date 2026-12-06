@@ -356,7 +356,15 @@ extern "C" int func_0017FA5C(SndMan *arg0, int arg1, int arg2)
     }
 }
 
+// NON_MATCHING: 10/12 differ (size 0x30, game 0x34), 3 edits
+#ifdef NON_MATCHING
+extern "C" void func_0017FA90(SndMan *arg0, int arg1)
+{
+    (arg1 < 0x20 ? arg0->m_unk24[0] : arg0->m_unk24[1]) |= (1 << arg1);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FA90);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017FAC4);
 
