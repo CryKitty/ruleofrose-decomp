@@ -2,6 +2,8 @@
 #include "sdk/string.h"
 #include "game/gamman.h"
 #include "unk/0020ED9C.h"
+#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
+extern "C" int X_func_00213ADC(...) asm("func_00213ADC");
 
 extern const char D_00301710[];
 extern ScrBlock80 D_002D9C08[];
@@ -1786,8 +1788,6 @@ extern "C" int func_00213C6C(ScrMan *manager, unsigned int id, ScrCtxNode **foun
     return 0;
 }
 
-// NON_MATCHING: 1/36 differ, 1 edits
-#ifdef NON_MATCHING
 extern "C" int func_00213D00(ScrMan *manager, unsigned int id, int arg)
 {
     switch ((int)(id >> 30)) {
@@ -1806,9 +1806,6 @@ extern "C" int func_00213D00(ScrMan *manager, unsigned int id, int arg)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213D00);
-#endif
 
 extern "C" int func_00213D90(ScrMan *arg0, const char *arg1, ScrCtxNode **arg2)
 {
