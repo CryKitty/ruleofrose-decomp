@@ -2,7 +2,7 @@
 # Get the worker setup going again after a pause, a reboot or a power cut.
 #
 #   tools/orca/resume.sh            # check and repair; print the loop commands
-#   tools/orca/resume.sh --start    # and start the loops (logs in build/workers/<name>-loop.log)
+#   tools/orca/resume.sh --start    # and start the loops and tick.py (after a reboot: the only command)
 #
 # 1. Docker: started (Windows: Docker Desktop) and waited for.
 # 2. A merge left half done: a merge.lock with no merge running is removed,
@@ -81,3 +81,16 @@ for env in "$ST"/*.env; do
     echo "$name: $h -> $cmd"
   fi
 done
+
+# 6. tick.py: it restarts the progress panel, the header loops of workers
+#    with open tasks, OpenCode's debt loop, and loops stopped on a quota or
+#    a stale handle (after a reboot this script is the only thing to run).
+if [ -n "$START" ]; then
+  if powershell -NoProfile -Command "Get-CimInstance Win32_Process | ForEach-Object { (\$_.CommandLine -replace '[\r\n]+', ' ') }" 2>/dev/null |
+       grep -v ' -c ' | grep -q 'tick.py.*--loop'; then
+    echo "tick.py: already running"
+  else
+    nohup "$PY" tools/orca/tick.py --loop 600 >> "$ST/tick-loop.out" 2>&1 &
+    echo "tick.py: started (panel http://127.0.0.1:8765, header and debt loops)"
+  fi
+fi
