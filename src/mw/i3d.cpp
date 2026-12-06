@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const unsigned long long D_00302858;
 extern void func_0022F8D0(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
 extern void func_0022F9D8(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
 extern const unsigned short *func_00230380(const I3mNode *, const float *, float);
@@ -1020,7 +1021,24 @@ unsigned long long *func_0021B860(unsigned long long *thePacket, const I3dVector
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B860);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B928);
+unsigned long long *func_0021B928(unsigned long long *thePacket, const I3dVector theVertex0,
+                                  const I3dVector theVertex1, const I3dVector theVertex2,
+                                  const I3dVector theColor)
+{
+    register unsigned long long registers PS2_REG("$15") = 0x5551;
+    register const unsigned long long *tagAddress PS2_REG("$14");
+    register unsigned long long tag PS2_REG("$15");
+
+    thePacket[3] = registers;
+    tagAddress = &D_00302858;
+    tag = *tagAddress;
+    thePacket[2] = tag;
+    func_0021B790((int *)&thePacket[4], theColor, D_003026C0);
+    func_0021B740((int *)&thePacket[6], theVertex0);
+    func_0021B740((int *)&thePacket[8], theVertex1);
+    func_0021B740((int *)&thePacket[10], theVertex2);
+    return func_0021B4D0(thePacket, 5, 0x10, 0) + 10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B9D0);
 
