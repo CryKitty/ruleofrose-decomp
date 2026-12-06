@@ -5589,7 +5589,22 @@ unsigned short func_00230378(const I3mTrack *theTrack)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230380);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230470);
+void func_00230470(float *theOut, const float *a, const float *b)
+{
+    float ay = a[1];
+    float bz = b[2];
+    float az = a[2];
+    float by = b[1];
+    float aw = a[3];
+    float bx = b[0];
+    float bw = b[3];
+    float ax = a[0];
+
+    theOut[0] = ((ay * bz - az * by) + aw * bx) + ax * bw;
+    theOut[1] = ((az * bx - ax * bz) + aw * by) + ay * bw;
+    theOut[2] = ((ax * by - ay * bx) + aw * bz) + az * bw;
+    theOut[3] = ((aw * bw - ax * bx) - ay * by) - az * bz;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002304E8);
 
