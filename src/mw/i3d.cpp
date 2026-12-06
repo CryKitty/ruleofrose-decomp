@@ -857,7 +857,44 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003026C0);
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003026D0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B600);
+unsigned long long *func_0021B600(unsigned long long *thePacket, unsigned int theMode)
+{
+    unsigned long long value = 0;
+
+    if (theMode != 0) {
+        switch (theMode) {
+        case 1:
+            value = 0x40;
+            break;
+        case 2:
+            value = 0;
+            break;
+        case 16:
+            value = 0x44;
+            break;
+        case 17:
+            value = 0x48;
+            break;
+        case 18:
+            value = 0x42;
+            break;
+        case 32:
+            value = 0x54;
+            break;
+        case 33:
+            value = 0x58;
+            break;
+        case 34:
+            value = 0x52;
+            break;
+        case 35:
+        default:
+            break;
+        }
+        return func_0021B550(thePacket, 0x42, value);
+    }
+    return thePacket;
+}
 
 unsigned long long *func_0021B698(unsigned long long *thePacket)
 {
