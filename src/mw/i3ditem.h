@@ -264,6 +264,7 @@ typedef struct I3dPacketCall {
 typedef struct I3dPacketPrint {
     I3dPacketCommand m_command;
     const char *m_format;
+    unsigned char m_pad14[0xC];
 } I3dPacketPrint;
 
 typedef struct I3dPacketCallback {
