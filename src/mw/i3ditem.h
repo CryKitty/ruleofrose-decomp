@@ -164,6 +164,12 @@ typedef struct I3cRoot {
     const char **m_groupNames;
 } I3cRoot;
 
+typedef struct I3cTreeNode {
+    unsigned short m_countAndFlags;
+    unsigned char m_pad02[6];
+    unsigned int m_dataOffset;
+} I3cTreeNode;
+
 typedef struct I3dClut {
     I3dTextureResource m_resource;
     unsigned int m_unk10;

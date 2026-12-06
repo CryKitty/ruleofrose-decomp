@@ -4345,7 +4345,31 @@ int func_0022BA20(const void *theData)
     return __builtin_memcmp(theData, "I3D_I3C", sizeof("I3D_I3C")) != 0 ? 3 : 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BA50);
+void func_0022BA50(I3cTreeNode *theNode, unsigned int theBase)
+{
+    unsigned int offset = theNode->m_dataOffset;
+    unsigned short count = theNode->m_countAndFlags;
+
+    if (offset < theBase) {
+        if (offset == (unsigned int)-1) {
+            theNode->m_dataOffset = 0;
+            offset = 0;
+        }
+        if (offset != 0) {
+            theNode->m_dataOffset = offset + theBase;
+        }
+    }
+
+    if (count != 0 && !(count & 0x8000)) {
+        register unsigned int dataAddress PS2_REG("$4") = theNode->m_dataOffset;
+        I3cTreeNode *children = (I3cTreeNode *)(__SIZE_TYPE__)dataAddress;
+        int index;
+
+        for (index = 0; index < count; ++index) {
+            func_0022BA50(&children[index], theBase);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BAE8);
 
