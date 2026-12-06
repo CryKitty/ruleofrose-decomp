@@ -81,7 +81,7 @@ ENDED=""; RESUME=""; WINDOW=""
 ZERO=0; FZERO=0; DROPPED=""; SINCE_NEW=0; AGENT=""; PRIMARY=""; RESERVE=""; ON_RESERVE=""
 # shellcheck disable=SC1090
 [ -f "$ENV" ] && . "./$ENV"
-NEWFILE=""; MAX=30; MIN=0; NAMES=20; BUDGET=0; TRIES=5; NEW=""; MERGE=1; DRY=""; WATCH=""; LOOP=""; ROUND=""
+TIER=""; NEWFILE=""; MAX=30; MIN=0; NAMES=20; BUDGET=0; TRIES=5; NEW=""; MERGE=1; DRY=""; WATCH=""; LOOP=""; ROUND=""
 while [ $# -gt 0 ]; do
   case $1 in
     --handle) HANDLE=$2; shift ;;
@@ -95,6 +95,7 @@ while [ $# -gt 0 ]; do
     --tries) TRIES=$2; shift ;;
     --new) NEW=1 ;;
     --retry) RETRY=1 ;;
+    --tier) TIER=$2; shift ;;        # only functions tools/router.py rates so (backlog.py --tier)
     --no-merge) MERGE="" ;;
     --dry-run) DRY=1 ;;
     --watch) WATCH=1 ;;
@@ -256,6 +257,7 @@ others=$(for e in "$ST"/*.env; do
 [ -n "$NEWFILE" ] && FILE=$NEWFILE
 funcs=""
 R=${RETRY:+--retry $NAME}
+R="$R${TIER:+ --tier $TIER}"
 # shellcheck disable=SC2086
 # Near the end of a quota window (its usual length from quota.tsv, the
 # minutes from the reset to the next cut), a big batch would be cut: send at

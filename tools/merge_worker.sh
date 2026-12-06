@@ -78,6 +78,22 @@ progress() { "$PY" tools/progress.py | sed -n 2,4p | awk '{b = $5; gsub(",", "",
 
 # Unmerged commits, oldest first.
 COMMITS="$(git cherry "$BRANCH" "wt/$NAME" | sed -n 's/^+ //p')"
+# A commit merged before with its config/rules_check.tsv hunk resolved (see
+# the cherry-pick below) has another patch id, so git cherry lists it again
+# and re-picking it conflicts (2026-12-06, OpenCode's debt commits). Drop a
+# commit when every file it touches, rules_check.tsv aside, is already as
+# it left it on the target branch.
+kept=""
+for c in $COMMITS; do
+  files="$(git show --name-only --format= "$c" | grep -vxF 'config/rules_check.tsv' || true)"
+  # shellcheck disable=SC2086
+  if [ -n "$files" ] && git diff --quiet "$c" "$BRANCH" -- $files 2>/dev/null; then
+    echo "  $(git log -1 --format=%s "$c"): already on $BRANCH; skipped"
+  else
+    kept="$kept $c"
+  fi
+done
+COMMITS="${kept# }"
 if [ -z "$COMMITS" ]; then
   echo "wt/$NAME: nothing new"
 else

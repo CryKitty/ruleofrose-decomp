@@ -131,7 +131,8 @@ def side_loops(dry):
             if not dry:
                 subprocess.Popen([SH, "-c", f"nohup sh tools/orca/header_loop.sh {name} >> build/workers/{name}-headers.log 2>&1 &"], cwd=MAIN)
     if os.path.exists(os.path.join(ST, "opencode.env")) and read_env("opencode").get("STATUS") != "paused" \
-            and not script_alive("debt_loop.sh", "opencode"):
+            and not script_alive("debt_loop.sh", "opencode") \
+            and not script_alive("easy_then_debt.sh", "opencode") and not loop_alive("opencode"):
         log(f"opencode: debt loop not running: started{' (dry run)' if dry else ''}")
         if not dry:
             subprocess.Popen([SH, "-c", "nohup sh tools/orca/debt_loop.sh opencode >> build/workers/opencode-debt.log 2>&1 &"], cwd=MAIN)

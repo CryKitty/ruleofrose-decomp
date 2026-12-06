@@ -81,7 +81,9 @@ def worker_line(name, env):
         if rows:
             p = rows[0].split("\t")
             what = f"alias de {p[2]} ({p[3]}" + (f" → {p[4]})" if len(p) > 4 and p[4] else ")")
-        if st != "paused" and not tick.script_alive("debt_loop.sh", "opencode"):
+        if tick.loop_alive("opencode"):                 # easy functions first (easy_then_debt.sh)
+            what = f"funciones fáciles de {env.get('FILE', '?')} (tools/router.py)"
+        elif st != "paused" and not tick.script_alive("debt_loop.sh", "opencode"):
             return f"  ⚠ opencode: bucle de deuda PARADO ({what})", True
     model = env.get("PRIMARY") or env.get("MODEL", "")
     return f"  {name} [{shown}] {short(what, 60)}" + (f" — {short(model, 22)}" if model and st != "paused" else ""), False
