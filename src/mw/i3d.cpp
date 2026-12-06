@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const unsigned short *func_00230380(const I3mNode *, const float *, float);
+extern int func_00230160(const unsigned short *, I3dVector (*)[3], int, const I3mRoot *, float);
 extern unsigned long long *func_0021E8F8(unsigned long long *, I3dRenderStage *, const I3dMatrix,
                                          const I3dVector, const I3dVector, const I3dVector);
 extern void func_0022F358(I3dVector (*)[3], int, const I3dVector (*)[3], const float *);
@@ -6081,7 +6083,26 @@ float func_0022E958(void *theRoot)
     return root->m_unk18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022E960);
+void func_0022E960(void *theRoot, I3dVector (*theOut)[3], int theFlags, float theTime)
+{
+    const I3mRoot *root = (const I3mRoot *)theRoot;
+    unsigned short count = root->m_nodeCount;
+
+    if (count != 0) {
+        I3dVector (*posture)[3] = theOut;
+        int remaining = count;
+        int index = 0;
+
+        do {
+            const unsigned short *keyframe;
+
+            --remaining;
+            keyframe = func_00230380(&root->m_nodes[index++], root->m_unk24, theTime);
+            func_00230160(keyframe, posture, theFlags, root, theTime);
+            ++posture;
+        } while (remaining != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EA08);
 
