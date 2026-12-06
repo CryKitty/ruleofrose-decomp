@@ -98,7 +98,7 @@ def image():
     return _IMAGE
 
 
-def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None):
+def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None, data=(), skip=()):
     """{'regs': [...], 'mem': bytes, 'calls': [...]} after running code at
     address at (with the game's memory when game_mem), or an error string."""
     rng = random.Random(seed)
@@ -106,6 +106,8 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None):
     if game_mem and GAME_LO <= at < GAME_HI:
         mu.mem_map(GAME_LO, GAME_HI - GAME_LO, UC_PROT_ALL)
         mu.mem_write(match.BASE, image())
+        for daddr, dbytes in data:          # our own .rodata, where our build puts it
+            mu.mem_write(daddr, dbytes)
     else:
         page = at & ~0xFFF
         mu.mem_map(page, ((at + len(code) - page) | 0xFFF) + 1, UC_PROT_ALL)
@@ -148,8 +150,20 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None):
             return
         # an address in the stack (&local) depends on the frame size, which
         # differs between versions: compared as 'some stack address'
-        args = tuple("stack" if STACK <= v < STACK + 0x10000 else v
-                     for v in (uc.reg_read(r) & 0xFFFFFFFF for r in ARGS[:4]))
+        # an address in the game's memory (a string or table in .rodata) is
+        # compared by what it points to: a NON_MATCHING build lays .rodata
+        # out differently (scePrintf's format string moved, 2026-12-06)
+        def norm(v):
+            if STACK <= v < STACK + 0x10000:
+                return "stack"
+            if GAME_LO <= v < GAME_HI and not (lo <= v < hi):
+                try:
+                    raw = bytes(uc.mem_read(v, 32))
+                except UcError:
+                    return v
+                return ("mem", raw.split(b"\0", 1)[0] if b"\0" in raw[:31] else raw)
+            return v
+        args = tuple(norm(uc.reg_read(r) & 0xFFFFFFFF) for r in ARGS[:4])
         calls.append((addr, args))
         if len(calls) > 2000:
             uc.emu_stop()
@@ -177,9 +191,12 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None):
             regs.append(None)
     out = bytes(mu.mem_read(BUF, NBUF * BUFSZ))
     if game_mem and GAME_LO <= at < GAME_HI:
-        g = bytes(mu.mem_read(GAME_LO, GAME_HI - GAME_LO))
-        # the function's own code differs between the two versions: not data
-        out += g[:at - GAME_LO] + g[skip_hi - GAME_LO:]
+        g = bytearray(mu.mem_read(GAME_LO, GAME_HI - GAME_LO))
+        # not compared: the function's own code (the two versions differ there)
+        # and each skip range (the file's .rodata, laid out per build)
+        for s_lo, s_hi in [(at, skip_hi)] + list(skip):
+            g[s_lo - GAME_LO:s_hi - GAME_LO] = bytes(s_hi - s_lo)
+        out += bytes(g)
     return {"regs": regs, "mem": out, "calls": calls}
 
 
@@ -221,7 +238,17 @@ def linked(name, obj, fn):
                 if rr.word is None:
                     return f"unresolved: {rr.label}"
                 data[off:off + 4] = rr.word.to_bytes(4, "little")
-        return a, bytes(data[o:o + n])
+        # our .rodata (strings, tables) at its place: our code points into it,
+        # and a NON_MATCHING build lays it out unlike the game's
+        chunks = []
+        ro = elf.get_section_by_name(".rodata")
+        if ro is not None and ".rodata" in rng and ro["sh_size"]:
+            rod = bytearray(ro.data())
+            for off, rr in match.link(elf, ".rodata", bytes(rod), place, syms, text_name, set()).items():
+                if rr.word is not None:
+                    rod[off:off + 4] = rr.word.to_bytes(4, "little")
+            chunks.append((rng[".rodata"][0], bytes(rod)))
+        return a, bytes(data[o:o + n]), chunks
 
 
 LIB_ARITY = {"memset": 3, "memcpy": 3, "memmove": 3, "memcmp": 3, "strcpy": 2, "strcmp": 2, "strncpy": 3,
@@ -292,14 +319,16 @@ def check(name, fn, obj, trials):
     mine = linked(name, obj, fn)
     if isinstance(mine, str):
         return "skipped", mine
-    at, code = mine
+    at, code, ours_data = mine
     if at != addr:
         return "skipped", f"our function lands at {at:08X}, the game's at {addr:08X}"
     ret = returns(name, fn)
     keep = {"void": [], "int": [0], "wide": [0, 1], "float": [2]}[ret]
     for t in range(trials):
         n = max(len(game), len(code))
-        a, b = run_once(game, addr, t, code_len=n), run_once(code, addr, t, code_len=n)
+        skip = [(d_at, d_at + len(d)) for d_at, d in ours_data]
+        a = run_once(game, addr, t, code_len=n, skip=skip)
+        b = run_once(code, addr, t, code_len=n, data=ours_data, skip=skip)
         if isinstance(a, str) or isinstance(b, str):
             return "unsupported", (a if isinstance(a, str) else b)[:80]
         if len(a["calls"]) != len(b["calls"]) or not all(map(same_call, a["calls"], b["calls"])):
