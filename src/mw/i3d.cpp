@@ -6072,7 +6072,30 @@ int func_002350E0(const I3dVector theCapsule, const I3dVector theAxis,
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235128);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235228);
+int func_00235228(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theSphere, float *theNear, float *theFar)
+{
+    float near;
+    float far;
+    int hit = func_00235128(theCapsule, theAxis, theSphere, &near, &far);
+
+    if (!hit) {
+        return 0;
+    }
+    if (theNear) {
+        *theNear = near;
+    }
+    if (theFar) {
+        *theFar = far;
+    }
+    if (near < 0.0f) {
+        if (far < 0.0f) {
+            return 0;
+        }
+        --hit;
+    }
+    return hit;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002352A8);
 
