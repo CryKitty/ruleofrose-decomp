@@ -658,27 +658,23 @@ RESET_AT_STATE;
 #ifdef NON_MATCHING
 extern "C" void func_002107AC(unsigned int arg0, unsigned int arg1, int arg2)
 {
-    if (arg1 == 1) {
-        goto nonnegative;
+    if (arg1 != 1) {
+        if (arg1 == 0 && D_007B4700.m_r[arg0] < 0) {
+            register int delta PS2_REG("$3") = D_007B4780;
+            delta -= D_007B47D0;
+            int result = (short)(arg2 * 4) + delta;
+            delta = 0x80000000;
+            D_007B47C0 = (result + 0x8164) | delta;
+        }
+    } else {
+        if (D_007B4700.m_r[arg0] >= 0) {
+            register int delta PS2_REG("$3") = D_007B4780;
+            delta -= D_007B47D0;
+            int result = (short)(arg2 * 4) + delta;
+            delta = 0x80000000;
+            D_007B47C0 = (result + 0x8164) | delta;
+        }
     }
-    if (arg1 != 0) {
-        return;
-    }
-    if (D_007B4700.m_r[arg0] < 0) {
-        goto takeBranch;
-    }
-    return;
-
-nonnegative:
-    if (D_007B4700.m_r[arg0] < 0) {
-        return;
-    }
-takeBranch:
-    register int delta PS2_REG("$3") = D_007B4780;
-    delta -= D_007B47D0;
-    int result = (short)(arg2 * 4) + delta;
-    delta = 0x80000000;
-    D_007B47C0 = (result + 0x8164) | delta;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_002107AC);
