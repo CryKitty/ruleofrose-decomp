@@ -113,6 +113,8 @@ def main():
     ap.add_argument("--skipped", action="store_true", help="also list functions a worker skipped")
     ap.add_argument("--retry", metavar="WORKER",
                     help="only functions other workers skipped and WORKER has not (a second try)")
+    ap.add_argument("--tier", choices=("easy", "medium", "hard"),
+                    help="only functions tools/router.py rates so (build/router.tsv; run it first)")
     args = ap.parse_args()
     exclude = {e.strip() for e in args.exclude.split(",") if e.strip()}
     by = skipped_by()
@@ -121,6 +123,15 @@ def main():
     # (2026-12-02: a whole Codex batch of VU0 functions came back empty)
     skip |= skipped() - set(by)
 
+    tiers = None
+    if args.tier:                  # tools/router.py's difficulty tiers
+        tiers = {}
+        rt = ROOT / "build/router.tsv"
+        if rt.exists():
+            for ln in rt.read_text(encoding="utf8").splitlines():
+                q = ln.split("	")
+                if len(q) >= 4 and not ln.startswith("#"):
+                    tiers[(q[0], q[1])] = q[3]
     files = [args.file] if args.file else sorted(
         str(p.relative_to(ROOT / "src").with_suffix("")).replace("\\", "/") for p in (ROOT / "src").rglob("*.cpp"))
     rows = {}                      # file -> [(insns, name, nm)]
@@ -134,6 +145,8 @@ def main():
                 if args.retry in by.get((f, name), {args.retry}):
                     continue
             elif (f, name) in skip:
+                continue
+            if tiers is not None and tiers.get((f, name)) != args.tier:
                 continue
             if n is not None and args.min <= n <= args.max and (args.nonmatching or args.retry or not nm):
                 rows.setdefault(f, []).append((n, name, nm))
