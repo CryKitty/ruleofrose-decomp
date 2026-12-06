@@ -216,6 +216,91 @@ def parses(text):
         return False
 
 
+def parse_error_line(text):
+    """The 1-based line where pycparser stops on text, or None."""
+    from perm_pycparser import c_parser
+    try:
+        c_parser.CParser().parse(text)
+        return None
+    except Exception as e:
+        m = re.search(r":(\d+):\d+:", str(e))
+        return int(m.group(1)) if m else None
+
+
+IGNORED = []    # statements of the target that pycparser cannot read (keep_parsable)
+
+
+def ignore_unparsable(prefix, func, tries=8):
+    """The target function with the statements pycparser refuses replaced by
+    an empty statement, as long as that makes it parse (R35: 37 near misses
+    were refused for some C++ in one line: a reference, a method call); the
+    statements go to IGNORED, and prepare() wraps them in PERM_IGNORE so
+    the permuter leaves them as they are and randomizes the rest. None when
+    it cannot be made to parse (a line that is not a whole statement)."""
+    base = prefix.count("\n") + (1 if prefix else 0)
+    lines = func.split("\n")
+    found = []
+    for _ in range(tries):
+        trial = "\n".join(lines)
+        if parses(prefix + ("\n" if prefix else "") + trial):
+            IGNORED[:] = found
+            return trial
+        n = parse_error_line(prefix + ("\n" if prefix else "") + trial)
+        if n is None:
+            return None
+        k = n - 1 - base
+        if not 0 < k < len(lines) - 1:
+            return None
+        stmt = lines[k].strip()
+        # only a whole statement on its own line: balanced, ends in ';', no block
+        if not stmt.endswith(";") or "{" in stmt or "}" in stmt or stmt.count("(") != stmt.count(")") \
+                or stmt.startswith(("if", "for", "while", "switch", "return;", "case", "default")):
+            return None
+        found.append(stmt)
+        lines[k] = lines[k][:len(lines[k]) - len(lines[k].lstrip())] + ";"
+    return None
+
+
+def restore_ignored(base, fn):
+    """keep_parsable left an empty statement where each IGNORED one was (so
+    pycparser could read the rest); put them back, in order, in the target."""
+    if not IGNORED:
+        return base
+    m = re.search(rf"^[^\n;{{}}]*\b{re.escape(fn)}\s*\([^;{{]*\)\s*\{{", base, re.M)
+    if not m:
+        return base
+    head, tail = base[:m.start()], base[m.start():]
+    lines = tail.split("\n")
+    todo = list(IGNORED)
+    for k, ln in enumerate(lines):
+        if todo and ln.strip() == ";":
+            lines[k] = ln[:len(ln) - len(ln.lstrip())] + todo.pop(0)
+    return head + "\n".join(lines)
+
+
+def wrap_ignored(base, fn):
+    """prepare(): the IGNORED statements back in, as PERM_IGNORE(...), and the
+    target function in PERM_RANDOMIZE(...) (with a PERM macro in it the
+    permuter only randomizes inside PERM_RANDOMIZE)."""
+    if not IGNORED:
+        return base
+    m = re.search(rf"^[^\n;{{}}]*\b{re.escape(fn)}\s*\([^;{{]*\)\s*\{{", base, re.M)
+    if not m:
+        return base
+    depth, i = 0, base.index("{", m.end() - 1)
+    while i < len(base):
+        depth += {"{": 1, "}": -1}.get(base[i], 0)
+        if depth == 0:
+            break
+        i += 1
+    func = base[m.start():i + 1]
+    for stmt in IGNORED:
+        func = func.replace(stmt, f"PERM_IGNORE({stmt})", 1)
+    if not func.startswith("PERM_RANDOMIZE("):
+        func = f"PERM_RANDOMIZE({func})"
+    return base[:m.start()] + func + base[i + 1:]
+
+
 def members(body):
     """A class body's top-level members: the text of each declaration up to
     its ';', and each inline function as one item (body included)."""
@@ -831,6 +916,7 @@ def keep_parsable(pre, fn):
         conv[t:t] = list(reversed(helpers))    # a helper's own helpers were added after it
     items = conv
     kept, kept_structs = [], set()
+    IGNORED.clear()
     # size checks of the C++ layouts (STATIC_ASSERT's negative-array
     # typedefs): the flattened C structs may differ in tail padding, and a
     # check is no code; every result is verified byte for byte by work.py
@@ -840,6 +926,12 @@ def keep_parsable(pre, fn):
         trial = "\n".join(kept + [it])
         if parses(trial):
             kept.append(it)
+        elif is_target:
+            fixed = ignore_unparsable("\n".join(kept), it)
+            if fixed is None:
+                return None
+            kept.append(fixed)
+            it = fixed
         elif "struct " in it and "{" in it:
             # a struct the parser refuses for a by-value member whose type
             # did not make it (MagScene's MagLifeBwn m_bwn): that member as
@@ -848,8 +940,6 @@ def keep_parsable(pre, fn):
             if filled != it and parses("\n".join(kept + [filled])):
                 kept.append(filled)
                 it = filled
-        elif is_target:
-            return None
         if kept and kept[-1] is it:
             kept_structs |= set(re.findall(r"\bstruct\s+([A-Za-z_]\w*)\s*\{", it))
     text = "\n".join(kept) + "\n"
@@ -993,14 +1083,16 @@ def prepare(name, fn):
     base = keep_parsable((d / "pre.c").read_text(encoding="utf8", errors="replace"), fn)
     if base is None:
         return None, "the parser rejects the function"
-    base = fill_incomplete(base)
+    base = restore_ignored(fill_incomplete(base), fn)   # the statements as written, for the compile
     (d / "base.c").write_text(base, encoding="utf8", newline="\n")
     (d / "helpers.tsv").write_text("".join(f"{c}\t{m}\n" for c, m in sorted(HELPERS.items())),
                                    encoding="utf8", newline="\n")
     code, out = dock(f"cd /work/{rel} && sh compile.sh base.c -o base.o && echo COMPILED")
     if "COMPILED" not in out:
         return None, f"base.c does not compile as {'C' if is_c(name) else 'C++'}: " + out[-300:]
-    pinned = pin_perms(base, fn)
+    # the compile above used the IGNORED statements as written; the
+    # permuter's copy has them in PERM_IGNORE
+    pinned = pin_perms(wrap_ignored(base, fn), fn)
     if pinned != base:              # after the compile check: the macros are the permuter's
         (d / "base.c").write_text(pinned, encoding="utf8", newline="\n")
     return d, None

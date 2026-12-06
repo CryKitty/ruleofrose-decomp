@@ -67,3 +67,16 @@ comments (`fill_incomplete`, also at the parser filter), `m_pad` offsets,
 no STATIC_ASSERT size checks in Sektor's C, C library prototypes. Left:
 attempts using members their header lacks, base/derived pointer
 conversions (`ACHRstat *` to `ObjStat *`), inline helpers of the headers.
+
+## PERM_IGNORE (2026-12-06)
+
+`keep_parsable` now replaces a target statement pycparser refuses with an
+empty one (up to 8, whole statements on their own line) and `prepare()`
+puts it back as `PERM_IGNORE(stmt)` in a `PERM_RANDOMIZE` function: on 10 of
+the 37 refused near misses, 4 now get past the parser (they then stop on
+undeclared header helpers or C++ constructors). The other refusals stop on
+the function's own signature, which no statement wrapper reaches: a method
+definition (`int MagCharaLoader::func_00142908()`), a template parameter
+(`GamList<ACHRstat *> *`), or a parameter type the converter dropped
+(`MsgWin *`). Next for those: methods as C functions with an explicit
+`this` (and `m_x` as `this->m_x`), template instances as plain structs.
