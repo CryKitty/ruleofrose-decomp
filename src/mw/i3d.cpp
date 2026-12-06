@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const unsigned char D_00301FB8[64];
+extern const unsigned char D_00301FF8[64];
 extern unsigned long long *func_0021E9F8(unsigned long long *, I3dRenderStage *,
                                          const I3dMatrix, const I3dMatrix, const I3dVector);
 extern I3dRenderNode *func_00223270(I3dRenderStage *);
@@ -379,7 +381,26 @@ int func_00219EF8(I3dClut *theClut)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219F18);
+void func_00219F18(const unsigned char theSource[4][64], unsigned char theDestination[4][64])
+{
+    unsigned int block;
+
+    for (block = 0; block < 4; ++block) {
+        const unsigned char *source = theSource[block];
+        unsigned char *destination = theDestination[block];
+        unsigned int index;
+
+        if (!(block & 1)) {
+            for (index = 0; index < 64; ++index) {
+                destination[index] = source[D_00301FB8[index]];
+            }
+        } else {
+            for (index = 0; index < 64; ++index) {
+                destination[index] = source[D_00301FF8[index]];
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00219FB8);
 
