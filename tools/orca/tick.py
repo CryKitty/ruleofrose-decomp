@@ -97,6 +97,46 @@ def loop_alive(name):
     return any(re.search(rf"next_batch(\.{name})?\.sh\"?\s+{name}\b", ln) for ln in out.splitlines())
 
 
+def script_alive(script, name):
+    """Whether tools/orca/<script> <name> runs (the header and debt loops)."""
+    if os.name == "nt":
+        # one line per process: a launching shell's command line has newlines
+        out = run(["powershell", "-NoProfile", "-Command",
+                   "Get-CimInstance Win32_Process | ForEach-Object { ($_.CommandLine -replace '[\r\n]+', ' ') }"])
+    else:
+        out = run(["ps", "-eo", "args"])
+    # not a shell that only launched it ("bash -c '... nohup sh tools/orca/...'"):
+    # those stay listed with the script's name in their command line
+    return any(re.search(rf"{re.escape(script)}\"?\s+{name}\b", ln) and " -c " not in ln
+               for ln in out.splitlines())
+
+
+def side_loops(dry):
+    """The loops that are not next_batch.sh ones, started again when they died
+    (a reboot on 2026-12-03 left them all down for three days): the header
+    loop of a worker with an open task (header_loop.sh, tasks 'now'/'todo'),
+    and OpenCode's debt loop (debt_loop.sh) unless opencode is paused."""
+    for fn in sorted(os.listdir(ST)):
+        if not fn.endswith("-tasks.tsv"):
+            continue
+        name = fn[:-len("-tasks.tsv")]
+        env = read_env(name) if os.path.exists(os.path.join(ST, f"{name}.env")) else {}
+        if env.get("STATUS") == "paused" or env.get("LOOPARGS"):
+            continue
+        rows = open(os.path.join(ST, fn), encoding="utf-8", errors="replace").read().splitlines()
+        if not any(r.split("\t")[1:2] in (["now"], ["todo"]) for r in rows):
+            continue
+        if not script_alive("header_loop.sh", name):
+            log(f"{name}: header loop not running: started{' (dry run)' if dry else ''}")
+            if not dry:
+                subprocess.Popen([SH, "-c", f"nohup sh tools/orca/header_loop.sh {name} >> build/workers/{name}-headers.log 2>&1 &"], cwd=MAIN)
+    if os.path.exists(os.path.join(ST, "opencode.env")) and read_env("opencode").get("STATUS") != "paused" \
+            and not script_alive("debt_loop.sh", "opencode"):
+        log(f"opencode: debt loop not running: started{' (dry run)' if dry else ''}")
+        if not dry:
+            subprocess.Popen([SH, "-c", "nohup sh tools/orca/debt_loop.sh opencode >> build/workers/opencode-debt.log 2>&1 &"], cwd=MAIN)
+
+
 def resume_passed(resume):
     """RESUME is 'HH:MM' (today, or tomorrow if that is far behind) or empty."""
     m = re.match(r"~?(\d{1,2}):(\d{2})", resume or "")
@@ -146,6 +186,10 @@ def panel(dry):
 
 def tick(dry):
     nightly(dry)
+    try:
+        side_loops(dry)
+    except Exception as e:      # never let it stop the workers' ticks
+        log(f"side loops: {e}")
     if os.path.exists(os.path.join(ST, "BUILD_FAILED")):
         log("BUILD_FAILED present: nothing restarted")
         return
@@ -164,6 +208,8 @@ def tick(dry):
                 p = ln.rstrip("\n").split("\t")
                 if len(p) >= 3 and p[1] == "now":
                     now_task = p
+        if now_task and script_alive("header_loop.sh", name):
+            continue                    # its header loop resumes it after a limit
         if env.get("LOOPARGS") and not now_task:
             if loop_alive(name):
                 continue
