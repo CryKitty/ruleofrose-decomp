@@ -1713,7 +1713,42 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220CF8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220FB0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00221080);
+unsigned long long *func_00221080(unsigned long long *thePacket, const signed char *theIndices,
+                                  const unsigned int *theAddresses, const unsigned int *theIndexedAddresses,
+                                  unsigned int theCount)
+{
+    unsigned int i;
+    const unsigned long long zero = 0;
+    unsigned long long *packet = thePacket;
+
+    for (i = 0; i < theCount; ++i, ++theAddresses) {
+        int index = theIndices[i];
+
+        if (index != -1) {
+            register unsigned long long tag PS2_REG("$15") = *theAddresses;
+            register const unsigned int *indexedAddress PS2_REG("$14") =
+                (const unsigned int *)((__SIZE_TYPE__)index * sizeof(*theIndexedAddresses) +
+                                      (__SIZE_TYPE__)theIndexedAddresses);
+
+            unsigned long long dmaTag;
+
+            tag <<= 32;
+            __builtin_memcpy(&packet[1], &zero, sizeof(zero));
+            tag |= 0x50000000ULL;
+            dmaTag = tag;
+            __builtin_memcpy(&packet[0], &dmaTag, sizeof(dmaTag));
+            packet += 2;
+            tag = *indexedAddress;
+            tag <<= 32;
+            __builtin_memcpy(&packet[1], &zero, sizeof(zero));
+            tag |= 0x50000000ULL;
+            dmaTag = tag;
+            __builtin_memcpy(&packet[0], &dmaTag, sizeof(dmaTag));
+            packet += 2;
+        }
+    }
+    return packet;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002210F0);
 
