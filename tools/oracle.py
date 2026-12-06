@@ -98,7 +98,7 @@ def image():
     return _IMAGE
 
 
-def run_once(code, at, seed, limit=200000, game_mem=True):
+def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None):
     """{'regs': [...], 'mem': bytes, 'calls': [...]} after running code at
     address at (with the game's memory when game_mem), or an error string."""
     rng = random.Random(seed)
@@ -139,13 +139,17 @@ def run_once(code, at, seed, limit=200000, game_mem=True):
             pass
     calls = []
     lo, hi = at, at + len(code)
+    skip_hi = at + max(len(code), code_len or 0)   # the longer version's code: not data
 
     def on_code(uc, addr, size, _):
         # a jump outside the function: a call (or a tail call). Record it,
         # answer 0, and go back to the return address.
         if (lo <= addr < hi) or addr == RA:
             return
-        args = tuple(uc.reg_read(r) & 0xFFFFFFFF for r in ARGS[:4])
+        # an address in the stack (&local) depends on the frame size, which
+        # differs between versions: compared as 'some stack address'
+        args = tuple("stack" if STACK <= v < STACK + 0x10000 else v
+                     for v in (uc.reg_read(r) & 0xFFFFFFFF for r in ARGS[:4]))
         calls.append((addr, args))
         if len(calls) > 2000:
             uc.emu_stop()
@@ -175,7 +179,7 @@ def run_once(code, at, seed, limit=200000, game_mem=True):
     if game_mem and GAME_LO <= at < GAME_HI:
         g = bytes(mu.mem_read(GAME_LO, GAME_HI - GAME_LO))
         # the function's own code differs between the two versions: not data
-        out += g[:at - GAME_LO] + g[hi - GAME_LO:]
+        out += g[:at - GAME_LO] + g[skip_hi - GAME_LO:]
     return {"regs": regs, "mem": out, "calls": calls}
 
 
@@ -220,6 +224,48 @@ def linked(name, obj, fn):
         return a, bytes(data[o:o + n])
 
 
+LIB_ARITY = {"memset": 3, "memcpy": 3, "memmove": 3, "memcmp": 3, "strcpy": 2, "strcmp": 2, "strncpy": 3,
+             "strlen": 1, "strcat": 2, "__builtin_new": 1, "__builtin_vec_new": 1, "__builtin_delete": 1,
+             "__builtin_vec_delete": 1, "sprintf": 4, "printf": 4, "rand": 0}
+_CALLEES = None
+
+
+def callees():
+    """(address -> name, name -> int argument count) for comparing calls: a
+    callee reads only its own arguments, the other argument registers hold
+    leftovers (__builtin_new(0xc0) differed in $a1, memset in $a3: false
+    'different', 2026-12-06). Counts from auto_m2c's signatures
+    (build/auto/sigs.json) and LIB_ARITY; unknown: the first argument only."""
+    global _CALLEES
+    if _CALLEES is None:
+        import json
+        names = {}
+        for n, v in match.link_symbols()[0].items():
+            base = n.removesuffix(".NON_MATCHING")
+            if v not in names or names[v].endswith(".NON_MATCHING"):
+                names[v] = base
+        arity = dict(LIB_ARITY)
+        sp = ROOT / "build/auto/sigs.json"
+        if sp.exists():
+            for n, sig in json.loads(sp.read_text()).items():
+                try:
+                    arity.setdefault(n, min(4, len(sig[1])))
+                except (TypeError, IndexError):
+                    pass
+        _CALLEES = (names, arity)
+    return _CALLEES
+
+
+def same_call(x, y):
+    """Whether two recorded calls are the same call: same target, and the
+    same values in the argument registers the target reads."""
+    if x[0] != y[0]:
+        return False
+    names, arity = callees()
+    n = arity.get(names.get(x[0], ""), 1)
+    return x[1][:n] == y[1][:n]
+
+
 def returns(name, fn):
     """What our attempt returns: 'void', 'float', 'wide' (64-bit) or 'int'.
     A void function's $v0 is whatever was left there (a false 'different'
@@ -252,11 +298,12 @@ def check(name, fn, obj, trials):
     ret = returns(name, fn)
     keep = {"void": [], "int": [0], "wide": [0, 1], "float": [2]}[ret]
     for t in range(trials):
-        a, b = run_once(game, addr, t), run_once(code, addr, t)
+        n = max(len(game), len(code))
+        a, b = run_once(game, addr, t, code_len=n), run_once(code, addr, t, code_len=n)
         if isinstance(a, str) or isinstance(b, str):
             return "unsupported", (a if isinstance(a, str) else b)[:80]
-        if a["calls"] != b["calls"]:
-            k = next((i for i, (x, y) in enumerate(zip(a["calls"], b["calls"])) if x != y),
+        if len(a["calls"]) != len(b["calls"]) or not all(map(same_call, a["calls"], b["calls"])):
+            k = next((i for i, (x, y) in enumerate(zip(a["calls"], b["calls"])) if not same_call(x, y)),
                      min(len(a["calls"]), len(b["calls"])))
             return "different", f"trial {t}: call {k} differs (game {len(a['calls'])} calls, ours {len(b['calls'])})"
         if a["mem"] != b["mem"]:
