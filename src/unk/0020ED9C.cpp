@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "ror.h"
 #include "sdk/string.h"
 #include "game/gamman.h"
 #include "unk/0020ED9C.h"
@@ -45,7 +46,7 @@ extern "C" void func_001C43F0(GamMan *);
 extern "C" void func_001C6A40(GamMan *, int);
 extern "C" void func_001CD25C(GamMan *);
 extern "C" void func_0020F428(ScrMan *, ScrCtx *);
-extern "C" void func_0020F4FC(ScrMan *);
+extern "C" void func_0020F4FC(ScrMan *) ASM_NOTHROW;
 extern "C" void func_0020FF34(int, int, int, int);
 extern "C" void func_00211830(ScrMan *, unsigned int, int, int, int, int);
 extern "C" void func_00211E84(ScrMan *, int, int);
@@ -1678,7 +1679,86 @@ extern "C" void func_00212FBC(ScrMan *self, int arg1)
 extern "C" void func_00213448(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213450);
+static inline void initChain(ScrCtxChain *c)
+{
+    c->m_num = 0;
+    c->m_head.m_prev = &c->m_head;
+    c->m_head.m_next = &c->m_head;
+}
+
+static inline void spliceChain(ScrCtxChain *dst, ScrCtxChain &other)
+{
+    if (other.m_num != 0) {
+        dst->m_head.m_prev->m_next = other.m_head.m_next;
+        ScrCtxNode *last = dst->m_head.m_prev;
+        last->m_next->m_prev = last;
+        ScrCtxNode *tail = other.m_head.m_prev;
+        dst->m_head.m_prev = tail;
+        tail->m_next = &dst->m_head;
+        dst->m_num += other.m_num;
+        initChain(&other);
+    }
+}
+
+static inline bool isEmptyCtx(ScrCtxList *list)
+{
+    return list->m_used.m_num == 0;
+}
+
+static inline void clearCtxList(ScrCtxList *list)
+{
+    if (!isEmptyCtx(list)) {
+        spliceChain(&list->m_free, list->m_used);
+    }
+}
+
+extern "C" void func_00213450(ScrMan *self, int arg1, int)
+{
+    ScrCtxList::iterator it;
+    ScrCtxList::iterator end;
+    switch (arg1) {
+    case 0:
+        it = self->m_slot0->begin();
+        end = self->m_slot0->end();
+        while (it != end) {
+            ++it;
+        }
+        self->m_doneList.push_back(*it);
+        break;
+    case 1:
+        it = self->m_slot1->begin();
+        end = self->m_slot1->end();
+        for (; it != end; ++it) {
+            self->m_doneList.push_back(*it);
+        }
+        break;
+    case 2:
+        it = self->m_slot2->begin();
+        end = self->m_slot2->end();
+        for (; it != end; ++it) {
+            self->m_doneList.push_back(*it);
+        }
+        break;
+    }
+    func_0020F4FC(self);
+    switch (arg1) {
+    case 0:
+        clearCtxList(self->m_slot0);
+        memset(self->m_buf0, 0, 0x20000);
+        memset(&D_002D9C08[0], 0, 0x80);
+        break;
+    case 1:
+        clearCtxList(self->m_slot1);
+        memset(self->m_buf1, 0, 0x18000);
+        memset(&D_002D9C08[1], 0, 0x80);
+        break;
+    case 2:
+        clearCtxList(self->m_slot2);
+        memset(self->m_buf2, 0, 0x30000);
+        memset(&D_002D9C08[2], 0, 0x80);
+        break;
+    }
+}
 
 extern "C" int func_00213ADC(ScrMan *arg0, unsigned int arg1, ScrCtxList::iterator begin, ScrCtxList::iterator end, int arg4)
 {
