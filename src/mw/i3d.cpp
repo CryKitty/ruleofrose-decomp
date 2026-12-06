@@ -2938,7 +2938,28 @@ void func_00225378(u_long128 *theOut, unsigned int theCount)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225378);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002253E0);
+void func_002253E0(I3dVector *theOut, const I3dVector *theIn, unsigned int theCount,
+                   float theWeight)
+{
+    const I3dVector *end = theIn + theCount;
+    const I3dVector *cursor = theIn;
+
+    if (cursor < end) {
+        do {
+            float x = (*theOut)[0];
+            float y = (*theOut)[1];
+            float z = (*theOut)[2];
+            float w = (*theOut)[3];
+
+            ++cursor;
+            (*theOut)[0] = x + (*theIn)[0] * theWeight;
+            (*theOut)[1] = y + (*theIn)[1] * theWeight;
+            (*theOut)[2] = z + (*theIn)[2] * theWeight;
+            (*theOut)[3] = w + (*theIn)[3] * theWeight;
+            ++theOut;
+        } while (cursor < end);
+    }
+}
 
 void func_00225460(I3dDmaBuffer *theBuffer, const I3dDmaBufferRef *theRef)
 {
