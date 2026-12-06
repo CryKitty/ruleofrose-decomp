@@ -629,7 +629,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ACD0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AD88);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AE58);
+int func_0021AE58(I3dRenderData *theData, unsigned int theCount, const void *theSource)
+{
+    theData->m_unk30 = theCount;
+    if (theCount != 0) {
+        void *buffer = func_0021F280(theData->m_unk38, theCount * 3);
+        __builtin_memcpy(buffer, theSource, theCount * (3 * sizeof(u_long128)));
+        theData->m_unk34 = buffer;
+    } else {
+        theData->m_unk34 = 0;
+    }
+    return 0;
+}
 
 int func_0021AED8(I3dRenderData *theData, unsigned int theCount, const void *theSource)
 {
