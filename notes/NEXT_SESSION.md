@@ -7,6 +7,17 @@ de ellas está aquí. Léelo después de `CLAUDE.md`, `notes/PROJECT_STATE.md`
 
 ## Al abrir
 
+**Piloto automático (6 dic).** Tras un reinicio basta `sh tools/orca/resume.sh
+--start` (Docker, servidor de compilación, terminales, bucles y `tick.py`).
+`tick.py` mantiene vivos el panel (http://127.0.0.1:8765), el bucle de
+cabeceras de Neon (`tools/orca/header_loop.sh fable`: fusiona, cierra la tarea
+de `build/workers/fable-tasks.tsv`, manda la siguiente o crea una con el
+archivo de más desplazamientos crudos) y el de deuda de OpenCode
+(`debt_loop.sh`); Codex sigue en su bucle de mw/i3d. Hydrogen en pausa (sus
+tareas pasaron a Neon el 2 dic). Si una terminal de agente desaparece (un
+reinicio las cierra), `orca agent launch --agent <codex|opencode|antigravity>
+--worktree path:<wt> --surface terminal` y `resume.sh` la vuelve a encontrar.
+
 **1 dic, tarde (sistema multiagente, tras `notes/research/external-2026-12-01-gemini-multiagent.md`).**
 Nuevo: `AGENTS.md` (contrato corto para Codex/Antigravity/OpenCode);
 `tools/attempt.py` (intento compacto: tope de 25, rechaza código repetido,
