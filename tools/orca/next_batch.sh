@@ -315,7 +315,15 @@ if [ -n "$NEW" ] && [ "$AGENT" = codex ]; then
   HANDLE=$(cd "$WT" && orca agent launch --agent codex --worktree "path:$wtpath" --surface terminal --json |
            sed -n 's/.*"handle": "\(term_[^"]*\)".*/\1/p' | head -1)
   [ -n "$HANDLE" ] || { echo "$NAME: relaunching Codex failed"; exit 1; }
-  i=0; until screen | grep -q "GPT-"; do i=$((i + 1)); [ $i -lt 40 ] || break; sleep 3; done
+  # Codex's "Update available" menu takes the input until answered: 3 (skip
+  # until the next version) and Enter (it stopped the loop on 2026-12-06)
+  i=0; until screen | grep -q "GPT-"; do
+    if screen | grep -q "Skip until next version"; then
+      orca terminal send --terminal "$HANDLE" --text "3" >/dev/null 2>&1 || true; sleep 1
+      orca terminal send --terminal "$HANDLE" --text "$(printf '\r')" >/dev/null 2>&1 || true
+    fi
+    i=$((i + 1)); [ $i -lt 40 ] || break; sleep 3
+  done
   save; NEW=""; echo "  fresh Codex session: $HANDLE"
 fi
 sent=""
