@@ -56,7 +56,18 @@ extern "C" void func_0017F164(SndMan *arg0)
     func_00237D80();
 }
 
-INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_0017F188);
+extern "C" void func_0017F188(SndMan *arg0)
+{
+    if (arg0->m_unk00 == 1) {
+        func_00237DB0();
+        rxSysTerm();
+        for (int i = 0; i < 0x41; i++) {
+            arg0->m_vabHandles[i] = -1;
+            arg0->m_unk130[i] = 0;
+        }
+        func_0017F530(arg0);
+    }
+}
 
 extern "C" void func_0017F200(SndMan *arg0)
 {
