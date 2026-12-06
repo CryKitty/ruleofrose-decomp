@@ -532,7 +532,32 @@ extern "C" int func_001800D0(SndMan *arg0, int arg1)
     return -1;
 }
 
+// NON_MATCHING: 11/23 differ (size 0x5C, game 0x60), 9 edits
+#ifdef NON_MATCHING
+extern "C" int func_00180108(SndMan *arg0, int arg1)
+{
+    SndSlot *p = func_0017F584(arg0, arg1);
+    if (p == 0) {
+        return -1;
+    }
+    if (p->m_unk00 != 1) {
+        return -1;
+    }
+    switch (p->m_unk10) {
+    case 2:
+        if (p->m_adpcm.m_fileHandle < 0) {
+            return -1;
+        }
+        p->m_unk10 = 4;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_00180108);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_00180168);
 
