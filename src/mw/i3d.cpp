@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void *func_0021F280(I3dDraw *, unsigned int);
 extern int func_002243A0(I3dPacketState *, I3dDraw *, int, int, int);
 extern void func_00224D88(unsigned long long [12]);
 extern int func_00223878(I3dRenderStage *, I3dDraw *);
@@ -630,7 +631,18 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AD88);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AE58);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AED8);
+int func_0021AED8(I3dRenderData *theData, unsigned int theCount, const void *theSource)
+{
+    theData->m_unk18 = theCount;
+    if (theCount != 0) {
+        void *buffer = func_0021F280(theData->m_unk38, theCount * 2);
+        __builtin_memcpy(buffer, theSource, theCount * 2 * sizeof(u_long128));
+        theData->m_unk1C = buffer;
+    } else {
+        theData->m_unk1C = 0;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_0030241C);
 
