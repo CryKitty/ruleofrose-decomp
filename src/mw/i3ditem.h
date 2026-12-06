@@ -84,6 +84,11 @@ typedef struct I3rItemPointerTable {
     unsigned int m_count;
 } I3rItemPointerTable;
 
+typedef struct I3rItemPointerArray {
+    void **m_entries;
+    unsigned short m_count;
+} I3rItemPointerArray;
+
 typedef struct I3rItemPointerList {
     void *m_unk00;
     void **m_unk04;

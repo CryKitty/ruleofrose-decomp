@@ -4092,7 +4092,53 @@ I3rItemEntry *func_0022AAF8(I3rItem *theItem)
     return &data->m_entries[I3D_U24(data->m_unk4)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022AB18);
+void func_0022AB18(I3rItemPointerArray *theArray)
+{
+    register unsigned int count PS2_REG("$9") = theArray->m_count;
+    register unsigned int i PS2_REG("$10") = 0;
+    register void **entries PS2_REG("$11");
+    register void **offset PS2_REG("$15");
+
+    if (count != 0) {
+        entries = theArray->m_entries;
+        do {
+            register void **entry PS2_REG("$13") = &entries[i];
+
+            ++i;
+            if (*entry != 0) {
+                void *offset = (void *)((__SIZE_TYPE__)*entry - (__SIZE_TYPE__)theArray);
+
+                __builtin_memcpy(entry, &offset, sizeof(offset));
+                entries = theArray->m_entries;
+            }
+        } while (i < count);
+    } else {
+        entries = theArray->m_entries;
+    }
+    offset = (void **)((__SIZE_TYPE__)entries - (__SIZE_TYPE__)theArray);
+    if (entries != 0) {
+        theArray->m_entries = offset;
+    }
+}
+
+void func_0022AB70(I3rItemPointerArray *theArray)
+{
+    register unsigned int count PS2_REG("$10");
+    unsigned int i;
+
+    if (theArray->m_entries != 0) {
+        theArray->m_entries = (void **)((__SIZE_TYPE__)theArray->m_entries + (__SIZE_TYPE__)theArray);
+    }
+    count = theArray->m_count;
+    for (i = 0; i < count; ++i) {
+        register void **entry PS2_REG("$14") = theArray->m_entries;
+        entry += i;
+
+        if (*entry != 0) {
+            *entry = (void *)((__SIZE_TYPE__)*entry + (__SIZE_TYPE__)theArray);
+        }
+    }
+}
 
 I3rItemData *func_0022ABC0(I3rItem *theItem) { return theItem->m_data; }
 
