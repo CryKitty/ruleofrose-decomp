@@ -2812,7 +2812,31 @@ void func_00224D88(unsigned long long thePacket[12])
     thePacket[9] = word15;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224DE0);
+int func_00224DE0(const struct Tm2Header *theFile)
+{
+    int type;
+    unsigned char version;
+
+    if ((unsigned char)theFile->FileID[0] == 'T' ||
+        (unsigned char)theFile->FileID[1] == 'I' ||
+        (unsigned char)theFile->FileID[2] == 'M' ||
+        (unsigned char)theFile->FileID[3] == '2') {
+        type = 1;
+    } else if ((unsigned char)theFile->FileID[0] == 'C' ||
+               (unsigned char)theFile->FileID[1] == 'L' ||
+               (unsigned char)theFile->FileID[2] == 'T') {
+        type = 2;
+    } else {
+        return 0;
+    }
+
+    version = theFile->FormatVersion;
+    if (version != 3 && version != 0x82 &&
+        (version != 4 || theFile->FormatID >= 2)) {
+        type = 0;
+    }
+    return type;
+}
 
 struct Tm2Picture *func_00224E70(struct Tm2Header *theFile, unsigned int theIndex)
 {
