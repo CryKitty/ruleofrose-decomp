@@ -3396,7 +3396,31 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A448);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A638);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A730);
+void func_0022A730(I3rItemPointerList *theList)
+{
+    register unsigned int count PS2_REG("$10");
+    unsigned int i;
+
+    if (theList->m_unk00 != 0) {
+        theList->m_unk00 = (void *)((__SIZE_TYPE__)theList->m_unk00 + (__SIZE_TYPE__)theList);
+    }
+    if (theList->m_unk04 != 0) {
+        theList->m_unk04 = (void **)((__SIZE_TYPE__)theList->m_unk04 + (__SIZE_TYPE__)theList);
+    }
+
+    count = theList->m_count;
+    for (i = 0; i < count; ++i) {
+        register void **entry PS2_REG("$14") = theList->m_unk04;
+        entry += i;
+
+        if (*entry != 0) {
+            *entry = (void *)((__SIZE_TYPE__)*entry + (__SIZE_TYPE__)theList);
+        }
+    }
+    if (theList->m_unk08 != 0) {
+        theList->m_unk08 = (void *)((__SIZE_TYPE__)theList->m_unk08 + (__SIZE_TYPE__)theList);
+    }
+}
 
 unsigned int func_0022A7A0(I3rItem *theItem) { return I3D_U24(theItem->m_data->m_unk4); }
 

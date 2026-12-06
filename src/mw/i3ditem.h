@@ -84,6 +84,14 @@ typedef struct I3rItemPointerTable {
     unsigned int m_count;
 } I3rItemPointerTable;
 
+typedef struct I3rItemPointerList {
+    void *m_unk00;
+    void **m_unk04;
+    void *m_unk08;
+    unsigned char m_pad0C[2];
+    unsigned char m_count;
+} I3rItemPointerList;
+
 typedef float I3dVector[4];
 typedef float I3dMatrix[4][4];
 
