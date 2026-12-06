@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "sdk/math.h"
 #include "unk/001D1BEC.h"
 
 extern "C" {
@@ -10,7 +11,9 @@ void func_001D10D0(GamMan *, unsigned int, int);
 void func_001D1410(GamMan *, unsigned int, int);
 float func_001D4A3C(GamMan *, unsigned int, int);
 void func_001D890C(ObjStat *, float *);
+void func_001D8964(ObjStat *, float *);
 void func_001D89C4(ObjStat *, float *);
+void func_001D8A8C(ObjStat *, float *);
 float func_001D8C50(ObjStat *);
 void func_001D9F08(ACHRstat *);
 void func_001DA228(ACHRstat *, int, void *);
@@ -477,7 +480,46 @@ extern "C" int func_001D2E2C(GamMan *arg0, GamList<ACHRstat *> *arg1, int arg2, 
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D2FF0);
+extern "C" void func_001D2FF0(GamMan *arg0, GamVec3 *arg1, GamList<ACHRstat *> *arg2, int arg3, unsigned int arg4, unsigned int arg5, float arg6)
+{
+    GamList<ACHRstat *>::iterator it;
+    GamList<ACHRstat *>::iterator last;
+    GamVec3 pos;
+
+    if (arg2 != 0 && arg2->size() != 0) {
+        arg2->clearUsed();
+    }
+
+    it = arg0->getAchrListPtr()->begin();
+    last = arg0->getAchrListPtr()->end();
+    while (it != last) {
+        if (arg3 != -1 && arg3 != (int)(((unsigned int)(*it)->getOID() >> 23) & 0x1F)) {
+            ++it;
+        } else if (arg4 != 0 && !(*it)->checkFlg(arg4)) {
+            ++it;
+        } else if (arg5 != 0 && (*it)->checkFlg(arg5)) {
+            ++it;
+        } else {
+            func_001D890C(*it, &pos.x);
+            float dx = arg1->x - pos.x;
+            if (dx < 0.0f) {
+                dx = -dx;
+            }
+            float dz = arg1->z - pos.z;
+            if (dz < 0.0f) {
+                dz = -dz;
+            }
+            if (dx < arg6 && dz < arg6) {
+                float dist = sqrtf(dx * dx + dz * dz);
+                if (dist < arg6) {
+                    (*it)->setTmp(dist);
+                    arg2->push_back(*it);
+                }
+            }
+            ++it;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D327C);
 
