@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_0022F358(I3dVector (*)[3], int, const I3dVector (*)[3], const float *);
 extern void func_0022F240(I3dVector (*)[3], int, const I3dVector (*)[3], float);
 extern void func_0022F478(I3dVector (*)[3], int);
 extern const unsigned char D_00301FB8[64];
@@ -6073,7 +6074,17 @@ void func_0022F4D0(I3dVector (*theTransforms)[3], int theTransformCount, int the
     return func_0022F478(theTransforms, theTransformCount);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F570);
+void func_0022F570(I3dVector (*theTransforms)[3], int theTransformCount, int thePoseCount,
+                   const I3dVector (*const thePoses[])[3], const float *const theWeights[])
+{
+    int index;
+
+    func_0022F220(theTransforms, theTransformCount);
+    for (index = 0; index < thePoseCount; ++index) {
+        func_0022F358(theTransforms, theTransformCount, thePoses[index], theWeights[index]);
+    }
+    return func_0022F478(theTransforms, theTransformCount);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F610);
 
