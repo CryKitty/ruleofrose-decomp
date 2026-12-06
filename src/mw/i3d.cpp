@@ -2863,7 +2863,21 @@ void func_002251F0(const I3dAnimatedValue *theValue, I3dVector theOut, float the
     func_00225148(curve, theOut, theTime);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225230);
+void func_00225230(const I3rItem *theItem, I3dVector *theOut, float theTime)
+{
+    const I3rItemData *list = theItem->m_data;
+    const I3rItemEntry *entry = list->m_entries;
+    const I3rItemEntry *end = entry + I3D_U24(list->m_unk4);
+
+    do {
+        const I3dVectorCurve *curve = (const I3dVectorCurve *)(__SIZE_TYPE__)entry->m_unk0;
+        float *out = *theOut;
+
+        ++entry;
+        ++theOut;
+        func_00225148(curve, out, theTime);
+    } while (entry != end);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002252A8);
 
