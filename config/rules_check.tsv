@@ -1,7 +1,7 @@
 # file	raw offsets	alias declarations, in matched code (tools/rules_check.py --update)
 bed/bedpfh	1	0
 emy/emy_main	7	23
-game/gamman	0	125
+game/gamman	0	1
 game/gamsnd	2	0
 game/gamtrg	4	32
 mag/maglife	1	1
