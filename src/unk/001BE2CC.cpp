@@ -3,15 +3,12 @@
 #include "game/gamman.h"
 #include "unk/001BE2CC.h"
 #include "ror.h"
+#include "sdk/string.h"
 extern "C" int func_001BEE8C(FntCanvas *);
 extern int D_002B8DA8[];
-extern "C" void X_func_001C6A40(GamMan *, int) asm("func_001C6A40");
-extern "C" int X_func_001F184C(...) asm("func_001F184C");
 extern "C" void func_001D5DA0(GamMan *, int);
 extern "C" void func_001D3588(GamMan *);
 extern "C" void func_0017756C(void *, int);
-extern "C" int X_func_001D2BA8(...) asm("func_001D2BA8");
-extern "C" int X_func_00191E04(...) asm("func_00191E04");
 struct Item1A6C0 {
     int unk0;
     int unk4;
@@ -28,13 +25,8 @@ inline Item1A6C0::Item1A6C0(void *sub, unsigned short id)
     unk0 = func_001DBFA0(sub, id);
     unk8 = id;
 }
-extern "C" int X_func_0017F200(...) asm("func_0017F200");
-extern "C" int X_func_0024B3F8(...) asm("rxGsVSync");
-extern "C" int X_func_00191D20(...) asm("func_00191D20");
-extern "C" int X_func_00191D74(...) asm("func_00191D74");
-extern "C" int X_func_00191DC8(...) asm("func_00191DC8");
-extern "C" int X_func_00191ED0(...) asm("func_00191ED0");
-extern "C" int X_func_00191F98(...) asm("func_00191F98");
+extern "C" void func_0017F200(void *);
+extern "C" void rxGsVSync(int);
 extern "C" int func_001C8A28(void *, int, int);
 extern "C" int func_001BFFCC(FntCanvas *, int);
 extern "C" int func_001C020C(FntCanvas *, int);
@@ -43,7 +35,6 @@ extern "C" int func_001BE084(int);
 extern "C" void func_001BDC54(int);
 extern "C" void func_0018BC18(char *, int);
 extern "C" void func_00183B24(char *, int);
-extern "C" void X_del(void *) asm("__builtin_delete");
 extern "C" void func_0017762C(void *);
 struct ListNode {
     ListNode *prev;
@@ -58,8 +49,6 @@ extern "C" int func_001CFBE4(int, unsigned int, int);
 extern "C" int func_0017EA44(void *, int);
 extern "C" int func_001DB8E8(char *, int, int);
 extern "C" int func_00279C98(void *, const char *, ...);
-extern "C" void X_func_001CF7D0(char *, const void *) asm("func_001CF7D0");
-extern "C" void X_func_001CF854(char *, void *, int, int) asm("func_001CF854");
 extern int D_00298EE0;
 extern int D_006E9640;
 struct Header1F84 {
@@ -76,23 +65,17 @@ extern "C" int func_001D2AAC(int, unsigned int);
 extern "C" int func_001D2ADC(int, unsigned int);
 extern "C" int func_001D2B10(int, unsigned int);
 extern "C" int func_001D890C(int, int);
-extern "C" int Xiii_func_001DB71C(int, int) asm("func_001DB71C");
 extern "C" int func_001D89C4(int, int);
 extern "C" int func_001DB7CC(int, int);
-extern "C" int X_func_001D84B0(...) asm("func_001D84B0");
 extern "C" void func_001331F4(void *, int, int, int, int, int, float);
 extern "C" char vtbl_GamMan[] asm("_vt$6GamMan");
 extern "C" void GamSndMan__vfunc_01(void *, int);
 extern "C" void func_001DD3EC(void *, int);
 extern "C" float func_0010A650__8DogActor(void *);
-extern "C" int X_func_001C772C(...) asm("func_001C772C");
-extern "C" int X_func_001E4540(...) asm("func_001E4540");
 extern "C" void *bsearch(const void *, const void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 extern "C" int func_001C0534(FntCanvas *, unsigned int);
 extern "C" int func_001BFFAC(unsigned short *, unsigned short *);
-extern "C" int Xiiu_func_001D2D00(int, unsigned int) asm("func_001D2D00");
 extern "C" int func_001D966C(int);
-extern "C" int X_loadModel__9MagSystemii(void *, int, int) asm("loadModel__9MagSystemii");
 extern "C" void func_001CCC30(GamMan *, int);
 extern "C" int func_001C0148(FntCanvas *, int);
 extern "C" int func_001C0298(FntCanvas *, int);
@@ -123,15 +106,7 @@ struct PcEffParam {
 };
 extern "C" int func_00176CC8(void *, void *);
 extern "C" void func_001CBA0C(GamMan *, void *, int);
-extern "C" int X_func_0018741C(...) asm("func_0018741C");
-extern "C" int X_func_00187464(...) asm("func_00187464");
-extern "C" int X_func_001874AC(...) asm("func_001874AC");
-extern "C" int X_func_001874F4(...) asm("func_001874F4");
-extern "C" int X_func_001875C0(...) asm("func_001875C0");
-extern "C" int X_ror_assert(...) asm("ror_assert");
 extern int D_002B8C90;
-extern "C" void func_001348B0(void *, int) asm("func_001348B0");
-extern "C" void func_00135594(void *, int) asm("func_00135594");
 extern "C" void *func_001D2B8C();
 extern "C" void *func_001D2BA8();
 extern "C" void func_00191D20(void *, int, int);
@@ -153,100 +128,26 @@ extern MapModel D_007257B8[];
 extern "C" void func_001CB01C(GamMan *, int);
 extern "C" void func_001CDF5C(GamMan *, int, int);
 extern "C" void func_0018BD94(char *);
-extern "C" int X4_func_0013F280(int, int, int, int) asm("func_0013F280");
-extern "C" int X_func_00243C40(int, int, int) asm("rxFileSeek");
-extern "C" int X_func_001CBE38(int, int) asm("func_001CBE38");
+extern "C" int rxFileSeek(int, int, int);
 extern int D_006FE6A0;
-extern "C" void X_func_00144500(...) asm("func_00144500");
 extern char *D_007B205C;
-extern "C" int X_func_00191E58(...) asm("func_00191E58");
 extern char D_006FBD80[];
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" void X_func_001BE564(...) asm("func_001BE564");
-extern "C" int Xiiiii_func_001BE444(FileReader *, int, int, int) asm("func_001BE444");
-extern "C" int Xiii_func_001BE3C4(FileReader *, int) asm("func_001BE3C4");
-extern "C" int Xiiiii_func_001BE36C(FileReader *, int, int, int) asm("func_001BE36C");
-extern "C" int X_FlushCache(...) asm("FlushCache");
-extern "C" int X_func_001E71FC(...) asm("func_001E71FC");
-extern "C" int X_sceGsExecLoadImage(...) asm("sceGsExecLoadImage");
-extern "C" int X_sceGsSetDefLoadImage(...) asm("sceGsSetDefLoadImage");
-extern "C" int X_sceGsSyncPath(...) asm("sceGsSyncPath");
-extern "C" int Xii___builtin_new(int) asm("__builtin_new");
-extern "C" int Xii_func_00144334(int) asm("func_00144334");
-extern "C" int Xii_func_0018741C(int) asm("func_0018741C");
-extern "C" int Xii_func_00187464(int) asm("func_00187464");
-extern "C" int Xii_func_0018FEBC(int) asm("func_0018FEBC");
-extern "C" int Xii_func_001BE048(int) asm("func_001BE048");
-extern "C" int Xii_func_001D8DC4(int) asm("func_001D8DC4");
-extern "C" void Xii_func_001D8FEC(int, int) asm("func_001D8FEC");
-extern "C" int Xii_func_001D9F40(int) asm("func_001D9F40");
-extern "C" int Xii_func_001D9F84(int) asm("func_001D9F84");
-extern "C" int Xii_func_001DA05C(int) asm("func_001DA05C");
-extern "C" int Xiii_func_0018BCC0(int, int) asm("func_0018BCC0");
-extern "C" int Xiii_func_001CBAFC(int, int) asm("func_001CBAFC");
-extern "C" int Xiii_func_001D8964(int, int) asm("func_001D8964");
-extern "C" int Xiii_func_001DB774(int, int) asm("func_001DB774");
-extern "C" int Xiii_func_001E7724(int, int) asm("func_001E7724");
-extern "C" int Xiii_func_001E7D7C(int, int) asm("func_001E7D7C");
-extern "C" int Xiiii_func_0011825C__9MagSystemii(int, int, int) asm("func_0011825C__9MagSystemii");
-extern "C" int Xiiii_func_0018F744(int, int, int) asm("func_0018F744");
-extern "C" int Xiiii_func_001C82F8(int, int, int) asm("func_001C82F8");
-extern "C" int Xiiii_func_001C94D8(int, int, int) asm("func_001C94D8");
-extern "C" int Xiiii_memset(int, int, int) asm("memset");
-extern "C" int Xiiii_ror_assert(int, int, int) asm("ror_assert");
-extern "C" int Xiiiii_func_001CB970(int, int, int, int) asm("func_001CB970");
-extern "C" int Xiiiiii_func_00134730(int, int, int, int, int) asm("func_00134730");
-extern "C" int Xiiiiiiii_func_001F4A24(int, int, int, int, int, int, int) asm("func_001F4A24");
-extern "C" int Xiiu_func_001348B0(int, unsigned int) asm("func_001348B0");
-extern "C" int Xiiu_func_00135594(int, unsigned int) asm("func_00135594");
-extern "C" int Xiiu_func_001D046C(int, unsigned int) asm("func_001D046C");
-extern "C" int Xiiu_func_001D2B8C(int, unsigned int) asm("func_001D2B8C");
-extern "C" int Xiiu_func_001D2BA8(int, unsigned int) asm("func_001D2BA8");
-extern "C" int Xiiui_func_001351B0(int, unsigned int, int) asm("func_001351B0");
-extern "C" int Xiiui_func_001D05F4(int, unsigned int, int) asm("func_001D05F4");
+void operator delete(void *);
+extern "C" int func_001BE564(FileReader *, int);
 extern "C" float func_00217F10(float, float);
-extern "C" int Xiiuii_func_00134AB8(int, unsigned int, int, int) asm("func_00134AB8");
-extern "C" int Xiiuiii_func_00134A00(int, unsigned int, int, int, int) asm("func_00134A00");
 extern const char D_002FB330[];
 extern const char D_002FB350[];
 extern int D_002B89E0;
 extern int D_006FE04C;
 extern int D_00727BD0;
-extern "C" int X_func_00118ED8__9MagSystemiii(...) asm("func_00118ED8__9MagSystemiii");
-extern "C" int X_func_00118F30__9MagSystemii(...) asm("func_00118F30__9MagSystemii");
-extern "C" int X_func_00163AB8(...) asm("func_00163AB8");
-extern "C" int X_func_0017F5E8(...) asm("func_0017F5E8");
-extern "C" int X_func_00180B30(...) asm("func_00180B30");
-extern "C" int X_func_0018330C(...) asm("func_0018330C");
-extern "C" int X_func_0018BB8C(...) asm("func_0018BB8C");
-extern "C" int X_func_0018C130(...) asm("func_0018C130");
-extern "C" int X_func_0018C190(...) asm("func_0018C190");
-extern "C" int X_func_001BE084(...) asm("func_001BE084");
-extern "C" int X_func_001BE0C0(...) asm("func_001BE0C0");
-extern "C" int X_func_001C02F8(...) asm("func_001C02F8");
-extern "C" int X_func_001C0D70(...) asm("func_001C0D70");
-extern "C" int X_func_001C2848(...) asm("func_001C2848");
-extern "C" int X_func_001C4FA4(...) asm("func_001C4FA4");
-extern "C" int X_func_001C96C8(...) asm("func_001C96C8");
-extern "C" int X_func_001CB8E4(...) asm("func_001CB8E4");
-extern "C" int X_func_001CBEDC(...) asm("func_001CBEDC");
-extern "C" int X_func_001CED18(...) asm("func_001CED18");
-extern "C" int X_func_001D10D0(...) asm("func_001D10D0");
-extern "C" int X_func_001D1410(...) asm("func_001D1410");
-extern "C" int X_func_001D2B8C(...) asm("func_001D2B8C");
-extern "C" int X_func_001DA228(...) asm("func_001DA228");
-extern "C" int X_func_001DA740(...) asm("func_001DA740");
-extern "C" int X_func_001DCD38(...) asm("func_001DCD38");
-extern "C" int X_func_001E7724(...) asm("func_001E7724");
-extern "C" int X_func_001E7D7C(...) asm("func_001E7D7C");
-extern "C" int X_func_00243788(...) asm("func_00243788");
-extern "C" int X_func_002437F8(...) asm("rxFileClose");
-extern "C" int X_func_00243938(...) asm("rxFileRead");
-extern "C" int X_func_00243CD8(...) asm("rxFileSync");
-extern "C" int X_func_00247EB8(...) asm("func_00247EB8");
-extern "C" int X_func_00247F00(...) asm("func_00247F00");
-extern "C" int X_func_00247F10(...) asm("func_00247F10");
-extern "C" int X_setPlayer__9MagSystemii(...) asm("setPlayer__9MagSystemii");
+extern "C" int func_001C02F8(FntCanvas *, const unsigned char *);
+extern "C" int func_00243788(const char *, int);
+extern "C" int rxFileClose(int);
+extern "C" int rxFileRead(int, int, int);
+extern "C" int rxFileSync(int, int);
+extern "C" int func_00247EB8();
+extern "C" int func_00247F00();
+extern "C" int func_00247F10();
 extern int D_002B8A10;
 extern int D_002B8BF0;
 extern int D_002B8F50;
@@ -278,13 +179,13 @@ FileReader::~FileReader()
 
 extern "C" int func_001BE338(FileReader *arg0, int arg1)
 {
-    arg0->m_fd = X_func_00243788(arg1, 0x8001);
+    arg0->m_fd = func_00243788((const char *)arg1, 0x8001);
     return 0;
 }
 
 extern "C" int func_001BE36C(FileReader *arg0, int arg1, int arg2, int arg3)
 {
-    return X_func_00243938(arg1, arg2, arg3);
+    return rxFileRead(arg1, arg2, arg3);
 }
 
 extern "C" int func_001BE38C(FileReader *arg0, int arg1, int arg2)
@@ -295,17 +196,17 @@ extern "C" int func_001BE38C(FileReader *arg0, int arg1, int arg2)
     if (temp_v1 < 0) {
         return -1;
     }
-    return Xiiiii_func_001BE36C(arg0, temp_v1, arg1, arg2);
+    return func_001BE36C(arg0, temp_v1, arg1, arg2);
 }
 
 extern "C" int func_001BE3C4(FileReader *arg0, int arg1)
 {
     if (arg1 == arg0->m_fd) {
-        X_func_002437F8(arg1);
+        rxFileClose(arg1);
         arg0->m_fd = -1;
         return 1;
     }
-    X_func_002437F8(arg1);
+    rxFileClose(arg1);
     return 2;
 }
 
@@ -317,7 +218,7 @@ extern "C" int func_001BE414(FileReader *arg0)
     if (temp_v1 < 0) {
         return -1;
     }
-    return Xiii_func_001BE3C4(arg0, temp_v1);
+    return func_001BE3C4(arg0, temp_v1);
 }
 
 extern "C" int func_001BE444(FileReader *theA, int theB, int theC, int theD)
@@ -334,7 +235,7 @@ extern "C" int func_001BE444(FileReader *theA, int theB, int theC, int theD)
         mode = 2;
         break;
     }
-    return X_func_00243C40(theB, theC, mode);
+    return rxFileSeek(theB, theC, mode);
 }
 
 extern "C" int func_001BE490(FileReader *arg0, int arg1, int arg2)
@@ -345,7 +246,7 @@ extern "C" int func_001BE490(FileReader *arg0, int arg1, int arg2)
     if (temp_v1 < 0) {
         return -1;
     }
-    return Xiiiii_func_001BE444(arg0, temp_v1, arg1, arg2);
+    return func_001BE444(arg0, temp_v1, arg1, arg2);
 }
 
 extern "C" int func_001BE4C8(FileReader *arg0, int arg1, int *arg2)
@@ -356,7 +257,7 @@ extern "C" int func_001BE4C8(FileReader *arg0, int arg1, int *arg2)
     var_v1 = 0;
     temp_v0 = arg0->m_fd;
     if (temp_v0 >= 0) {
-        var_v1 = X_func_00243CD8(temp_v0, 1);
+        var_v1 = rxFileSync(temp_v0, 1);
     }
     if (arg2 != 0) {
         *arg2 = arg0->m_fd;
@@ -368,16 +269,17 @@ extern "C" void func_001BE524__10FileReaderP11FileReadReqi(FileReader *self, Fil
 {
     self->m_req = theReq;
     theReq->m_state = 0;
-    return X_func_001BE564(self, theA);
+    return (void)func_001BE564(self, theA);
 }
 
 extern "C" void func_001BE548(FileReader *theOut, FileReadReq *theA, int theB)
 {
     theOut->m_req = theA;
-    return X_func_001BE564(theOut, theB);
+    return (void)func_001BE564(theOut, theB);
 }
 
-extern "C" int X_func_002051CC(int) asm("func_002051CC");
+struct SysNowLoading;
+extern "C" void func_002051CC(SysNowLoading *);
 extern int D_002D8FFC;
 extern "C" int func_001BE564(FileReader *self, int arg1)
 {
@@ -430,10 +332,10 @@ extern "C" int func_001BE564(FileReader *self, int arg1)
         if (arg1 == 0) {
             do {
                 if (D_002D8FFC != 0) {
-                    X_func_002051CC(D_002D8FFC);
+                    func_002051CC((SysNowLoading *)D_002D8FFC);
                 } else {
-                    X_func_0024B3F8(1);
-                    X_func_0017F200(&D_007B2580);
+                    rxGsVSync(1);
+                    func_0017F200(&D_007B2580);
                 }
             } while (func_001BE4C8(self, 0, 0) != 1);
         } else {
@@ -451,34 +353,34 @@ extern "C" int func_001BE564(FileReader *self, int arg1)
 
 extern "C" void __11FileReadReq(FileReadReq *arg0)
 {
-    Xiiii_memset((int)arg0, 0, 0x24);
+    memset((void *)arg0, 0, 0x24);
     arg0->m_fd = -1;
 }
 
 extern "C" int func_001BE768(const char *theName)
 {
-    int fd = X_func_00243788(theName, 0x8001);
+    int fd = func_00243788(theName, 0x8001);
     if (fd < 0) {
         return fd;
     }
 
-    while (X_func_00243CD8(fd, 1) != 0) {
-        X_func_0024B3F8(1);
-        X_func_0017F200(&D_007B2580);
+    while (rxFileSync(fd, 1) != 0) {
+        rxGsVSync(1);
+        func_0017F200(&D_007B2580);
     }
 
-    int size = X_func_00243C40(fd, 0, 2);
+    int size = rxFileSeek(fd, 0, 2);
 
-    while (X_func_00243CD8(fd, 1) != 0) {
-        X_func_0024B3F8(1);
-        X_func_0017F200(&D_007B2580);
+    while (rxFileSync(fd, 1) != 0) {
+        rxGsVSync(1);
+        func_0017F200(&D_007B2580);
     }
 
-    X_func_002437F8(fd);
+    rxFileClose(fd);
 
-    while (X_func_00243CD8(fd, 1) != 0) {
-        X_func_0024B3F8(1);
-        X_func_0017F200(&D_007B2580);
+    while (rxFileSync(fd, 1) != 0) {
+        rxGsVSync(1);
+        func_0017F200(&D_007B2580);
     }
 
     return size;
@@ -486,28 +388,28 @@ extern "C" int func_001BE768(const char *theName)
 
 extern "C" int func_001BE84C(int theA)
 {
-    int r = X_func_00243788(theA, 1);
+    int r = func_00243788((const char *)theA, 1);
 
     if (r < 0) {
         return 0;
     }
-    X_func_002437F8(r);
+    rxFileClose(r);
     return 1;
 }
 
 extern "C" int func_001BE880()
 {
-    return X_func_00247EB8();
+    return func_00247EB8();
 }
 
 extern "C" int func_001BE894()
 {
-    return X_func_00247F00();
+    return func_00247F00();
 }
 
 extern "C" int func_001BE8A8()
 {
-    return X_func_00247F10();
+    return func_00247F10();
 }
 
 extern "C" int func_001BE8BC(const unsigned char *arg0, int *arg1, int *arg2, int *arg3)
@@ -634,7 +536,7 @@ extern "C" void func_001BEB70(FntCanvas *arg0)
 extern "C" void func_001BEBC4(void *self, int theFlags)
 {
     if (theFlags & 1) {
-        return X___builtin_delete(self);
+        return operator delete(self);
     }
 }
 
@@ -775,7 +677,7 @@ extern "C" int func_001BEEB4(FntCanvas *self)
     if (p == 0) {
         return 0;
     }
-    Xiiii_memset((int)p, self->m_bgColor, self->m_bufSize);
+    memset((void *)p, self->m_bgColor, self->m_bufSize);
     return 1;
 }
 
@@ -1129,9 +1031,9 @@ extern "C" int func_001C03D0(FntCanvas *arg0, const unsigned char *arg1)
     return total;
 }
 
-extern "C" int func_001C047C()
+extern "C" int func_001C047C(FntCanvas *arg0, const unsigned char *arg1)
 {
-    return X_func_001C02F8();
+    return func_001C02F8(arg0, arg1);
 }
 
 extern "C" int func_001C0490(FntCanvas *arg0, const unsigned char *arg1)
@@ -1199,7 +1101,7 @@ extern "C" void GamMan__vfunc_01(char *arg0, int arg1)
     GamSndMan__vfunc_01(arg0 + 0x18E00, 2);
     func_001DD3EC(arg0 + 0x40, 2);
     if (arg1 & 1) {
-        return X___builtin_delete(arg0);
+        return operator delete(arg0);
     }
 }
 
