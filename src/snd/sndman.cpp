@@ -5,17 +5,36 @@
 #include "game/gamsnd.h"
 
 int sndConvertId(int);
+void utlStrJoin(char *, int, const char *, const char *);
 struct TskSnd;
 
 extern "C" {
-void __builtin_delete(void *);
 int atoi(const char *);
+void func_002155F4(const char *, int, const char *);
 void rxSndSetMasterVolume(int, int);
 void rxSndSeStop(int, int);
 void rxSndProc(void);
 void rxSysTerm(void);
+int rxFileGetSize(const char *);
+int rxFileOpenStr(const char *, void *, int, int);
 int rxFileClose(int);
+int rxFilePauseStr(int, int);
+int rxFileGetStrLeft(int);
+int rxFileGetStrBufferSize(int);
+int rxFileGetStrPtrOffset(int);
+void *rxFileGetStrPtr(int);
+int func_00243DA8(int, void *, int, int);
+void func_00244028(int, int);
+int rxSndAdpcmOpen(int, int, int, int, int, int);
 int rxSndAdpcmClose(int);
+void rxSndAdpcmSetVolume(int, int, int);
+void rxSndAdpcmSetPitch(int, float);
+void rxSndAdpcmSetReverb(int, int);
+void rxSndAdpcmPause(int, int);
+void rxSndAdpcmWriteTerm(int);
+int func_0023E158(int);
+int func_0023E240(int);
+void func_0023EB10(int, void *, int, int);
 void func_00237D80(void);
 void func_00237DB0(void);
 
@@ -63,7 +82,7 @@ extern "C" void func_0017F0D0(SndMan *arg0)
 extern "C" void func_0017F13C(SndMan *arg0, int arg1)
 {
     if (arg1 & 1) {
-        return __builtin_delete(arg0);
+        return operator delete(arg0);
     }
 }
 
@@ -712,4 +731,187 @@ INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_001801C8);
 
 // D_002F3148: the end of unk/WrdSrv's .rodata now (config/splits_manual.tsv)
 
+// NON_MATCHING: 196/488 differ, 39 relocs differ (size 0x7A0, game 0x7A8), 30 edits
+#ifdef NON_MATCHING
+#define SND_ASSERT(cond, line, expr) ((cond) ? (void)0 : func_002155F4("snd/sndman.cpp", (line), (expr)))
+#define SND_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define SND_MAX(a, b) ((a) > (b) ? (a) : (b))
+struct SndLoopParam {
+    int size;
+    char loop;
+    char pad[3];
+    int unk08;
+    int unk0C;
+    int unk10;
+};
+static inline int clampAdpcmWrite(SndSlot *arg1, int avail)
+{
+    return SND_MAX(0, SND_MIN(avail, func_0023E240(arg1->m_adpcm.m_adpcmHandle)));
+}
+
+extern "C" int func_00180230(SndMan *arg0, SndSlot *arg1)
+{
+    char path[0x60];
+    SndLoopParam loopParam;
+    int ret = 0;
+    int i;
+
+    if (arg1->m_unk10 < 2) {
+        if (arg1->m_unk10 >= 0) {
+            goto state_ok;
+        }
+    }
+    if (arg1->m_adpcm.m_adpcmHandle < 0) {
+        return -1;
+    }
+state_ok:
+
+    switch (arg1->m_unk10) {
+    case 1:
+        arg1->m_unk10 = 0;
+    case 0: {
+        arg1->m_adpcm.m_unk20 = 0;
+        utlStrJoin(path, 0x60, "data/snd/xws/", arg1->m_adpcm.m_name);
+        arg1->m_adpcm.m_fileSize = rxFileGetSize(path);
+        if (arg1->m_adpcm.m_fileSize < 0) {
+            return -1;
+        }
+        arg1->m_adpcm.m_fileHandle = rxFileOpenStr(path, arg1->m_adpcm.m_buf, 0x40000, 0x20000);
+        if (arg1->m_adpcm.m_fileHandle < 0) {
+            return -1;
+        }
+        switch (arg1->m_unk0C) {
+        case 0:
+            break;
+        case 1:
+            loopParam.size = arg1->m_adpcm.m_fileSize;
+            loopParam.loop = 1;
+            loopParam.pad[0] = 0;
+            loopParam.pad[1] = 0;
+            loopParam.pad[2] = 0;
+            loopParam.unk08 = 0;
+            loopParam.unk0C = 0;
+            loopParam.unk10 = 0;
+            func_00243DA8(arg1->m_adpcm.m_fileHandle, &loopParam, 1, 0);
+            break;
+        }
+        rxFilePauseStr(arg1->m_adpcm.m_fileHandle, 0);
+        arg1->m_adpcm.m_adpcmHandle = rxSndAdpcmOpen(arg1->m_adpcm.m_unk28, 0xBB80, 0, 4, 0, 4);
+        if (arg1->m_adpcm.m_adpcmHandle < 0) {
+            rxFileClose(arg1->m_adpcm.m_fileHandle);
+            return -1;
+        }
+        rxSndAdpcmSetVolume(arg1->m_adpcm.m_adpcmHandle, arg1->m_adpcm.m_leftVolume, arg1->m_adpcm.m_rightVolume);
+        rxSndAdpcmSetPitch(arg1->m_adpcm.m_adpcmHandle, arg1->m_adpcm.m_pitch);
+        rxSndAdpcmSetReverb(arg1->m_adpcm.m_adpcmHandle, arg1->m_adpcm.m_reverb);
+        arg1->m_unk10 = 2;
+        break;
+    }
+    case 2:
+        break;
+    case 3:
+        SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x547, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+        arg1->m_unk10 = 2;
+        rxSndAdpcmSetVolume(arg1->m_adpcm.m_adpcmHandle, arg1->m_adpcm.m_leftVolume, arg1->m_adpcm.m_rightVolume);
+        rxSndAdpcmSetPitch(arg1->m_adpcm.m_adpcmHandle, arg1->m_adpcm.m_pitch);
+        rxSndAdpcmSetReverb(arg1->m_adpcm.m_adpcmHandle, arg1->m_adpcm.m_reverb);
+        break;
+    case 4:
+        SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x54E, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+        arg1->m_unk10 = 5;
+        if (!(func_0023E158(arg1->m_adpcm.m_adpcmHandle) & 8)) {
+            rxSndAdpcmPause(arg1->m_adpcm.m_adpcmHandle, 1);
+        }
+        break;
+    case 5:
+        break;
+    case 6:
+        SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x563, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+        arg1->m_unk10 = 2;
+        if (func_0023E158(arg1->m_adpcm.m_adpcmHandle) & 8) {
+            rxSndAdpcmPause(arg1->m_adpcm.m_adpcmHandle, 0);
+        }
+        break;
+    case 7:
+        SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x56D, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+        SND_ASSERT(0 <= arg1->m_adpcm.m_fileHandle, 0x56E, "(0<=strSndInfo->uniPtr.sndFStream.fd)");
+        rxFileClose(arg1->m_adpcm.m_fileHandle);
+        rxSndAdpcmClose(arg1->m_adpcm.m_adpcmHandle);
+        arg1->m_adpcm.m_adpcmHandle = -1;
+        return -1;
+    case 8:
+    case 9:
+        break;
+    case 10:
+        SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x57D, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+        SND_ASSERT(0 <= arg1->m_adpcm.m_fileHandle, 0x57E, "(0<=strSndInfo->uniPtr.sndFStream.fd)");
+        rxFileClose(arg1->m_adpcm.m_fileHandle);
+        rxSndAdpcmClose(arg1->m_adpcm.m_adpcmHandle);
+        arg1->m_unk10 = 1;
+        return -1;
+    }
+
+    SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x588, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+    SND_ASSERT(0 <= arg1->m_adpcm.m_fileHandle, 0x589, "(0<=strSndInfo->uniPtr.sndFStream.fd)");
+
+    switch (arg1->m_unk0C) {
+    case 1:
+        if (arg1->m_unk10 == 2) {
+            if (func_0023E158(arg1->m_adpcm.m_adpcmHandle) & 4) {
+                return 0;
+            }
+            for (i = 0; i < 2; i++) {
+                SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x5B8, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+                SND_ASSERT(0 <= arg1->m_adpcm.m_fileHandle, 0x5B9, "(0<=strSndInfo->uniPtr.sndFStream.fd)");
+                int left = rxFileGetStrLeft(arg1->m_adpcm.m_fileHandle);
+                int avail = SND_MAX(0, SND_MIN(left, rxFileGetStrBufferSize(arg1->m_adpcm.m_fileHandle) - rxFileGetStrPtrOffset(arg1->m_adpcm.m_fileHandle)));
+                int size = clampAdpcmWrite(arg1, avail);
+                if (size > 0) {
+                    func_0023EB10(arg1->m_adpcm.m_adpcmHandle, rxFileGetStrPtr(arg1->m_adpcm.m_fileHandle), 0, size);
+                    func_00244028(arg1->m_adpcm.m_fileHandle, size);
+                }
+            }
+        }
+        break;
+    case 0:
+        if (arg1->m_unk10 == 2) {
+            if (func_0023E158(arg1->m_adpcm.m_adpcmHandle) & 4) {
+                SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x5DD, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+                SND_ASSERT(0 <= arg1->m_adpcm.m_fileHandle, 0x5DE, "(0<=strSndInfo->uniPtr.sndFStream.fd)");
+                rxFileClose(arg1->m_adpcm.m_fileHandle);
+                rxSndAdpcmClose(arg1->m_adpcm.m_adpcmHandle);
+                arg1->m_adpcm.m_adpcmHandle = -1;
+                arg1->m_adpcm.m_unk20 = 0;
+                switch (arg1->m_unk0C) {
+                case 0:
+                    ret = -1;
+                    break;
+                case 1:
+                    arg1->m_unk10 = 1;
+                    break;
+                }
+                return ret;
+            }
+            for (i = 0; i < 2; i++) {
+                SND_ASSERT(0 <= arg1->m_adpcm.m_adpcmHandle, 0x5F9, "(0<=strSndInfo->uniPtr.sndFStream.fStream)");
+                SND_ASSERT(0 <= arg1->m_adpcm.m_fileHandle, 0x5FA, "(0<=strSndInfo->uniPtr.sndFStream.fd)");
+                int left = rxFileGetStrLeft(arg1->m_adpcm.m_fileHandle);
+                int avail = SND_MAX(0, SND_MIN(left, rxFileGetStrBufferSize(arg1->m_adpcm.m_fileHandle) - rxFileGetStrPtrOffset(arg1->m_adpcm.m_fileHandle)));
+                int size = clampAdpcmWrite(arg1, avail);
+                if (size > 0) {
+                    func_0023EB10(arg1->m_adpcm.m_adpcmHandle, rxFileGetStrPtr(arg1->m_adpcm.m_fileHandle), 0, size);
+                    func_00244028(arg1->m_adpcm.m_fileHandle, size);
+                    arg1->m_adpcm.m_unk20 += size;
+                    if (arg1->m_adpcm.m_unk20 >= arg1->m_adpcm.m_fileSize) {
+                        rxSndAdpcmWriteTerm(arg1->m_adpcm.m_adpcmHandle);
+                    }
+                }
+            }
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/snd/sndman", func_00180230);
+#endif
