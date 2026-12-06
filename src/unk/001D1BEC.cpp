@@ -607,7 +607,76 @@ extern "C" void func_001D3588(GamMan *arg0)
     arg0->m_sysFlg |= 0x40000;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/001D1BEC", func_001D35AC);
+extern "C" void func_001D35AC(GamMan *arg0, GamVec3 *arg1, GamList<ObjStat *> *arg2, int arg3, unsigned int arg4, unsigned int arg5, float arg6)
+{
+    GamList<ObjStat *>::iterator it;
+    GamList<ObjStat *>::iterator last;
+    GamVec3 pos;
+
+    if (arg2->size() != 0) {
+        arg2->clearUsed();
+    }
+
+    it = ((GamList<ObjStat *> *)arg0->getFchrListPtr())->begin();
+    last = ((GamList<ObjStat *> *)arg0->getFchrListPtr())->end();
+    while (it != last) {
+        if (arg3 != -1 && arg3 != (int)(((unsigned int)(*it)->getOID() >> 23) & 0x1F)) {
+            ++it;
+        } else if (arg4 != 0 && !(*it)->checkFlg(arg4)) {
+            ++it;
+        } else if (arg5 != 0 && (*it)->checkFlg(arg5)) {
+            ++it;
+        } else {
+            func_001DB71C(*it, &pos.x);
+            float dx = arg1->x - pos.x;
+            if (dx < 0.0f) {
+                dx = -dx;
+            }
+            float dz = arg1->z - pos.z;
+            if (dz < 0.0f) {
+                dz = -dz;
+            }
+            if (dx < arg6 && dz < arg6) {
+                float dist = sqrtf(dx * dx + dz * dz);
+                if (dist < arg6) {
+                    (*it)->setTmp(dist);
+                    arg2->push_back(*it);
+                }
+            }
+            ++it;
+        }
+    }
+
+    it = arg0->getAVFchrListPtr()->begin();
+    last = arg0->getAVFchrListPtr()->end();
+    while (it != last) {
+        if (arg3 != -1 && arg3 != (int)(((unsigned int)(*it)->getOID() >> 23) & 0x1F)) {
+            ++it;
+        } else if (arg4 != 0 && !(*it)->checkFlg(arg4)) {
+            ++it;
+        } else if (arg5 != 0 && (*it)->checkFlg(arg5)) {
+            ++it;
+        } else {
+            func_001DB71C(*it, &pos.x);
+            float dx = arg1->x - pos.x;
+            if (dx < 0.0f) {
+                dx = -dx;
+            }
+            float dz = arg1->z - pos.z;
+            if (dz < 0.0f) {
+                dz = -dz;
+            }
+            if (dx < arg6 && dz < arg6) {
+                float dist = sqrtf(dx * dx + dz * dz);
+                if (dist < arg6) {
+                    (*it)->setTmp(dist);
+                    arg2->push_back(*it);
+                }
+            }
+            ++it;
+        }
+    }
+}
 
 extern "C" void func_001D3A14(GamMan *arg0, unsigned int arg1)
 {
