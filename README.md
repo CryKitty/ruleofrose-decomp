@@ -118,6 +118,10 @@ tags functions with their source files (about a minute). Open the project with
 | `tools/health.py` | Per-file health of the tools (m2c drafts, auto_m2c builds, Sektor preparation), in the panel |
 | `tools/m2c_ctx.py` | A typed m2c context per file from its headers: drafts with `p->m_field` instead of offsets |
 | `tools/includers_check.py` | Before a commit: every file including a changed header still matches |
+| `tools/neighbors.py` | Matched functions alike (not identical) to a pending one: their C++ goes into the scratch file as a hint |
+| `tools/router.py` | Difficulty of each pending function from our own outcomes (held-out AUC 0.77); `backlog.py --tier` |
+| `tools/oracle.py` | Does a near miss behave like the game? Both run in an emulated MIPS64 on the same random inputs |
+| `tools/orca/header_loop.sh` | Header tasks on autopilot: merge, next task, brief, wait (Neon) |
 | `tools/orca/status.py` | The progress panel at `http://127.0.0.1:8765` (restarted by `tools/orca/tick.py`) |
 | `src/`, `include/ror.h` | Decompiled C++ (compiled from `src/` so `__FILE__` matches) and shared definitions |
 | `tools/split_files.py` | Infers where each original file starts in `.text`/`.rodata` → `config/splits.tsv` |
