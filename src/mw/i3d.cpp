@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_00237360(I3dVector, const I3dVector, float);
 extern void *func_0021F280(I3dDraw *, unsigned int);
 extern int func_002243A0(I3dPacketState *, I3dDraw *, int, int, int);
 extern void func_00224D88(unsigned long long [12]);
@@ -1456,7 +1457,17 @@ unsigned long long *func_0021E4E8(unsigned long long *thePacket, I3dRenderStage 
     return func_0021E428(thePacket, *matrix);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E520);
+unsigned long long *func_0021E520(unsigned long long *thePacket, I3dRenderStage *theStage,
+                                  float theScaleX, float theScaleY)
+{
+    I3dMatrix matrix ALIGNED(16);
+    const I3dMatrix *viewMatrix = (const I3dMatrix *)func_002263A0(func_00223290(theStage));
+
+    func_002372F0(matrix, *viewMatrix);
+    func_00237360(matrix[0], matrix[0], theScaleX);
+    func_00237360(matrix[1], matrix[1], theScaleY);
+    return func_0021E428(thePacket, (const I3dVector *)matrix);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E5A0);
 
