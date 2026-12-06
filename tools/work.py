@@ -96,6 +96,9 @@ def start(name, fn, path):
         shown = None
     if shown or found:
         h, b = shown or found
+        # m2c's block of temporaries ("    s32 temp_13;", "    void *var_5;"):
+        # noise in a draft read as a comment, re-read on every look (R36)
+        b = re.sub(r"\A(?:[ \t]+[A-Za-z_][\w \t*]*\b(?:temp|var|sp|phi)\w*;[ \t]*\n)+\n?", "", b)
         comment = ("// (typed with the file's headers: tools/m2c_ctx.py)\n" if shown else "") + \
             "".join(f"// {ln}\n" for ln in (h + "\n" + b + "}").split("\n"))
     if found:

@@ -101,7 +101,7 @@ def main():
     ap.add_argument("function")
     ap.add_argument("--max", type=int, default=25, help="tries in all (default 25)")
     ap.add_argument("--stall", type=int, default=4, help="tries in a row without a better best (default 4)")
-    ap.add_argument("--lines", type=int, default=40, help="lines of work.py output to show (default 40)")
+    ap.add_argument("--lines", type=int, default=25, help="lines of work.py output to show (default 25; R36)")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--reset", action="store_true")
     a = ap.parse_args()
