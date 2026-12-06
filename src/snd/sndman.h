@@ -5,19 +5,23 @@
 #define SND_SNDMAN_H
 #include "ror.h"
 #include "snd/rxmpeg.h"
-struct SndMan {
-    int m_unk00;
-    unsigned char m_unk04[0x20];
-    unsigned int m_unk24[2];
-    int m_vabHandles[0x41];
-    unsigned char m_unk130[0x19C4];
-    int m_unk1AF4, m_unk1AF8;
-    int m_unk1AFC, m_unk1B00;
-    int m_masterLeft, m_masterRight;
-    int m_unk1B0C, m_unk1B10;
-    unsigned char m_unk1B14[0x2C];
+
+struct SndAdpcmCue {
+    int m_fileHandle;    // +0x18
+    int m_unk1C;         // +0x1C
+    int m_unk20;         // +0x20
+    int m_adpcmHandle;   // +0x24
+    int m_unk28;         // +0x28
+    int m_leftVolume;    // +0x2C
+    int m_rightVolume;   // +0x30
+    int m_reverb;        // +0x34
+    int m_fileSize;      // +0x38
+    float m_pitch;       // +0x3C
+    void *m_buf;         // +0x40
+    char m_name[0x40];   // +0x44
 };
-STATIC_ASSERT(sizeof(SndMan) == 0x1B40, SndMan_size);
+STATIC_ASSERT(sizeof(SndAdpcmCue) == 0x6C, SndAdpcmCue_size);
+
 struct SndSlot {
     int m_unk00;
     int m_unk04;
@@ -28,9 +32,27 @@ struct SndSlot {
     union {
         unsigned char m_unk18[0x6C];
         SndMpegCue m_mpeg;
+        SndAdpcmCue m_adpcm;
     };
 };
 STATIC_ASSERT(sizeof(SndSlot) == 0x84, SndSlot_size);
+
+struct SndMan {
+    int m_unk00;
+    unsigned char m_unk04[0x20];
+    unsigned int m_unk24[2];
+    int m_vabHandles[0x41];
+    int m_unk130[0x41];
+    SndSlot m_slots[0x30];
+    int m_unk1AF4, m_unk1AF8;
+    int m_unk1AFC, m_unk1B00;
+    int m_masterLeft, m_masterRight;
+    int m_unk1B0C, m_unk1B10;
+    int m_unk1B14;
+    unsigned char m_unk1B18[0x28];
+};
+STATIC_ASSERT(sizeof(SndMan) == 0x1B40, SndMan_size);
+
 extern "C" SndSlot *func_0017F584(SndMan *, int);
 extern "C" int func_0017F9AC(SndMan *, int);
 extern "C" void func_0017FA90(SndMan *, int);
