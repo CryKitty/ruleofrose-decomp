@@ -266,10 +266,92 @@ struct ScrBinHdr {
     int m_unk24;                        // +0x24
 };
 
+// 32 MIPS VM registers (D_007B4700, 0x80 bytes; slot 28 holds the stack buffer).
+struct ScrVmRegs {
+    int m_r[28];                        // +0x00..+0x6F
+    ScrBlock780 *m_stackBuf;            // +0x70
+    int m_rest[3];                      // +0x74..+0x7F
+} ALIGNED(8); // size 0x80
+
+// Per-slot binary section descriptors (D_007B4850[3], 0x30 bytes each).
+struct ScrSlotTable {
+    int m_unk00;                        // +0x00
+    int m_unk04;                        // +0x04
+    int m_unk08;                        // +0x08
+    int m_unk0C;                        // +0x0C
+    int m_unk10;                        // +0x10
+    int m_unk14;                        // +0x14
+    int m_unk18;                        // +0x18
+    int m_unk1C;                        // +0x1C
+    int m_unk20;                        // +0x20
+    int m_unk24;                        // +0x24
+    int m_unk28;                        // +0x28
+    int m_unk2C;                        // +0x2C
+}; // size 0x30
+
+struct ScrBlock40 {
+    unsigned char b[0x40];
+}; // size 0x40
+
+struct ScrBlock40W {
+    int data[16];
+}; // size 0x40 (4-byte aligned)
+
+struct ScrBlock360 {
+    unsigned char b[0x360];
+}; // size 0x360
+
+struct ScrBlock544 {
+    unsigned char b[0x544];
+}; // size 0x544
+
+struct ScrVarBufA {
+    unsigned char m_pad00[0x504];       // +0x000..+0x503
+    ScrBlock40 m_lang[13];              // +0x504..+0x843
+};
+
+struct ScrVarSaveA {
+    unsigned char m_pad00[0x504];       // +0x000..+0x503
+    ScrBlock40 m_part;                  // +0x504..+0x543
+}; // size 0x544
+
+struct ScrVarSaveAW {
+    int m_head[0x141];                  // +0x000..+0x503
+    ScrBlock40W m_part;                 // +0x504..+0x543
+}; // size 0x544 (4-byte aligned)
+
+struct ScrVarBufAW {
+    int m_head[0x141];                  // +0x000..+0x503
+    ScrBlock40W m_lang[13];             // +0x504..+0x843
+};
+
+struct ScrVarBufB {
+    unsigned char m_bytes[0x800];       // +0x000..+0x7FF (bit-addressed flags: 0x1B00 bits base + 512 bits/lang)
+};
+
+struct ScrVarSaveB {
+    ScrBlock360 m_head;                 // +0x000..+0x35F
+    ScrBlock40 m_part;                  // +0x360..+0x39F
+    unsigned char m_tail[0x60];         // +0x3A0..+0x3FF
+}; // size 0x400
+
+struct ScrBlock18000 {
+    char b[0x18000];
+};
+
+struct ScrBlock30000 {
+    char b[0x30000];
+};
+
 STATIC_ASSERT(sizeof(ScrCtx) == 0xB0, ScrCtx_size);
 STATIC_ASSERT(sizeof(ScrCtxNode) == 0xC0, ScrCtxNode_size);
 STATIC_ASSERT(sizeof(ScrCtxChain) == 0xD0, ScrCtxChain_size);
 STATIC_ASSERT(sizeof(ScrCtxList) == 0x1D0, ScrCtxList_size);
 STATIC_ASSERT(sizeof(ScrHookList) == 0x38, ScrHookList_size);
+STATIC_ASSERT(sizeof(ScrVmRegs) == 0x80, ScrVmRegs_size);
+STATIC_ASSERT(sizeof(ScrSlotTable) == 0x30, ScrSlotTable_size);
+STATIC_ASSERT(sizeof(ScrVarSaveA) == 0x544, ScrVarSaveA_size);
+STATIC_ASSERT(sizeof(ScrVarSaveAW) == 0x544, ScrVarSaveAW_size);
+STATIC_ASSERT(sizeof(ScrVarSaveB) == 0x400, ScrVarSaveB_size);
 
 #endif // UNK_0020ED9C_H

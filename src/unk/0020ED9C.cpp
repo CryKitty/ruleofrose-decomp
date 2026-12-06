@@ -1,258 +1,116 @@
 #include "include_asm.h"
+#include "sdk/string.h"
+#include "game/gamman.h"
 #include "unk/0020ED9C.h"
-struct Iter12FBC {
-    int *node;
-    Iter12FBC() : node(0) {}
-    Iter12FBC(int *n) : node(n) {}
-    Iter12FBC(const Iter12FBC &rhs) : node(rhs.node) {}
-    bool operator!=(const Iter12FBC &rhs) const { return node != rhs.node; }
-    Iter12FBC &operator++() { node = (int *)node[1]; return *this; }
-};
-extern "C" int F113DC_check(int, unsigned int, int) asm("func_00213D00");
-extern "C" int F113DC_alloc() asm("func_00214AC4");
-extern "C" void F113DC_select(unsigned int) asm("func_00214310");
-extern "C" void F113DC_load(int) asm("func_00214BCC");
-extern "C" int F113DC_exec(int) asm("func_00214C24");
-struct State12A5C { int data[28]; ScrBlock780 *buffer; int rest[3]; } ALIGNED(8);
-extern State12A5C F12A5C_state asm("D_007B4700");
-extern int F12A5C_mode asm("D_007B4DC0");
-extern "C" void F12A5C_run(int, unsigned int, int, int, int, int) asm("func_00211830");
-extern "C" int F11BE4_check(int, unsigned int, int, unsigned int) asm("func_00213D00");
-#ifdef NON_MATCHING
 
-extern "C" void F4FC_start(void *) asm("func_001C4168");
-extern "C" void F4FC_stop(void *) asm("func_001C43F0");
-#endif
 extern const char D_00301710[];
-extern "C" int X_strncpy(...) asm("strncpy");
-struct F11E_record { int data[44]; };
-extern "C" char *F11E_strncpy(char *, const char *, unsigned int) asm("strncpy");
-struct F14E_block { int data[0x151]; };
-struct F14E_out { char data[0x544]; };
-struct F14E_part { int data[16]; };
-struct F150_block { char data[0x400]; };
-struct F150_part { int data[16]; };
-#define M2C_ULONG(expr, offset) (((m2c_ulong *)((char *)(expr) + (offset)))->v)
-extern "C" int X_func_00214310(...) asm("func_00214310");
-extern "C" int X_func_002144C4(...) asm("func_002144C4");
-extern "C" int X_func_00214664(...) asm("func_00214664");
-extern "C" int X_func_00214BCC(...) asm("func_00214BCC");
-extern "C" int X_func_00214C24(...) asm("func_00214C24");
-struct m2c_block16 { int w[4]; };
-struct m2c_block32 { int w[8]; };
-struct m2c_ulong { long v; } __attribute__((packed));
-struct F788_block { char data[0xB0]; };
-struct Global47E0_b {
-    unsigned char unk00[0x70];
-    ScrBlock780 *unk70;
-    unsigned char unk74[0x0C];
-};
-extern int X47E0_D_007B4640 asm("D_007B4640");
-extern Global47E0_b X47E0_D_007B4700 asm("D_007B4700");
-extern "C" int func_002149A8();
-struct Elem48_4310 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-};
 extern ScrBlock80 D_002D9C08[];
-extern Elem48_4310 D_007B4850[];
+extern ScrSlotTable D_007B4850[];
+extern ScrBlock80 D_007B4920[];
+extern int (*D_002D90F8[])(int, int, int, int, int, int);
+extern int D_002D9950;
+extern int (*D_002D9958[64])(unsigned, unsigned, unsigned, unsigned, unsigned);
+extern int (*D_002D9A58[64])(unsigned, unsigned, unsigned, unsigned, unsigned);
+extern ScrBlock780 *D_002D9E08[];
+extern int D_007A3210;
+extern ScrMan D_007A4440;
+extern ScrCtxNode *D_007B4640;
+extern ScrCtxNode *D_007B4650;
+extern int D_007B4680;
+extern ScrVmRegs D_007B4700;
+extern int D_007B4770;
+extern int D_007B477C;
+extern int D_007B4780;
+extern int D_007B4790;
+extern int D_007B47A0;
+extern int D_007B47B0;
+extern int D_007B47C0;
+extern int D_007B47D0;
 extern int D_007B47E0;
 extern int D_007B47F0;
 extern int D_007B4800;
+extern int D_007B4810;
 extern int D_007B4820;
 extern int D_007B4830;
-extern "C" void *X20F1FC_memset(void *, int, unsigned int) asm("memset");
-extern int D_007B4770;
-struct Block40_B8 {
-    unsigned char b[0x40];
-};
-struct Block544 {
-    unsigned char b[0x544];
-};
-struct State2152B8 {
-    unsigned char pad[0x504];
-    Block40_B8 lang[13];
-};
-struct Src2152B8 {
-    unsigned char unk0[0x504];
-    Block40_B8 unk504;
-};
-struct Obj2152B8 {
-    unsigned char pad[0xDC1C];
-    State2152B8 *m_state;
-};
-extern int D_007A3210;
-struct Block360 {
-    unsigned char b[0x360];
-};
-struct Block40 {
-    unsigned char b[0x40];
-};
-struct Src215430 {
-    Block360 unk0;
-    Block40 unk360;
-};
-struct Obj215430 {
-    unsigned char pad[0xDC20];
-    unsigned char *m_flags;
-};
-extern "C" int func_00213C6C(ScrMan *, unsigned int, ScrCtxNode **, int);
-extern "C" int func_00213D90(int arg0, int arg1, int arg2);
-struct Block30000_1 { char b[0x30000]; };
-extern ScrBlock80 D_007B4920[];
-extern "C" void func_00211E84(int, int, int);
-extern "C" void func_00213F48(int, int, int);
-struct Block18000_1 { char b[0x18000]; };
-extern "C" int func_00213B7C(int arg0, int arg1, int arg2, int arg3, int arg4);
-struct NodeIter3D90 {
-    int *m_node;
-    NodeIter3D90() {}
-    NodeIter3D90(const NodeIter3D90 &other) : m_node(other.m_node) {}
-};
-static inline int checkRange3D90(int arg0, int arg1, char *p, NodeIter3D90 *beg, NodeIter3D90 *end, int arg2) {
-    beg->m_node = *(int **)(p + 0xD4);
-    end->m_node = (int *)(p + 0xD0);
-    return func_00213B7C(arg0, arg1, (int)beg, (int)end, arg2);
-}
+extern int D_007B4840;
+extern int D_007B4D20;
+extern int D_007B4D30;
+extern int D_007B4DB0;
+extern int D_007B4DC0;
+extern int D_007B4DD0;
+
 extern "C" int func_001E0C2C(void *, int, int, int);
-extern "C" void func_001C6A40(void *, int);
-extern "C" void func_00214A94(int arg0);
-extern "C" void *Xv_memset(void *, int, unsigned int) asm("memset");
-struct GamMan20F428 {
-    unsigned char pad[0x40];
-    unsigned char m_trg[1];
-    unsigned char *getTrg() { return m_trg; }
-};
-extern GamMan20F428 D_007812C0;
-struct NodeIter3E78 {
-    int *m_node;
-    NodeIter3E78() {}
-    NodeIter3E78(const NodeIter3E78 &other) : m_node(other.m_node) {}
-};
-extern "C" int func_00213BFC(int arg0, int arg1, int arg2, int arg3);
-static inline int checkRange3E78(int arg0, int arg1, char *p, NodeIter3E78 *beg, NodeIter3E78 *end) {
-    beg->m_node = *(int **)(p + 0xD4);
-    end->m_node = (int *)(p + 0xD0);
-    return func_00213BFC(arg0, arg1, (int)beg, (int)end);
-}
-extern "C" void func_002120AC(int, int, int, int, int, int, const char *);
-struct RevIter2129B8 {
-    int *m_node;
-    RevIter2129B8() : m_node(0) {}
-    RevIter2129B8(int *n) : m_node(n) {}
-    RevIter2129B8(const RevIter2129B8 &other) : m_node(other.m_node) {}
-    bool operator!=(const RevIter2129B8 &rhs) const { return m_node != rhs.m_node; }
-    RevIter2129B8 &operator--() {
-        m_node = (int *)m_node[1];
-        return *this;
-    }
-};
-struct NodeItem212920 {
-    int a;
-    int b;
-    int c;
-    int d;
-};
-struct Node212920 {
-    Node212920 *next;
-    Node212920 *prev;
-    NodeItem212920 item;
-};
-struct List212920 {
-    Node212920 *head;
-    Node212920 *tail;
-    int pad[4];
-    int count;
-};
-extern "C" void func_002127F4(int arg0);
-extern "C" void func_00213450(int arg0, int arg1, int arg2);
-// A one-pointer iterator class with a copy constructor: BLKmode, so a local
-// keeps its 16-byte stack slot (like GamList<T>::iterator in gamman.h).
-struct NodeIter {
-    int *m_node;
-    NodeIter() {}
-    NodeIter(const NodeIter &other) : m_node(other.m_node) {}
-};
+extern "C" void func_001C4168(GamMan *);
+extern "C" void func_001C43F0(GamMan *);
+extern "C" void func_001C6A40(GamMan *, int);
+extern "C" void func_001CD25C(GamMan *);
+extern "C" void func_0020F428(ScrMan *, ScrCtx *);
+extern "C" void func_0020F4FC(ScrMan *);
+extern "C" void func_0020FF34(void);
+extern "C" void func_00211830(ScrMan *, unsigned int, int, int, int, int);
+extern "C" void func_00211E84(ScrMan *, int, int);
+extern "C" void func_002120AC(ScrMan *, int, int, int, int, int, const char *);
+extern "C" void func_002127F4(ScrMan *);
+extern "C" void func_00213450(ScrMan *, int, int);
+extern "C" int func_00213B7C(ScrMan *, const char *, ScrCtxList::iterator, ScrCtxList::iterator, ScrCtxNode **);
+extern "C" int func_00213BFC(ScrMan *, const char *, ScrCtxList::iterator, ScrCtxList::iterator);
+extern "C" int func_00213C6C(ScrMan *, unsigned int, ScrCtxNode **, int);
+extern "C" int func_00213D00(ScrMan *, unsigned int, int);
+extern "C" int func_00213D90(ScrMan *, const char *, ScrCtxNode **);
+extern "C" void func_00213F48(ScrMan *, void *, int);
+extern "C" void func_00214310(unsigned int);
+extern "C" void func_002144C4(unsigned int);
+extern "C" void func_00214664(ScrMan *);
+extern "C" int func_002149A8(void);
+extern "C" void func_00214A94(void *);
+extern "C" int func_00214AC4(void);
+extern "C" void func_00214BCC(int);
+extern "C" int func_00214C24(int);
+extern "C" void func_002147E0(ScrMan *);
+extern "C" void func_002155A8(int, int);
+
 // gas 2.10-ee's macro expansion for `li`, `dsll $r,$r,32` and `la $r,K($r)`
 // leaves its $at bookkeeping dirty: a later `lw $r, sym($reg)` or
 // `s.s $f, sym($reg)` then loses its `lui $at`. The assembler directives
 // INCLUDE_ASM wraps its .s files in (with reorder off and on) reset it.
 #define RESET_AT_STATE asm(".set noat\n.set noreorder\n.set reorder\n.set at\n")
-extern "C" int strcmp(const char *, const char *);
-extern "C" int Xii___builtin_delete(int) asm("__builtin_delete");
-extern "C" int Xii___builtin_vec_delete(int) asm("__builtin_vec_delete");
-extern "C" int Xiiii_memset(int, int, int) asm("memset");
-extern int D_002D9950;
-extern int D_007B4790;
-extern int D_007B4D20;
-extern int D_007B4D30;
-// Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_002155A8(...) asm("func_002155A8");
-extern "C" int X_memset(...) asm("memset");
-extern int D_002D90F8;
-extern int D_007B4640;
-extern int D_007B4650;
-extern int D_007B4680;
-extern int D_007B4700[32];
-extern int D_007B477C;
-extern int D_007B4780;
-extern int D_007B47A0;
-extern int D_007B47B0;
-extern int D_007B47C0;
-extern int D_007B47D0;
-extern int D_007B4810;
-extern int D_007B4840;
-extern int D_007B4DB0;
-extern int D_007B4DD0;
 
 extern "C" void func_0020ED9C(void) {
 }
 
-extern "C" void func_0020EDA4(int arg0, int arg1)
+extern "C" void func_0020EDA4(ScrMan *arg0, ScrBlock18000 *arg1)
 {
-    int src = arg1;
-    int dst = *(int *)(arg0 + 4);
-    *(Block18000_1 *)dst = *(Block18000_1 *)src;
-    func_00213F48(arg0, *(int *)(arg0 + 4), 1);
+    ScrBlock18000 *src = arg1;
+    ScrBlock18000 *dst = (ScrBlock18000 *)arg0->m_buf1;
+    *dst = *src;
+    func_00213F48(arg0, arg0->m_buf1, 1);
     func_00211E84(arg0, 0x44000000, D_007B47D0 - 0xA4);
 }
 
-extern "C" int Xiiii_func_00211E84(int, int, int) asm("func_00211E84");
-extern "C" int Xiiii_func_00213F48(int, int, int) asm("func_00213F48");
-extern "C" void func_0020EEA8(int arg0, int arg1)
+extern "C" void func_0020EEA8(ScrMan *arg0, void *arg1)
 {
-    __builtin_memcpy((void *)*(int *)arg0, (void *)arg1, 0x20000);
-    Xiiii_func_00213F48(arg0, *(int *)arg0, 0);
-    Xiiii_func_00211E84(arg0, 0x04000000, D_007B47D0 - 0xA4);
+    __builtin_memcpy(arg0->m_buf0, arg1, 0x20000);
+    func_00213F48(arg0, arg0->m_buf0, 0);
+    func_00211E84(arg0, 0x04000000, D_007B47D0 - 0xA4);
 }
 
 extern "C" void func_0020EFA4(void) {
 }
 
-extern "C" void func_0020EFAC(int arg0, int arg1, int arg2)
+extern "C" void func_0020EFAC(ScrMan *arg0, int arg1, ScrBlock30000 *arg2)
 {
     switch (arg1) {
     case 1:
         break;
     case 2:
-        *(Block30000_1 *)*(int *)(arg0 + 8) = *(Block30000_1 *)arg2;
-        func_00213F48(arg0, *(int *)(arg0 + 8), 2);
+        *(ScrBlock30000 *)arg0->m_buf2 = *arg2;
+        func_00213F48(arg0, arg0->m_buf2, 2);
         func_00211E84(arg0, 0x84000000, D_007B47D0 - 0xA4);
         break;
     }
 }
 
-extern "C" void func_0020F0C8(int arg0, int arg1)
+extern "C" void func_0020F0C8(ScrMan *arg0, int arg1)
 {
     switch (arg1) {
     case 1:
@@ -282,14 +140,14 @@ extern "C" int func_0020F174(ScrMan *arg0)
 
 extern "C" void func_0020F1A8(ScrMan *arg0)
 {
-    X_memset(arg0->m_varBufA, 0, 0x800);
-    X_memset(arg0->m_varBufB + 4, 0, 0x7FC);
+    memset(arg0->m_varBufA, 0, 0x800);
+    memset(arg0->m_varBufB + 4, 0, 0x7FC);
 }
 
 extern "C" void func_0020F1FC(ScrMan *arg0)
 {
-    X20F1FC_memset(arg0->m_varBufA + 0x300, 0, 0x200);
-    X20F1FC_memset(arg0->m_varBufB + 0x20, 0, 0x200);
+    memset(arg0->m_varBufA + 0x300, 0, 0x200);
+    memset(arg0->m_varBufB + 0x20, 0, 0x200);
     ScrHookList::iterator it;
     ScrHookList::iterator end;
     it = arg0->m_hookList.begin();
@@ -307,58 +165,59 @@ extern "C" void func_0020F37C(ScrMan *arg0)
     if (temp_s0 != 0) {
         void *temp_a0 = temp_s0->m_poolBuf;
         if (temp_a0 != 0) {
-            Xii___builtin_vec_delete((int)temp_a0);
+            operator delete[](temp_a0);
         }
-        Xii___builtin_delete((int)temp_s0);
+        operator delete(temp_s0);
     }
     ScrCtxList *temp_s0_2 = arg0->m_slot1;
     if (temp_s0_2 != 0) {
         void *temp_a0_2 = temp_s0_2->m_poolBuf;
         if (temp_a0_2 != 0) {
-            Xii___builtin_vec_delete((int)temp_a0_2);
+            operator delete[](temp_a0_2);
         }
-        Xii___builtin_delete((int)temp_s0_2);
+        operator delete(temp_s0_2);
     }
     ScrCtxList *temp_s0_3 = arg0->m_slot2;
     if (temp_s0_3 != 0) {
         void *temp_a0_3 = temp_s0_3->m_poolBuf;
         if (temp_a0_3 != 0) {
-            Xii___builtin_vec_delete((int)temp_a0_3);
+            operator delete[](temp_a0_3);
         }
-        Xii___builtin_delete((int)temp_s0_3);
+        operator delete(temp_s0_3);
     }
     arg0->m_slot0 = 0;
     arg0->m_slot1 = 0;
     arg0->m_slot2 = 0;
 }
 
-extern "C" void func_0020F428(int arg0, char *arg1)
+static inline unsigned char *getGamTrg(GamMan *gm) { return gm->m_trg; }
+
+extern "C" void func_0020F428(ScrMan *arg0, ScrCtx *arg1)
 {
-    int temp_v0 = *(int *)(arg1 + 0x20);
+    int temp_v0 = arg1->m_trgId;
     if (temp_v0 != 0) {
-        unsigned char *trg = D_007812C0.getTrg();
+        unsigned char *trg = getGamTrg(&D_007812C0);
         func_001E0C2C(trg, 2, temp_v0, 0x02000000);
-        if (func_001E0C2C(trg, 4, *(int *)(arg1 + 0x20), 0x10) != 0) {
-            func_001E0C2C(trg, 3, *(int *)(arg1 + 0x20), 0x10000000);
+        if (func_001E0C2C(trg, 4, arg1->m_trgId, 0x10) != 0) {
+            func_001E0C2C(trg, 3, arg1->m_trgId, 0x10000000);
         }
-        func_001E0C2C(trg, 5, *(int *)(arg1 + 0x20), 0);
+        func_001E0C2C(trg, 5, arg1->m_trgId, 0);
     }
-    if (*(int *)arg1 & 0x40) {
+    if (arg1->m_flags & 0x40) {
         func_001C6A40(&D_007812C0, 0x8000);
     }
-    int temp_a0 = *(int *)(arg1 + 0xAC);
+    ScrBlock780 *temp_a0 = arg1->m_savedStack;
     if (temp_a0 != 0) {
         func_00214A94(temp_a0);
-        *(int *)(arg1 + 0xAC) = 0;
+        arg1->m_savedStack = 0;
     }
-    Xv_memset(arg1, 0, 0xB0);
+    memset(arg1, 0, sizeof(ScrCtx));
 }
 
 // NON_MATCHING: 84/145 differ, 1 reloc differs (size 0x244, game 0x28C), 62 edits
 #ifdef NON_MATCHING
 extern "C" void func_0020F4FC(ScrMan *self)
 {
-
     ScrCtxList::iterator it;
     ScrCtxList::iterator end;
     ScrCtxList::iterator found;
@@ -368,14 +227,14 @@ extern "C" void func_0020F4FC(ScrMan *self)
         unsigned int id = (*it).m_id;
         int kind = id >> 30;
         if (func_00213C6C(self, id, &found.m_node, (*it).m_arg)) {
-            if ((*it).m_id == 0x44000000) F4FC_start(&D_007812C0);
-            if ((*it).m_id == 0x84000000) F4FC_stop(&D_007812C0);
+            if ((*it).m_id == 0x44000000) func_001C4168(&D_007812C0);
+            if ((*it).m_id == 0x84000000) func_001C43F0(&D_007812C0);
             switch (kind) {
             case 0: self->m_slot0->erase(found); break;
             case 1: self->m_slot1->erase(found); break;
             case 2: self->m_slot2->erase(found); break;
             }
-            func_0020F428((int)self, (char *)&*found);
+            func_0020F428(self, &*found);
         }
     }
 }
@@ -395,17 +254,17 @@ extern "C" void func_0020F788(ScrMan *arg0)
     ScrCtx *var_a0;
     ScrCtx *var_a1;
 
-    X_func_00214310((*(int *)((int)&D_007B4DD0)));
+    func_00214310(D_007B4DD0);
     if ((*(ScrCtxNode **)&D_007B4640) != (*(ScrCtxNode **)((int)&D_007B4650))) {
         do {
-            X_func_00214664(arg0);
+            func_00214664(arg0);
             int *flags = &(*(ScrCtxNode **)&D_007B4640)->m_ctx.m_flags;
             temp_v1 = *flags;
             if (temp_v1 & 0x80) {
                 *flags = temp_v1 & ~0x80;
-                X_func_00214BCC((*(ScrCtxNode **)&D_007B4640)->m_ctx.m_regSlot);
+                func_00214BCC((*(ScrCtxNode **)&D_007B4640)->m_ctx.m_regSlot);
             }
-            temp_v0_2 = X_func_00214C24((*(ScrCtxNode **)&D_007B4640)->m_ctx.m_pc);
+            temp_v0_2 = func_00214C24((*(ScrCtxNode **)&D_007B4640)->m_ctx.m_pc);
             if (temp_v0_2 != 0) {
                 (*(ScrCtxNode **)&D_007B4640)->m_ctx.m_pc = temp_v0_2;
             } else {
@@ -417,8 +276,8 @@ extern "C" void func_0020F788(ScrMan *arg0)
                 arg0->m_doneList.m_free.m_head.m_prev = temp_v0_3;
                 temp_v0_3->m_next = &temp_a3->m_head;
                 temp_a3->m_num = temp_a3->m_num - 1;
-                *(F788_block *)var_a1 = *(F788_block *)var_a0;
-                temp_v1_2 = (ScrCtxChain *)((char *)temp_a3 + 0xD0);
+                *var_a1 = *var_a0;
+                temp_v1_2 = temp_a3 + 1;
                 if (temp_v1_2->m_num == 0) {
                     temp_v1_2->m_head.m_next = temp_a2;
                     temp_a2->m_prev = &temp_v1_2->m_head;
@@ -434,13 +293,11 @@ extern "C" void func_0020F788(ScrMan *arg0)
             (*(ScrCtxNode **)&D_007B4640) = temp_v0;
         } while (temp_v0 != (*(ScrCtxNode **)((int)&D_007B4650)));
     }
-    X_func_002144C4((*(int *)((int)&D_007B4DD0)));
+    func_002144C4(D_007B4DD0);
 }
 
 // NON_MATCHING: 342/360 differ, 16 relocs differ (size 0x5A0, game 0x5A8), 6 edits
 #ifdef NON_MATCHING
-extern "C" void F98C_cleanup(ScrMan *) asm("func_0020F4FC");
-extern "C" void F98C_finish(void *) asm("func_001CD25C");
 extern "C" void func_0020F98C(ScrMan *arg0)
 {
     if (arg0->m_flags & 1) return;
@@ -448,7 +305,7 @@ extern "C" void func_0020F98C(ScrMan *arg0)
         ScrCtxList *pending = &arg0->m_doneList;
         ScrCtxList *active = &arg0->m_queueList;
         if (pending->m_used.m_num != 0) {
-            F98C_cleanup(arg0);
+            func_0020F4FC(arg0);
             if (pending->m_used.m_num != 0) {
                 ScrCtxChain *used = &arg0->m_doneList.m_used;
                 if (used->m_num != 0) {
@@ -468,20 +325,20 @@ extern "C" void func_0020F98C(ScrMan *arg0)
         }
         if (active->m_used.m_num != 0) {
             ScrCtxChain *used = &arg0->m_queueList.m_used;
-            Iter12FBC it;
-            Iter12FBC end;
-            it = Iter12FBC((int *)active->m_used.m_head.m_next);
-            end = Iter12FBC((int *)used);
+            ScrCtxList::iterator it;
+            ScrCtxList::iterator end;
+            it = active->begin();
+            end = active->end();
             for (; it != end; ++it) {
-                ScrCtx *data = (ScrCtx *)((char *)it.node + 0x10);
+                ScrCtx *data = &*it;
                 int kind = data->m_id >> 30;
                 switch (kind) {
                 case 0: arg0->m_slot0->push_back(*data); break;
                 case 1: arg0->m_slot1->push_back(*data); break;
                 case 2: arg0->m_slot2->push_back(*data); break;
                 }
-                int id = it.node[12];
-                if (id) func_001E0C2C(D_007812C0.getTrg(), 3, id, 0x02000000);
+                int id = data->m_trgId;
+                if (id) func_001E0C2C(getGamTrg(&D_007812C0), 3, id, 0x02000000);
             }
             if (active->m_used.m_num != 0 && used->m_num != 0) {
                 active->m_free.m_head.m_prev->m_next = used->m_head.m_next;
@@ -498,27 +355,27 @@ extern "C" void func_0020F98C(ScrMan *arg0)
         }
         D_007B4DD0 = 0;
         if (arg0->m_slot0->m_used.m_num != 0) {
-            D_007B4640 = (int)arg0->m_slot0->m_used.m_head.m_next;
-            D_007B4650 = (int)&arg0->m_slot0->m_used.m_head;
-            Iter12FBC temp((int *)D_007B4650);
+            D_007B4640 = arg0->m_slot0->m_used.m_head.m_next;
+            D_007B4650 = &arg0->m_slot0->m_used.m_head;
+            ScrCtxList::iterator temp(D_007B4650);
             func_0020F788(arg0);
         }
         D_007B4DD0 = 1;
         if (arg0->m_slot1->m_used.m_num != 0) {
-            D_007B4640 = (int)arg0->m_slot1->m_used.m_head.m_next;
-            D_007B4650 = (int)&arg0->m_slot1->m_used.m_head;
-            Iter12FBC temp((int *)D_007B4650);
+            D_007B4640 = arg0->m_slot1->m_used.m_head.m_next;
+            D_007B4650 = &arg0->m_slot1->m_used.m_head;
+            ScrCtxList::iterator temp(D_007B4650);
             func_0020F788(arg0);
         }
         D_007B4DD0 = 2;
         if (arg0->m_slot2->m_used.m_num != 0) {
-            D_007B4640 = (int)arg0->m_slot2->m_used.m_head.m_next;
-            D_007B4650 = (int)&arg0->m_slot2->m_used.m_head;
-            Iter12FBC temp((int *)D_007B4650);
+            D_007B4640 = arg0->m_slot2->m_used.m_head.m_next;
+            D_007B4650 = &arg0->m_slot2->m_used.m_head;
+            ScrCtxList::iterator temp(D_007B4650);
             func_0020F788(arg0);
         }
         D_007B4DD0 = 0;
-        F98C_finish(&D_007812C0);
+        func_001CD25C(&D_007812C0);
     }
 }
 #else
@@ -807,13 +664,13 @@ extern "C" void func_002107AC(unsigned int arg0, unsigned int arg1, int arg2)
     if (arg1 != 0) {
         return;
     }
-    if (D_007B4700[arg0] < 0) {
+    if (D_007B4700.m_r[arg0] < 0) {
         goto takeBranch;
     }
     return;
 
 nonnegative:
-    if (D_007B4700[arg0] < 0) {
+    if (D_007B4700.m_r[arg0] < 0) {
         return;
     }
 takeBranch:
@@ -1256,11 +1113,11 @@ extern "C" void func_002113A4(ScrMan *arg0, int arg1)
 
 extern "C" void func_002113DC(ScrMan *arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, const char *arg7)
 {
-    State12A5C backup;
+    ScrVmRegs backup;
     unsigned int index = arg1 >> 30;
-    int var_a3 = arg2 + D_007B4850[index].unk00 - arg0->m_slotBase[index];
-    if (F113DC_check((int)arg0, arg1, arg3) != 0) return;
-    backup = F12A5C_state;
+    int var_a3 = arg2 + D_007B4850[index].m_unk00 - arg0->m_slotBase[index];
+    if (func_00213D00(arg0, arg1, arg3) != 0) return;
+    backup = D_007B4700;
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) {
         var_a3 += 4;
         if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) {
@@ -1294,13 +1151,13 @@ extern "C" void func_002113DC(ScrMan *arg0, unsigned int arg1, int arg2, int arg
     arg0->m_immCtx.m_state = 1;
     arg0->m_immCtx.m_arg = arg3;
     arg0->m_immCtx.m_savedStack = 0;
-    F11E_strncpy(arg0->m_immCtx.m_name, arg7, 8);
-    if (arg5) arg0->m_immCtx.m_regSlot = F113DC_alloc();
-    F113DC_select(index);
-    if (arg5) F113DC_load(arg0->m_immCtx.m_regSlot);
+    strncpy(arg0->m_immCtx.m_name, arg7, 8);
+    if (arg5) arg0->m_immCtx.m_regSlot = func_00214AC4();
+    func_00214310(index);
+    if (arg5) func_00214BCC(arg0->m_immCtx.m_regSlot);
     arg0->m_flags |= 0x100;
     register int result PS2_REG("$4");
-    result = F113DC_exec(arg0->m_immCtx.m_pc);
+    result = func_00214C24(arg0->m_immCtx.m_pc);
 #ifdef TARGET_PS2
     asm("" : "+r"(result) : : "$7");
 #endif
@@ -1313,8 +1170,8 @@ extern "C" void func_002113DC(ScrMan *arg0, unsigned int arg1, int arg2, int arg
         chain->m_head.m_prev = prev;
         prev->m_next = &chain->m_head;
         --chain->m_num;
-        *(F11E_record *)&node->m_ctx = *(F11E_record *)result;
-        ScrCtxChain *used = (ScrCtxChain *)((char *)chain + 0xD0);
+        node->m_ctx = *(ScrCtx *)result;
+        ScrCtxChain *used = chain + 1;
         if (used->m_num == 0) {
             used->m_head.m_next = node;
             node->m_prev = &used->m_head;
@@ -1326,23 +1183,18 @@ extern "C" void func_002113DC(ScrMan *arg0, unsigned int arg1, int arg2, int arg
         used->m_head.m_prev = node;
         ++used->m_num;
     } else {
-        func_0020F428((int)arg0, (char *)&arg0->m_immCtx);
+        func_0020F428(arg0, &arg0->m_immCtx);
     }
     arg0->m_flags &= ~0x100;
-    F113DC_select(D_007B4DD0);
-    F12A5C_state = backup;
+    func_00214310(D_007B4DD0);
+    D_007B4700 = backup;
 }
 
-extern "C" int F11830_check(int, unsigned int, int) asm("func_00213D00");
-extern "C" int F11830_alloc() asm("func_00214AC4");
-extern "C" void F11830_select(unsigned int) asm("func_00214310");
-extern "C" void F11830_load(int) asm("func_00214BCC");
-extern "C" int F11830_exec(int) asm("func_00214C24");
 extern "C" void func_00211830(ScrMan *arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     unsigned int index = arg1 >> 30;
-    int var_a3 = arg2 + D_007B4850[index].unk00 - arg0->m_slotBase[index];
-    if (F11830_check((int)arg0, arg1, arg3) != 0) return;
+    int var_a3 = arg2 + D_007B4850[index].m_unk00 - arg0->m_slotBase[index];
+    if (func_00213D00(arg0, arg1, arg3) != 0) return;
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) {
         var_a3 += 4;
         if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) {
@@ -1376,13 +1228,13 @@ extern "C" void func_00211830(ScrMan *arg0, unsigned int arg1, int arg2, int arg
     arg0->m_immCtx.m_arg = arg3;
     arg0->m_immCtx.m_trgId = 0;
     arg0->m_immCtx.m_savedStack = 0;
-    F11E_strncpy(arg0->m_immCtx.m_name, "imdy", 8);
-    if (arg5) arg0->m_immCtx.m_regSlot = F11830_alloc();
-    F11830_select(index);
-    if (arg5) F11830_load(arg0->m_immCtx.m_regSlot);
+    strncpy(arg0->m_immCtx.m_name, "imdy", 8);
+    if (arg5) arg0->m_immCtx.m_regSlot = func_00214AC4();
+    func_00214310(index);
+    if (arg5) func_00214BCC(arg0->m_immCtx.m_regSlot);
     arg0->m_flags |= 0x100;
     register int result PS2_REG("$4");
-    result = F11830_exec(arg0->m_immCtx.m_pc);
+    result = func_00214C24(arg0->m_immCtx.m_pc);
 #ifdef TARGET_PS2
     asm("" : "+r"(result) : : "$7");
 #endif
@@ -1395,8 +1247,8 @@ extern "C" void func_00211830(ScrMan *arg0, unsigned int arg1, int arg2, int arg
         chain->m_head.m_prev = prev;
         prev->m_next = &chain->m_head;
         --chain->m_num;
-        *(F11E_record *)&node->m_ctx = *(F11E_record *)result;
-        ScrCtxChain *used = (ScrCtxChain *)((char *)chain + 0xD0);
+        node->m_ctx = *(ScrCtx *)result;
+        ScrCtxChain *used = chain + 1;
         if (used->m_num == 0) {
             used->m_head.m_next = node;
             node->m_prev = &used->m_head;
@@ -1408,15 +1260,15 @@ extern "C" void func_00211830(ScrMan *arg0, unsigned int arg1, int arg2, int arg
         used->m_head.m_prev = node;
         ++used->m_num;
     } else {
-        func_0020F428((int)arg0, (char *)&arg0->m_immCtx);
+        func_0020F428(arg0, &arg0->m_immCtx);
     }
     arg0->m_flags &= ~0x100;
-    F11830_select(2);
+    func_00214310(2);
 }
 
 extern "C" void func_00211BE4(ScrMan *arg0, unsigned int arg1, int arg2, int arg3, int arg4)
 {
-    F11E_record stack;
+    ScrCtx stack;
     int var_a3;
     ScrCtxNode *temp_a1_2;
     ScrCtxChain *temp_s0;
@@ -1426,8 +1278,8 @@ extern "C" void func_00211BE4(ScrMan *arg0, unsigned int arg1, int arg2, int arg
 
     unsigned int index = arg1 >> 30;
     register unsigned int base PS2_REG("$7") = arg0->m_slotBase[index];
-    var_a3 = arg2 + D_007B4850[index].unk00 - base;
-    if (F11BE4_check((int)arg0, arg1, arg3, base) != 0) return;
+    var_a3 = arg2 + D_007B4850[index].m_unk00 - base;
+    if (func_00213D00(arg0, arg1, arg3) != 0) return;
     temp_s0 = &arg0->m_queueList.m_free;
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) {
         var_a3 += 4;
@@ -1453,23 +1305,23 @@ extern "C" void func_00211BE4(ScrMan *arg0, unsigned int arg1, int arg2, int arg
             }
         }
     }
-    stack.data[0] = arg4;
-    stack.data[1] = arg1;
-    stack.data[2] = var_a3;
-    stack.data[7] = -1;
-    stack.data[8] = 0;
-    stack.data[9] = 1;
-    stack.data[10] = arg3;
-    stack.data[43] = 0;
-    F11E_strncpy(arg0->m_immCtx.m_name, "single", 8);
+    stack.m_flags = arg4;
+    stack.m_id = arg1;
+    stack.m_pc = var_a3;
+    stack.m_timer = -1;
+    stack.m_trgId = 0;
+    stack.m_state = 1;
+    stack.m_arg = arg3;
+    stack.m_savedStack = 0;
+    strncpy(arg0->m_immCtx.m_name, "single", 8);
     temp_a1_2 = temp_s0->m_head.m_prev;
     temp_v0 = temp_a1_2->m_prev;
     var_a0 = &temp_a1_2->m_ctx;
     temp_s0->m_head.m_prev = temp_v0;
     temp_v0->m_next = &temp_s0->m_head;
     temp_s0->m_num = temp_s0->m_num - 1;
-    *(F11E_record *)var_a0 = stack;
-    temp_v1 = (ScrCtxChain *)((char *)temp_s0 + 0xD0);
+    *var_a0 = stack;
+    temp_v1 = temp_s0 + 1;
     if (temp_v1->m_num == 0) {
         temp_v1->m_head.m_next = temp_a1_2;
         temp_a1_2->m_prev = &temp_v1->m_head;
@@ -1482,11 +1334,10 @@ extern "C" void func_00211BE4(ScrMan *arg0, unsigned int arg1, int arg2, int arg
     temp_v1->m_num = temp_v1->m_num + 1;
 }
 
-extern "C" void func_00211E84(int arg0, int arg1, int arg2)
+extern "C" void func_00211E84(ScrMan *self, int arg1, int arg2)
 {
-    ScrMan *self = (ScrMan *)arg0;
     ScrEntryBlock *blk = (ScrEntryBlock *)arg2;
-    F11E_record stack;
+    ScrCtx stack;
     int temp_a1;
     int var_a3;
     ScrCtxNode *temp_a1_2;
@@ -1520,23 +1371,23 @@ extern "C" void func_00211E84(int arg0, int arg1, int arg2)
             }
         }
     }
-    stack.data[0] = 0;
-    stack.data[1] = arg1;
-    stack.data[2] = var_a3;
-    stack.data[7] = -1;
-    stack.data[8] = 0;
-    stack.data[9] = 1;
-    stack.data[10] = 0;
-    stack.data[43] = 0;
-    F11E_strncpy(self->m_immCtx.m_name, "mst", 8);
+    stack.m_flags = 0;
+    stack.m_id = arg1;
+    stack.m_pc = var_a3;
+    stack.m_timer = -1;
+    stack.m_trgId = 0;
+    stack.m_state = 1;
+    stack.m_arg = 0;
+    stack.m_savedStack = 0;
+    strncpy(self->m_immCtx.m_name, "mst", 8);
     temp_a1_2 = temp_s0->m_head.m_prev;
     temp_v0 = temp_a1_2->m_prev;
     var_a0 = &temp_a1_2->m_ctx;
     temp_s0->m_head.m_prev = temp_v0;
     temp_v0->m_next = &temp_s0->m_head;
     temp_s0->m_num = temp_s0->m_num - 1;
-    *(F11E_record *)var_a0 = stack;
-    temp_v1 = (ScrCtxChain *)((char *)temp_s0 + 0xD0);
+    *var_a0 = stack;
+    temp_v1 = temp_s0 + 1;
     if (temp_v1->m_num == 0) {
         temp_v1->m_head.m_next = temp_a1_2;
         temp_a1_2->m_prev = &temp_v1->m_head;
@@ -1551,16 +1402,14 @@ extern "C" void func_00211E84(int arg0, int arg1, int arg2)
 
 // NON_MATCHING: 108/160 differ, 2 relocs differ (size 0x280, game 0x284), 18 edits
 #ifdef NON_MATCHING
-extern "C" int F120AC_alloc() asm("func_00214AC4");
-extern "C" void func_002120AC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, const char *arg6)
+extern "C" void func_002120AC(ScrMan *self, int arg1, int arg2, int arg3, int arg4, int arg5, const char *arg6)
 {
-    ScrMan *self = (ScrMan *)arg0;
-    F11E_record stack;
+    ScrCtx stack;
     ScrCtxNode *temp_a1_2, *temp_v0;
     ScrCtxChain *temp_s0, *temp_v1;
     ScrCtx *var_a0;
     unsigned int index = (unsigned)arg1 >> 30;
-    int var_a3 = arg2 + D_007B4850[index].unk00 - self->m_slotBase[index];
+    int var_a3 = arg2 + D_007B4850[index].m_unk00 - self->m_slotBase[index];
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000 &&
         (var_a3 += 4, (*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) &&
         (var_a3 += 4, (*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000)) {
@@ -1577,19 +1426,19 @@ extern "C" void func_002120AC(int arg0, int arg1, int arg2, int arg3, int arg4, 
             }
         }
     }
-    stack.data[0] = arg4;
+    stack.m_flags = arg4;
     temp_s0 = &self->m_queueList.m_free;
-    stack.data[1] = arg1;
-    stack.data[2] = var_a3;
-    stack.data[7] = -1;
-    stack.data[8] = 0;
-    stack.data[9] = 1;
-    stack.data[10] = arg3;
-    stack.data[43] = 0;
-    F11E_strncpy((char *)&stack.data[4], arg6, 8);
+    stack.m_id = arg1;
+    stack.m_pc = var_a3;
+    stack.m_timer = -1;
+    stack.m_trgId = 0;
+    stack.m_state = 1;
+    stack.m_arg = arg3;
+    stack.m_savedStack = 0;
+    strncpy(stack.m_name, arg6, 8);
     if (arg5) {
-        stack.data[0] |= 0x80;
-        stack.data[3] = F120AC_alloc();
+        stack.m_flags |= 0x80;
+        stack.m_regSlot = func_00214AC4();
     }
     temp_a1_2 = temp_s0->m_head.m_prev;
     temp_v0 = temp_a1_2->m_prev;
@@ -1597,8 +1446,8 @@ extern "C" void func_002120AC(int arg0, int arg1, int arg2, int arg3, int arg4, 
     temp_s0->m_head.m_prev = temp_v0;
     temp_v0->m_next = &temp_s0->m_head;
     temp_s0->m_num = temp_s0->m_num - 1;
-    *(F11E_record *)var_a0 = stack;
-    temp_v1 = (ScrCtxChain *)((char *)temp_s0 + 0xD0);
+    *var_a0 = stack;
+    temp_v1 = temp_s0 + 1;
     if (temp_v1->m_num == 0) {
         temp_v1->m_head.m_next = temp_a1_2;
         temp_a1_2->m_prev = &temp_v1->m_head;
@@ -1616,12 +1465,12 @@ INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_002120AC);
 
 extern "C" void func_00212330(ScrMan *arg0, ScrBindRec *arg1, int arg2, int arg3)
 {
-    F11E_record stack;
+    ScrCtx stack;
     ScrCtxNode *temp_a1_2, *temp_v0;
     ScrCtxChain *temp_s0, *temp_v1;
     ScrCtx *var_a0;
     unsigned int index = arg1->m_slotTag >> 30;
-    int var_a3 = arg1->m_entryOff + D_007B4850[index].unk00 - arg0->m_slotBase[index];
+    int var_a3 = arg1->m_entryOff + D_007B4850[index].m_unk00 - arg0->m_slotBase[index];
     int recordArg = arg1->m_id;
     temp_s0 = &arg0->m_queueList.m_free;
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000 &&
@@ -1640,23 +1489,23 @@ extern "C" void func_00212330(ScrMan *arg0, ScrBindRec *arg1, int arg2, int arg3
             }
         }
     }
-    stack.data[0] = arg3;
-    stack.data[1] = recordArg;
-    stack.data[2] = var_a3;
-    stack.data[7] = -1;
-    stack.data[8] = (int)arg1;
-    stack.data[9] = 1;
-    stack.data[10] = arg2;
-    stack.data[43] = 0;
-    F11E_strncpy((char *)&stack.data[4], D_00301710, 8);
+    stack.m_flags = arg3;
+    stack.m_id = recordArg;
+    stack.m_pc = var_a3;
+    stack.m_timer = -1;
+    stack.m_trgId = (int)arg1;
+    stack.m_state = 1;
+    stack.m_arg = arg2;
+    stack.m_savedStack = 0;
+    strncpy(stack.m_name, D_00301710, 8);
     temp_a1_2 = temp_s0->m_head.m_prev;
     temp_v0 = temp_a1_2->m_prev;
     var_a0 = &temp_a1_2->m_ctx;
     temp_s0->m_head.m_prev = temp_v0;
     temp_v0->m_next = &temp_s0->m_head;
     temp_s0->m_num = temp_s0->m_num - 1;
-    *(F11E_record *)var_a0 = stack;
-    temp_v1 = (ScrCtxChain *)((char *)temp_s0 + 0xD0);
+    *var_a0 = stack;
+    temp_v1 = temp_s0 + 1;
     if (temp_v1->m_num == 0) {
         temp_v1->m_head.m_next = temp_a1_2;
         temp_a1_2->m_prev = &temp_v1->m_head;
@@ -1671,12 +1520,12 @@ extern "C" void func_00212330(ScrMan *arg0, ScrBindRec *arg1, int arg2, int arg3
 
 extern "C" void func_00212598(ScrMan *arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-    F11E_record stack;
+    ScrCtx stack;
     ScrCtxNode *temp_a1_2, *temp_v0;
     ScrCtxChain *temp_s0, *temp_v1;
     ScrCtx *var_a0;
     unsigned int index = arg1 >> 30;
-    int var_a3 = arg3 + D_007B4850[index].unk00 - arg0->m_slotBase[index];
+    int var_a3 = arg3 + D_007B4850[index].m_unk00 - arg0->m_slotBase[index];
     temp_s0 = &arg0->m_queueList.m_free;
     if ((*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000 &&
         (var_a3 += 4, (*(int *)var_a3 & 0xFFFF0000) != 0x27BD0000) &&
@@ -1694,23 +1543,23 @@ extern "C" void func_00212598(ScrMan *arg0, unsigned int arg1, int arg2, int arg
             }
         }
     }
-    stack.data[0] = arg5;
-    stack.data[1] = arg2;
-    stack.data[2] = var_a3;
-    stack.data[7] = -1;
-    stack.data[8] = arg1;
-    stack.data[9] = 1;
-    stack.data[10] = arg4;
-    stack.data[43] = 0;
-    F11E_strncpy((char *)&stack.data[4], D_00301710, 8);
+    stack.m_flags = arg5;
+    stack.m_id = arg2;
+    stack.m_pc = var_a3;
+    stack.m_timer = -1;
+    stack.m_trgId = arg1;
+    stack.m_state = 1;
+    stack.m_arg = arg4;
+    stack.m_savedStack = 0;
+    strncpy(stack.m_name, D_00301710, 8);
     temp_a1_2 = temp_s0->m_head.m_prev;
     temp_v0 = temp_a1_2->m_prev;
     var_a0 = &temp_a1_2->m_ctx;
     temp_s0->m_head.m_prev = temp_v0;
     temp_v0->m_next = &temp_s0->m_head;
     temp_s0->m_num = temp_s0->m_num - 1;
-    *(F11E_record *)var_a0 = stack;
-    temp_v1 = (ScrCtxChain *)((char *)temp_s0 + 0xD0);
+    *var_a0 = stack;
+    temp_v1 = temp_s0 + 1;
     if (temp_v1->m_num == 0) {
         temp_v1->m_head.m_next = temp_a1_2;
         temp_a1_2->m_prev = &temp_v1->m_head;
@@ -1723,9 +1572,8 @@ extern "C" void func_00212598(ScrMan *arg0, unsigned int arg1, int arg2, int arg
     temp_v1->m_num = temp_v1->m_num + 1;
 }
 
-extern "C" void func_002127F4(int arg0)
+extern "C" void func_002127F4(ScrMan *obj)
 {
-    ScrMan *obj = (ScrMan *)arg0;
     ScrHookList::iterator it;
     ScrHookList::iterator end;
     it = obj->m_hookList.begin();
@@ -1739,53 +1587,51 @@ extern "C" void func_002127F4(int arg0)
     }
 }
 
-extern "C" void func_00212920(char *arg0, int arg1, int arg2)
+extern "C" void func_00212920(ScrMan *arg0, int arg1, int arg2)
 {
-    List212920 *freeList = (List212920 *)(arg0 + 0xC3C0);
-    List212920 *usedList = (List212920 *)(arg0 + 0xC3DC);
-    NodeItem212920 item;
+    ScrHookList::Chain *freeList = &arg0->m_hookList.m_free;
+    ScrHookList::Chain *usedList = &arg0->m_hookList.m_used;
+    ScrHookItem item;
     item.a = arg1;
     item.b = arg2;
 
-    Node212920 *node = freeList->head;
-    Node212920 *next = node->next;
-    freeList->head = next;
-    next->prev = (Node212920 *)freeList;
-    freeList->count--;
+    ScrHookList::Node *node = freeList->m_head.m_prev;
+    ScrHookList::Node *prev = node->m_prev;
+    freeList->m_head.m_prev = prev;
+    prev->m_next = &freeList->m_head;
+    freeList->m_num--;
 
-    node->item = item;
+    node->m_data = item;
 
-    if (usedList->count == 0) {
-        usedList->tail = node;
-        node->next = (Node212920 *)usedList;
+    if (usedList->m_num == 0) {
+        usedList->m_head.m_next = node;
+        node->m_prev = &usedList->m_head;
     } else {
-        usedList->head->prev = node;
-        node->next = usedList->head;
+        usedList->m_head.m_prev->m_next = node;
+        node->m_prev = usedList->m_head.m_prev;
     }
-    node->prev = (Node212920 *)usedList;
-    usedList->head = node;
-    usedList->count++;
+    node->m_next = &usedList->m_head;
+    usedList->m_head.m_prev = node;
+    usedList->m_num++;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/0020ED9C", D_00301710);
 
-extern "C" void func_002129B8(int arg0, int arg1, int arg2, int arg3)
+extern "C" void func_002129B8(ScrMan *arg0, unsigned int arg1, int arg2, int arg3)
 {
-    int *used = (int *)(arg0 + 0xC3DC);
-    int *tail = *(int **)(arg0 + 0xC3E0);
-    RevIter2129B8 it;
-    RevIter2129B8 end;
+    ScrHookList::iterator it;
+    ScrHookList::iterator end;
 
-    it = RevIter2129B8(tail);
-    end = RevIter2129B8(used);
+    it = arg0->m_hookList.begin();
+    end = arg0->m_hookList.end();
     while (it != end) {
-        int *sub = (int *)((char *)it.m_node + 8);
-        int val = sub[1];
-        if (sub[0] == arg1) {
+        ScrHookItem *sub = &it.m_node->m_data;
+        int val = sub->b;
+        if (sub->a == arg1) {
             func_002120AC(arg0, arg1, val, arg2, 2, arg3, "none");
             return;
         }
-        --it;
+        ++it;
     }
 }
 
@@ -1794,7 +1640,7 @@ extern "C" void func_00212A5C(ScrMan *self, unsigned int arg1, int arg2, int arg
     ScrHookList::iterator it;
     ScrHookList::iterator end;
     struct {
-        State12A5C state;
+        ScrVmRegs state;
         ScrBlock780 buffer;
         char unused[0x1680];
     } backup;
@@ -1803,12 +1649,12 @@ extern "C" void func_00212A5C(ScrMan *self, unsigned int arg1, int arg2, int arg
     for (; it != end; ++it) {
         if ((*it).a == arg1) {
             D_007B4DB0 = D_007B4780;
-            F12A5C_mode = 2;
-            backup.state = F12A5C_state;
-            backup.buffer = *(ScrBlock780 *)F12A5C_state.buffer;
-            F12A5C_run((int)self, arg1, (*it).b, arg2, 2, arg3);
-            F12A5C_state = backup.state;
-            *(ScrBlock780 *)F12A5C_state.buffer = backup.buffer;
+            D_007B4DC0 = 2;
+            backup.state = D_007B4700;
+            backup.buffer = *D_007B4700.m_stackBuf;
+            func_00211830(self, arg1, (*it).b, arg2, 2, arg3);
+            D_007B4700 = backup.state;
+            *D_007B4700.m_stackBuf = backup.buffer;
             return;
         }
     }
@@ -1822,38 +1668,38 @@ extern "C" void func_00212D08(ScrMan *arg0, int arg1, int arg2)
     }
 }
 
-extern "C" void func_00212E64(ScrMan *arg0, int arg1)
+extern "C" void func_00212E64(ScrMan *arg0, const char *arg1)
 {
     ScrCtxNode *p = 0;
-    if (func_00213D90((int)arg0, arg1, (int)&p) != 0) {
+    if (func_00213D90(arg0, arg1, &p) != 0) {
         arg0->m_doneList.push_back(p->m_ctx);
     }
 }
 
 extern "C" void func_00212FBC(ScrMan *self, int arg1)
 {
-    Iter12FBC it;
-    Iter12FBC end;
-    it = Iter12FBC((int *)self->m_slot0->m_used.m_head.m_next);
-    end = Iter12FBC((int *)&self->m_slot0->m_used.m_head);
+    ScrCtxList::iterator it;
+    ScrCtxList::iterator end;
+    it = self->m_slot0->begin();
+    end = self->m_slot0->end();
     for (; it != end; ++it) {
-        ScrCtx *data = (ScrCtx *)((char *)it.node + 0x10);
+        ScrCtx *data = &it.m_node->m_ctx;
         if (data->m_arg == arg1) {
             self->m_doneList.push_back(*data);
         }
     }
-    it = Iter12FBC((int *)self->m_slot1->m_used.m_head.m_next);
-    end = Iter12FBC((int *)&self->m_slot1->m_used.m_head);
+    it = self->m_slot1->begin();
+    end = self->m_slot1->end();
     for (; it != end; ++it) {
-        ScrCtx *data = (ScrCtx *)((char *)it.node + 0x10);
+        ScrCtx *data = &it.m_node->m_ctx;
         if (data->m_arg == arg1) {
             self->m_doneList.push_back(*data);
         }
     }
-    it = Iter12FBC((int *)self->m_slot2->m_used.m_head.m_next);
-    end = Iter12FBC((int *)&self->m_slot2->m_used.m_head);
+    it = self->m_slot2->begin();
+    end = self->m_slot2->end();
     for (; it != end; ++it) {
-        ScrCtx *data = (ScrCtx *)((char *)it.node + 0x10);
+        ScrCtx *data = &it.m_node->m_ctx;
         if (data->m_arg == arg1) {
             self->m_doneList.push_back(*data);
         }
@@ -1865,18 +1711,16 @@ extern "C" void func_00213448(void) {
 
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213450);
 
-extern "C" int func_00213ADC(int arg0, int arg1, int arg2, int arg3, int arg4)
+extern "C" int func_00213ADC(ScrMan *arg0, unsigned int arg1, ScrCtxList::iterator begin, ScrCtxList::iterator end, int arg4)
 {
-    NodeIter it;
-    int *end = *(int **)arg3;
-
-    it.m_node = *(int **)arg2;
-    while (it.m_node != end) {
-        int *sub = (int *)((char *)it.m_node + 0x10);
-        if (sub[1] == arg1 && sub[10] == arg4) {
+    ScrCtxList::iterator it(begin);
+    ScrCtxNode *last = end.m_node;
+    while (it.m_node != last) {
+        ScrCtx *sub = &it.m_node->m_ctx;
+        if (sub->m_id == arg1 && sub->m_arg == arg4) {
             return 1;
         }
-        it.m_node = (int *)it.m_node[1];
+        it.m_node = it.m_node->m_next;
     }
     return 0;
 }
@@ -1898,31 +1742,27 @@ extern "C" int func_00213B28(ScrMan *, unsigned int id, ScrCtxList::iterator beg
     return 0;
 }
 
-extern "C" int func_00213B7C(int arg0, int arg1, int arg2, int arg3, int arg4)
+extern "C" int func_00213B7C(ScrMan *arg0, const char *arg1, ScrCtxList::iterator begin, ScrCtxList::iterator end, ScrCtxNode **arg4)
 {
-    NodeIter it;
-
-    it.m_node = *(int **)arg2;
-    while (it.m_node != *(int **)arg3) {
-        if (strcmp((char *)it.m_node + 0x20, (char *)arg1) == 0) {
-            *(int **)arg4 = it.m_node;
+    ScrCtxList::iterator it(begin);
+    while (it.m_node != end.m_node) {
+        if (strcmp(it.m_node->m_ctx.m_name, arg1) == 0) {
+            *arg4 = it.m_node;
             return 1;
         }
-        it.m_node = (int *)it.m_node[1];
+        it.m_node = it.m_node->m_next;
     }
     return 0;
 }
 
-extern "C" int func_00213BFC(int arg0, int arg1, int arg2, int arg3)
+extern "C" int func_00213BFC(ScrMan *arg0, const char *arg1, ScrCtxList::iterator begin, ScrCtxList::iterator end)
 {
-    NodeIter it;
-
-    it.m_node = *(int **)arg2;
-    while (it.m_node != *(int **)arg3) {
-        if (strcmp((char *)it.m_node + 0x20, (char *)arg1) == 0) {
+    ScrCtxList::iterator it(begin);
+    while (it.m_node != end.m_node) {
+        if (strcmp(it.m_node->m_ctx.m_name, arg1) == 0) {
             return 1;
         }
-        it.m_node = (int *)it.m_node[1];
+        it.m_node = it.m_node->m_next;
     }
     return 0;
 }
@@ -1948,41 +1788,21 @@ extern "C" int func_00213C6C(ScrMan *manager, unsigned int id, ScrCtxNode **foun
 
 // NON_MATCHING: 1/36 differ, 1 edits
 #ifdef NON_MATCHING
-extern "C" int func_00213ADC(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" int func_00213D00(int arg0, unsigned int arg1, int arg2)
+extern "C" int func_00213D00(ScrMan *manager, unsigned int id, int arg)
 {
-    NodeIter beg;
-    NodeIter end0;
-    NodeIter end1;
-    NodeIter end2;
-    register NodeIter *end_ptr PS2_REG("$9");
-    register int *p PS2_REG("$2");
-    register int self PS2_REG("$7") = arg0;
-    switch ((int)(arg1 >> 30)) {
-    case 0:
-        p = *(int **)(self + 0x10);
-        end_ptr = &end0;
-        goto do_call;
-    case 1:
-        p = *(int **)(self + 0x14);
-        end_ptr = &end1;
-        goto do_call;
-    case 2:
-        p = *(int **)(self + 0x18);
-        end_ptr = &end2;
-    do_call:;
-        register NodeIter *begin PS2_REG("$6");
-        register int out PS2_REG("$8");
-        do {
-            out = arg2;
-            begin = &beg;
-        } while (0);
-        int *firstNode = (int *)p[0xD4 / 4];
-        int *endNode = &p[0xD0 / 4];
-        register NodeIter *endArg PS2_REG("$7") = end_ptr;
-        beg.m_node = firstNode;
-        end_ptr->m_node = endNode;
-        return func_00213ADC(arg0, arg1, (int)begin, (int)endArg, out);
+    switch ((int)(id >> 30)) {
+    case 0: {
+        ScrCtxList *list = manager->m_slot0;
+        return func_00213ADC(manager, id, list->begin(), list->end(), arg);
+    }
+    case 1: {
+        ScrCtxList *list = manager->m_slot1;
+        return func_00213ADC(manager, id, list->begin(), list->end(), arg);
+    }
+    case 2: {
+        ScrCtxList *list = manager->m_slot2;
+        return func_00213ADC(manager, id, list->begin(), list->end(), arg);
+    }
     }
     return 0;
 }
@@ -1990,69 +1810,67 @@ extern "C" int func_00213D00(int arg0, unsigned int arg1, int arg2)
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213D00);
 #endif
 
-extern "C" int func_00213D90(int arg0, int arg1, int arg2)
+extern "C" int func_00213D90(ScrMan *arg0, const char *arg1, ScrCtxNode **arg2)
 {
-    NodeIter3D90 beg0, end0, beg1, end1, beg2, end2;
-    if ((checkRange3D90(arg0, arg1, *(char **)(arg0 + 0x10), &beg0, &end0, arg2) ^ 1) == 0 ||
-        (checkRange3D90(arg0, arg1, *(char **)(arg0 + 0x14), &beg1, &end1, arg2) ^ 1) == 0 ||
-        (checkRange3D90(arg0, arg1, *(char **)(arg0 + 0x18), &beg2, &end2, arg2) ^ 1) == 0) {
-        return 1;
+    if ((func_00213B7C(arg0, arg1, arg0->m_slot0->begin(), arg0->m_slot0->end(), arg2) ^ 1) != 0) {
+        if ((func_00213B7C(arg0, arg1, arg0->m_slot1->begin(), arg0->m_slot1->end(), arg2) ^ 1) != 0) {
+            if ((func_00213B7C(arg0, arg1, arg0->m_slot2->begin(), arg0->m_slot2->end(), arg2) ^ 1) != 0) {
+                return 0;
+            }
+        }
     }
-    return 0;
+    return 1;
 }
 
-extern "C" int func_00213E78(int arg0, int arg1)
+extern "C" int func_00213E78(ScrMan *arg0, const char *arg1)
 {
-    NodeIter3E78 beg0, end0, beg1, end1, beg2, end2;
-    if ((checkRange3E78(arg0, arg1, *(char **)(arg0 + 0x10), &beg0, &end0) ^ 1) == 0 ||
-        (checkRange3E78(arg0, arg1, *(char **)(arg0 + 0x14), &beg1, &end1) ^ 1) == 0 ||
-        (checkRange3E78(arg0, arg1, *(char **)(arg0 + 0x18), &beg2, &end2) ^ 1) == 0) {
-        return 1;
+    if ((func_00213BFC(arg0, arg1, arg0->m_slot0->begin(), arg0->m_slot0->end()) ^ 1) != 0) {
+        if ((func_00213BFC(arg0, arg1, arg0->m_slot1->begin(), arg0->m_slot1->end()) ^ 1) != 0) {
+            if ((func_00213BFC(arg0, arg1, arg0->m_slot2->begin(), arg0->m_slot2->end()) ^ 1) != 0) {
+                return 0;
+            }
+        }
     }
-    return 0;
+    return 1;
 }
 
 // NON_MATCHING: 84/224 differ, 14 relocs differ (size 0x380, game 0x378), 85 edits
 #ifdef NON_MATCHING
-extern ScrBlock780 *F13F48_buffers[] asm("D_002D9E08");
-extern "C" void func_00213F48(int arg0, int arg1, int arg2)
+extern "C" void func_00213F48(ScrMan *self, void *arg1, int arg2)
 {
-    ScrMan *self = (ScrMan *)arg0;
     ScrBinHdr *hdr = (ScrBinHdr *)arg1;
-    int base = arg1 + 0x30;
-    D_007B47D0 = base;
+    long base = (long)arg1 + 0x30;
+    D_007B47D0 = (int)base;
     D_007B4820 = hdr->m_unk20;
     D_007B4830 = hdr->m_unk24;
-    D_007B47E0 = arg1 + hdr->m_unk14 + hdr->m_unk18;
-    D_007B4800 = arg1 + hdr->m_unk14;
+    D_007B47E0 = (int)((long)arg1 + hdr->m_unk14 + hdr->m_unk18);
+    D_007B4800 = (int)((long)arg1 + hdr->m_unk14);
     D_007B47F0 = D_007B4800 - hdr->m_unk1C + 8;
-    *(char **)(D_007B47E0 - 0x20) = self->m_varBufA;
-    *(char **)(D_007B47E0 - 0x10) = self->m_varBufB;
-    D_007B47D0 = base;
+    *(char **)(long)(D_007B47E0 - 0x20) = self->m_varBufA;
+    *(char **)(long)(D_007B47E0 - 0x10) = self->m_varBufB;
+    D_007B47D0 = (int)base;
     D_007B47E0 = hdr->m_unk10;
-    D_007B4800 = arg1 + hdr->m_unk14;
+    D_007B4800 = (int)((long)arg1 + hdr->m_unk14);
     D_007B47F0 = D_007B4800 + hdr->m_unk1C + 8;
     D_007B4820 = hdr->m_unk20;
     D_007B4830 = hdr->m_unk24;
-    int tail = arg1 + hdr->m_unk0C + (hdr->m_unk18 + hdr->m_unk14);
-    D_007B4700[28] = tail + 0x8000;
-    D_007B4700[29] = tail + 0x8780;
-    D_002D9C08[arg2] = *(ScrBlock80 *)D_007B4700;
-    *F13F48_buffers[arg2] = *(ScrBlock780 *)D_007B4700[28];
-    int off = arg2 * 0x30;
-    int off10 = off + 0x10;
-    D_007B4850[arg2].unk00 = D_007B47D0;
-    *(int *)(off + (char *)&D_007B4850[0].unk04) = D_007B47E0;
-    int result = D_007B4700[28] - D_007B47E0 + 0x450000;
-    *(int *)(off + (char *)&D_007B4850[0].unk08) = D_007B4800;
-    D_007B4850[arg2].unk0C = D_007B47F0;
-    D_007B4850[arg2].unk10 = D_007B4820;
-    *(int *)(off10 + (char *)&D_007B4850[0].unk04) = D_007B4830;
-    D_007B4850[arg2].unk20 = D_007B4700[28];
-    *(int *)(off + 0x20 + (char *)&D_007B4850[0].unk04) = D_007B4700[29];
-    *(int *)(off10 + (char *)&D_007B4850[0].unk08) = result;
+    long tail = (long)arg1 + hdr->m_unk0C + (hdr->m_unk18 + hdr->m_unk14);
+    D_007B4700.m_stackBuf = (ScrBlock780 *)(tail + 0x8000);
+    D_007B4700.m_rest[0] = (int)(tail + 0x8780);
+    D_002D9C08[arg2] = *(ScrBlock80 *)&D_007B4700;
+    *D_002D9E08[arg2] = *D_007B4700.m_stackBuf;
+    D_007B4850[arg2].m_unk00 = D_007B47D0;
+    D_007B4850[arg2].m_unk04 = D_007B47E0;
+    int result = (int)(long)D_007B4700.m_stackBuf - D_007B47E0 + 0x450000;
+    D_007B4850[arg2].m_unk08 = D_007B4800;
+    D_007B4850[arg2].m_unk0C = D_007B47F0;
+    D_007B4850[arg2].m_unk10 = D_007B4820;
+    D_007B4850[arg2].m_unk14 = D_007B4830;
+    D_007B4850[arg2].m_unk20 = (int)(long)D_007B4700.m_stackBuf;
+    D_007B4850[arg2].m_unk24 = D_007B4700.m_rest[0];
+    D_007B4850[arg2].m_unk18 = result;
     D_007B4810 = result;
-    D_007B4700[1] = result;
+    D_007B4700.m_r[1] = result;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00213F48);
@@ -2076,20 +1894,20 @@ extern "C" void func_002142C0(void)
 
 extern "C" void func_00214310(unsigned int arg0)
 {
-    D_007B47D0 = D_007B4850[arg0].unk00;
-    D_007B47E0 = D_007B4850[arg0].unk04;
-    D_007B4800 = D_007B4850[arg0].unk08;
-    D_007B47F0 = D_007B4850[arg0].unk0C;
-    D_007B4820 = D_007B4850[arg0].unk10;
-    D_007B4830 = D_007B4850[arg0].unk14;
-    D_007B4700[28] = D_007B4850[arg0].unk20;
-    D_007B4700[29] = D_007B4850[arg0].unk24;
-    D_007B4810 = D_007B4850[arg0].unk18;
-    *(ScrBlock80 *)D_007B4700 = D_002D9C08[arg0];
-    D_007B4700[31] = 0;
+    D_007B47D0 = D_007B4850[arg0].m_unk00;
+    D_007B47E0 = D_007B4850[arg0].m_unk04;
+    D_007B4800 = D_007B4850[arg0].m_unk08;
+    D_007B47F0 = D_007B4850[arg0].m_unk0C;
+    D_007B4820 = D_007B4850[arg0].m_unk10;
+    D_007B4830 = D_007B4850[arg0].m_unk14;
+    D_007B4700.m_stackBuf = (ScrBlock780 *)D_007B4850[arg0].m_unk20;
+    D_007B4700.m_rest[0] = D_007B4850[arg0].m_unk24;
+    D_007B4810 = D_007B4850[arg0].m_unk18;
+    *(ScrBlock80 *)&D_007B4700 = D_002D9C08[arg0];
+    D_007B4700.m_rest[2] = 0;
 }
 
-extern "C" void func_002144C4(void) {
+extern "C" void func_002144C4(unsigned int) {
 }
 
 extern "C" void func_002144CC(ScrMan *arg0)
@@ -2106,7 +1924,7 @@ extern "C" void func_002144CC(ScrMan *arg0)
     arg0->m_savedCtx = 0;
 }
 
-extern "C" void func_00214664(void)
+extern "C" void func_00214664(ScrMan *)
 {
     ScrCtxNode *obj = *(ScrCtxNode **)&D_007B4640;
     if (obj->m_ctx.m_flags & 0x200) {
@@ -2123,12 +1941,12 @@ extern "C" void func_002147E0(ScrMan *arg0)
     if (arg0->m_flags & 0x100) {
         inner = &arg0->m_immCtx;
     }
-    inner->m_savedRegs = *(ScrBlock80 *)&X47E0_D_007B4700;
+    inner->m_savedRegs = *(ScrBlock80 *)&D_007B4700;
     inner->m_flags |= 0x200;
     if (inner->m_savedStack == 0) {
         inner->m_savedStack = (ScrBlock780 *)func_002149A8();
     }
-    *inner->m_savedStack = *(ScrBlock780 *)X47E0_D_007B4700.unk70;
+    *inner->m_savedStack = *D_007B4700.m_stackBuf;
 }
 
 extern "C" int func_002149A8()
@@ -2139,7 +1957,7 @@ extern "C" int func_002149A8()
 
     temp_s1 = (*(int *)&D_007B4D20) + ((*(int *)&D_002D9950) << 0xB);
     ((int *)&D_007B4D30)[(*(int *)&D_002D9950)] = 1;
-    Xiiii_memset(temp_s1, 0, 0x800);
+    memset((void *)temp_s1, 0, 0x800);
     temp_v0 = (*(int *)&D_002D9950) + 1;
     (*(int *)&D_002D9950) = temp_v0;
     if (temp_v0 >= 0x20) {
@@ -2157,11 +1975,11 @@ extern "C" int func_002149A8()
     return (int) temp_s1;
 }
 
-extern "C" void func_00214A94(int arg0)
+extern "C" void func_00214A94(void *arg0)
 {
     unsigned int temp_a0;
 
-    temp_a0 = (unsigned int) (arg0 - (*(int *)&D_007B4D20)) >> 0xB;
+    temp_a0 = (unsigned int) ((int)arg0 - (*(int *)&D_007B4D20)) >> 0xB;
     (*(int *)&D_002D9950) = (int) temp_a0;
     ((int *)&D_007B4D30)[temp_a0] = 0;
 }
@@ -2182,49 +2000,44 @@ INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00214BCC);
 
 // NON_MATCHING: 88/160 differ, 11 relocs differ (size 0x280, game 0x274), 23 edits
 #ifdef NON_MATCHING
-extern char D_007A4440[];
-extern "C" int F14C_nop(int, int, int, int) asm("func_0020FF34");
-extern "C" void F14C_flush(void *, int *) asm("func_002147E0");
-extern int (*F14C_special[64])(unsigned, unsigned, unsigned, unsigned, unsigned) asm("D_002D9A58");
-extern int (*F14C_main[64])(unsigned, unsigned, unsigned, unsigned, unsigned) asm("D_002D9958");
-extern int (*F14C_sys[])(int,int,int,int,int,int) asm("D_002D90F8");
-extern "C" int *func_00214C24(int *pc)
+extern "C" int func_00214C24(int pcInt)
 {
+    int *pc = (int *)(long)pcInt;
     D_007B47C0 = 0;
     D_007B47B0 = 0;
     for (;;) {
-        D_007B4780 = (int)pc;
+        D_007B4780 = (int)(long)pc;
         register unsigned insn PS2_REG("$8") = *pc;
         if (insn == 0x0C102031) return 0;
         unsigned op = insn >> 26;
         if (op == 0) {
-            if (insn == 0) F14C_nop(0,0,0,0);
-            else F14C_special[insn & 63]((insn >> 21) & 31, (insn >> 16) & 31, (insn >> 11) & 31, (insn >> 6) & 31, insn);
-        } else F14C_main[op]((insn >> 21) & 31, (insn >> 16) & 31, insn & 65535, insn, insn);
+            if (insn == 0) func_0020FF34();
+            else D_002D9A58[insn & 63]((insn >> 21) & 31, (insn >> 16) & 31, (insn >> 11) & 31, (insn >> 6) & 31, insn);
+        } else D_002D9958[op]((insn >> 21) & 31, (insn >> 16) & 31, insn & 65535, insn, insn);
         if (D_007B47B0) {
             if ((unsigned)D_007B47B0 <= 0x815F) {
                 int *regs = (int *)&D_007B4700;
-                regs[2] = F14C_sys[((unsigned)(D_007B47B0 - 0x144) >> 6) & 65535](regs[4],regs[5],regs[6],regs[7],regs[8],regs[9]);
+                regs[2] = D_002D90F8[((unsigned)(D_007B47B0 - 0x144) >> 6) & 65535](regs[4], regs[5], regs[6], regs[7], regs[8], regs[9]);
                 D_007B47C0 = 0;
-                (*(ScrCtxNode **)&D_007B4640)->m_ctx.m_state = 1;
+                D_007B4640->m_ctx.m_state = 1;
                 if (regs[2] == 0) ++pc;
                 else if ((unsigned)regs[2] == 0xCCCCCCCC) {
                     regs[31] = 0;
-                    F14C_flush(&D_007A4440, &D_007B47C0);
-                    return pc - 1;
+                    func_002147E0(&D_007A4440);
+                    return (int)(long)(pc - 1);
                 } else if ((unsigned)regs[2] == 0xCCCCCCCD) {
                     regs[31] = 0;
-                    F14C_flush(&D_007A4440, &D_007B47C0);
-                    return pc;
+                    func_002147E0(&D_007A4440);
+                    return (int)(long)pc;
                 } else if ((unsigned)regs[2] == 0xCCCCCCCE) {
-                    F14C_flush(&D_007A4440, &D_007B47C0);
-                    return (int *)D_007B47B0;
+                    func_002147E0(&D_007A4440);
+                    return D_007B47B0;
                 } else if ((unsigned)regs[2] == 0xCCCCCCCA) {
                     D_007B47B0 = 0;
                     return 0;
-                } else if ((unsigned)regs[2] == 0xCCCCCCC9) pc = (int *)(D_007B4DB0 + 4);
+                } else if ((unsigned)regs[2] == 0xCCCCCCC9) pc = (int *)(long)(D_007B4DB0 + 4);
                 else ++pc;
-            } else pc = (int *)(D_007B47D0 + D_007B47B0 - 0x8160);
+            } else pc = (int *)(long)(D_007B47D0 + D_007B47B0 - 0x8160);
             D_007B47B0 = 0;
         } else ++pc;
         if (D_007B47C0) {
@@ -2239,58 +2052,53 @@ extern "C" int *func_00214C24(int *pc)
 INCLUDE_ASM("asm/nonmatchings/unk/0020ED9C", func_00214C24);
 #endif
 
-extern "C" int func_00214E98(char *arg0, F14E_out *arg1)
+extern "C" int func_00214E98(ScrMan *arg0, ScrBlock544 *arg1)
 {
-    char *source = *(char **)(arg0 + 0xDC1C);
+    ScrVarBufAW *source = (ScrVarBufAW *)arg0->m_varBufA;
     int n = D_007A3210;
     if ((unsigned)(n - 1) >= 13) n = 9;
-    F14E_block block = *(F14E_block *)source;
-    *(F14E_part *)((char *)block.data + 0x504) = *(F14E_part *)(n * 64 + (int)source + 0x4C4);
-    *arg1 = *(F14E_out *)&block;
+    ScrVarSaveAW block = *(ScrVarSaveAW *)source;
+    block.m_part = source->m_lang[n - 1];
+    *arg1 = *(ScrBlock544 *)&block;
     return 0x544;
 }
 
-extern "C" int func_002150B0(char *arg0, F150_block *arg1)
+extern "C" int func_002150B0(ScrMan *arg0, ScrVarSaveB *arg1)
 {
-    char *source = *(char **)(arg0 + 0xDC20);
+    ScrVarBufB *source = (ScrVarBufB *)arg0->m_varBufB;
     int n = D_007A3210;
     if ((unsigned)(n - 1) >= 13) n = 9;
-    F150_block block = *(F150_block *)source;
-    *(F150_part *)(block.data + 0x360) = *(F150_part *)(((n * 0x200 + 0x1900) >> 3) + (int)source);
+    ScrVarSaveB block = *(ScrVarSaveB *)source;
+    *(ScrBlock40W *)&block.m_part = *(ScrBlock40W *)(((n * 0x200 + 0x1900) >> 3) + (long)source->m_bytes);
     *arg1 = block;
     return 0x400;
 }
 
-extern "C" int func_002152B8(Obj2152B8 *arg0, Src2152B8 *arg1)
+extern "C" int func_002152B8(ScrMan *arg0, ScrVarSaveA *arg1)
 {
     int lang = D_007A3210;
     if (lang < 1 || lang > 13) {
         lang = 9;
     }
-    *(Block544 *)arg0->m_state = *(Block544 *)arg1;
-    arg0->m_state->lang[lang - 1] = arg1->unk504;
+    *(ScrBlock544 *)arg0->m_varBufA = *(ScrBlock544 *)arg1;
+    ((ScrVarBufA *)arg0->m_varBufA)->m_lang[lang - 1] = arg1->m_part;
     return 0x544;
 }
 
-extern "C" int func_00215430(Obj215430 *arg0, Src215430 *arg1)
+extern "C" int func_00215430(ScrMan *arg0, ScrVarSaveB *arg1)
 {
     int lang = D_007A3210;
     if (lang < 1 || lang > 13) {
         lang = 9;
     }
-    *(Block360 *)arg0->m_flags = arg1->unk0;
-    *(Block40 *)((((lang - 1) * 512 + 0x1B00) >> 3) + (long)arg0->m_flags) = arg1->unk360;
+    *(ScrBlock360 *)arg0->m_varBufB = arg1->m_head;
+    *(ScrBlock40 *)((((lang - 1) * 512 + 0x1B00) >> 3) + (long)((ScrVarBufB *)arg0->m_varBufB)->m_bytes) = arg1->m_part;
     return 0x400;
 }
 
 extern "C" void func_002155A0(void) {
 }
 
-// unk/0020ED9C, func_002155A8: m2c's draft
-
-// ---- declarations
-
-// ---- function
 extern "C" void func_002155A8(int arg0, int arg1)
 {
     if (arg1 == 0xFFFF && arg0 == 1) {
@@ -2299,10 +2107,10 @@ extern "C" void func_002155A8(int arg0, int arg1)
     if (arg1 == 0xFFFF && arg0 == 1) {
         D_007B4650 = 0;
     }
-};
+}
 
 extern "C" void func_002155D4()
 {
-    X_func_002155A8(1, 0xFFFF);
+    func_002155A8(1, 0xFFFF);
 }
 
