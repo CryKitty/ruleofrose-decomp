@@ -2490,7 +2490,19 @@ I3dPacketList *func_00224368(I3dPacketList *theList, int theMode, int theUnk, un
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002243A0);
+int func_002243A0(I3dPacketState *theState, I3dDraw *theDraw, int theMode,
+                  int theArg2, int theArg3)
+{
+    func_002239B8(theState);
+    theState->m_unk10 = theDraw;
+    theState->m_unk14 = theMode;
+    theState->m_unk18 = theArg2;
+    theState->m_unk1C = theArg3;
+    theState->m_unk20 = 0;
+    theState->m_unk24 = 0;
+    theState->m_unk28 = 0;
+    return 0;
+}
 
 int func_00224418(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
 {
