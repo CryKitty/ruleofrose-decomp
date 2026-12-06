@@ -6805,7 +6805,15 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371E0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237210);
 
+// NON_MATCHING: 8/8 differ, 1 reloc differs, 8 edits
+#ifdef NON_MATCHING
+unsigned char func_00237240(const u_long128 theLeft[4], const u_long128 theRight[4])
+{
+    return __builtin_memcmp(theLeft, theRight, 4 * sizeof(*theLeft)) == 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237240);
+#endif
 
 void func_002372D0(I3dVector theOut, const I3dVector theIn)
 {
