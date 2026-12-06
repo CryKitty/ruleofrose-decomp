@@ -3274,7 +3274,30 @@ void func_00226410(I3dViewBounds *theBounds)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226498);
+void func_00226498(I3dViewBounds *theBounds)
+{
+    float minSpan = theBounds->m_unk00 * 0.0001f;
+    float minX = theBounds->m_minX;
+    float maxX = theBounds->m_maxX;
+    float minY;
+    float maxY;
+
+    if (maxX < minX + minSpan) {
+        float center = (minX + maxX) * 0.5f;
+        float halfSpan = minSpan * 0.5f;
+        theBounds->m_minX = center - halfSpan;
+        theBounds->m_maxX = center + halfSpan;
+    }
+
+    minY = theBounds->m_minY;
+    maxY = theBounds->m_maxY;
+    if (maxY < minY + minSpan) {
+        float center = (minY + maxY) * 0.5f;
+        float halfSpan = minSpan * 0.5f;
+        theBounds->m_minY = center - halfSpan;
+        theBounds->m_maxY = center + halfSpan;
+    }
+}
 
 void func_00226530(void) {
 }
