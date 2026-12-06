@@ -339,6 +339,17 @@ typedef struct I3dViewState {
     unsigned int m_unk3F8;
 } I3dViewState;
 
+typedef struct I3dViewBounds {
+    float m_unk00;
+    float m_unk04;
+    float m_minX;
+    float m_maxX;
+    float m_minY;
+    float m_maxY;
+    float m_unk18;
+    float m_unk1C;
+} I3dViewBounds;
+
 typedef struct I3dLightState I3dLightState;
 typedef struct I3dFogState {
     I3dVector m_unk00 ALIGNED(16);

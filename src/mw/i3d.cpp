@@ -3152,7 +3152,27 @@ void func_002263C0(float *theFirst, float *theSecond, float theFirstPoint,
                   + (theEnd - theSecondPoint) * theStartValue) * theScale;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226410);
+void func_00226410(I3dViewBounds *theBounds)
+{
+    float minX = theBounds->m_minX;
+    float maxX = theBounds->m_maxX;
+    float minY;
+    float maxY;
+
+    if (maxX < minX + 0.5f) {
+        float center = (minX + maxX) * 0.5f;
+        theBounds->m_minX = center - 0.25f;
+        theBounds->m_maxX = center + 0.25f;
+    }
+
+    minY = theBounds->m_minY;
+    maxY = theBounds->m_maxY;
+    if (maxY < minY + 0.5f) {
+        float center = (minY + maxY) * 0.5f;
+        theBounds->m_minY = center - 0.25f;
+        theBounds->m_maxY = center + 0.25f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226498);
 
