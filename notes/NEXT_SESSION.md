@@ -18,6 +18,14 @@ tareas pasaron a Neon el 2 dic). Si una terminal de agente desaparece (un
 reinicio las cierra), `orca agent launch --agent <codex|opencode|antigravity>
 --worktree path:<wt> --surface terminal` y `resume.sh` la vuelve a encontrar.
 
+**6 dic, al volver (51,81 % juego, 11,55 % middleware).** Fusionados a mano
+con `merge_worker`: Codex (2 funciones de mw/i3d) y G28 de Neon
+(`mag/magscenefocus`, 51,55 -> 51,81 %); los dos verificaron, incluidos todos
+los archivos que incluyen `magscene.h`. Restos del permutador en
+`ror-wt-sektor` descartados; Sektor sin relanzar hasta decidir `PERM_IGNORE`.
+El fallo interno de ee-gcc al nombrar campos de `MagScene` (`task/tsk_scene`)
+está en `notes/TECH_DEBT.md`. pr-merge sigue sin subir a origin/main.
+
 **1 dic, tarde (sistema multiagente, tras `notes/research/external-2026-12-01-gemini-multiagent.md`).**
 Nuevo: `AGENTS.md` (contrato corto para Codex/Antigravity/OpenCode);
 `tools/attempt.py` (intento compacto: tope de 25, rechaza código repetido,

@@ -22,8 +22,25 @@ gap, from the 2026-11-12 worker run:
 | mag/maglifepcbtl | func_0012CA28 | 3 of 31 instructions |
 | mag/maglifepc | pad handler | 56 of 181 instructions |
 
-`mag/maglifepc2` `func_0011D1CC` (133 instructions) has no attempt: Gemini's
-content filter blocked every reply about it; give it to another model.
+`mag/maglifepc2` `func_0011D1CC` matched on 2026-12-02 (Neon, G27) once
+`maglifepc.h` was complete.
+
+## ee-gcc 2.96 ICE: named fields in `MagScene` (task/tsk_scene)
+
+Giving some `MagScene` blocks real typed members in `mag/magscene.h` makes
+ee-gcc 2.96 crash (internal compiler error / segfault) while compiling
+`task/tsk_scene.cpp` (seen around line 349), although the layout is the same.
+Workarounds kept on purpose, both matching:
+
+- `MagScene::m_unk853BC` stays `int[0x1C]` (+0x853BC..+0x8542B, the focus
+  state); `mag/magscenefocus.h` gives the helpers that read it (G28).
+- `MagScene::m_unk85498` stays `unsigned char[0x48]`, read as
+  `((int *)m_scene->m_unk85498)[3]` in `mag/maglife.cpp` (G26): its one
+  remaining raw offset.
+
+Before naming either, compile `task/tsk_scene` (`tools/includers_check.py`
+on `mag/magscene.h`); a likely trigger is a struct member whose size or
+alignment changes how gcc 2.96 lays out the 0x85xxx-offset accesses there.
 
 ## `X_` call aliases
 
