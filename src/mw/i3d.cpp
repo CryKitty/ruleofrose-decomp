@@ -3147,7 +3147,16 @@ int func_002289E0(I3dTextureCache *theCache)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002289F8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228AE0);
+int func_00228AE0(I3dTextureCache *theCache)
+{
+    unsigned int index;
+
+    for (index = 0; index < theCache->m_unk14; ++index) {
+        func_00227C08(&theCache->m_unk10[index]);
+    }
+    func_00227C08(&theCache->m_sentinel);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228B50);
 
