@@ -7676,7 +7676,70 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022FC38);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022FD58);
 
+// NON_MATCHING: 56/62 differ, 5 relocs differ, 19 edits
+#ifdef NON_MATCHING
+extern void func_0022FD58(const unsigned short *, const I3mRoot *, I3dVector (*)[3], int, float);
+int func_00230160(const unsigned short *theKeyframe, I3dVector (*theOut)[3],
+                  int theFlags, const I3mRoot *theRoot, float theTime)
+{
+    register float time PS2_REG("$f0") = theTime;
+    int flags = theFlags;
+    register const unsigned short *keyframe PS2_REG("$13") = theKeyframe;
+    register I3dVector (*out)[3] PS2_REG("$11") = theOut;
+    register const I3mRoot *root PS2_REG("$6") = theRoot;
+    register const float *times PS2_REG("$14");
+    register float start PS2_REG("$f2");
+    register float rate PS2_REG("$f12");
+    int result = 0;
+    register int channels PS2_REG("$14");
+
+    if (theKeyframe == 0) {
+        goto done;
+    }
+    if (theRoot == 0) {
+        goto done;
+    }
+    times = theRoot->m_unk24;
+    start = times[theKeyframe[0]];
+    rate = 1.0f;
+    if (!(time < start)) {
+        float elapsed = time - start;
+        unsigned short scaleIndex = theKeyframe[1];
+        register float zero PS2_REG("$f3") = 0.0f;
+
+        time = times[scaleIndex];
+        rate = 1.0f - elapsed * time;
+        if (rate < zero) {
+            rate = zero;
+        }
+    }
+
+    if (rate != 1.0f) {
+        goto blend;
+    }
+    func_0022F8D0(out, keyframe, root);
+    result = 1;
+
+done:
+    return result;
+
+blend:
+    channels = flags & 0x222;
+    if (channels != 0 && (root->m_unk10 & 4)) {
+        register int mask PS2_REG("$15") = ~0x222;
+
+        int shifted = channels >> 1;
+
+        mask &= flags;
+        flags = mask | shifted;
+    }
+    func_0022FD58(keyframe, root, out, flags, rate);
+    result = 1;
+    goto done;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230160);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230258);
 
