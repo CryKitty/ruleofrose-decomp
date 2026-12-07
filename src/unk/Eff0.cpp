@@ -1681,7 +1681,99 @@ extern "C" int EffBreath1__vfunc_05(EffBreath1 *arg0)
     return 1;
 }
 
+// NON_MATCHING: 302/305 differ, 18 relocs differ (size 0x4C4, game 0x4B4), 105 edits
+#ifdef NON_MATCHING
+struct BreathSteps { float s[8]; };
+extern EffVec4A8 D_002F2200;
+extern BreathSteps D_002F2210;
+extern EffVec4A8 D_002F2230;
+extern float D_002F2240;
+extern "C" int EffBreath1__vfunc_08(EffBreath1 *obj, EffRenderParam *render, int state, int packet)
+{
+    if (!(obj->m_unk184 <= 0.0f)) {
+        EffVec4A8 vec;
+        EffVec4A8 pos[8];
+        float dist[8];
+        int count = 0;
+        int i;
+        packet = func_0021B5A0(packet, render->m_unk08);
+        packet = func_0021B550(packet, 0x42, 0x44);
+        packet = func_0021B4F8(packet, func_0021B260(state, 0));
+        int tex = render->m_unk08;
+        vec = D_002F2200;
+        packet = func_0021E5A0(packet, tex, 1);
+        packet = func_0021E488(packet, &vec);
+        DogEntityEx *camera = &D_00298E08->m_soundTransform;
+        int j;
+        {
+            BreathSteps steps = D_002F2210;
+            float lens[8];
+            for (i = 0; i < 8; i++) {
+                lens[i] = obj->m_points[i].m_unk10.x;
+            }
+            j = 0;
+            for (i = 0; i < 8; i++) {
+                float rem = steps.s[i];
+                while (j < 8) {
+                    int idx = (obj->m_unk180 - j + 8) % 8;
+                    if (lens[idx] < rem) {
+                        rem -= lens[idx];
+                        j++;
+                    } else {
+                        int prev = (idx + 7) % 8;
+                        func_0016FF78(&pos[i], &obj->m_points[prev], &obj->m_points[idx], lens[idx] - rem);
+                        count++;
+                        int t = obj->m_unk70 + i;
+                        pos[i].y += (float)((t * t + t) / 2) * -0.0035f;
+                        lens[idx] -= rem;
+                        break;
+                    }
+                }
+                if (j == 8) {
+                    break;
+                }
+            }
+        }
+        for (i = 0; i < count; i++) {
+            dist[i] = func_0016FF18(camera, &pos[i]);
+        }
+        {
+            EffMat4 matrix;
+            if (count > 0) {
+                i = count;
+                do {
+                    int best = 0;
+                    for (j = 0; j < count; j++) {
+                        if (dist[j] > dist[best]) {
+                            best = j;
+                        }
+                    }
+                    camera->transform();
+                    matrix = *(EffMat4 *)camera->m_unk00;
+                    vec = D_002F2230;
+                    float s = (obj->m_unk18C + (float)((best * best + best) / 2) * 0.015f) * obj->m_unk3C;
+                    vec.x = vec.y = s;
+                    func_00237A40(&matrix, &matrix, &vec);
+                    packet = func_0021E428(packet, &matrix);
+                    vec = *(EffVec4A8 *)&obj->m_unk40;
+                    if (best != 0) {
+                        vec.w *= obj->m_unk184 * ((float)(9 - best) * 0.75f * 0.125f);
+                    } else {
+                        vec.w *= obj->m_unk184;
+                    }
+                    func_0016AF20(&vec.x);
+                    packet = func_0021E690(packet, &pos[best], &vec);
+                    dist[best] = D_002F2240;
+                } while (--i);
+            }
+        }
+        packet = func_0021E688(packet);
+    }
+    return packet;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBreath1__vfunc_08);
+#endif
 
 extern "C" void updateZDepth__10EffBreath1(EffBreath1 *arg0)
 {
