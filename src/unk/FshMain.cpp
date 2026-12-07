@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "emy/emy.h"
+#include "mag/magsystem.h"
 
 struct FshVtblEntry {
     short m_delta;
@@ -16,12 +17,13 @@ struct FshStateTable {
 
 struct FshActorPtr {
     unsigned char m_pad00[0x100];
-    void *m_objStat100;
+    void *m_objStat100;                 // +0x100 (ACHRstat::m_oid)
 };
 
 struct FshWrdGlobal {
     unsigned char m_pad00[0x22090];
-    FshActorPtr *m_unk22090;
+    FshActorPtr *m_pc;                  // +0x22090 (GamMan::m_pc)
+    FshActorPtr *m_dog;                 // +0x22094 (GamMan::m_dog)
 };
 
 struct FshGlobalB {
@@ -106,7 +108,8 @@ extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
 extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
 extern "C" float X_func_001044B8(float, float) asm("func_001044B8");
-extern "C" int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
+extern "C" int func_00169BAC(int, int, void *, float, float);
+extern "C" void func_001DA228(void *, int, void *);
 extern "C" int X_func_001442A4(void) asm("func_001442A4");
 extern "C" int X_func_00157230(FshOutAtk *, int, void *) asm("func_00157230");
 extern "C" int X_func_00165280(FshMain *, void *) asm("func_00165280");
@@ -143,7 +146,7 @@ extern "C" int X_func_001DA740(void *, int, void *) asm("func_001DA740");
 extern "C" int X_func_001FAC60(unsigned int, int, int, int, int, unsigned int, int) asm("func_001FAC60");
 extern "C" int X_func_00202F10(void *) asm("func_00202F10");
 
-extern int D_006E9840;
+extern MagSystem D_006E9840;
 extern FshWrdGlobal D_007812C0;
 extern FshActorPtr *D_007A3350;
 extern FshActorPtr *D_007A3354;
@@ -282,7 +285,76 @@ extern "C" int func_00156298(void)
     return X_func_00165794();
 }
 
+static inline int FshHasBit0(FshObjStatView *s)
+{
+    int v = s->m_partsFlags & 1;
+    return v != 0;
+}
+
+// NON_MATCHING: 54/88 differ, 8 relocs differ (size 0x160), 20 edits
+// Blocker: game has a plain `bnez` with `addiu $v1,$0,1` in the delay slot;
+// ours picks `bnel` with the switch's `lui $a0` there, and keeps the full
+// D_007812C0 base in $s3 where the game keeps only %hi and re-adds %lo.
+#ifdef NON_MATCHING
+extern "C" int func_001562AC(FshMain *self)
+{
+    float dist;
+    int mode;
+    int oid;
+    int r1;
+    int r2;
+
+    if (func_00156284() == 0) {
+        return 0;
+    }
+    if (FshHasBit0((FshObjStatView *)self->m_objStat)) {
+        goto do_switch;
+    }
+    if (self->m_curState == 1) {
+        goto do_switch;
+    }
+    func_001DA228(self->m_objStat, 0x5F, &dist);
+    mode = 1;
+    goto call_trg;
+do_switch:
+    switch (D_006E9840.func_00118FEC()) {
+    case 2:
+    case 3:
+    case 7:
+        dist = 200.0f;
+        break;
+    case 6:
+        dist = 100.0f;
+        break;
+    case 0:
+    case 12:
+    default:
+        dist = 60.0f;
+        break;
+    }
+    mode = 0;
+call_trg:
+    oid = 0;
+    if (D_007812C0.m_pc != 0) {
+        oid = (int)D_007812C0.m_pc->m_objStat100;
+    }
+    {
+        register float pi1 PS2_REG("$f13") = 3.1415926218032837f;
+        r1 = func_00169BAC(mode, oid, self->m_objStat, dist, pi1);
+    }
+    oid = 0;
+    if (D_007812C0.m_dog != 0) {
+        oid = (int)D_007812C0.m_dog->m_objStat100;
+    }
+    {
+        register float pi2 PS2_REG("$f13") = 3.1415926218032837f;
+        r2 = func_00169BAC(mode, oid, self->m_objStat, dist, pi2);
+    }
+    return (r1 != 0) | (r2 != 0);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/FshMain", func_001562AC);
+#endif
 
 extern "C" int func_0015640C(FshMain *self)
 {
@@ -297,7 +369,7 @@ extern "C" int func_0015640C(FshMain *self)
     X_func_00165280(self, &stack);
     X_func_0016A6B4(&stack.sp10);
     radius = X_func_001D4A3C(&D_007812C0, self->m_id, 0);
-    pc = D_007812C0.m_unk22090;
+    pc = D_007812C0.m_pc;
     target = (pc != 0) ? (int)pc->m_objStat100 : 0;
     return X_func_00169A98(&stack, &stack.sp10, radius + X_func_001D4A3C(&D_007812C0, target, 0) + 10.0f);
 }
@@ -496,7 +568,7 @@ extern "C" void func_001570FC(FshOutAtk *self)
     void *target;
     void *target2;
 
-    if ((X_func_00118FEC(&D_006E9840) != 9) && (self->m_unk54 < 2)) {
+    if ((D_006E9840.func_00118FEC() != 9) && (self->m_unk54 < 2)) {
         target = 0;
         if (D_007A3350 != 0) {
             target = D_007A3350->m_objStat100;
