@@ -7377,7 +7377,48 @@ void func_0022EFA0(void *theRoot, I3dVector (*theOut)[3], const float *theTimes,
     }
 }
 
+// NON_MATCHING: 27/59 differ, 2 relocs differ, 12 edits
+#ifdef NON_MATCHING
+void func_0022F070(const void *theRoot, I3dVector (*theOut)[3], const float *theTimes,
+                   const float *theRates, int theFlags)
+{
+    const I3mRoot *root = (const I3mRoot *)theRoot;
+    register int index PS2_REG("$20") = 0;
+    register int count PS2_REG("$22") = root->m_nodeCount;
+    I3dVector sample[3] ALIGNED(16);
+
+    if (count != 0) {
+        register I3dVector (*posture)[3] PS2_REG("$18") = theOut;
+        __SIZE_TYPE__ offset = 0;
+
+        do {
+            const I3mNode *node = (const I3mNode *)((const char *)root->m_nodes + offset);
+            register __SIZE_TYPE__ sampleOffset PS2_REG("$17") = index * sizeof(float);
+            const float *time = (const float *)(sampleOffset + (__SIZE_TYPE__)theTimes);
+            const unsigned short *keyframe;
+            register I3dVector (*blendSample)[3] PS2_REG("$6");
+            register const float *rate PS2_REG("$17");
+            register I3dVector (*target)[3] PS2_REG("$4");
+            register I3dVector (*source)[3] PS2_REG("$5");
+            int sampled;
+
+            ++index;
+            offset += sizeof(*node);
+            keyframe = func_00230380(node, root->m_unk24, *time);
+            sampled = func_00230160(keyframe, &sample, theFlags, root, *time);
+            target = posture;
+            source = posture++;
+            blendSample = &sample;
+            rate = (const float *)(sampleOffset + (__SIZE_TYPE__)theRates);
+            if (sampled != 0) {
+                func_0022F610(target, source, blendSample, *rate);
+            }
+        } while (index < count);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F070);
+#endif
 
 int func_0022F160(const I3mRoot *theFirst, const I3mRoot *theSecond)
 {
