@@ -1614,55 +1614,37 @@ extern "C" void updateZDepth__10EffBreath1(EffBreath1 *arg0)
     arg0->m_zDepth = func_0016FF18(&D_00298E08->m_soundTransform, &arg0->m_points[arg0->m_unk180]);
 }
 
-// NON_MATCHING: 22/136 differ, 2 relocs differ (size 0x220, game 0x224), 4 edits
+// NON_MATCHING: 2/137 differ, 2 edits
 #ifdef NON_MATCHING
-struct ALIGNED(8) E438Vec { float x,y,z,w; };
-struct E438Model {
-    char pad[0x94];
-    virtual void X__vfunc_00();
-    virtual void X__vfunc_01();
-    virtual void X__vfunc_02();
-    virtual void X__vfunc_03();
-    virtual void X__vfunc_04();
-    virtual void X__vfunc_05();
-    virtual int X__vfunc_06(int);
-}; // E438 model
-extern "C" void e438Matrix(void *, E438Model *, int) asm("func_002377D0");
-extern "C" void e438Transform(E438Vec *, void *, void *) asm("func_002373A8");
-extern "C" void e438Sub(E438Vec *, E438Vec *, E438Vec *) asm("func_00237408");
-extern "C" float e438Length(E438Vec *) asm("func_0016FC20");
+extern "C" void func_002373A8(void *, void *, void *);
+extern "C" void func_00237408(void *, void *, void *);
+extern "C" float func_0016FC20(void *);
 static inline double e438Abs(double x) { if (x < 0.0) x = 0.0 - x; return x; }
-extern "C" void func_0016E438(char *obj)
+extern "C" void func_0016E438(char *arg0)
 {
-    E438Vec pos;
-    long long matrix[8];
-    int node = M2C_FIELD(obj,E438Model **,0x50)->X__vfunc_06(M2C_FIELD(obj,int *,0x54));
-    E438Model *model = M2C_FIELD(obj,E438Model **,0x50);
-    model->X__vfunc_01();
-    e438Matrix(matrix, model, node);
-    e438Transform(&pos, matrix, (void *)(obj + 0x60));
-    int index = M2C_FIELD(obj,int *,0x180);
-    register int previousOffset PS2_REG("$2") = (index << 5) + 0x80;
-    E438Vec *previous = (E438Vec *)(obj + previousOffset);
+    EffBreath1 *obj = (EffBreath1 *)arg0;
+    EffVec4A8 pos;
+    float matrix[4][4];
+    float (*nodeMat)[4] = *((DogModel *)obj->m_model)->getNodeMatrixPtr(obj->m_node);
+    DogModel *model = (DogModel *)obj->m_model;
+    model->transform();
+    func_002377D0(matrix, model->m_unk00, nodeMat);
+    func_002373A8(&pos, matrix, &obj->m_unk60);
+    int index = obj->m_unk180;
+    EffVec4 *previous = &obj->m_points[index].m_unk00;
     if (e438Abs((double)(pos.x - previous->x)) < 3.0) {
         if (e438Abs((double)(pos.z - previous->z)) < 3.0) {
             float y = previous->y;
-            if (e438Abs((double)(pos.y - y)) < 5.0) pos.y = y;
+            if (e438Abs((double)(pos.y - y)) < 5.0) {
+                pos.y = y;
+            }
         }
     }
-    register int increment PS2_REG("$5") = index + 1;
-    int next = increment % 8;
-    register int offset PS2_REG("$16") = next * 32;
-    long long low = *(long long *)&pos;
-    long long high = *((long long *)&pos + 1);
-    register int target PS2_REG("$2") = (int)(offset + obj);
-    offset = (int)((unsigned int)offset + (unsigned int)obj);
-    long long *dest = (long long *)(target + 0x80);
-    dest[1] = high;
-    dest[0] = low;
-    e438Sub(&pos,&pos,(E438Vec *)(obj + M2C_FIELD(obj,int *,0x180) * 32 + 0x80));
-    M2C_FIELD(offset,float *,0x90) = e438Length(&pos);
-    M2C_FIELD(obj,int *,0x180) = next;
+    int next = (index + 1) % 8;
+    *(EffVec4A8 *)&obj->m_points[next].m_unk00 = pos;
+    func_00237408(&pos, &pos, &obj->m_points[obj->m_unk180].m_unk00);
+    obj->m_points[next].m_unk10.x = func_0016FC20(&pos);
+    obj->m_unk180 = next;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", func_0016E438);
