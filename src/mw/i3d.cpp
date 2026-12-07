@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_00226538(const I3dVector, const I3dVector, const I3dVector,
+                          const I3dVector, I3dMatrix);
 extern void func_002369D8(I3dVector, const I3dVector, float);
 extern void func_00236A38(I3dVector, const I3dVector, const I3dVector);
 extern float func_00236B10(const I3dVector, const I3dVector);
@@ -3574,7 +3576,27 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226538);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226628);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002267E8);
+void func_002267E8(const I3dVector theSourceMax, const I3dVector theSourceMin,
+                   const I3dVector theClippedMax, const I3dVector theClippedMin,
+                   const I3dVector theTargetMax, const I3dVector theTargetMin,
+                   I3dMatrix theFull, I3dMatrix theClipped)
+{
+    if (theFull != 0) {
+        func_00226538(theSourceMax, theSourceMin, theClippedMax, theClippedMin, theFull);
+    }
+    if (theClipped != 0) {
+        I3dVector max ALIGNED(16);
+        I3dVector min ALIGNED(16);
+        float inset;
+
+        func_00236980(max, theTargetMax);
+        func_00236980(min, theTargetMin);
+        inset = (max[2] - min[2]) * (1.0f / 4096.0f);
+        max[2] -= inset;
+        min[2] += inset;
+        func_00226538(theClippedMax, theClippedMin, max, min, theClipped);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002268B0);
 
