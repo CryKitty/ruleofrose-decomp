@@ -6521,7 +6521,33 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EFA0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F070);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022F160);
+int func_0022F160(const I3mRoot *theFirst, const I3mRoot *theSecond)
+{
+    int count = func_0022B6F8(theFirst);
+    int secondCount = func_0022B6F8(theSecond);
+    register int result PS2_REG("$15") = 0;
+
+    if (count == secondCount) {
+        int index;
+
+        for (index = 0; index < count; ++index) {
+            unsigned short node = index;
+            const char *first = func_0022B730(theFirst, node);
+            const char *second = func_0022B730(theSecond, node);
+
+            if (__builtin_strcmp(first, second) != 0) {
+                goto different;
+            }
+        }
+        result = 1;
+    }
+    goto done;
+
+different:
+    result = 0;
+done:
+    return result;
+}
 
 void *func_0022F220(I3dVector (*theTransforms)[3], int theCount)
 {
