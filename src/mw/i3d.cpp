@@ -729,7 +729,89 @@ int func_0021A8E0(I3rRoot *theRoot)
     return 0;
 }
 
+// NON_MATCHING: 18/53 differ, 25 edits
+#ifdef NON_MATCHING
+int func_0021A938(I3rRoot *theRoot, I3rStqMapEntity *theEntity)
+{
+    register I3rItemData *rootData PS2_REG("$4") = &theRoot->m_itemData;
+    register I3rItemData *list PS2_REG("$14");
+    register int active PS2_REG("$3");
+    register unsigned int id PS2_REG("$7") = theEntity->m_unk41;
+    register int count PS2_REG("$25");
+    register int i PS2_REG("$24");
+    register int j PS2_REG("$6");
+    register int k PS2_REG("$11");
+    register int itemCount PS2_REG("$2");
+    register int mapCount PS2_REG("$10");
+    register I3rItemEntry *group PS2_REG("$8");
+    register I3rItemEntry *item PS2_REG("$9");
+
+    list = (I3rItemData *)rootData->m_entries;
+    count = I3D_U24(list->m_unk4);
+    i = 0;
+    if (count != 0) {
+        do {
+            list = (I3rItemData *)rootData->m_entries;
+            group = &list->m_entries[i];
+            list = (I3rItemData *)(__SIZE_TYPE__)group->m_unk8;
+            itemCount = I3D_U24(list->m_unk4);
+            j = 0;
+            if (itemCount != 0) {
+                goto readItem;
+                do {
+                    list = (I3rItemData *)(__SIZE_TYPE__)group->m_unk8;
+                readItem:
+                    k = 0;
+                    item = &list->m_entries[j];
+                    list = (I3rItemData *)(__SIZE_TYPE__)item->m_unk8;
+                    mapCount = I3D_U24(list[3].m_unk4);
+                    active = 1;
+                    if (mapCount != 0) {
+                        goto visitMaps;
+                    }
+                nextItem:
+                    ++j;
+                } while (j < itemCount);
+            }
+            ++i;
+        } while (i < count);
+    }
+    return 0;
+
+visitMaps:
+    do {
+        register I3rItemEntry *entries PS2_REG("$14") = list[3].m_entries;
+        I3rItemEntry *entry = &entries[k++];
+        I3rStqMapEntity *map = (I3rStqMapEntity *)(__SIZE_TYPE__)entry->m_unk0;
+        if (map->m_unk41 == id) {
+            I3rAnimationState *state;
+            entry->m_unk0 = (int)(__SIZE_TYPE__)theEntity;
+            state = (I3rAnimationState *)(__SIZE_TYPE__)group->m_unk0;
+            state->m_unkC = active;
+        }
+        if (k >= mapCount) {
+            goto nextItem;
+        }
+        list = (I3rItemData *)(__SIZE_TYPE__)item->m_unk8;
+    } while (1);
+}
+
+void *func_0021AA10(I3rItem *theTexture)
+{
+    I3rItem *item;
+
+    if (!func_0022A988(theTexture)) {
+        return 0;
+    }
+    item = (I3rItem *)func_0022A978(theTexture);
+    if (!func_0022A898(item)) {
+        return 0;
+    }
+    return (void *)(__SIZE_TYPE__)func_0022A890(item)->m_unk0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021A938);
+#endif
 
 void *func_0021AA70(I3rItem *theTexture)
 {

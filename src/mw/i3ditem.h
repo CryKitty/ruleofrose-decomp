@@ -77,6 +77,11 @@ typedef struct I3rItemData {             /* 0x10 */
     int m_unkC;                     /* +0x0C */
 } I3rItemData;
 
+typedef struct tag_I3rStqMapEntity_s {
+    unsigned char m_pad00[0x41];
+    unsigned char m_unk41;
+} I3rStqMapEntity;
+
 typedef struct I3rRenderItemInfo {
     float m_unk00;
     unsigned int m_unk04;
