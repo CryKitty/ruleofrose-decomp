@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_00236AF0(I3dVector, const I3dVector, const I3dVector);
+extern void func_00236B38(I3dVector, const I3dVector);
 extern const unsigned long long D_00302860;
 extern I3dTextureCacheNode *func_002281C0(I3dTextureCache *, unsigned int, I3dTextureCacheNode *);
 extern int func_00228B50(I3dTextureCache *, I3dTextureCacheNode *);
@@ -3924,7 +3926,40 @@ unsigned long long *func_002261B8(const I3dDmaBuffer *theBuffer, unsigned long l
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002261B8);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226278);
+void func_00226278(I3dMatrix theOut, I3dMatrix theIn, const I3dVector theTopLeft,
+                   const I3dVector theBottomLeft, const I3dVector theTopRight,
+                   const I3dVector theBottomRight)
+{
+    I3dVector normals[4] ALIGNED(16);
+    I3dMatrix matrix ALIGNED(16);
+    register const float *topRight PS2_REG("$17") = theTopRight;
+    register const float *bottomRight PS2_REG("$16") = theBottomRight;
+    I3dVector *normal;
+    int remaining = 3;
+    unsigned int column = 0;
+
+    func_00236AF0(normals[0], theTopLeft, topRight);
+    func_00236AF0(normals[1], topRight, bottomRight);
+    func_00236AF0(normals[2], bottomRight, theBottomLeft);
+    normal = normals;
+    func_00236AF0(normals[3], theBottomLeft, theTopLeft);
+
+    do {
+        float z;
+
+        func_00236B38(*normal, *normal);
+        --remaining;
+        matrix[0][column] = (*normal)[0];
+        matrix[1][column] = (*normal)[1];
+        z = (*normal)[2];
+        matrix[3][column] = 0.0f;
+        ++normal;
+        matrix[2][column] = z;
+        ++column;
+    } while (remaining >= 0);
+
+    func_00236D30(theOut, matrix, theIn);
+}
 
 I3dMatrix *func_00226370(I3dViewState *theView)
 {
@@ -8222,7 +8257,6 @@ int func_00235648(const I3dVector theCapsule, const I3dVector theAxis,
 
 // NON_MATCHING: 8/55 differ, 7 edits
 #ifdef NON_MATCHING
-extern void func_00236AF0(I3dVector, const I3dVector, const I3dVector);
 void func_00235688(I3dVector thePerpendicular, I3dVector theCross, const I3dVector theDirection)
 {
     register float *perpendicular PS2_REG("$15") = thePerpendicular;
