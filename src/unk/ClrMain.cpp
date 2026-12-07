@@ -181,7 +181,7 @@ extern "C" void __builtin_delete(void *);
 extern "C" void X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_0010423C(int, int);
 extern "C" float func_001044B8(float, float);
-extern "C" float X_func_0010A650(void *) asm("func_0010A650__8DogActor");
+extern "C" float func_0010A650__8DogActor(void *);
 extern "C" int func_0014E4D4(ClrMain *);
 extern "C" int func_0014E850(ClrOutUp *, int);
 extern "C" int func_0014FEBC(ClrOutAtk *, int);
@@ -850,7 +850,7 @@ extern "C" int func_001506A0(ClrOutAtk *self)
     func_00166B74(self, selfPos);
     func_0016A6B4(targetPos);
     yaw = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
-    yaw -= X_func_0010A650(actor);
+    yaw -= func_0010A650__8DogActor(actor);
     if ((double)yaw < -3.14159265358979323846) {
         yaw = (float)((double)yaw + 6.28318530717958647692);
     }
