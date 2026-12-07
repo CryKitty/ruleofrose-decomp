@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern I3dTextureCacheNode *func_002281C0(I3dTextureCache *, unsigned int, I3dTextureCacheNode *);
+extern int func_00228B50(I3dTextureCache *, I3dTextureCacheNode *);
 extern void func_0021B110(I3dRenderData *);
 extern int func_0021AF50(I3dRenderData *, unsigned int, const void *);
 extern void func_002248C0(I3dPacketState *, unsigned int);
@@ -4432,7 +4434,64 @@ int func_00228320(I3dTextureCache *theCache, I3dTextureCacheNode *theNode, unsig
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002283E8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228528);
+I3dTextureCacheNode *func_00228528(I3dTextureCache *theCache, I3dTextureResource *theResource)
+{
+    unsigned int size = 0;
+    register I3dTextureCacheNode *node PS2_REG("$13") = theCache->m_sentinel.m_links[1].m_prev;
+    register unsigned int required PS2_REG("$10") = theResource->m_unk04;
+    register I3dTextureCacheNode *first PS2_REG("$11") = node;
+    I3dTextureCacheNode *anchor = 0;
+    I3dTextureCacheNode *sentinel;
+    register I3dTextureCacheNode *result PS2_REG("$16");
+    I3dTextureCacheNode *allocated;
+    register unsigned int nodeSize PS2_REG("$14");
+
+search:
+    {
+        register unsigned char occupied PS2_REG("$15") = ((int)node->m_unk30 >> 8) & 1;
+
+        if (occupied) {
+            goto reset;
+        }
+    }
+    nodeSize = node->m_unk38;
+    size += nodeSize;
+    anchor = anchor ? anchor : node;
+    if (size < required) {
+        goto advance;
+    }
+    result = func_002280A8(theCache, anchor, node->m_links[0].m_next);
+
+allocate:
+    allocated = 0;
+    if (result != 0) {
+        func_00228B50(theCache, result);
+        if (func_00228000(theCache, result, theResource) != 0) {
+            result = 0;
+        }
+        allocated = result;
+    }
+    return allocated;
+
+advance:
+    node = node->m_links[0].m_next;
+    sentinel = &theCache->m_sentinel;
+    if (node == sentinel) {
+        node = sentinel->m_links[0].m_next;
+        size = 0;
+        anchor = 0;
+    }
+    if (node != first) {
+        goto search;
+    }
+    result = func_002281C0(theCache, required, sentinel);
+    goto allocate;
+
+reset:
+    size = 0;
+    anchor = 0;
+    goto advance;
+}
 
 int func_00228618(I3dTextureCache *theCache)
 {
