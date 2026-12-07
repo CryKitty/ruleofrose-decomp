@@ -196,7 +196,7 @@ struct EffBloodStay2Arg : public Eff0Arg {
 struct EffBloodStay2 : public Eff0 {
     unsigned char m_pad24[0x0C];        // +0x24
     EffStay2Pair m_30[32];              // +0x30
-    unsigned char m_pad430[0x4B0 - 0x430];
+    float m_430[32];                    // +0x430
     float *m_4B0;                       // +0x4B0
     int m_4B4;                          // +0x4B4
     float m_4B8;                        // +0x4B8
