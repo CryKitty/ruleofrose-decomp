@@ -40,7 +40,10 @@ struct I3dDraw {
     I3dTextureCache m_unk00;
     I3dTextureCache m_unk70;
     struct I3dPacketState *m_unkE0;
-    unsigned char m_padE4[0xF4 - 0xE0 - sizeof(struct I3dPacketState *)];
+    int m_unkE4;
+    unsigned int m_unkE8;
+    void *m_unkEC;
+    int m_unkF0;
     unsigned int m_unkF4;
     unsigned char *m_unkF8;
     unsigned char m_padFC[0x104 - 0xF8 - sizeof(unsigned char *)];
@@ -50,8 +53,11 @@ struct I3dDraw {
     int m_unk110;
     unsigned char m_pad114[4];
     void *m_dmaTag;
-    unsigned char m_pad11C[0x12128 - 0x118 - 2 * sizeof(void *) - sizeof(I3dDrawEndCallback)
-                           - (2 * sizeof(I3dTextureCache) - 0xE0)];
+    I3dTextureCacheNode m_unk11C[0x200];
+    I3dTextureCacheNode *m_unk891C[0x200];
+    I3dTextureCacheNode m_unk911C[0x200];
+    I3dTextureCacheNode *m_unk1191C[0x200];
+    unsigned int m_unk1211C;
     I3dDrawEndCallback m_unk12120;
     void *m_unk12124;
     float m_unk12128;

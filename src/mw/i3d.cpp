@@ -1954,7 +1954,27 @@ int func_0021F8C8(I3dTextureCache *theCaches)
     return 0;
 }
 
+// NON_MATCHING: 0 function edits, .rodata differs
+#ifdef NON_MATCHING
+extern int func_002289F8(I3dTextureCache *, I3dTextureCacheNode *, unsigned int, I3dTextureCacheNode **);
+int func_0021F900(I3dDraw *theDraw, void *theBuffer, int theSize, int theCount)
+{
+    __builtin_memset(theDraw, 0, sizeof(*theDraw));
+    func_002289F8(&theDraw->m_unk00, theDraw->m_unk11C, 0x200, theDraw->m_unk891C);
+    func_002289F8(&theDraw->m_unk70, theDraw->m_unk911C, 0x200, theDraw->m_unk1191C);
+    register float depth PS2_REG("$f0") = 0.35f;
+    register I3dDrawEndCallback callback PS2_REG("$15") = func_0021ECF8;
+    theDraw->m_unkE4 = theCount;
+    theDraw->m_unkEC = theBuffer;
+    theDraw->m_unkF0 = theSize;
+    theDraw->m_unk12128 = depth;
+    theDraw->m_unk1211C = 0;
+    theDraw->m_unk12120 = callback;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F900);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F9C8);
 
