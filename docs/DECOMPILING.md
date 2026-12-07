@@ -669,6 +669,23 @@ From recovering `game/gamman`'s types (2026-11-12):
   `ALIGNED(16)` on a named string) restores the layout; say so in a
   comment, since the original shape is not known.
 
+### Compiler crashes
+
+ee-gcc 2.96 sometimes dies on a source that is fine ("Internal error:
+Segmentation fault", `match.py` says COMPILER CRASH). Seen 2026-12-07:
+including `sdk/stdio.h` in task/tsk_scene made it crash in
+`PLScenePlay__vfunc_06`, with any one of the header's declarations removed
+too; gamtrg, EffFire1, MnuDiary and MnuPBook crash with some aliases
+replaced by real names. It depends on what was declared before, not on the
+function it names. Don't rewrite the function: undo the last declaration
+change, or declare the one symbol you need locally under its real name
+with a comment saying why (task/tsk_scene's `sprintf`).
+
+`__builtin_delete` / `__builtin_new` under their own names: g++ 2.96 treats
+them as its builtins and can emit different code than through an alias
+(`X___builtin_delete(void *) asm("__builtin_delete")`). Where the alias is
+what matches, it stays (tools/dealias.py keeps it).
+
 ### Portability (the PC and Vita ports)
 
 The matching build is one target; the ports will build the same sources

@@ -100,6 +100,16 @@ def main():
         prev = json.load(open(LAST, encoding="utf-8"))
     except (OSError, ValueError):
         pass
+    # A merge in progress deletes build/ok and rebuilds: progress measured then
+    # is a half-built tree (a false -0.14 on 2026-12-06). Wait for it, up to
+    # 10 min; still missing, the figures are marked provisional and not kept
+    # as the next report's base.
+    ok = os.path.join(MAIN, "build", "ok")
+    for _ in range(40):
+        if os.path.exists(ok):
+            break
+        time.sleep(15)
+    provisional = not os.path.exists(ok)
     g, m = progress()
     since = prev.get("time")
     merged = 0
@@ -109,7 +119,8 @@ def main():
     out = [f"Informe {time.strftime('%H:%M')} — juego {a.base[0]:.2f} → {g:.2f} %"
            + (f" ({g - prev['game']:+.2f})" if prev.get("game") is not None and g is not None else "")
            + f" · middleware {a.base[1]:.2f} → {m:.2f} %"
-           + (f" ({m - prev['mw']:+.2f})" if prev.get("mw") is not None and m is not None else "")]
+           + (f" ({m - prev['mw']:+.2f})" if prev.get("mw") is not None and m is not None else "")
+           + (" (PROVISIONAL: compilación a medias, falta build/ok)" if provisional else "")]
     if since:
         out.append(f"  {merged} funciones fusionadas desde el informe anterior")
     alerts = []
@@ -132,7 +143,11 @@ def main():
         alerts.append("  ⚠ BUILD_FAILED: los bucles están parados hasta arreglar el build")
     if subprocess.run([PY, os.path.join(MAIN, "tools", "orca", "status.py"), "--check"], cwd=MAIN).returncode:
         alerts.append("  ⚠ panel caído (tick.py lo relanza en ≤1 min si corre)")
+    if provisional:
+        alerts.append("  ⚠ build/ok falta desde hace más de 10 min: fusión larga o compilación rota")
     print("\n".join(out + (["Avisos:"] + alerts if alerts else ["Sin avisos."])))
+    if provisional:
+        return
     json.dump({"time": time.time(), "game": g, "mw": m}, open(LAST, "w", encoding="utf-8"))
 
 

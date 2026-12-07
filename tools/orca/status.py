@@ -131,6 +131,19 @@ def blk_hard():
     except OSError:
         pass
     try:
+        # tools/oracle.py (nightly): near misses that already behave like the
+        # game's code (good enough for the port), and those that do not
+        res = {}
+        for ln in open(os.path.join(root, "build", "oracle.tsv"), encoding="utf-8"):
+            p = ln.rstrip("\n").split("\t")
+            if len(p) > 2 and not ln.startswith("#"):
+                res[p[2]] = res.get(p[2], 0) + 1
+        out.append(" oráculo       " + bars.col(f"{res.get('same', 0)} casi resueltas se comportan igual", "green")
+                   + " · " + bars.col(f"{res.get('different', 0)} distintas", "red" if res.get("different") else "dim")
+                   + bars.col(f" · {res.get('unsupported', 0)} sin probar  (build/oracle.tsv)", "dim"))
+    except OSError:
+        pass
+    try:
         n = sum(1 for _ in open(os.path.join(ST, "sektor-leads.tsv"), encoding="utf-8"))
         out.append(f" pistas Sektor {bars.col(str(n), 'cyan')}" + bars.col("  (build/workers/sektor-leads.tsv)", "dim"))
     except OSError:

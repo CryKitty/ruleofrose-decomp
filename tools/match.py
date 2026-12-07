@@ -87,7 +87,13 @@ def volume_path(path):
 
 
 class CompileError(Exception):
-    pass
+    """The compiler's output. .crash: the compiler itself died ("Internal
+    error: Segmentation fault"), not the code: ee-gcc 2.96 does on some
+    sources (docs/DECOMPILING.md, "Compiler crashes")."""
+
+    @property
+    def crash(self):
+        return "Internal error" in str(self) or "internal compiler error" in str(self)
 
 
 def image_args():
@@ -722,6 +728,9 @@ def main():
     try:
         ok, lines = compare(name, a.src, a.extra, a.diff)
     except CompileError as e:
+        if e.crash:
+            sys.exit(str(e) + "\nCOMPILER CRASH: ee-gcc died on this source; the code may be fine. "
+                     "See docs/DECOMPILING.md, \"Compiler crashes\".")
         sys.exit(str(e))
     if not (a.all or a.diff):
         # a worker reads this after every edit: the matching rows of a big file

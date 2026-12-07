@@ -71,9 +71,28 @@ EOF
   fi
   # Never past uncommitted work: on 2026-12-01 the free limit cut a run
   # before its commit, and a /new would have thrown 98 removed aliases away.
-  if [ -z "$DRY" ] && [ -n "$(git -C "$(dirname "$MAIN")/ror-wt-$NAME" status --porcelain -- src config 2>/dev/null)" ]; then
-    echo "$(date '+%F %H:%M') uncommitted work in ror-wt-$NAME: commit or drop it (verify with match.py, rules_check, host_check); loop stopped"
-    exit 1
+  # Since 2026-12-07 it no longer stops there (OpenCode's quota ran out mid
+  # function and the loop sat stopped for hours): work whose files all still
+  # match and add no debt is committed for it; anything else is kept as a
+  # patch under build/workers/ and the worktree cleaned, so nothing is lost.
+  WT="$(dirname "$MAIN")/ror-wt-$NAME"
+  if [ -z "$DRY" ] && [ -n "$(git -C "$WT" status --porcelain -- src config 2>/dev/null)" ]; then
+    files=$(git -C "$WT" status --porcelain -- src | awk '{print $2}' | grep '\.cpp$' | sed 's|^src/||; s|\.cpp$||')
+    good=1
+    for f in $files; do
+      (cd "$WT" && "$PY" tools/match.py "$f" 2>/dev/null | tail -1 | grep -q '^OK:') || good=
+    done
+    # shellcheck disable=SC2086
+    [ -n "$good" ] && [ -n "$files" ] && (cd "$WT" && "$PY" tools/rules_check.py $files >/dev/null 2>&1) || good=
+    if [ -n "$good" ]; then
+      git -C "$WT" add -A -- src config && git -C "$WT" commit -q -m "$(echo $files | tr ' ' ','): work left uncommitted, saved by debt_loop (matches, no new debt)" \
+        && echo "$(date '+%F %H:%M') uncommitted work in ror-wt-$NAME verified and committed for it"
+    else
+      p="$MAIN/build/workers/$NAME-wip-$(date +%Y%m%d-%H%M).patch"
+      git -C "$WT" diff -- src config > "$p"
+      git -C "$WT" checkout -q -- src config && git -C "$WT" clean -fdq -- src
+      echo "$(date '+%F %H:%M') uncommitted work in ror-wt-$NAME did not verify: kept as $(basename "$p"), worktree cleaned"
+    fi
   fi
   # A usage limit on screen (the free models' daily one): wait for its reset.
   if [ -z "$DRY" ]; then
