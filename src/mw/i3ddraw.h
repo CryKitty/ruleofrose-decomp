@@ -51,7 +51,7 @@ struct I3dDraw {
     int m_unk108;
     int m_unk10C;
     int m_unk110;
-    unsigned char m_pad114[4];
+    unsigned int m_unk114;
     void *m_dmaTag;
     I3dTextureCacheNode m_unk11C[0x200];
     I3dTextureCacheNode *m_unk891C[0x200];

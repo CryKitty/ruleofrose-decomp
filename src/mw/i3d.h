@@ -95,7 +95,7 @@ int func_0021F1A8(int theType);                          // sizeof of an i3d typ
 void func_0021F900(I3dDraw *theDraw, void *theBuf, int theSize, int theN);
 int func_0021ED10(I3dDraw *theDraw, int theX, unsigned int theY);
 void func_0021F8C8(I3dDraw *theDraw);
-void func_0021F6A0(I3dDraw *theDraw);
+int func_0021F6A0(I3dDraw *theDraw);
 int func_0021F200(I3dDraw *theDraw);                     // packet bytes used
 int func_0021F250(I3dDraw *theDraw);                     // trash overrun
 int func_0021F760(I3dDraw *theDraw);
