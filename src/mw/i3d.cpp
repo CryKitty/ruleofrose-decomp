@@ -7543,7 +7543,52 @@ int func_00235648(const I3dVector theCapsule, const I3dVector theAxis,
     return func_002362A8(theLinePoint, theLineDir, theCapsule, theAxis, 0, 0) != 0;
 }
 
+// NON_MATCHING: 8/55 differ, 7 edits
+#ifdef NON_MATCHING
+extern void func_00236AF0(I3dVector, const I3dVector, const I3dVector);
+void func_00235688(I3dVector thePerpendicular, I3dVector theCross, const I3dVector theDirection)
+{
+    register float *perpendicular PS2_REG("$15") = thePerpendicular;
+    register float x PS2_REG("$f3") = theDirection[0];
+    register float y PS2_REG("$f2") = theDirection[1];
+
+    register float absX PS2_REG("$f1") = __builtin_fabsf(x);
+    register float absY PS2_REG("$f0") = __builtin_fabsf(y);
+
+    if (absX >= absY) {
+        register float z PS2_REG("$f1") = theDirection[2];
+        register float lengthSquared PS2_REG("$f2") = x * x + z * z;
+        float one = 1.0f;
+        float scale;
+        register float negZ PS2_REG("$f1");
+
+        perpendicular[1] = 0.0f;
+        lengthSquared = __builtin_sqrtf(lengthSquared);
+        negZ = -z;
+        scale = one / lengthSquared;
+        perpendicular[0] = negZ * scale;
+        perpendicular[2] = theDirection[0] * scale;
+    } else {
+        register float z PS2_REG("$f1") = theDirection[2];
+        register float lengthSquared PS2_REG("$f1") = y * y + z * z;
+        float one = 1.0f;
+        float scale;
+        register float outY PS2_REG("$f0");
+        register float outZ PS2_REG("$f1");
+
+        perpendicular[0] = 0.0f;
+        lengthSquared = __builtin_sqrtf(lengthSquared);
+        outY = theDirection[2];
+        scale = one / lengthSquared;
+        perpendicular[1] = outY * scale;
+        outZ = -theDirection[1];
+        perpendicular[2] = outZ * scale;
+    }
+    func_00236AF0(theCross, theDirection, perpendicular);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235688);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303BB4);
 
