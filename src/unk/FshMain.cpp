@@ -111,6 +111,9 @@ extern "C" float X_func_001044B8(float, float) asm("func_001044B8");
 extern "C" int func_00169BAC(int, int, void *, float, float);
 extern "C" void func_001DA228(void *, int, void *);
 extern "C" int X_func_001442A4(void) asm("func_001442A4");
+extern "C" int func_00144244(void);
+extern "C" int func_001693EC(EmyOut *, int, int, int);
+extern "C" void func_0016947C(EmyOut *);
 extern "C" int X_func_00157230(FshOutAtk *, int, void *) asm("func_00157230");
 extern "C" int X_func_00165280(FshMain *, void *) asm("func_00165280");
 extern "C" int X_func_00165398(EmyMain *, int, int, int) asm("func_00165398");
@@ -709,7 +712,63 @@ extern "C" void FshOutStared__vfunc_02(FshOutStared *self)
     self->m_unk3A = D_002F0C78[X_func_0010423C(0, 2)];
 }
 
+// NON_MATCHING: 62/80 differ, 6 relocs differ (size 0x140, game 0x144), 12 edits
+#ifdef NON_MATCHING
+extern "C" int FshOutStared__vfunc_03(FshOutStared *self)
+{
+    int ret = -1;
+    int state = self->m_unk04;
+    int sel;
+    FshObjStatView *stat;
+    unsigned short n;
+
+    switch (state) {
+    case 0:
+        if (self->m_unk28 == 0) {
+            return ret;
+        }
+        ((EmyOut *)self->m_owner->m_unk1F8)->m_unk04 = 0;
+        stat = (FshObjStatView *)self->m_unk08;
+        sel = 0x63;
+        if (stat->m_partsFlags & 8) {
+            if (stat->m_partsFlags & 0x10) {
+                sel = 0x1A;
+                goto play;
+            }
+        }
+        sel = (X_func_0010423C(0, sel) < 0x1E) ? 0x19 : 0x2E;
+    play:
+        X_func_001680A0(self, sel, 0x100);
+        self->m_unk04 = 1;
+        break;
+    case 1:
+        func_001693EC(self, 8, 0x18, 9);
+        if (func_00144244() == 0) {
+            if (self->m_unk3C == 0) {
+                self->m_unk3C = state;
+                self->m_unk38 = 0;
+            }
+            n = self->m_unk38 + 1;
+            self->m_unk38 = n;
+            if (n > self->m_unk3A) {
+                func_0016947C(self);
+                ret = 0x13;
+            }
+        } else {
+            n = self->m_unk38 + 1;
+            self->m_unk38 = n;
+            if (n >= 0x65) {
+                func_0016947C(self);
+                ret = 0x13;
+            }
+        }
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutStared__vfunc_03);
+#endif
 
 extern "C" void FshOutStared__vfunc_04(void)
 {
