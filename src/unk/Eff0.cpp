@@ -623,86 +623,73 @@ extern "C" void *func_0016B62C(EffBloodSpray1 *arg0)
     return memset(arg0->m_particles, 0, sizeof(arg0->m_particles));
 }
 
-// NON_MATCHING: 12/196 differ, 8 edits
-#ifdef NON_MATCHING
 struct Spray02Table { float angle[9][2]; };
-struct ALIGNED(8) Spray02Vec { float x,y,z,w; };
-extern Spray02Table spray02Angles asm("D_002F1FA0");
-extern "C" void spray02Identity(void *) asm("func_00237340");
-extern "C" void spray02RotateX(void *,void *,float) asm("func_00237818");
-extern "C" void spray02RotateZ(void *,void *,float) asm("func_00237848");
-extern "C" void spray02Transform(Spray02Vec *,void *,Spray02Vec *) asm("func_002373A8");
+struct EffBloodSpray1Arg : public Eff0Arg {
+    EffVec3 m_origin;                   // +0x10
+    EffVec3 m_dir;                      // +0x1C
+    float m_scale;                      // +0x28
+};
+extern Spray02Table D_002F1FA0;
+extern "C" void func_002373A8(void *, void *, void *);
 extern "C" float fabsf(float);
-extern "C" int EffBloodSpray1__vfunc_02(int obj,int param)
+extern "C" int EffBloodSpray1__vfunc_02(EffBloodSpray1 *obj, EffBloodSpray1Arg *param)
 {
     Spray02Table angles ALIGNED(16);
-    long long matrix[8];
-    Spray02Vec direction;
-    Spray02Vec temp;
-    int result=Eff0__vfunc_02(reinterpret_cast<Eff0 *>(obj), reinterpret_cast<Eff0Arg *>(param));
-    if (result!=0) {
-        M2C_FIELD(obj,int *,0x24)=0;
-        float spread=M2C_FIELD(param,float *,0x28)*4.5f;
-        float speed=M2C_FIELD(param,float *,0x28);
-        float size=spread*0.5f;
-        float life=spread*3.0f;
-        angles=spray02Angles;
-        char *particle=(char *)(obj+0x40);
-        int count=8;
-        M2C_FIELD(obj,float *,0x30)=M2C_FIELD(param,float *,0x10);
-        M2C_FIELD(obj,float *,0x34)=M2C_FIELD(param,float *,0x14);
-        M2C_FIELD(obj,float *,0x38)=M2C_FIELD(param,float *,0x18);
-        M2C_FIELD(obj,float *,0x3C)=1.0f;
-        int index=(func_0016AD94()%9U)&0xFF;
+    float matrix[4][4];
+    EffVec4A8 direction;
+    EffVec4A8 temp;
+    int result = Eff0__vfunc_02(obj, param);
+    if (result != 0) {
+        obj->m_timer24 = 0;
+        float spread = param->m_scale * 4.5f;
+        float speed = param->m_scale;
+        float size = spread * 0.5f;
+        float life = spread * 3.0f;
+        angles = D_002F1FA0;
+        EffBloodSpray1Particle *particle = obj->m_particles;
+        int count = 8;
+        obj->m_origin.x = param->m_origin.x;
+        obj->m_origin.y = param->m_origin.y;
+        obj->m_origin.z = param->m_origin.z;
+        *(float *)obj->m_pad3C = 1.0f;
+        int index = (func_0016AD94() % 9U) & 0xFF;
         do {
-            register int offset PS2_REG("$17")=index*8;
-            float y=M2C_FIELD(param,float *,0x20);
-            register float x PS2_REG("$f0")=M2C_FIELD(param,float *,0x1C);
-            register float z PS2_REG("$f2")=M2C_FIELD(param,float *,0x24);
-            temp.y=y;
+            float y = param->m_dir.y;
+            register float x PS2_REG("$f0") = param->m_dir.x;
+            register float z PS2_REG("$f2") = param->m_dir.z;
+            temp.y = y;
             count--;
-            temp.x=x; temp.z=z; temp.w=0;
-            long long lo=*(long long *)&temp;
-            long long hi=*((long long *)&temp+1);
-            *(long long *)&direction=lo;
-            *((long long *)&direction+1)=hi;
-            spray02Identity(matrix);
-            spray02RotateX(matrix,matrix,*(float *)((char *)&angles+offset));
-            spray02RotateZ(matrix,matrix,*(float *)((char *)&angles+offset+4));
-            spray02Transform(&direction,matrix,&direction);
-            M2C_FIELD(particle,short *,0x20)=0x7F00;
-            M2C_FIELD(particle,short *,0x22)=0;
-            M2C_FIELD(particle,short *,0x24)=(int)(speed*192.0f)+0x300;
-            register float decay PS2_REG("$f1")=0.8f;
-            speed*=1.25f;
-            long long dirLo=*(long long *)&direction;
-            long long dirHi=*((long long *)&direction+1);
-            *(long long *)particle=*(long long *)(obj+0x30);
-            long long originHi=*(long long *)(obj+0x38);
-            *(long long *)(particle+0x10)=dirLo;
-            M2C_FIELD(particle,float *,0x28)=life;
-            life*=decay;
-            register float height PS2_REG("$f0")=M2C_FIELD(particle,float *,0x14)*0.5f;
-            *(long long *)(particle+8)=originHi;
-            *(long long *)(particle+0x18)=dirHi;
-            register float gravity PS2_REG("$f1")=M2C_FIELD(param,float *,0x28)*0.01f;
-            M2C_FIELD(particle,float *,0x34)=size;
-            size*=1.1f;
-            M2C_FIELD(particle,float *,0x30)=spread;
-            height=fabsf(height);
-            gravity+=0.04f;
-            height+=0.5f;
-            M2C_FIELD(particle,float *,0x2C)=height*gravity;
-            index=(index+1)%9;
-            particle+=0x40;
-        } while(count>=0);
-        result=1;
+            temp.x = x; temp.z = z; temp.w = 0.0f;
+            direction = temp;
+            func_00237340(matrix);
+            func_00237818(matrix, matrix, angles.angle[index][0]);
+            func_00237848(matrix, matrix, angles.angle[index][1]);
+            func_002373A8(&direction, matrix, &direction);
+            particle->m_alpha = 0x7F00;
+            particle->m_fade = 0;
+            particle->m_fadeAcc = (int)(speed * 192.0f) + 0x300;
+            register float decay PS2_REG("$f1") = 0.8f;
+            speed *= 1.25f;
+            *(EffVec4A8 *)&particle->m_pos = *(EffVec4A8 *)&obj->m_origin;
+            *(EffVec4A8 *)&particle->m_vel = direction;
+            particle->m_speed = life;
+            life *= decay;
+            register float height PS2_REG("$f0") = particle->m_vel.y * 0.5f;
+            register float gravity PS2_REG("$f1") = param->m_scale * 0.01f;
+            particle->m_drot = size;
+            size *= 1.1f;
+            particle->m_rot = spread;
+            height = fabsf(height);
+            gravity += 0.04f;
+            height += 0.5f;
+            particle->m_grav = height * gravity;
+            index = (index + 1) % 9;
+            particle++;
+        } while (count >= 0);
+        result = 1;
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodSpray1__vfunc_02);
-#endif
 
 extern "C" int EffBloodSpray1__vfunc_05(EffBloodSpray1 *arg0)
 {
