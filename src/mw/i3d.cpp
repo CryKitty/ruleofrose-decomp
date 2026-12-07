@@ -1773,7 +1773,55 @@ unsigned long long *func_0021F098(unsigned long long *thePacket)
     return next;
 }
 
+// NON_MATCHING: 32/50 differ, 2 relocs differ, 19 edits
+#ifdef NON_MATCHING
+extern const unsigned char D_002912B0[];
+extern const unsigned char D_002947FF[];
+extern const u_long128 D_00302B80;
+extern const u_long128 D_00302B90;
+unsigned long long *func_0021F0D8(unsigned long long *thePacket)
+{
+    register unsigned int *word PS2_REG("$4") = (unsigned int *)thePacket;
+    register const unsigned char *start PS2_REG("$14") = D_002912B0;
+    const unsigned char *end = D_002947FF;
+    register unsigned long long *tag PS2_REG("$13");
+    register unsigned int count PS2_REG("$15");
+    register unsigned int tagType PS2_REG("$13") = 0x30000000;
+    register unsigned long long dma PS2_REG("$14");
+    register unsigned int command PS2_REG("$15");
+    register u_long128 payload PS2_REG("$15");
+
+    ((unsigned long long *)word)[1] = 0;
+    count = (unsigned int)((__SIZE_TYPE__)end - (__SIZE_TYPE__)start) >> 4;
+    dma = (unsigned long long)(__PTRDIFF_TYPE__)start << 32;
+    dma |= (unsigned long long)count;
+    dma |= tagType;
+    ((unsigned long long *)word)[0] = dma;
+    word += sizeof(u_long128) / sizeof(*word);
+    tag = (unsigned long long *)word;
+    word += 2;
+    *word++ = 0;
+    command = 0x31000000;
+    *word++ = command;
+    payload = D_00302B80;
+    *(u_long128 *)word = payload;
+    word += sizeof(u_long128) / sizeof(*word);
+    *word++ = 0;
+    *word++ = 0;
+    *word++ = 0;
+    command = 0x30000000;
+    *word++ = command;
+    payload = D_00302B90;
+    *(u_long128 *)word = payload;
+    word += sizeof(u_long128) / sizeof(*word);
+    count = ((unsigned int)((__SIZE_TYPE__)word - (__SIZE_TYPE__)tag) - sizeof(u_long128)) >> 4;
+    dma = (unsigned long long)count;
+    *tag = dma | 0x10000000;
+    return (unsigned long long *)word;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021F0D8);
+#endif
 
 int func_0021F1A8(int theType)
 {
