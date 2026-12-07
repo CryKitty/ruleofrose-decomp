@@ -320,7 +320,62 @@ extern "C" void live__13MagLifeWindow(MagLifeWindow *self)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", render__13MagLifeWindowP20tag_I3dRenderStage_s);
+extern "C" void render__13MagLifeWindowP20tag_I3dRenderStage_s(MagLifeWindow *self, tag_I3dRenderStage_s *theStage)
+{
+    if (self->m_font_tex < 0) {
+        return;
+    }
+
+    int x = (int)self->m_pos.m_x;
+    int y = (int)self->m_pos.m_y;
+    int z = (int)self->m_pos.m_z;
+
+    if (self->m_unkAC >= 0) {
+        if (self->m_unkAC == 0) {
+            float v;
+            if (self->m_unkB0 <= 0.0f) {
+                v = self->m_unkB8;
+            } else {
+                v = self->m_unkB4;
+            }
+            self->m_unkA8 = (int)v;
+            self->m_unkBC = v;
+            self->m_unkB0 = 0.0f;
+        } else {
+            self->m_unkBC += self->m_unkB0;
+            if (self->m_unkBC < self->m_unkB8) {
+                self->m_unkBC = self->m_unkB8;
+            }
+            if (self->m_unkB4 < self->m_unkBC) {
+                self->m_unkBC = self->m_unkB4;
+            }
+            self->m_unkA8 = (int)self->m_unkBC;
+        }
+        self->m_unkAC--;
+    }
+
+    Arg223558 q;
+    q.unk00 = 60000.0f;
+    q.unk04 = &self->m_font_tex;
+    q.unk08 = 1;
+    q.unk0C = 0;
+    q.unk10 = 0;
+    q.unk14 = 0;
+    void *tex = func_00223558(theStage, &q);
+    func_00223228(theStage, tex);
+    void *pkt = func_00223298(theStage, 950.0f);
+    pkt = func_0021B550(pkt, 0x3B, 0x8000ULL);
+    pkt = func_0021B550(pkt, 0x47, 0x31003ULL);
+    pkt = func_0021B550(pkt, 0x42, 0x44ULL);
+    pkt = func_0021B4F8(pkt, func_0021B260(tex, 0));
+    int iz = z << 4;
+    unsigned long long v0 = func_0021C940((x + 0x700) << 4, (y + 0x720) << 4, iz);
+    unsigned long long v1 = func_0021C940((x + self->m_w + 0x700) << 4, (y + self->m_h + 0x720) << 4, iz);
+    unsigned long long uv0 = func_0021C928(self->m_unk84 << 4, self->m_unk88 << 4);
+    unsigned long long uv1 = func_0021C928(self->m_unk8C << 4, self->m_unk90 << 4);
+    unsigned long long rgba = func_0021C8C8(self->m_unk9C, self->m_unkA0, self->m_unkA4, self->m_unkA8, 1.0f);
+    func_002232F0(theStage, func_0021C1A0(pkt, v0, v1, uv0, uv1, rgba));
+}
 
 extern "C" void func_00130214(MagLifeWindow *self, int *theX, int *theY)
 {
