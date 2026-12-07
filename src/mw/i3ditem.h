@@ -47,6 +47,16 @@ typedef struct I3rAnimationState {
 typedef struct I3dScalarCurve I3dScalarCurve;
 typedef struct I3dVectorCurve I3dVectorCurve;
 
+struct I3dScalarCurve {
+    float m_unk00;
+    float m_unk04;
+    unsigned int m_unk08;
+    const float (*m_unk0C)[2];
+    const float *m_unk10;
+    unsigned int m_unk14;
+    unsigned short m_count;
+};
+
 typedef struct I3dAnimationCurveRef {
     const void *m_unk00;
 } I3dAnimationCurveRef;
