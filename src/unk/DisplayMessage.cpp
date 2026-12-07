@@ -46,10 +46,14 @@ extern "C" void *func_001F59B4(int arg0, int arg1, int arg2, int arg3, const cha
 INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F59B4);
 #endif
 
-// NON_MATCHING: 4/109 differ, 4 edits
-#ifdef NON_MATCHING
+static inline void *init_mtn2(void *p, int idx, int a1, int a2, int a3, unsigned int a0, float f0)
+{
+    func_001E8FC4(p, idx, a1, a2, a3, a0, f0);
+    return p;
+}
 extern "C" void *func_001F5BDC(int arg0, int arg1, int arg2, int arg3, const char *arg4, float fparg0)
 {
+    void *ret;
     if (((arg0 >> 0x1C) & 3) == 1) {
         ACHRstat *obj = func_001D2B8C(&D_007812C0, (unsigned int)arg0);
         int *p = &obj->m_mtnTaskID;
@@ -62,19 +66,15 @@ extern "C" void *func_001F5BDC(int arg0, int arg1, int arg2, int arg3, const cha
             *p = -1;
         }
         obj->m_unk13C = arg1;
-        void *ret = ::operator new(0x100);
-        func_001E8FC4(ret, idx, arg1, arg2, arg3, (unsigned int)arg0, fparg0);
-        func_001E71FC(&D_007A3D80, 1, -1, 1, 0, (CmnITask *)ret, 0, p, 0x11);
+        ret = init_mtn2(::operator new(0x100), idx, arg1, arg2, arg3, (unsigned int)arg0, fparg0);
+        register GamTaskMan *tm PS2_REG("$4") = &D_007A3D80;
+        func_001E71FC(tm, 1, -1, 1, 0, (CmnITask *)ret, 0, p, 0x11);
         return ret;
     }
-    void *ret = ::operator new(0x100);
-    func_001E8FC4(ret, -1, arg1, arg2, arg3, (unsigned int)arg0, fparg0);
+    ret = init_mtn2(::operator new(0x100), -1, arg1, arg2, arg3, (unsigned int)arg0, fparg0);
     func_001E71FC(&D_007A3D80, 1, -1, 1, 0, (CmnITask *)ret, 0, 0, 1);
     return ret;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F5BDC);
-#endif
 
 extern "C" int func_001F5D90(int arg0, const char *arg1, int arg2, int arg3, float fparg0, float fparg1)
 {
