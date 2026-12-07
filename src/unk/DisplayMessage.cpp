@@ -4,6 +4,11 @@
 #include "sdk/math.h"
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 
+int D_002D8F68 = 0;
+int D_002D8F70[32] = { 0 };
+// Trailing 4-byte zero word at 0x002D8FF0 in DisplayMessage's .data chunk (before task/tsk_bg_load at 0x002D8FF4).
+int D_002D8FF0 = 0;
+
 extern "C" void func_001F59AC(void) {
 }
 
@@ -168,47 +173,54 @@ extern "C" void func_001F627C(unsigned int arg0, int arg1, int arg2, int arg3, f
     func_001F6308(func_001CBE38(&D_007812C0, arg0), arg1, arg2, arg3, arg0, fparg0, arg4);
 }
 
-// NON_MATCHING: 143/164 differ, 24 relocs differ (size 0x290, game 0x268), 162 edits
-#ifdef NON_MATCHING
 extern "C" void func_001F6308(int arg0, int arg1, int arg2, int arg3, unsigned int arg4, float fparg0, const char *arg5)
 {
     float rot[4];
-    float var_f20 = fparg0;
-    int var_s4 = arg1;
-    int var_s0 = arg2;
-    if (var_f20 < 0.0001f || var_f20 > 100.0f) {
-        var_f20 = 0.016666666f;
-        var_s0 = 1;
+    if (!(fparg0 >= 0.0001f) || !(fparg0 <= 100.0f)) {
+        fparg0 = 0.016666666f;
+        arg2 = 1;
     }
-    if (var_s0 < -1 || (float)var_s0 > 300.0f) {
-        var_s0 = 1;
+    if (arg2 < -1 || !((float)arg2 <= 300.0f)) {
+        arg2 = 1;
     }
     if (arg5 != 0) {
-        var_s4 = D_006FE6A0[arg0].func_0010AA9C(arg5);
+        arg1 = D_006FBD80.getActor(arg0)->func_0010AA9C(arg5);
     }
-    if (((arg4 >> 0x1C) & 3) != 1) {
-        func_001331F4(&D_006FBD80, arg0, var_s4, (var_s0 != 0) ? var_s0 : 1, arg3, 0, var_f20);
-        D_006E9840.setActorRot(arg0, rot);
-        return;
+    if (((arg4 >> 0x1C) & 3) == 1) {
+        MagSystem *sys = &D_006E9840;
+        ACHRstat *obj = func_001D2B8C(&D_007812C0, arg4);
+        int *p = &obj->m_mtnTaskID;
+        DogActor *actor = D_006FBD80.getActor(arg0);
+        rot[0] = actor->m_unk50.m_x;
+        rot[1] = actor->m_unk50.m_y;
+        rot[2] = actor->m_unk50.m_z;
+        func_001331F4(&D_006FBD80, arg0, arg1, arg2, arg3, arg4, fparg0);
+        if (func_001E7D7C(&D_007A3D80, *p) != 0) {
+            float ry = ((TskMtnMove *)func_001E79C0(&D_007A3D80, *p))->m_unk6C;
+            rot[0] = 0.0f;
+            rot[1] = ry;
+            rot[2] = 0.0f;
+            rot[3] = 0.0f;
+        }
+        sys->setActorRot(arg0, rot);
+        if (func_001E7D7C(&D_007A3D80, *p) != 0) {
+            func_001E7724(&D_007A3D80, *p);
+            *p = -1;
+        }
+        obj->m_unk13C = arg1;
+    } else {
+        MagSystem *sys = &D_006E9840;
+        DogActor *actor = D_006FBD80.getActor(arg0);
+        rot[0] = actor->m_unk50.m_x;
+        rot[1] = actor->m_unk50.m_y;
+        rot[2] = actor->m_unk50.m_z;
+        func_001331F4(&D_006FBD80, arg0, arg1, (arg2 != 0) ? arg2 : 1, arg3, arg4, fparg0);
+        rot[0] = 0.0f;
+        rot[2] = 0.0f;
+        rot[3] = 0.0f;
+        sys->setActorRot(arg0, rot);
     }
-    ACHRstat *obj = func_001D2B8C(&D_007812C0, arg4);
-    int *p = &obj->m_mtnTaskID;
-    func_001331F4(&D_006FBD80, arg0, var_s4, var_s0, arg3, 0, var_f20);
-    if (func_001E7D7C(&D_007A3D80, *p) != 0) {
-        func_001E79C0(&D_007A3D80, *p);
-    }
-    D_006E9840.setActorRot(arg0, rot);
-    if (func_001E7D7C(&D_007A3D80, *p) == 0) {
-        obj->m_unk13C = var_s4;
-        return;
-    }
-    func_001E7724(&D_007A3D80, *p);
-    *p = -1;
-    obj->m_unk13C = var_s4;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/DisplayMessage", func_001F6308);
-#endif
 
 extern "C" void func_001F6570(void) {
 }
