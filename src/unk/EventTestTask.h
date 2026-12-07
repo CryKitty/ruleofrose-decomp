@@ -1,0 +1,39 @@
+// unk/EventTestTask.h: EventTestTask (inherits CmnITask, vtable
+// _vt$13EventTestTask at +0x00) and EventEntry64.
+//
+// Evidence:
+// - Vtable _vt$13EventTestTask (0x002E50C0) and linkonce symbols
+//   __tf13EventTestTask, get_task_type__13EventTestTask, term__13EventTestTask:
+//   slot 1 = get_task_type, slot 2 = CmnITask::pause, slot 3 = init
+//   (EventTestTask__vfunc_03), slot 4 = exec (EventTestTask__vfunc_04),
+//   slot 5 = term, slot 6 = dtor (EventTestTask__vfunc_06).
+// - Layout (0x2C bytes) recovered from unk/EventTestTask.cpp and tools/layouts.py.
+#ifndef UNK_EVENTTESTTASK_H
+#define UNK_EVENTTESTTASK_H
+
+#include "ror.h"
+#include "task/cmnitask.h"
+
+struct EventEntry64 {
+    unsigned char unk00[0x40];
+};
+STATIC_ASSERT(sizeof(EventEntry64) == 0x40, EventEntry64_size);
+
+struct EventTestTask {
+    void *m_vtable;                     // +0x00: _vt$13EventTestTask
+    int m_unk04;                        // +0x04
+    int m_unk08;                        // +0x08
+    int m_unk0C;                        // +0x0C
+    int m_unk10;                        // +0x10
+    int m_unk14;                        // +0x14
+    int m_unk18;                        // +0x18
+    int m_unk1C;                        // +0x1C
+    int m_unk20;                        // +0x20
+    int m_unk24;                        // +0x24
+    int m_unk28;                        // +0x28
+};
+STATIC_ASSERT(sizeof(EventTestTask) == 0x2C, EventTestTask_size);
+
+extern int _vt$13EventTestTask;
+
+#endif

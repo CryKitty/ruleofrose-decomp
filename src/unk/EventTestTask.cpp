@@ -1,42 +1,17 @@
 #include "include_asm.h"
-#include "task/cmnitask.h"
+#include "unk/EventTestTask.h"
 #include "sdk/math.h"
+#include "sdk/string.h"
 #define MAGLIFE_EXTERNAL_RTTI
 #include "mag/magsystem.h"
+
 extern "C" float func_0026CAD0(float x);
-struct EventEntry64 {
-    unsigned char unk00[0x40];
-};
-struct EventTestTask {
-    void *m_vtable;
-    int m_unk04;
-    int m_unk08;
-    int m_unk0C;
-    int m_unk10;
-    int m_unk14;
-    int m_unk18;
-    int m_unk1C;
-    int m_unk20;
-    int m_unk24;
-    int m_unk28;
-};
 extern int D_002DB2A4;
 extern const unsigned char D_00301AF8[];
 extern unsigned char D_007B4E08[];
 extern unsigned char D_007B4E28[];
 extern EventEntry64 D_007B4EC8[0x28];
 extern int D_007B5968[0x28];
-extern "C" int Xiiii_strncpy(int, int, int) asm("strncpy");
-extern "C" void Xff_func_00218424(float, float) asm("func_00218424");
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern int _vt$13EventTestTask;
-// Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_00217CB4(...) asm("func_00217CB4");
-extern "C" int X_func_00217CF0(...) asm("func_00217CF0");
-extern "C" int X_func_00217D2C(...) asm("func_00217D2C");
-extern "C" int X_func_00217D68(...) asm("func_00217D68");
-extern "C" int X_func_00218424(...) asm("func_00218424");
 extern int D_003079A9;
 extern MagSystem D_006E9840;
 extern int D_002DB2B8;
@@ -68,11 +43,11 @@ extern "C" void func_00216828(EventTestTask *self)
     self->m_unk18 = 0;
 }
 
-extern "C" void EventTestTask__vfunc_06(int arg0, int arg1)
+extern "C" void EventTestTask__vfunc_06(EventTestTask *self, int arg1)
 {
-    M2C_FIELD(arg0, int *, 0) = (int)&_vt$13EventTestTask;
+    self->m_vtable = &_vt$13EventTestTask;
     if (arg1 & 1) {
-        return X___builtin_delete((void *)arg0);
+        return operator delete(self);
     }
 }
 
@@ -159,53 +134,53 @@ extern "C" void func_00217BEC(EventTestTask *self)
 extern "C" void func_00217CAC(void) {
 }
 
-extern "C" int func_00217CB4(int arg0)
+extern "C" int func_00217CB4(EventTestTask *self)
 {
-    char *p = (char *)&D_006E9840;
+    MagSystem *sys = &D_006E9840;
+    BedPad *p = &sys->m_pad[1];
     int var_a0 = 0;
     unsigned int v;
 
-    p += 0xD0;
-    if ((M2C_FIELD(arg0, int *, 0x1c) >= 9) || (v = M2C_FIELD(p, unsigned short *, 0x7A), (v >> 4) & 1)) {
+    if ((self->m_unk1C >= 9) || (v = p->m_trigger, (v >> BEDPAD_BIT_UP) & 1)) {
         var_a0 = 1;
     }
     return var_a0;
 }
 
-extern "C" int func_00217CF0(int arg0)
+extern "C" int func_00217CF0(EventTestTask *self)
 {
-    char *p = (char *)&D_006E9840;
+    MagSystem *sys = &D_006E9840;
+    BedPad *p = &sys->m_pad[1];
     int var_a0 = 0;
     unsigned int v;
 
-    p += 0xD0;
-    if ((M2C_FIELD(arg0, int *, 0x20) >= 9) || (v = M2C_FIELD(p, unsigned short *, 0x7A), (v >> 6) & 1)) {
+    if ((self->m_unk20 >= 9) || (v = p->m_trigger, (v >> BEDPAD_BIT_DOWN) & 1)) {
         var_a0 = 1;
     }
     return var_a0;
 }
 
-extern "C" int func_00217D2C(int arg0)
+extern "C" int func_00217D2C(EventTestTask *self)
 {
-    char *p = (char *)&D_006E9840;
+    MagSystem *sys = &D_006E9840;
+    BedPad *p = &sys->m_pad[1];
     int var_a0 = 0;
     unsigned int v;
 
-    p += 0xD0;
-    if ((M2C_FIELD(arg0, int *, 0x24) >= 9) || (v = M2C_FIELD(p, unsigned short *, 0x7A), (v >> 7) & 1)) {
+    if ((self->m_unk24 >= 9) || (v = p->m_trigger, (v >> BEDPAD_BIT_LEFT) & 1)) {
         var_a0 = 1;
     }
     return var_a0;
 }
 
-extern "C" int func_00217D68(int arg0)
+extern "C" int func_00217D68(EventTestTask *self)
 {
-    char *p = (char *)&D_006E9840;
+    MagSystem *sys = &D_006E9840;
+    BedPad *p = &sys->m_pad[1];
     int var_a0 = 0;
     unsigned int v;
 
-    p += 0xD0;
-    if ((M2C_FIELD(arg0, int *, 0x28) >= 9) || (v = M2C_FIELD(p, unsigned short *, 0x7A), (v >> 5) & 1)) {
+    if ((self->m_unk28 >= 9) || (v = p->m_trigger, (v >> BEDPAD_BIT_RIGHT) & 1)) {
         var_a0 = 1;
     }
     return var_a0;
@@ -218,18 +193,18 @@ extern "C" int func_00217DA4(EventTestTask *self, int arg1, int arg2)
     int top;
     int changed;
 
-    if (func_00217CB4((int)self) != 0) {
+    if (func_00217CB4(self) != 0) {
         self->m_unk14--;
     }
-    if (func_00217CF0((int)self) != 0) {
+    if (func_00217CF0(self) != 0) {
         self->m_unk14++;
     }
     if (arg2 != 0) {
-        if (func_00217D2C((int)self) != 0) {
+        if (func_00217D2C(self) != 0) {
             self->m_unk14 -= arg2;
             self->m_unk18 -= arg2;
         }
-        if (func_00217D68((int)self) != 0) {
+        if (func_00217D68(self) != 0) {
             self->m_unk14 += arg2;
             self->m_unk18 += arg2;
         }
@@ -332,32 +307,27 @@ extern "C" float func_002180E4(float *outLen, float x, float y)
     return ang;
 }
 
-extern "C" int func_002182C4(int arg0)
+extern "C" char *func_002182C4(char *arg0)
 {
-    struct { char pad0[256]; } stack;
-    int temp_s0;
-    int var_a0;
-    int var_a3;
-    int temp_v1;
+    char stack[256];
+    char *src = arg0;
+    char *dst = stack;
+    int ch;
 
-    var_a0 = arg0;
-    temp_s0 = var_a0;
-    var_a3 = (int)&stack;
-    if ((*(signed char *)(temp_s0)) != 0) {
+    if (*src != 0) {
         do {
-            temp_v1 = (unsigned char) (*(signed char *)(var_a0));
-            var_a0 += 1;
-            if ((unsigned int) (temp_v1 - 0x61) < 0x1AU) {
-                (*(unsigned char *)(var_a3)) = temp_v1 - 0x20;
+            ch = (unsigned char)*src++;
+            if ((unsigned int)(ch - 'a') < 26U) {
+                *dst = ch - 0x20;
             } else {
-                (*(unsigned char *)(var_a3)) = temp_v1;
+                *dst = ch;
             }
-            var_a3 += 1;
-        } while ((*(signed char *)(var_a0)) != 0);
+            dst++;
+        } while (*src != 0);
     }
-    (*(unsigned char *)(var_a3)) = 0;
-    Xiiii_strncpy(temp_s0, (int)&stack, 0x100);
-    return temp_s0;
+    *dst = 0;
+    strncpy(arg0, stack, 0x100);
+    return arg0;
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_00218338);
@@ -391,9 +361,9 @@ extern "C" float func_00218424(float fparg0, float fparg1)
     return fparg0 - fparg1 * (float)(int)(fparg0 / fparg1);
 }
 
-extern "C" void func_00218450(float f)
+extern "C" float func_00218450(float f)
 {
-    return Xff_func_00218424(f, 3.14159265f);
+    return func_00218424(f, 3.14159265f);
 }
 
 extern "C" void func_00218470(int arg0, ...)
