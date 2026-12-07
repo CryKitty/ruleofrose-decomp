@@ -7030,7 +7030,37 @@ void func_0022EC48(const I3mRoot *theFirst, I3dVector (*theOut)[3], const float 
     }
 }
 
+// NON_MATCHING: 4/56 differ, 3 edits
+#ifdef NON_MATCHING
+void func_0022ED28(const I3mRoot *theFirst, I3dVector (*theOut)[3], const float *theTimesA,
+                   const I3mRoot *theSecond, const float *theTimesB,
+                   const float *theRates, int theFlags)
+{
+    register int count PS2_REG("$22") = theFirst->m_nodeCount;
+    register int index PS2_REG("$18") = 0;
+
+    if (count != 0) {
+        I3dVector (*posture)[3] = theOut;
+        __SIZE_TYPE__ offset = 0;
+
+        do {
+            const I3mNode *nodeA = (const I3mNode *)((const char *)theFirst->m_nodes + offset);
+            const I3mNode *nodeB = (const I3mNode *)((const char *)theSecond->m_nodes + offset);
+
+            float timeA = theTimesA[index];
+            float timeB = theTimesB[index];
+            float rate = theRates[index];
+
+            ++index;
+            func_0022E840(posture, theFirst, nodeA, theSecond, nodeB, theFlags, timeA, timeB, rate);
+            offset += sizeof(*nodeA);
+            ++posture;
+        } while (index < count);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ED28);
+#endif
 
 void func_0022EE08(void *theRoot, I3dVector (*theOut)[3], int theFlags,
                    float theTime, float theRate)
