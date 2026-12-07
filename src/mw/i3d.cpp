@@ -3912,7 +3912,40 @@ int func_00228AE0(I3dTextureCache *theCache)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228B50);
+int func_00228B50(I3dTextureCache *theCache, I3dTextureCacheNode *theNode)
+{
+    I3dTextureCacheNode *sentinel = &theCache->m_sentinel;
+    unsigned int size = theNode->m_unk38;
+    I3dTextureCacheNode *node = theNode->m_links[0].m_next;
+
+    if (node != sentinel) {
+        do {
+            I3dTextureCacheNode *next = node->m_links[0].m_next;
+            if (!(node->m_unk30 & 1)) {
+                break;
+            }
+            size += node->m_unk38;
+            func_00227D58(theCache, node);
+            node = next;
+        } while (node != sentinel);
+    }
+
+    node = theNode->m_links[0].m_prev;
+    if (node != sentinel) {
+        do {
+            I3dTextureCacheNode *prev = node->m_links[0].m_prev;
+            if (!(node->m_unk30 & 1)) {
+                break;
+            }
+            size += node->m_unk38;
+            func_00227D58(theCache, node);
+            node = prev;
+        } while (node != sentinel);
+    }
+
+    theNode->m_unk38 = size;
+    return 0;
+}
 
 void func_00228C08(I3dVector theVectors[2])
 {
