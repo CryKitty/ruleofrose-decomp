@@ -4,7 +4,6 @@
 extern "C" void func_001BF024(MagFntMan *theMan, int x, int y, int ch);
 extern "C" void func_001BFE30(MagFntMan *theMan, int y);
 extern "C" void func_001BFF64(MagFntMan *theMan, int a);
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 
 #undef ASSERT_FILE
 #define ASSERT_FILE D_002ED328
@@ -13,57 +12,37 @@ extern "C" void func_001BFF64(MagFntMan *theMan, int a);
 extern const char D_002ED328[];     // "mag/maglifewindow.cpp"
 extern const char D_002ED340[];     // "m_fntman"
 
-struct MagFadeKey {
-    int m_mode;                     // +0x00
-    int m_unk04;                    // +0x04
-    int m_unk08;                    // +0x08
-    int m_unk0C;                    // +0x0C
-    unsigned char m_unk10[0x20];
-    int m_time;                     // +0x30
-    int m_count;                    // +0x34
-    unsigned char m_unk38[0xC];
-    float m_ratio0;                 // +0x44
-    float m_ratio1;                 // +0x48
-    float m_ratio2;                 // +0x4C
-};
-
-struct MagFadeReq {
-    int m_unk00;
-    int m_mode;
-    int m_count;
-};
-
 extern "C" void func_001C0078(MagFntMan *theMan, int a, int b, int c, int d);
 extern "C" void func_001C047C(MagFntMan *theMan, const char *theStr);
 
-extern "C" void func_0012F7F4(MagFadeKey *self, int theMode, int theCount)
+extern "C" void func_0012F7F4(MagLifeFadeKeyHole *self, int theMode, int theCount)
 {
-    M2C_FIELD(self, int *, 0x0) = theMode;
-    M2C_FIELD(self, int *, 0x4) = 0;
-    M2C_FIELD(self, int *, 0x8) = theCount;
-    M2C_FIELD(self, int *, 0x34) = theCount;
-    M2C_FIELD(self, int *, 0xC) = 0;
-    M2C_FIELD(self, int *, 0x30) = 0;
-    M2C_FIELD(self, float *, 0x44) = 1.0f;
-    M2C_FIELD(self, float *, 0x4C) = 1.0f;
-    M2C_FIELD(self, float *, 0x48) = 1.0f;
+    self->m_unk00 = theMode;
+    self->m_unk04 = 0;
+    self->m_unk08 = theCount;
+    self->m_count = theCount;
+    self->m_unk0C = 0;
+    self->m_time = 0;
+    self->m_ratio0 = 1.0f;
+    self->m_ratio2 = 1.0f;
+    self->m_ratio1 = 1.0f;
 }
 
 
-extern "C" void func_0012F824(MagFadeKey *self, MagFadeReq *theReq)
+extern "C" void func_0012F824(MagLifeFadeKeyHole *self, MagFadeReq *theReq)
 {
-  self->m_mode = theReq->m_mode;
-  self->m_unk04 = 0;
-  self->m_unk08 = theReq->m_count;
-  self->m_unk0C = 0;
-  self->m_time = 0;
-  self->m_count = theReq->m_count;
+    self->m_unk00 = theReq->m_mode;
+    self->m_unk04 = 0;
+    self->m_unk08 = theReq->m_count;
+    self->m_unk0C = 0;
+    self->m_time = 0;
+    self->m_count = theReq->m_count;
 }
 
 
-extern "C" void MagLifeFadeKeyHole__vfunc_02(MagFadeKey *self)
+extern "C" void MagLifeFadeKeyHole__vfunc_02(MagLifeFadeKeyHole *self)
 {
-    int mode = self->m_mode;
+    int mode = self->m_unk00;
     int done = 0;
 
     self->m_unk04++;
@@ -93,7 +72,7 @@ extern "C" void MagLifeFadeKeyHole__vfunc_02(MagFadeKey *self)
         self->m_time = 0;
         switch (mode) {
         case 2:
-            self->m_mode = 3;
+            self->m_unk00 = 3;
             self->m_unk04 = -1;
             return;
         case 3:
@@ -109,14 +88,14 @@ extern "C" void MagLifeFadeKeyHole__vfunc_02(MagFadeKey *self)
             return;
         }
         register int restart PS2_REG("$3") = -1;
-        self->m_mode = nextMode;
+        self->m_unk00 = nextMode;
         self->m_unk04 = restart;
     }
 }
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", MagLifeFadeKeyHole__vfunc_06);
 
-extern "C" void func_0012FC80(MagFadeKey *self, float theMagnify, int theCount)
+extern "C" void func_0012FC80(MagLifeFadeKeyHole *self, float theMagnify, int theCount)
 {
     if (theCount <= 0) {
         self->m_ratio0 = theMagnify;
