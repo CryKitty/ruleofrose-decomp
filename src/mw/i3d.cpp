@@ -8077,7 +8077,53 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230D70);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230DF8);
 
+// NON_MATCHING: 4/65 differ, 6 edits
+#ifdef NON_MATCHING
+void func_00231198(I3dVector theOut, const I3dVector theAngles)
+{
+    register float half PS2_REG("$f21") = 0.5f;
+    register float angle PS2_REG("$f20");
+    register float sinZ PS2_REG("$f23");
+    register float cosZ PS2_REG("$f22");
+    register float sinY PS2_REG("$f25");
+    register float cosY PS2_REG("$f24");
+    register float sinX PS2_REG("$f21");
+    float cosX;
+    float sinXCosY;
+    float cosXSinY;
+    float cosXCosY;
+    float sinXSinY;
+
+    angle = theAngles[2] * half;
+    sinZ = __builtin_sinf(angle);
+    cosZ = __builtin_cosf(angle);
+    angle = theAngles[1] * half;
+    sinY = __builtin_sinf(angle);
+    cosY = __builtin_cosf(angle);
+    angle = theAngles[0] * half;
+    sinX = __builtin_sinf(angle);
+    cosX = __builtin_cosf(angle);
+
+    sinXCosY = sinX * cosY;
+    cosXSinY = cosX * sinY;
+    cosXCosY = cosX * cosY;
+    sinXSinY = sinX * sinY;
+
+    {
+        float x = sinXCosY * cosZ - cosXSinY * sinZ;
+        float y = cosXSinY * cosZ - sinXCosY * sinZ;
+        float z = cosXCosY * sinZ - sinXSinY * cosZ;
+        float w = cosXCosY * cosZ - sinXSinY * sinZ;
+
+        theOut[0] = x;
+        theOut[1] = y;
+        theOut[2] = z;
+        theOut[3] = w;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00231198);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002312A0);
 
