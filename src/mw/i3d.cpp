@@ -1134,7 +1134,36 @@ unsigned long long *func_0021B928(unsigned long long *thePacket, const I3dVector
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B9D0);
 
+// NON_MATCHING: 6/60 differ, 6 edits
+#ifdef NON_MATCHING
+extern const unsigned long long D_00302868;
+unsigned long long *func_0021BAC8(unsigned long long *thePacket, const I3dVector theVertex0,
+                                  const I3dVector theVertex1, const I3dVector theVertex2,
+                                  const I3dVector theColor0, const I3dVector theColor1,
+                                  const I3dVector theColor2)
+{
+    register unsigned long long registers PS2_REG("$15") = 0x515151;
+    register const unsigned long long *tagAddress PS2_REG("$14");
+    register unsigned long long tag PS2_REG("$15");
+    const float *scale;
+    const I3dVector *color1 = (const I3dVector *)theColor1;
+
+    thePacket[3] = registers;
+    tagAddress = &D_00302868;
+    scale = D_003026C0;
+    tag = *tagAddress;
+    thePacket[2] = tag;
+    func_0021B790((int *)(thePacket + 4), theColor0, scale);
+    func_0021B740((int *)&thePacket[6], theVertex0);
+    func_0021B790((int *)&thePacket[8], *color1, scale);
+    func_0021B740((int *)&thePacket[10], theVertex1);
+    func_0021B790((int *)&thePacket[12], theColor2, scale);
+    func_0021B740((int *)&thePacket[14], theVertex2);
+    return func_0021B4D0(thePacket, 7, 0x10, 0) + 14;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BAC8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BBB8);
 
