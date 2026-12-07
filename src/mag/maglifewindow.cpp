@@ -1,6 +1,18 @@
 #include "ror.h"
 #include "include_asm.h"
 #include "mag/maglifewindow.h"
+#include "mw/i3dpacket.h"
+extern "C" void *func_00223558(tag_I3dRenderStage_s *, Arg223558 *);
+extern "C" void func_00223228(tag_I3dRenderStage_s *, void *);
+extern "C" void *func_00223298(tag_I3dRenderStage_s *, float);
+extern "C" void func_002232F0(tag_I3dRenderStage_s *, void *);
+extern "C" void *func_0021B260(void *, int);
+extern "C" void *func_0021B4F8(void *, void *);
+extern "C" void *func_0021B550(void *, int, unsigned long long);
+extern "C" unsigned long long func_0021C940(int, int, int);
+extern "C" unsigned long long func_0021C928(int, int);
+extern "C" unsigned long long func_0021C8C8(int, int, int, int, float);
+extern "C" void *func_0021C1A0(void *, unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long);
 extern "C" void func_001BF024(MagFntMan *theMan, int x, int y, int ch);
 extern "C" void func_001BFE30(MagFntMan *theMan, int y);
 extern "C" void func_001BFF64(MagFntMan *theMan, int a);
@@ -93,7 +105,70 @@ extern "C" void MagLifeFadeKeyHole__vfunc_02(MagLifeFadeKeyHole *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", MagLifeFadeKeyHole__vfunc_06);
+extern "C" void MagLifeFadeKeyHole__vfunc_06(MagLifeFadeKeyHole *self, tag_I3dRenderStage_s *theStage)
+{
+    int b = 0x80;
+    int g = 0x80;
+    int r = 0x80;
+    int alpha = 0;
+
+    switch (self->m_unk00) {
+    case 2:
+        if (self->m_count > 0 && self->m_time <= self->m_count) {
+            int v = (self->m_time * 0x80) / self->m_count;
+            alpha = 0x80;
+            g = r = b = v;
+        }
+        break;
+    case 3:
+        if (self->m_count > 0 && self->m_time <= self->m_count) {
+            alpha = ((self->m_count - self->m_time) * 0x80) / self->m_count;
+        }
+        break;
+    case 6:
+        if (self->m_count > 0 && self->m_time <= self->m_count) {
+            alpha = (self->m_time * 0x80) / self->m_count;
+        }
+        break;
+    case 7:
+        if (self->m_count > 0 && self->m_time <= self->m_count) {
+            int v = ((self->m_count - self->m_time) * 0x80) / self->m_count;
+            alpha = 0x80;
+            g = r = b = v;
+        }
+        break;
+    case 1:
+    case 8:
+        r = 0;
+        g = 0;
+        b = 0;
+        alpha = 0x80;
+        break;
+    }
+
+    Arg223558 q;
+    q.unk00 = 1.0f;
+    q.unk04 = &self->m_tex;
+    q.unk08 = 1;
+    q.unk0C = 0;
+    q.unk10 = 0;
+    q.unk14 = 0;
+    void *tex = func_00223558(theStage, &q);
+    func_00223228(theStage, tex);
+    void *pkt = func_00223298(theStage, 0.0f);
+    pkt = func_0021B4F8(pkt, func_0021B260(tex, 0));
+    int half = (int)(256.0f / self->m_ratio0);
+    int offX = (int)((float)(256 - half) * self->m_unk50);
+    pkt = func_0021B550(pkt, 0x47, 0x51003ULL);
+    pkt = func_0021B550(pkt, 0x3B, (unsigned long long)alpha | ((unsigned long long)0x8000 << 24));
+    pkt = func_0021B550(pkt, 0x42, 0x44ULL);
+    unsigned long long v0 = func_0021C940(0x7000, 0x7200, 0x7FFF0);
+    unsigned long long v1 = func_0021C940(0x9000, 0x8E00, 0x7FFF0);
+    unsigned long long uv0 = func_0021C928((offX - half + 0x100) << 4, (0x120 - half) << 4);
+    unsigned long long uv1 = func_0021C928((half + offX + 0x100) << 4, (half + 0xE0) << 4);
+    unsigned long long rgba = func_0021C8C8(r, g, b, 0x80, 1.0f);
+    func_002232F0(theStage, func_0021C1A0(pkt, v0, v1, uv0, uv1, rgba));
+}
 
 extern "C" void func_0012FC80(MagLifeFadeKeyHole *self, float theMagnify, int theCount)
 {
