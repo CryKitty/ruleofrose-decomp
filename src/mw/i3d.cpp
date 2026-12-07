@@ -334,7 +334,74 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_003022A0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218E10);
 
+// NON_MATCHING: 7/72 differ, 7 edits
+#ifdef NON_MATCHING
+static inline __attribute__((always_inline)) void i3dWriteImageTransfer(unsigned long long **thePacket, unsigned long long theBitbltbuf,
+                                         unsigned long long theTrxpos, unsigned long long theTrxreg,
+                                         const void *thePixels, int theCount)
+{
+    unsigned long long *packet = *thePacket;
+    __SIZE_TYPE__ pixels = (__SIZE_TYPE__)thePixels;
+    packet[0] = 0x10000005ULL;
+    packet[1] = 0x5000000500000000ULL;
+    packet += 2;
+    packet[0] = 0x1000000000008004ULL;
+    packet[1] = 0xE;
+    packet += 2;
+    packet[0] = theBitbltbuf;
+    packet[1] = 0x50;
+    packet += 2;
+    packet[1] = 0x51;
+    packet[0] = theTrxpos;
+    packet += 2;
+    packet[1] = 0x52;
+    packet[0] = theTrxreg;
+    packet += 2;
+    packet[1] = 0x53;
+    packet[0] = 0;
+    packet += 2;
+
+    do {
+        int count = theCount > 0x7FFF ? 0x7FFF : theCount;
+        unsigned long long address;
+        unsigned long long imageTag;
+        unsigned long long directTag;
+        unsigned int bytes;
+        packet[0] = 0x10000001ULL;
+        packet[1] = 0x5000000100000000ULL;
+        packet += 2;
+        address = (unsigned long long)(__PTRDIFF_TYPE__)pixels << 32;
+        imageTag = (unsigned long long)(count | 0x8000);
+        imageTag |= 1ULL << 59;
+        packet[1] = 0;
+        packet[0] = imageTag;
+        packet += 2;
+        address = (unsigned long long)count | address;
+        address |= 0x30000000ULL;
+        bytes = (unsigned int)count * 16;
+        directTag = (unsigned long long)(count | 0x50000000) << 32;
+        packet[0] = address;
+        packet[1] = directTag;
+        pixels += bytes;
+        theCount -= count;
+        packet += 2;
+    } while (theCount > 0);
+    *thePacket = packet;
+}
+
+unsigned long long *func_00218FA8(unsigned long long *thePacket, unsigned long long theBitbltbuf,
+                                  unsigned long long theTrxpos, unsigned long long theTrxreg,
+                                  const void *thePixels, int theCount)
+{
+    if (theCount == 0) {
+        return thePacket;
+    }
+    i3dWriteImageTransfer(&thePacket, theBitbltbuf, theTrxpos, theTrxreg, thePixels, theCount);
+    return thePacket;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218FA8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002190C8);
 
