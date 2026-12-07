@@ -3393,7 +3393,55 @@ int func_00224440(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224440);
 #endif
 
+// NON_MATCHING: 48/68 differ, 1 reloc differs, 33 edits
+#ifdef NON_MATCHING
+int func_002244F0(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    I3dPacketCursor *cursor = &theContext->m_unk12150;
+    register I3dPacketDmaPair *call PS2_REG("$18") = (I3dPacketDmaPair *)theCommand;
+    unsigned int slot = call->m_unk10;
+    register unsigned int tag PS2_REG("$17") = call->m_unk14;
+    register unsigned long long *previous PS2_REG("$16") = cursor->m_unk04;
+
+    if (tag != cursor->m_unk08[slot]) {
+        unsigned int address;
+        unsigned long long *packet;
+        unsigned long long *link;
+
+        cursor->m_unk08[slot] = tag;
+        address = func_0021F320((I3dDraw *)theContext);
+        previous[1] = 0;
+        previous[0] = ((unsigned long long)(int)((address << 4) >> 4) << 32) | 0x20000000;
+        packet = (unsigned long long *)(__SIZE_TYPE__)address;
+        packet[0] = ((unsigned long long)(int)tag << 32) | 0x50000000;
+        link = packet + 2;
+        packet[1] = 0;
+
+        address = (unsigned int)(__SIZE_TYPE__)call->m_unk18;
+        link[1] = 0;
+        link[0] = ((unsigned long long)(int)((address << 4) >> 4) << 32) | 0x20000000;
+        previous = call->m_unk1C;
+        func_0021F328((I3dDraw *)theContext, (unsigned int)(__SIZE_TYPE__)(link + 2));
+    } else {
+        unsigned int address = (unsigned int)(__SIZE_TYPE__)call->m_unk18;
+
+        previous[1] = 0;
+        previous[0] = ((unsigned long long)(int)((address << 4) >> 4) << 32) | 0x20000000;
+        previous = call->m_unk1C;
+    }
+    cursor->m_unk04 = previous;
+    return 0;
+}
+
+int D_002245F8(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    I3dPacketDmaPair *call = (I3dPacketDmaPair *)theCommand;
+    theContext->m_unk12150.m_unk08[call->m_unk10] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002244F0);
+#endif
 
 // NON_MATCHING: 16/21 differ, 13 edits
 #ifdef NON_MATCHING
