@@ -6768,7 +6768,35 @@ void func_0022EAB0(void *theFirst, I3dVector (*theOut)[3], void *theSecond, int 
     }
 }
 
+// NON_MATCHING: 2/51 differ, 2 edits
+#ifdef NON_MATCHING
+void func_0022EB78(void *theFirst, I3dVector (*theOut)[3], void *theSecond,
+                   const float *theRates, int theFlags, float theTimeA, float theTimeB)
+{
+    const I3mRoot *first = (const I3mRoot *)theFirst;
+    const I3mRoot *second = (const I3mRoot *)theSecond;
+    unsigned short count = first->m_nodeCount;
+
+    if (count != 0) {
+        const float *rate = theRates;
+        I3dVector (*posture)[3] = theOut;
+        int remaining = count;
+        unsigned int index = 0;
+
+        do {
+            const I3mNode *nodeA = &first->m_nodes[index];
+            const I3mNode *nodeB = &second->m_nodes[index];
+
+            func_0022E840(posture, first, nodeA, second, nodeB, theFlags, theTimeA, theTimeB, *rate++);
+            ++index;
+            --remaining;
+            ++posture;
+        } while (remaining != 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EB78);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EC48);
 
