@@ -1,6 +1,20 @@
 #include "include_asm.h"
 #include "emy/emy.h"
 #include "mag/magsystem.h"
+extern "C" void func_00166B74(EmyOut *, float *);
+extern "C" void func_001D8964(void *, float *);
+extern "C" float func_0026CB00(float, float);
+static inline float fshWrapAngle(float a)
+{
+    if (a < -3.14159265358979323846) {
+        a += 2.0 * 3.14159265358979323846;
+    }
+    if (a > 3.14159265358979323846) {
+        a -= 2.0 * 3.14159265358979323846;
+    }
+    return a;
+}
+#define ABS_F(x) ((x) < 0.0f ? -(x) : (x))
 
 struct FshVtblEntry {
     short m_delta;
@@ -775,7 +789,42 @@ extern "C" void FshOutStared__vfunc_04(void)
     X_func_00166AD0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutCollision__vfunc_02);
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0BE8);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0BF8);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C08);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C18);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C28);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C38);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C48);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C58);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C68);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C78);
+
+extern "C" void FshOutCollision__vfunc_02(FshOutCollision *self)
+{
+    float rot[4];
+    float selfPos[4];
+    float targetPos[4];
+    float yaw;
+    int mtn;
+
+    X_func_0016A6B4(targetPos);
+    func_00166B74(self, selfPos);
+    yaw = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
+    func_001D8964((void *)self->m_unk08, rot);
+    mtn = (ABS_F(fshWrapAngle(yaw - rot[1])) < 3.14159265358979323846 / 2.0) ? 0x1D : 0x20;
+    X_func_001694CC(self, 8);
+    X_func_001680A0(self, mtn, 0);
+}
 
 extern "C" int FshOutCollision__vfunc_03(FshOutCollision *self)
 {
@@ -820,44 +869,6 @@ extern "C" void FshOutTest__vfunc_02(FshOutTest *self)
 {
     self->m_unk04 = 0;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0BE8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0BF8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C08);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C18);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C28);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C38);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C48);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C58);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C68);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C78);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C80);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C88);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C90);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0C98);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CA0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CA8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CB0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CB8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CC0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CC8);
 
