@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void (*D_002DB4C8[90])(void *);
 extern float func_00230610(const I3dVector, const I3dVector);
 extern void func_00237408(I3dVector, const I3dVector, const I3dVector);
 extern const unsigned char D_00301EB8[128];
@@ -6180,7 +6181,57 @@ void func_0022C320(void) {
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C328);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C478);
+int func_0022C478(I3rItemData *theData, const void *theBase)
+{
+    unsigned int header = theData->m_unk4;
+    I3rItemEntry *entries = theData->m_entries;
+    int data = theData->m_unk0;
+    int extra = theData->m_unkC;
+    unsigned int type = (header >> 24) & 0x7F;
+    int skipFixup = 0;
+    if ((int)header < 0) {
+        skipFixup = 1;
+    }
+    unsigned int count = I3D_U24(header);
+    __SIZE_TYPE__ base = (__SIZE_TYPE__)theBase;
+    unsigned int i;
+
+    if (!func_0022C2A0(type)) {
+        return 4;
+    }
+
+    if (data) {
+        data = base + data;
+    }
+    if (entries) {
+        entries = (I3rItemEntry *)(base + (__SIZE_TYPE__)entries);
+    }
+    if (extra) {
+        extra = base + extra;
+    }
+    theData->m_unk0 = data;
+    theData->m_entries = entries;
+    theData->m_unkC = extra;
+
+    if (data && !skipFixup) {
+        if (type >= 90) {
+            return 3;
+        }
+        D_002DB4C8[type]((void *)(__SIZE_TYPE__)data);
+    }
+
+    for (i = 0; i < count; ++i) {
+        int result = func_0022C478((I3rItemData *)&entries[i], theBase);
+        if (result) {
+            return result;
+        }
+    }
+    return 0;
+}
+
+void func_0022C5A0(void)
+{
+}
 
 void func_0022C5A8(void) {
 }
