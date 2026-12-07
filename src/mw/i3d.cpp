@@ -6,6 +6,11 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_002369D8(I3dVector, const I3dVector, float);
+extern void func_00236A38(I3dVector, const I3dVector, const I3dVector);
+extern float func_00236B10(const I3dVector, const I3dVector);
+extern int func_00235768(const I3dVector, const I3dVector, const I3dVector,
+                        const I3dVector, float *, float *, float, float);
 extern void func_00237340(I3dMatrix);
 extern void func_00237560(I3dVector, const I3dVector, const I3dVector);
 extern void func_00237640(I3dMatrix, const I3dMatrix, const I3dVector);
@@ -7033,7 +7038,19 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303BC8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235BE8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236168);
+int func_00236168(const I3dVector theLinePoint, const I3dVector theLineDir,
+                  const I3dVector theCapsule, const I3dVector theAxis,
+                  float *theNear, float *theFar)
+{
+    I3dVector center ALIGNED(16);
+    float length;
+
+    func_002369D8(center, theAxis, 0.5f);
+    func_00236A38(center, center, theCapsule);
+    length = __builtin_sqrtf(func_00236B10(theAxis, theAxis));
+    return func_00235768(theLinePoint, theLineDir, center, theAxis,
+                         theNear, theFar, length, theCapsule[3]);
+}
 
 int func_00236228(const I3dVector theLinePoint, const I3dVector theLineDir,
                   const I3dVector theCapsule, const I3dVector theAxis,
