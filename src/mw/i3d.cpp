@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_0021B110(I3dRenderData *);
+extern int func_0021AF50(I3dRenderData *, unsigned int, const void *);
 extern void func_002248C0(I3dPacketState *, unsigned int);
 extern void func_00236A50(I3dVector, const I3dVector, const I3dVector);
 extern void func_0022F610(I3dVector (*)[3], I3dVector (*)[3], I3dVector (*)[3], float);
@@ -813,7 +815,30 @@ void func_0021B110(I3dRenderData *theData)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B110);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B148);
+I3dRenderData *func_0021B148(I3dDraw *theDraw, const I3dRenderData *theLights)
+{
+    I3dRenderData *data = (I3dRenderData *)func_0021F280(theDraw, 4);
+
+    func_0021B110(data);
+    data->m_unk38 = theDraw;
+    func_0021B100(data, theLights);
+    if (theLights->m_unk14 != 0) {
+        func_0021ACD0(data, theLights->m_unk10, (const I3dVector (*)[2])theLights->m_unk14);
+    }
+    if (theLights->m_unk1C != 0) {
+        func_0021AED8(data, theLights->m_unk18, theLights->m_unk1C);
+    }
+    if (theLights->m_unk24 != 0) {
+        func_0021AF50(data, theLights->m_unk20, theLights->m_unk24);
+    }
+    if (theLights->m_unk2C != 0) {
+        func_0021AD88(data, theLights->m_unk28, (const I3dVector (*)[3])theLights->m_unk2C);
+    }
+    if (theLights->m_unk34 != 0) {
+        func_0021AE58(data, theLights->m_unk30, theLights->m_unk34);
+    }
+    return data;
+}
 
 void func_0021B220(I3dRenderNode *theNode, I3dRenderNode *theAnchor)
 {
