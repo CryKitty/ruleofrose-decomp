@@ -3936,7 +3936,48 @@ I3dTextureCacheNode *func_00228138(I3dTextureCache *theCache, I3dTextureCacheNod
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002281C0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228320);
+int func_00228320(I3dTextureCache *theCache, I3dTextureCacheNode *theNode, unsigned int theSize)
+{
+    I3dTextureCacheNode *sentinel = &theCache->m_sentinel;
+    unsigned int size = 0;
+    I3dTextureCacheNode *node = theNode;
+    register unsigned char available PS2_REG("$15");
+
+    if (theNode != sentinel) {
+        available = ((int)theNode->m_unk30 >> 12) & 1;
+        if (available) {
+            do {
+                size += node->m_unk38;
+                if (size >= theSize) {
+                    return 1;
+                }
+                node = node->m_links[0].m_next;
+                if (node == sentinel) {
+                    break;
+                }
+                available = ((int)node->m_unk30 >> 12) & 1;
+            } while (available);
+        }
+    }
+    theNode = theNode->m_links[0].m_prev;
+    if (theNode != sentinel) {
+        available = ((int)theNode->m_unk30 >> 12) & 1;
+        if (available) {
+            do {
+                size += theNode->m_unk38;
+                if (size >= theSize) {
+                    return 1;
+                }
+                theNode = theNode->m_links[0].m_prev;
+                if (theNode == sentinel) {
+                    break;
+                }
+                available = ((int)theNode->m_unk30 >> 12) & 1;
+            } while (available);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002283E8);
 
