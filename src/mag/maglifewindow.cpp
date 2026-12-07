@@ -24,7 +24,7 @@ extern "C" void func_001BFF64(MagFntMan *theMan, int a);
 extern const char D_002ED328[];     // "mag/maglifewindow.cpp"
 extern const char D_002ED340[];     // "m_fntman"
 
-extern "C" void func_001C0078(MagFntMan *theMan, int a, int b, int c, int d);
+extern "C" void func_001C0078(MagFntMan *theMan, int ch, int *outA, int *outB, int *outC);
 extern "C" void func_001C047C(MagFntMan *theMan, const char *theStr);
 
 extern "C" void func_0012F7F4(MagLifeFadeKeyHole *self, int theMode, int theCount)
@@ -184,11 +184,11 @@ extern "C" void func_0012FC80(MagLifeFadeKeyHole *self, float theMagnify, int th
 }
 
 
-extern "C" void func_0012FCA8(MagLifeWindow *self, int a, int b, int c, int d)
+extern "C" void func_0012FCA8(MagLifeWindow *self, int ch, int *b, int *c, int *d)
 {
 #line 43
     ASSERT_S(self->m_fntman, FNTMAN);
-    func_001C0078(self->m_fntman, a, b, c, d);
+    func_001C0078(self->m_fntman, ch, b, c, d);
 }
 
 
@@ -396,7 +396,114 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifewindow", D_002ED328);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/maglifewindow", D_002ED340);
 
+// NON_MATCHING: 12/229 differ, 10 edits
+#ifdef NON_MATCHING
+extern "C" void func_00130258(MagLifeWindow *self, int arg1, int arg2, const char *theStr, int arg4)
+{
+#line 319
+    ASSERT_S(self->m_fntman, FNTMAN);
+#line 320
+    ASSERT_S(self->m_ch_w > 0, "m_ch_w > 0");
+#line 321
+    ASSERT_S(self->m_ch_h > 0, "m_ch_h > 0");
+#line 322
+    ASSERT_S(self->m_buf_w > 0, "m_buf_w > 0");
+#line 323
+    ASSERT_S(self->m_buf_h > 0, "m_buf_h > 0");
+
+    const char *p = theStr;
+    func_001BFF64(self->m_fntman, arg4 * 4);
+
+    int lineOff[10];
+    int ox, w, sp38;
+    int center = (*p == 0x11);
+    for (int i = 9; i >= 0; i--) {
+        lineOff[i] = 0;
+    }
+
+    if (center) {
+        unsigned char c = *p;
+        if (*p != '\0') {
+            int *lp = lineOff;
+            for (;;) {
+                int ch = c;
+                p++;
+                if (((unsigned int)(ch - 0x81) < 0x1FU) || ((unsigned int)(ch - 0xE0) < 0x1DU)) {
+                    ch = (ch << 8) | (unsigned char)*p;
+                    p++;
+                }
+                func_001C0078(self->m_fntman, ch, &ox, &w, &sp38);
+                int step = ox + w;
+                if (ch == '\n') {
+                    lp++;
+                } else if (ch != 0x11) {
+                    *lp += step;
+                }
+                if (*p == '\0') {
+                    break;
+                }
+                c = *p;
+            }
+        }
+        for (int i = 0; i < 10; i++) {
+            int off = (self->m_w - lineOff[i]) / 2;
+            if (off < 0) {
+                off = 0;
+            }
+            lineOff[i] = off;
+        }
+    }
+
+    p = theStr;
+    int y = arg2;
+    int x = arg1 + lineOff[0];
+    unsigned char c = *p;
+    if (*p != '\0') {
+        int *lp = lineOff;
+        for (;;) {
+            int ch = c;
+            p++;
+            if (((unsigned int)(ch - 0x81) < 0x1FU) || ((unsigned int)(ch - 0xE0) < 0x1DU)) {
+                ch = (ch << 8) | (unsigned char)*p;
+                p++;
+            }
+            func_001C0078(self->m_fntman, ch, &ox, &w, &sp38);
+            int oxVal = ox;
+            if (ch == '\n') {
+                lp++;
+                y += self->m_ch_h;
+                x = arg1 + *lp;
+            } else if (ch == 0x11) {
+            } else if (ch >= 0x20) {
+                if (self->m_buf_w < x + w + sp38) {
+                    lp++;
+                    x = *lp;
+                    y += self->m_ch_h;
+                }
+#line 462
+                ASSERT_S(self->m_buf_h > 0, "m_buf_h > 0");
+                if (self->m_buf_h < y + self->m_ch_h) {
+                    func_001BFE30(self->m_fntman, y + self->m_ch_h - self->m_buf_h);
+                    y -= self->m_ch_h;
+                    if (y < 0) {
+                        y = 0;
+                    }
+                }
+                func_001BF024(self->m_fntman, x - oxVal, y, ch);
+                x = x + w + sp38;
+            }
+            if (*p == '\0') {
+                break;
+            }
+            c = *p;
+        }
+    }
+    self->m_unkD8 = x;
+    self->m_unkDC = y;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", func_00130258);
+#endif
 
 extern "C" void func_001305EC(MagLifeWindow *self, const char *theStr, int arg2)
 {
