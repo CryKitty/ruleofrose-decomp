@@ -158,7 +158,6 @@ extern int _vt$6EffBg1;
 extern "C" char _vt$13EffBloodStay3[];
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern const char D_002F21D0[];
 extern MagScene *D_00298E08;
 extern int D_00308050;
 extern int D_007B2140;
@@ -1486,6 +1485,46 @@ extern "C" void EffBloodStay3Prim__vfunc_08(EffBloodStay3Prim *obj, EffRenderPar
   func_0021E688(func_0021E690(func_0021E428(cmd, matrix), &obj->m_pos, new_var));
 }
 
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1F90);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1FA0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1FF0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2000);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2010);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2020);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2068);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2080);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20A0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20B0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20C0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20D0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20E0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20F0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2130);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2170);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2180);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2190);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21A0);
+
+INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21C0);
+
 extern "C" int EffBreath1__vfunc_02(EffBreath1 *arg0, EffBreath1Arg *arg1)
 {
     if (!Eff0__vfunc_02(arg0, arg1)) {
@@ -1499,10 +1538,10 @@ extern "C" int EffBreath1__vfunc_02(EffBreath1 *arg0, EffBreath1Arg *arg1)
     Model_DCC8 *model = (Model_DCC8 *)arg1->m_model;
     arg0->m_model = model;
     if (model->m_i3r_root == 0) {
-        ror_assert(D_002F21D0, 0x131, D_002F21E0);
+        ror_assert("dog/dogmodel.h", 0x131, D_002F21E0);
     }
     if (p == 0) {
-        ror_assert(D_002F21D0, 0x131, D_002F21F0);
+        ror_assert("dog/dogmodel.h", 0x131, D_002F21F0);
     }
     arg0->m_node = func_0022B3D8(model->m_i3r_root, p);
     if ((((Model_DCC8 *)arg0->m_model)->m_unk1A0 & 0xFF00) == 0x2400) {
@@ -1635,48 +1674,6 @@ extern "C" int EffBreath1Space__vfunc_02(EffBreath1Space *arg0, EffBreath1SpaceA
     return 1;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1F90);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1FA0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1FF0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2000);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2010);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2020);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2068);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2080);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20A0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20B0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20C0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20D0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20E0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F20F0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2130);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2170);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2180);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2190);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21A0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21C0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21D0);
-
 INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21E0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F21F0);
@@ -1689,59 +1686,30 @@ INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2230);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2240);
 
-// NON_MATCHING: 87/94 differ, 11 relocs differ (size 0x178, game 0x160), 39 edits
-#ifdef NON_MATCHING
 extern "C" void func_0017756C(void *, int);
-extern "C" int func_0016E9F4(EffBreath1Space *, Model_E9F4 *);
+extern "C" int func_0016E9F4(EffBreath1Space *, DogModel *);
 extern "C" void func_0016E92C(EffBreath1Space *, int);
-
-struct Model_E7CC {
-    unsigned char m_pad00[0x11C];       // +0x000
-    tag_I3rRoot_s *m_i3r_root;          // +0x11C
-    unsigned char m_pad120[0x4D0 - 0x120];
-    bool isAlive(const char *file) const {
-        if (m_i3r_root) {
-            if (0 != I3rRoot__CheckIdString(m_i3r_root)) {
-                ror_assert(file, 0xF8, "I3D_OK == I3rRoot__CheckIdString( m_i3r_root )");
-            }
-        }
-        return m_i3r_root != 0;
-    }
-};
-
-struct Scene_E7CC {
-    unsigned char m_pad00[0x2920];      // +0x0000
-    Model_E7CC m_models[1];             // +0x2920
-    unsigned char m_pad2DF0[0x837E0 - 0x2DF0];
-    int m_effMgr;                       // +0x837E0
-};
 
 extern "C" int EffBreath1Space__vfunc_05(EffBreath1Space *arg0)
 {
-    int slot = ++arg0->m_unk250;
-    int idx = (slot & 0xF) * 8;
+    int idx = (++arg0->m_unk250 & 0xF) * 8;
     int end = idx + 8;
-    int *p = &arg0->m_unk50[idx];
     do {
-        Model_E7CC *m = &((Scene_E7CC *)D_00298E08)->m_models[idx];
-        if (*p == -1) {
-            if (m->isAlive(D_002F21D0) && func_0016E9F4(arg0, (Model_E9F4 *)m)) {
+        DogActor *m = &D_00298E08->m_actor[idx];
+        if (arg0->m_unk50[idx] == -1) {
+            if (m->isAlive() && func_0016E9F4(arg0, m)) {
                 func_0016E92C(arg0, idx);
             }
         } else {
-            if (!m->isAlive(D_002F21D0)) {
-                func_0017756C(&((Scene_E7CC *)D_00298E08)->m_effMgr, *p);
-                *p = -1;
+            if (!m->isAlive()) {
+                func_0017756C(D_00298E08->m_unk837E0, arg0->m_unk50[idx]);
+                arg0->m_unk50[idx] = -1;
             }
         }
         idx++;
-        p++;
     } while (idx < end);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBreath1Space__vfunc_05);
-#endif
 
 // NON_MATCHING: 3/50 differ, 5 edits
 #ifdef NON_MATCHING
@@ -1776,22 +1744,22 @@ extern "C" void func_0016E92C(EffBreath1Space *arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", func_0016E92C);
 #endif
 
-extern "C" int func_0016E9F4(EffBreath1Space *arg0, Model_E9F4 *arg1)
+extern "C" int func_0016E9F4(EffBreath1Space *arg0, DogModel *arg1)
 {
     const char *pName = D_002F21C0;
     if (arg1->m_i3r_root == 0) {
-        ror_assert(D_002F21D0, 0x131, D_002F21E0);
+        ror_assert("dog/dogmodel.h", 0x131, D_002F21E0);
     }
     if (pName == 0) {
-        ror_assert(D_002F21D0, 0x131, D_002F21F0);
+        ror_assert("dog/dogmodel.h", 0x131, D_002F21F0);
     }
     if (func_0022B3D8(arg1->m_i3r_root, pName) == -1) {
         return 0;
     }
     float p[3];
-    p[0] = arg1->m_pos.x;
-    p[1] = arg1->m_pos.y;
-    p[2] = arg1->m_pos.z;
+    p[0] = arg1->m_unk40.m_x;
+    p[1] = arg1->m_unk40.m_y;
+    p[2] = arg1->m_unk40.m_z;
     if (arg0->m_min[0] <= p[0] && p[0] <= arg0->m_max[0] &&
         arg0->m_min[2] <= p[2] && p[2] <= arg0->m_max[2] &&
         arg0->m_min[1] <= p[1] && p[1] <= arg0->m_max[1]) {
