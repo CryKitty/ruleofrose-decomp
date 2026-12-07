@@ -863,7 +863,63 @@ INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CC8);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0CE0);
 
-INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutTest__vfunc_03);
+extern "C" int FshOutTest__vfunc_03(FshOutTest *self)
+{
+    int animDone;
+    int tries;
+
+    switch (self->m_unk04) {
+    case 1:
+        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        if (animDone != 0) {
+            tries = animDone != 0;
+            self->m_owner->m_unk2C = 1;
+            if (tries) {
+                X_func_001680A0(self, 0x2C, 0);
+                self->m_unk04 = 2;
+            }
+        }
+        break;
+    case 2:
+        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        if (animDone != 0) {
+            tries = animDone != 0;
+            self->m_owner->m_unk2C = 1;
+            if (tries) {
+                X_func_001680A0(self, 0x2D, 0);
+                self->m_unk04 = 3;
+            }
+        }
+        break;
+    case 3:
+        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        if (animDone != 0) {
+            tries = animDone != 0;
+            self->m_owner->m_unk2C = 1;
+            if (tries) {
+                X_func_001680A0(self, 0x28, 0);
+                self->m_unk04 = 4;
+            }
+        }
+        break;
+    case 4:
+        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        if (animDone != 0) {
+            tries = animDone != 0;
+            self->m_owner->m_unk2C = 1;
+            if (tries) {
+                goto test_done;
+            }
+        }
+        break;
+    case 0:
+    test_done:
+        X_func_001680A0(self, 0x2A, 0);
+        self->m_unk04 = 1;
+        break;
+    }
+    return -1;
+}
 
 extern "C" int FshOutDead__vfunc_03(FshOutDead *self)
 {
