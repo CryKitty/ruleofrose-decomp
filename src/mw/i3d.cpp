@@ -4619,7 +4619,40 @@ float func_0022B8D8(const I3mRoot *theRoot, unsigned short theNode, unsigned sho
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B970);
+unsigned int func_0022B970(const I3mRoot *theRoot, float *theValues, unsigned int theIndex)
+{
+    register const I3mRoot *root PS2_REG("$16") = theRoot;
+    unsigned int index = (unsigned short)theIndex;
+    register float *values PS2_REG("$18") = theValues;
+    int status = func_0022B4B8(root);
+    register unsigned int result PS2_REG("$14") = 0xFFFF;
+
+    if (status == 0 && index < root->m_nodeCount) {
+        __SIZE_TYPE__ offset = index * sizeof(*root->m_nodes);
+        const I3mNode *nodes = root->m_nodes;
+        register unsigned short stride PS2_REG("$13") = root->m_unk12;
+        const I3mNode *node = (const I3mNode *)(offset + (__SIZE_TYPE__)nodes);
+        register unsigned short frames PS2_REG("$15") = node->m_unk06;
+        const unsigned short *key = node->m_unk08;
+
+        if (frames != 0) {
+            unsigned int step = stride * sizeof(*key);
+            float *out = values;
+            register int count PS2_REG("$13") = frames;
+            do {
+                const float *samples;
+                __SIZE_TYPE__ valueOffset = *key * sizeof(*root->m_unk24);
+                --count;
+                __builtin_memcpy(&samples, &root->m_unk24, sizeof(samples));
+                key = (const unsigned short *)((const char *)key + step);
+                *out = *(const float *)(valueOffset + (__SIZE_TYPE__)samples);
+                ++out;
+            } while (count != 0);
+        }
+        result = index;
+    }
+    return result;
+}
 
 int func_0022BA20(const void *theData)
 {
