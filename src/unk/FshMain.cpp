@@ -961,7 +961,60 @@ extern "C" void FshOutDead__vfunc_04(FshOutDead *self)
     X_func_00166AD0(self);
 }
 
+// NON_MATCHING: 11/111 differ, 3 edits
+#ifdef NON_MATCHING
+struct FshDeadEffParam { int m_kind; int m_unk04; int m_unk08; int m_unk0C; float m_pos[3]; int m_posW; float m_rot[3]; int m_num; int m_pad[20]; };
+extern char D_006FBD80[];
+extern "C" void func_001D890C(void *, float *);
+extern "C" float func_001D7DE4(void *, float *);
+extern "C" void func_00176CC8(void *, void *);
+extern "C" void func_00165570(void *);
+extern "C" int func_001042EC(int, int, int);
+extern "C" void FshOutDead__vfunc_02(FshOutDead *self)
+{
+    unsigned short sp0;
+    float pos[4];
+    FshDeadEffParam param;
+    int off = 0x837E0;
+
+    func_001D890C((void *)self->m_unk08, pos);
+    {
+        float y = func_001D7DE4(&D_007812C0, pos);
+        param.m_pos[0] = pos[0];
+        param.m_pos[1] = y;
+        param.m_pos[2] = pos[2];
+        param.m_rot[0] = -1.0f;
+        param.m_rot[2] = 100.0f;
+        param.m_num = 0x5A;
+        param.m_posW = 0;
+        param.m_rot[1] = 0.0f;
+        param.m_kind = 3;
+        param.m_unk08 = 0;
+    }
+    func_00176CC8(D_006FBD80 + off, &param);
+    self->m_owner->m_unk0C = 0;
+    X_func_001D1410(&D_007812C0, self->m_unk00, 0x40);
+    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
+    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
+    self->m_unk38 = 0;
+    func_00165570(self->m_owner);
+    ((FshObjStatView *)self->m_unk08)->m_flags |= 0x400;
+    ((FshObjStatView *)self->m_unk08)->m_flags |= 0x2000;
+    X_func_001680A0(self, (self->m_owner->m_unk18 != 0) ? 0xB : 0xA, 0x100);
+    func_001DA228((void *)self->m_unk08, 0x5E, &sp0);
+    if (sp0 != 0 && self->m_owner->m_unk1C8 == 0) {
+        self->m_unk04 = 0;
+        sp0 -= func_001042EC(1, sp0, 4);
+        X_func_001DA740((void *)self->m_unk08, 0x5E, &sp0);
+        self->m_unk38 = func_001042EC(0xFA, 0x1D4C, 4);
+    } else {
+        self->m_unk04 = 1;
+    }
+    self->m_unk04 = 1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutDead__vfunc_02);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0D08);
 INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0D18);
