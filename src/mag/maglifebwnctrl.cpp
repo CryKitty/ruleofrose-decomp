@@ -62,7 +62,7 @@ struct MagLifeBwnCtrlModeV {
 
 extern "C" int Xii_getMainMotionNo__C14DogMotionBlend(const DogMotionBlend *) asm("getMainMotionNo__C14DogMotionBlend");
 extern "C" int Xiii_func_0010AA5C__8DogActorPCc(DogActor *, const char *) asm("func_0010AA5C__8DogActorPCc");
-extern "C" void Xiiii_ror_assert(const char *, int, const char *) asm("ror_assert");
+extern "C" void ror_assert(const char *, int, const char *);
 extern "C" float Xfi_func_0010A650__8DogActor(DogActor *) asm("func_0010A650__8DogActor");
 extern "C" int func_00103428(int);
 extern "C" int func_0010344C(int);
@@ -548,10 +548,10 @@ extern "C" void MagLifeBwnCtrlModeDamage__vfunc_01(MagLifeBwnCtrlMode *arg0, Mag
         var_s1 = 0x6E;
         break;
     case 2:
-        Xiiii_ror_assert(D_002EBE28, 0x7F6, D_002EBE40);
+        ror_assert(D_002EBE28, 0x7F6, D_002EBE40);
         break;
     default:
-        Xiiii_ror_assert(D_002EBE28, 0x800, D_002EBE40);
+        ror_assert(D_002EBE28, 0x800, D_002EBE40);
         break;
     }
     MagLifeBwn *bwn = arg1->m_bwn;
@@ -568,7 +568,7 @@ extern "C" void MagLifeBwnCtrlModeDamage__vfunc_02(MagLifeBwnCtrlMode *arg0, Mag
         return;
     }
     if (bwn->func_0011A064() != 0) {
-        Xiiii_ror_assert(D_002EBE28, 0x813, "!theBwnCtrl.m_bwn->isMotionStateEndless()");
+        ror_assert(D_002EBE28, 0x813, "!theBwnCtrl.m_bwn->isMotionStateEndless()");
     }
 }
 
@@ -758,7 +758,7 @@ extern "C" void MagLifeBwnCtrlModeWound__vfunc_01(MagLifeBwnCtrlMode *arg0, MagL
 {
     DogActor *actor = arg1->m_bwn->getActor();
     if (actor == 0) {
-        Xiiii_ror_assert(D_002EBE28, 0xB73, "actor");
+        ror_assert(D_002EBE28, 0xB73, "actor");
     }
     int motion = Xiii_func_0010AA5C__8DogActorPCc(actor, "dmgl_wait");
     if (motion != Xii_getMainMotionNo__C14DogMotionBlend(&actor->m_motion_now)) {
@@ -1320,7 +1320,7 @@ extern "C" void func_0012B788(MagLifeBwnCtrl *arg0, int arg1)
 extern "C" void func_0012B7CC(MagLifeBwnCtrl *arg0, int theLevel)
 {
     if (!(theLevel >= 0 && theLevel <= 2)) {
-        Xiiii_ror_assert(D_002EBE28, 0xF52, "theLevel >= MAG_BWNCTRL_LEVEL_AUTO && theLevel <= MAG_BWNCTRL_LEVEL_MANUAL");
+        ror_assert(D_002EBE28, 0xF52, "theLevel >= MAG_BWNCTRL_LEVEL_AUTO && theLevel <= MAG_BWNCTRL_LEVEL_MANUAL");
     }
     if (arg0->m_unk6C == theLevel) {
         return;

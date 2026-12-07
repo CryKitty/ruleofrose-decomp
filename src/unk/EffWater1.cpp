@@ -122,9 +122,9 @@ extern "C" int func_00178E68(EffMuzzleFlash1 *, EffRenderParam *, int, int);
 extern MfVec D_002F2E70;
 extern float D_002F2FB0;
 extern int D_00298E08;
-extern "C" char vtbl_9EffWater1[] asm("_vt$9EffWater1");
-extern "C" char vtbl_10EffReload1[] asm("_vt$10EffReload1");
-extern "C" char vtbl_9EffWater3[] asm("_vt$9EffWater3");
+extern "C" char _vt$9EffWater1[];
+extern "C" char _vt$10EffReload1[];
+extern "C" char _vt$9EffWater3[];
 extern BedMemory D_006E9800;
 extern int D_00298E1C;
 extern "C" void dtor_4Eff0(Eff0 *, int) asm("_$_4Eff0");
@@ -360,14 +360,14 @@ struct EffReload1Ctor_1790E4 : EffReload1 {
 EffReload1Ctor_1790E4::EffReload1Ctor_1790E4()
 {
     func_0016A914(this);
-    m_vtbl = vtbl_10EffReload1;
+    m_vtbl = _vt$10EffReload1;
     m_buf = 0;
     m_nodeMap = 0;
 }
 
 EffReload1::~EffReload1()
 {
-    m_vtbl = vtbl_10EffReload1;
+    m_vtbl = _vt$10EffReload1;
     if (m_buf != 0) {
         D_006E9800.free(m_buf);
     }
@@ -772,12 +772,12 @@ extern "C" void func_0017A918(EffWater1 *arg0)
 {
     func_0016A914(arg0);
     arg0->m_modelBuf = 0;
-    arg0->m_vtbl = vtbl_9EffWater1;
+    arg0->m_vtbl = _vt$9EffWater1;
 }
 
 EffWater1::~EffWater1()
 {
-    m_vtbl = vtbl_9EffWater1;
+    m_vtbl = _vt$9EffWater1;
     if (m_modelBuf != 0) {
         D_006E9800.free(m_modelBuf);
     }
@@ -960,14 +960,14 @@ struct EffWater3Ctor_17AFD8 : EffWater3 {
 EffWater3Ctor_17AFD8::EffWater3Ctor_17AFD8()
 {
     func_0016A914(this);
-    m_vtbl = vtbl_9EffWater3;
+    m_vtbl = _vt$9EffWater3;
     m_entries = 0;
     m_count = 0;
 }
 
 EffWater3::~EffWater3()
 {
-    m_vtbl = vtbl_9EffWater3;
+    m_vtbl = _vt$9EffWater3;
     if (m_entries != 0) {
         D_006E9800.free(m_entries);
         m_entries = 0;

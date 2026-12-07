@@ -39,7 +39,7 @@ struct DogActorStub_3510 : public DogEntityStub_3510 {
     unsigned char m_unk120[0x4D0 - 0x120];
 };
 STATIC_ASSERT(sizeof(DogActorStub_3510) == 0x4D0, DogActorStub_3510_size);
-extern DogActorStub_3510 X_D_006FE6A0_3510[] asm("D_006FE6A0");
+extern DogActorStub_3510 D_006FE6A0[];
 extern "C" int func_0022B3D8(void *theRoot, const char *theName);
 extern const char D_002E57C8[];
 extern const char D_002E57D8[];
@@ -498,7 +498,7 @@ extern "C" float func_00103510(void *theOut, int theId, int theFlag)
     int id = (short)func_001CBE38((int)&D_007812C0, theId);
     float r = 0.0f;
     if ((unsigned int)id < 0x80U) {
-        DogActorStub_3510 *actor = &X_D_006FE6A0_3510[id];
+        DogActorStub_3510 *actor = &D_006FE6A0[id];
         int n = getNodeIndexByName_3510(actor, D_002E57C8);
 #line 931
         ASSERT_S(n >= 0, D_002E5800);

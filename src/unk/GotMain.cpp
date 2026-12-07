@@ -38,7 +38,7 @@ struct GotOutParts : EmyOut {
 struct GotOutTest : EmyOut {
 };
 
-extern int vtbl_GotMain asm("_vt$7GotMain");
+extern int _vt$7GotMain;
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
@@ -86,7 +86,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/GotMain", func_001583D4);
 
 extern "C" void GotMain__vfunc_01(GotMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_GotMain;
+    self->m_vtbl = &_vt$7GotMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
         return Xv___builtin_delete(self);

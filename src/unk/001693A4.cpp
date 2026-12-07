@@ -4,7 +4,7 @@
 #include "emy/emy.h"
 extern "C" float func_001D4A3C(void *, unsigned int, int);
 extern "C" int func_00169A98(const float *, const float *, float);
-extern "C" void X_ror_assert_16A594(const char *, int, const char *) asm("ror_assert");
+extern "C" void ror_assert(const char *, int, const char *);
 extern "C" void func_001D05F4(void *, unsigned int, float *);
 extern "C" int func_001CBE38(void *, unsigned int) throw();
 extern "C" int func_0022B3D8(void *, const char *) throw();
@@ -37,8 +37,8 @@ struct DogActorStub_16A594 : public DogEntityStub_16A594 {
     void *m_i3r_root;
     char pad120[0x4D0 - 0x120];
     int getNodeIndexByName(const char *p) {
-        if (!m_i3r_root) X_ror_assert_16A594(D_002F1E10, 0x131, D_002F1E20);
-        if (!p) X_ror_assert_16A594(D_002F1E10, 0x131, D_002F1E30);
+        if (!m_i3r_root) ror_assert(D_002F1E10, 0x131, D_002F1E20);
+        if (!p) ror_assert(D_002F1E10, 0x131, D_002F1E30);
         return func_0022B3D8(m_i3r_root, p);
     } // getNodeIndexByName
 }; // DogActorStub_16A594
@@ -63,7 +63,7 @@ extern "C" EmyMain *func_001636A4(void *, unsigned int);
 extern "C" int func_001CBEDC(void *, unsigned int);
 extern "C" int *X_func_001D7F48_16976C(void *, int, int) asm("func_001D7F48");
 extern "C" int X_func_001D81C4_16976C(void *, int, int, int, int, int, int) asm("func_001D81C4");
-extern "C" void X_builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" void Xvi_func_001D859C(void *, int) asm("func_001D859C");
 struct S_16957C {
     int m_count;
@@ -167,7 +167,7 @@ extern "C" void func_0016957C(S_16957C *arg0, int arg1)
         }
     }
     if (arg1 & 1) {
-        return X_builtin_delete(arg0);
+        return __builtin_delete(arg0);
     }
 }
 

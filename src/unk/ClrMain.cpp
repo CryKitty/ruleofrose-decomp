@@ -162,11 +162,11 @@ struct ClrEffParamC {
     int m_pad[19];                      // +0x34..+0x7F
 };
 
-extern int vtbl_ClrMain asm("_vt$7ClrMain");
-extern int vtbl_ClrOutUp asm("_vt$8ClrOutUp");
-extern int vtbl_ClrOutDeathUp asm("_vt$13ClrOutDeathUp");
-extern int vtbl_ClrOutMove asm("_vt$10ClrOutMove");
-extern int vtbl_ClrOutAtk asm("_vt$9ClrOutAtk");
+extern int _vt$7ClrMain;
+extern int _vt$8ClrOutUp;
+extern int _vt$13ClrOutDeathUp;
+extern int _vt$10ClrOutMove;
+extern int _vt$9ClrOutAtk;
 
 extern char D_006FBD80[];
 extern char D_006FE6A0[];
@@ -176,8 +176,8 @@ extern ClrActorPtr *D_007A3350;
 extern ClrActorPtr *D_007A3354;
 extern ClrGlobal7B205C *D_007B205C;
 
-extern "C" void *X___builtin_new(unsigned int) asm("__builtin_new");
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void __builtin_delete(void *);
 extern "C" void X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_0010423C(int, int);
 extern "C" float func_001044B8(float, float);
@@ -253,29 +253,29 @@ extern "C" void ClrMain__vfunc_07(ClrMain *self)
     self->m_pos[1] = -52.652984619140625f;
     func_001D89C4(self->m_objStat, self->m_pos);
 
-    out = (EmyOut *)X___builtin_new(0x100);
+    out = (EmyOut *)__builtin_new(0x100);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_ClrOutMove;
+    out->m_vtbl = &_vt$10ClrOutMove;
     ((EmyOut **)self->m_unk48)[1] = out;
 
-    out = (EmyOut *)X___builtin_new(0x19C);
+    out = (EmyOut *)__builtin_new(0x19C);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_ClrOutAtk;
+    out->m_vtbl = &_vt$9ClrOutAtk;
     ((EmyOut **)self->m_unk48)[2] = out;
 
-    out = (EmyOut *)X___builtin_new(0xE0);
+    out = (EmyOut *)__builtin_new(0xE0);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_ClrOutUp;
+    out->m_vtbl = &_vt$8ClrOutUp;
     ((EmyOut **)self->m_unk48)[3] = out;
 
-    out = (EmyOut *)X___builtin_new(0xB0);
+    out = (EmyOut *)__builtin_new(0xB0);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_ClrOutDeathUp;
+    out->m_vtbl = &_vt$13ClrOutDeathUp;
     ((EmyOut **)self->m_unk48)[4] = out;
 
-    out = (EmyOut *)X___builtin_new(0xE0);
+    out = (EmyOut *)__builtin_new(0xE0);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_ClrOutUp;
+    out->m_vtbl = &_vt$8ClrOutUp;
     ((EmyOut **)self->m_unk48)[5] = out;
 
     self->m_dmgCursor = 0;
@@ -291,10 +291,10 @@ INCLUDE_ASM("asm/nonmatchings/unk/ClrMain", ClrMain__vfunc_07);
 
 extern "C" void ClrMain__vfunc_01(ClrMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_ClrMain;
+    self->m_vtbl = &_vt$7ClrMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
-        return Xv___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

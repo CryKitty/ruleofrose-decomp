@@ -173,7 +173,7 @@ STATIC_ASSERT(sizeof(HfmOutCounter) == 0x44, HfmOutCounter_size);
 struct HfmOutTest : EmyOut {
 };
 
-extern int vtbl_HfmMain asm("_vt$7HfmMain");
+extern int _vt$7HfmMain;
 
 extern int D_002EF418[];
 extern int D_006E9840;
@@ -538,7 +538,7 @@ extern "C" void func_00145020(HfmMain *self) {
 
 extern "C" void HfmMain__vfunc_01(HfmMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_HfmMain;
+    self->m_vtbl = &_vt$7HfmMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
         return Xv___builtin_delete(self);

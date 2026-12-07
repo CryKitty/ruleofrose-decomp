@@ -71,7 +71,7 @@ struct EmyEntry24 {
 extern EmyEntry24 D_002F18B8[];
 extern MagSystem D_006E9840;
 extern int D_007A3350;
-extern int vtbl_EmyOut asm("_vt$6EmyOut");
+extern int _vt$6EmyOut;
 
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int func_0010423C(int, int);
@@ -612,7 +612,7 @@ extern "C" int func_00166A1C(EmyOut *self, int arg1, int arg2, EmyMain *owner)
     self->m_unk08 = arg2;
     self->m_owner = owner;
     self->m_unk2C = -1;
-    self->m_vtbl = &vtbl_EmyOut;
+    self->m_vtbl = &_vt$6EmyOut;
     self->m_unk1C = 0;
     self->m_unk20 = 0;
     self->m_unk30 = func_0010423C(8, 0x18);
@@ -621,7 +621,7 @@ extern "C" int func_00166A1C(EmyOut *self, int arg1, int arg2, EmyMain *owner)
 extern "C" void dtor_6EmyOut(EmyOut *self, int flags) asm("_$_6EmyOut");
 extern "C" void dtor_6EmyOut(EmyOut *self, int flags)
 {
-    self->m_vtbl = &vtbl_EmyOut;
+    self->m_vtbl = &_vt$6EmyOut;
     func_00166AD0(self);
     if (flags & 1) {
         return X___builtin_delete(self);

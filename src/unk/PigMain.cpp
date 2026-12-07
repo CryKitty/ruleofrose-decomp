@@ -46,9 +46,9 @@ STATIC_ASSERT(sizeof(PigOutTackle) == 0x40, PigOutTackle_size);
 struct PigOutTest : EmyOut {
 };
 
-extern int vtbl_PigMain asm("_vt$7PigMain");
+extern int _vt$7PigMain;
 
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" int X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_00165734(...);
 extern "C" int func_00165794(PigMain *);
@@ -85,10 +85,10 @@ INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015A17C);
 
 extern "C" void PigMain__vfunc_01(PigMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_PigMain;
+    self->m_vtbl = &_vt$7PigMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
-        return Xv___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

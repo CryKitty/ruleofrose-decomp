@@ -2,7 +2,7 @@
 #include "include_asm.h"
 #include "mnu/mnucommon.h"
 
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" int func_001A074C(MnuSub104 *self);
 extern "C" int func_001A0788(MnuSub104 *self, int arg1);
 extern "C" int func_001A0860(MnuSub104 *self);
@@ -24,7 +24,7 @@ extern "C" void func_001A0684(MnuSub104 *arg0, int arg1)
 {
     func_001A074C(arg0);
     if (arg1 & 1) {
-        return Xv___builtin_delete((void *)arg0);
+        return __builtin_delete((void *)arg0);
     }
 }
 

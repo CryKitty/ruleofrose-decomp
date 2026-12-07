@@ -51,7 +51,7 @@ struct EffLoadInfo {
 
 extern "C" void *memmove(void *, const void *, unsigned int);
 extern "C" int memcmp(const void *, const void *, unsigned int);
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 
 extern "C" void X___10FileReader(void *) asm("__10FileReader");
 extern "C" void X_dtor_10FileReader(void *, int) asm("_$_10FileReader");
@@ -119,7 +119,7 @@ extern "C" void func_00176AA0(EffMan *self, int arg1)
     func_00176C50(self);
     X_dtor_10FileReader(self->m_reader, 2);
     if (arg1 & 1) {
-        return X___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

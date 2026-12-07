@@ -99,10 +99,10 @@ struct BdsOutWin : EmyOut {
 };
 STATIC_ASSERT(sizeof(BdsOutWin) == 0x3C, BdsOutWin_size);
 
-extern int vtbl_BdsMain asm("_vt$7BdsMain");
+extern int _vt$7BdsMain;
 extern BdsMagSystem *g_magSystem asm("_9MagSystem$m_current_system");
 
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_0010423C(int, int);
 extern "C" float X_func_0010A650(void *) asm("func_0010A650__8DogActor");
@@ -203,10 +203,10 @@ extern "C" void func_00149D18(BdsMain *self)
 
 extern "C" void BdsMain__vfunc_01(BdsMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_BdsMain;
+    self->m_vtbl = &_vt$7BdsMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
-        return Xv___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

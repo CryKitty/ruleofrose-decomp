@@ -37,7 +37,7 @@ extern "C" int func_0011DFD0(MagLifePC *);
 extern "C" float func_0012BC20(MagLifePC *arg0, DogVector *arg1);
 extern "C" const char *func_0012C104(MagLifePC *arg0, unsigned int theWeapon, unsigned int theHeight, unsigned int theCombo);
 extern "C" int func_0012CAA4(MagLifePC *arg0, const float *arg1, int arg2);
-extern "C" void Xiiii_ror_assert(const char *, int, const char *) asm("ror_assert");
+extern "C" void ror_assert(const char *, int, const char *);
 extern "C" float Xf_vecDistXZ__FPCfT0(const float *, const float *) asm("vecDistXZ__FPCfT0");
 void vecDirToRot(float *theDir, float *theRot);
 
@@ -293,7 +293,7 @@ extern "C" float func_0012BC20(MagLifePC *arg0, DogVector *arg1)
     arg1->m_z = actor->m_unk40.m_z;
     arg1->m_y += -120.0f;
     if (arg0->m_actor == 0) {
-        Xiiii_ror_assert(D_002EC8B0, 0xFB, "m_actor");
+        ror_assert(D_002EC8B0, 0xFB, "m_actor");
     }
     return arg0->m_actor->m_unk50.m_y;
 }
@@ -366,13 +366,13 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifepcbtl", D_002ECA58);
 extern "C" const char *func_0012C104(MagLifePC *arg0, unsigned int theWeapon, unsigned int theHeight, unsigned int theCombo)
 {
     if (theCombo >= 3U) {
-        Xiiii_ror_assert(D_002EC8B0, 0x250, "theCombo >= 0 && theCombo < 3");
+        ror_assert(D_002EC8B0, 0x250, "theCombo >= 0 && theCombo < 3");
     }
     if (theWeapon >= 4U) {
-        Xiiii_ror_assert(D_002EC8B0, 0x251, D_002ECAD8);
+        ror_assert(D_002EC8B0, 0x251, D_002ECAD8);
     }
     if (theHeight >= 5U) {
-        Xiiii_ror_assert(D_002EC8B0, 0x252, D_002ECAF8);
+        ror_assert(D_002EC8B0, 0x252, D_002ECAF8);
     }
     if (theWeapon == 1 && func_0011D15C(arg0) <= 0) {
         return D_002ECB18;
@@ -461,13 +461,13 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifepcbtl", D_002ECD38);
 extern "C" void func_0012C1FC(MagLifePC *arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     if ((unsigned int) (arg3 + 1) >= 4U) {
-        Xiiii_ror_assert(D_002EC8B0, 0x291, "theCombo >= -1 && theCombo < 3");
+        ror_assert(D_002EC8B0, 0x291, "theCombo >= -1 && theCombo < 3");
     }
     if (arg1 >= 4U) {
-        Xiiii_ror_assert(D_002EC8B0, 0x292, D_002ECAD8);
+        ror_assert(D_002EC8B0, 0x292, D_002ECAD8);
     }
     if (arg2 >= 5U) {
-        Xiiii_ror_assert(D_002EC8B0, 0x293, D_002ECAF8);
+        ror_assert(D_002EC8B0, 0x293, D_002ECAF8);
     }
     arg0->m_atk_weapon = arg1;
     arg0->m_atk_height = arg2;
@@ -514,7 +514,7 @@ extern "C" int func_0012CAA4(MagLifePC *arg0, const float *arg1, int arg2)
 extern "C" void func_0012CB50(MagLifePC *arg0)
 {
     if (arg0->m_unk00 != 0xB) {
-        Xiiii_ror_assert(D_002EC8B0, 0x4AF, "m_submode.getMode() == MAG_PC_MODE_TARGETTING");
+        ror_assert(D_002EC8B0, 0x4AF, "m_submode.getMode() == MAG_PC_MODE_TARGETTING");
     }
     if (arg0->m_unk21C == 1) {
         func_001026B0(0x7D, 0, 0);

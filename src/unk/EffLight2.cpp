@@ -95,8 +95,8 @@ extern int D_00298E08;
 extern int D_006E9800;
 extern EffFoot2State D_00828618;
 extern EffFoot2State D_00828648;
-extern int vtbl_EffGeneric1 asm("_vt$11EffGeneric1");
-extern int vtbl_EffLight3 asm("_vt$9EffLight3");
+extern int _vt$11EffGeneric1;
+extern int _vt$9EffLight3;
 
 struct EffEntityView {
     char m_pad0[0x94];
@@ -542,13 +542,13 @@ EffGeneric1::EffGeneric1()
     m_unk34 = 0;
     m_buf38 = 0;
     m_data = 0;
-    m_vtbl = &vtbl_EffGeneric1;
+    m_vtbl = &_vt$11EffGeneric1;
 }
 
 extern "C" void EffGeneric1_dtor(EffGeneric1 *self, int flags) asm("_$_11EffGeneric1");
 extern "C" void EffGeneric1_dtor(EffGeneric1 *self, int flags)
 {
-    self->m_vtbl = &vtbl_EffGeneric1;
+    self->m_vtbl = &_vt$11EffGeneric1;
     if (self->m_buf24 != 0) {
         X_free__9BedMemoryPv(&D_006E9800, self->m_buf24);
         self->m_buf24 = 0;
@@ -942,14 +942,14 @@ struct EffLight3Ctor_17562C : EffLight3 {
 EffLight3Ctor_17562C::EffLight3Ctor_17562C()
 {
     func_0016A914(this);
-    m_vtbl = &vtbl_EffLight3;
+    m_vtbl = &_vt$9EffLight3;
     m_unk390 = -1;
 }
 
 extern "C" void EffLight3_dtor(EffLight3 *self, int flags) asm("_$_9EffLight3");
 extern "C" void EffLight3_dtor(EffLight3 *self, int flags)
 {
-    self->m_vtbl = &vtbl_EffLight3;
+    self->m_vtbl = &_vt$9EffLight3;
     if (self->m_unk390 != -1) {
         self->m_f365 = self->m_f364 = 1;
         self->m_f360 = self->m_f340[0] = self->m_f340[1] = self->m_f340[2] = self->m_f340[3] = 0.0f;

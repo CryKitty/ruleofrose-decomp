@@ -49,7 +49,7 @@ public:
 };
 
 extern "C" char vtbl_12TskEnemyTurn[] asm("_vt$12TskEnemyTurn");
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" int func_0010423C(int, int);
 extern "C" float X_func_0010A650__8DogActor(void *) asm("func_0010A650__8DogActor");
 extern "C" int X_func_0010A834__8DogActor(void *) asm("func_0010A834__8DogActor");
@@ -100,7 +100,7 @@ extern "C" void TskEnemyTurn__vfunc_06(TskEnemyTurn *self, int arg1)
 {
     *(void **)self = vtbl_12TskEnemyTurn;
     if (arg1 & 1) {
-        return X___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

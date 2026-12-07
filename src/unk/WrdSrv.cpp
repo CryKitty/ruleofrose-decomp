@@ -10,9 +10,9 @@
 
 extern BedMemory D_006E9800;
 extern WrdSrv D_00298EE0;
-extern void *_vt_WrdSrv[] asm("_vt$6WrdSrv");
+extern void *_vt$6WrdSrv[];
 extern "C" int memcmp(const void *, const void *, unsigned int);
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" void X_initFileReadReq(FileReadReq *) asm("__11FileReadReq");
 
 extern "C" void func_0017C754(SctLayer *self);
@@ -916,7 +916,7 @@ extern "C" void func_0017E4D0(SctLayer *self, const char *name, int mask)
 
 extern "C" void func_0017E540(WrdSrv *self)
 {
-    self->m_vtbl = _vt_WrdSrv;
+    self->m_vtbl = _vt$6WrdSrv;
     self->m_flags = 0;
     self->m_data = 0;
     self->m_idTable = 0;
@@ -926,10 +926,10 @@ extern "C" void func_0017E540(WrdSrv *self)
 
 extern "C" void WrdSrv__vfunc_01(WrdSrv *self, int flags)
 {
-    self->m_vtbl = _vt_WrdSrv;
+    self->m_vtbl = _vt$6WrdSrv;
     func_0017E9D0(self);
     if (flags & 1) {
-        X___builtin_delete(self);
+        __builtin_delete(self);
         return;
     }
 }

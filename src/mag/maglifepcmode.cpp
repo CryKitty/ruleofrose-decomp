@@ -62,7 +62,7 @@ extern "C" void X_func_001207A8(...) asm("func_001207A8");
 extern "C" void X_func_00120DEC(...) asm("func_00120DEC");
 extern "C" void func_0012B788(void *, unsigned int);
 extern "C" int func_0012C31C(MagLifePC *, int);
-extern "C" void X_ror_assert(const char *, int, const char *) asm("ror_assert");
+extern "C" void ror_assert(const char *, int, const char *);
 extern const char D_002EAD28[];
 extern const char D_002EAD60[];
 
@@ -260,7 +260,7 @@ extern "C" int pad__17MagLifePCModeWaitR9MagLifePCRC6BedPad(MagLifePCModeWait *a
             }
         }
         if ((unsigned int)(healthsw - 1) >= 2U) {
-            X_ror_assert(D_002EAD28, 0x1D7, "1 <= healthsw && healthsw <= 2");
+            ror_assert(D_002EAD28, 0x1D7, "1 <= healthsw && healthsw <= 2");
         }
         func_0011A320(arg1, D_002973CC[healthsw][dir], -1);
         return 0;
@@ -273,7 +273,7 @@ extern "C" int pad__17MagLifePCModeWaitR9MagLifePCRC6BedPad(MagLifePCModeWait *a
             } else if (arg1->m_unkE0 == 2) {
                 func_0011C1E8(arg1, 3, 0U, 0);
             } else {
-                X_ror_assert(D_002EAD28, 0x1F4, D_002EAD60);
+                ror_assert(D_002EAD28, 0x1F4, D_002EAD60);
             }
         } else {
             func_0011C1E8(arg1, 4, 0U, 0);
@@ -466,11 +466,11 @@ extern "C" void init__22MagLifePCModeAtkWait2DR9MagLifePC(MagLifePCModeAtkWait2D
         hhh = 0;
     }
     if (!(0 <= hhh && hhh < 5)) {
-        X_ror_assert(D_002EAD28, 0x34C, "0 <= hhh && hhh < 5");
+        ror_assert(D_002EAD28, 0x34C, "0 <= hhh && hhh < 5");
     }
     int wc = arg1->m_unk21C;
     if (!(0 <= wc && wc < 4)) {
-        X_ror_assert(D_002EAD28, 0x34E, "0 <= wc && wc < 4");
+        ror_assert(D_002EAD28, 0x34E, "0 <= wc && wc < 4");
     }
     if (arg1->m_unkE4 == 2) {
         wc += 4;
@@ -607,7 +607,7 @@ extern "C" void init__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0
     }
     int valid = (unsigned int)(type - 1) < 0x11U;
     if (!valid) {
-        X_ror_assert(D_002EAD28, 0x4EB, "MAG_DAMAGE_NONE < type && type < MAG_MAX_DAMAGE");
+        ror_assert(D_002EAD28, 0x4EB, "MAG_DAMAGE_NONE < type && type < MAG_MAX_DAMAGE");
     }
     func_0011DFD0(arg1);
     if (valid) {
@@ -693,7 +693,7 @@ extern "C" void init__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0
     } else {
     bad:
         arg0->m_unk08 = -1;
-        X_ror_assert(D_002EAD28, 0x573, D_002EAD60);
+        ror_assert(D_002EAD28, 0x573, D_002EAD60);
     }
     D_006E9840.vibrate(6);
 }
@@ -730,13 +730,13 @@ extern "C" void init__17MagLifePCModeItemR9MagLifePC(MagLifePCModeItem *arg0, Ma
 {
     int oid = arg1->m_unk08;
     if (oid == 0) {
-        X_ror_assert(D_002EAD28, 0x5CE, "oid != 0");
+        ror_assert(D_002EAD28, 0x5CE, "oid != 0");
     }
     DogVector pos;
     func_00102AB8(&pos, oid);
     DogActor *actor = arg1->m_actor;
     if (actor == 0) {
-        X_ror_assert(D_002EAD28, 0x5D4, "actor != __null");
+        ror_assert(D_002EAD28, 0x5D4, "actor != __null");
     }
     DogVector actor_pos = actor->m_unk40;
     float dy = -(pos.m_y - actor_pos.m_y);
@@ -975,12 +975,12 @@ extern "C" void init__17MagLifePCModeRideR9MagLifePC(MagLifePCModeRide *arg0, Ma
             func_0011A320(arg1, 0x9C, -1);
             break;
         default:
-            X_ror_assert(D_002EAD28, 0x81D, D_002EAD60);
+            ror_assert(D_002EAD28, 0x81D, D_002EAD60);
             break;
         }
         break;
     default:
-        X_ror_assert(D_002EAD28, 0x822, D_002EAD60);
+        ror_assert(D_002EAD28, 0x822, D_002EAD60);
         break;
     }
     arg0->m_unk04 = 1;
@@ -1059,7 +1059,7 @@ extern "C" void func_00122C9C(MagLifePCModeRide *arg0, MagLifePC *arg1, int arg2
             arg0->m_unk04 = 0;
             return;
         default:
-            X_ror_assert(D_002EAD28, 0x8B1, D_002EAD60);
+            ror_assert(D_002EAD28, 0x8B1, D_002EAD60);
             break;
         }
     }
@@ -1076,7 +1076,7 @@ extern "C" void init__18MagLifePCModeRopedR9MagLifePC(MagLifePCModeRoped *arg0, 
         var_s0 = 0x79;
         break;
     default:
-        X_ror_assert(D_002EAD28, 0x8C9, D_002EAD60);
+        ror_assert(D_002EAD28, 0x8C9, D_002EAD60);
         break;
     }
     func_0011A320(arg1, var_s0, -1);
@@ -1100,7 +1100,7 @@ extern "C" int pad__18MagLifePCModeRopedR9MagLifePCRC6BedPad(MagLifePCModeRoped 
         mot = 0x74;
     } else {
         if (flag != 3) {
-            X_ror_assert(D_002EAD28, 0x8F7, "flag == MAG_CTRL_PC_ROPED5");
+            ror_assert(D_002EAD28, 0x8F7, "flag == MAG_CTRL_PC_ROPED5");
         }
         mot = 0x79;
     }
@@ -1196,7 +1196,7 @@ extern "C" void live__16MagLifePCModeHugR9MagLifePC(MagLifePCModeHug *arg0, MagL
             int work = func_0010423C(1, 2);
             step = work;
             if ((unsigned int)(work - 1) >= 2U) {
-                X_ror_assert(D_002EAD28, 0x9DA, "work == 1 || work == 2");
+                ror_assert(D_002EAD28, 0x9DA, "work == 1 || work == 2");
             }
             return;
         }

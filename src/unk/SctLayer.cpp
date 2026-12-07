@@ -19,11 +19,11 @@ extern "C" int func_0017C7B0(void *);
 extern "C" void func_0017C58C(SctLayer *) throw();
 extern "C" void func_0017E464(SctLayer *, int, int);
 
-extern int vtbl_SctLayer asm("_vt$8SctLayer");
+extern int _vt$8SctLayer;
 extern int D_006E9800;
 
 extern "C" void *X_alloc__9BedMemoryii(void *, int, int) asm("alloc__9BedMemoryii");
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" int func_0017C3F0(SctMapHeader *);
 extern "C" void func_0017C60C(SctLayer *, void *, int);
 extern "C" void X_func_0017C754(SctLayer *) asm("func_0017C754");
@@ -129,7 +129,7 @@ extern "C" void func_0017C14C(SctMap *self, int arg1)
         }
     }
     if (arg1 & 1) {
-        return X___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 
@@ -215,7 +215,7 @@ extern "C" void func_0017C4F4(SctMap *self, int arg1, int arg2, int arg3)
 
 extern "C" void func_0017C58C(SctLayer *self)
 {
-    self->m_vtbl = &vtbl_SctLayer;
+    self->m_vtbl = &_vt$8SctLayer;
     self->m_flags = 0;
     self->m_layer = 0;
     self->m_groups = 0;
@@ -226,10 +226,10 @@ extern "C" void func_0017C58C(SctLayer *self)
 extern "C" void SctLayer_dtor(SctLayer *self, int flags) asm("SctLayer__vfunc_01");
 extern "C" void SctLayer_dtor(SctLayer *self, int flags)
 {
-    self->m_vtbl = &vtbl_SctLayer;
+    self->m_vtbl = &_vt$8SctLayer;
     X_func_0017C754(self);
     if (flags & 1) {
-        return X___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

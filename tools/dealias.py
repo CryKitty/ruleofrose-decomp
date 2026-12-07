@@ -36,7 +36,9 @@ import rules_check  # noqa: E402
 STRING_H = {"memset", "memcpy", "strcmp", "strcpy", "strncpy", "strlen", "strchr", "strrchr", "strstr"}
 # libc names only when sdk/string.h has them (their types are known); a
 # guessed prototype of another (snprintf(void *, int, ...)) breaks the PC build
-PLAIN = re.compile(r"^(?:func_[0-9A-Fa-f]{8}|D_[0-9A-Fa-f]{8})$")
+# also vtables (_vt$<n><Class>: g++ takes $ in names), the C++ runtime's
+# __builtin_new/__builtin_delete, and the project's ror_assert (2026-12-07)
+PLAIN = re.compile(r"^(?:func_[0-9A-Fa-f]{8}|D_[0-9A-Fa-f]{8}|_vt\$\w+|__builtin_(?:new|delete)|ror_assert)$")
 LINE = re.compile(r'^(\s*extern\b[^;]*?\b)(\w+)(\s*(?:\([^;]*\))?\s*(?:\[[^\]]*\])?\s*)asm\("([^"]+)"\)\s*;')
 
 
@@ -105,28 +107,52 @@ def dealias(name):
     if not aliases:
         return f"{name}: no plain aliases"
     skip = set()
-    for _ in range(6):
-        src.write_text(apply(orig, aliases, skip), encoding="utf8", newline="\n")
+    base = Path(name).name + ".cpp:"
+    for _ in range(8):
+        text = apply(orig, aliases, skip)
+        src.write_text(text, encoding="utf8", newline="\n")
         ok, out = compile_ok(name, host=True)
         if ok:
             n = len(aliases) - len(skip)
             return f"{name}: {n} aliases paid ({len(skip)} kept: {', '.join(sorted(skip)) or '-'})"
+        # the line declaring each target now: some errors give only a line
+        # ("type mismatch with previous external decl" for a vtable)
+        decl_at = {}
+        for i, l in enumerate(text.splitlines(), 1):
+            m = re.match(r"^\s*extern\b.*?([\w$]+)\s*(?:\(|\[|;)", l)
+            if m:
+                for loc, t in aliases.items():
+                    if m.group(1) == t and loc not in skip:
+                        decl_at[i] = loc
         # gcc's message spans lines: every word of an error line and the next
         # one that names an alias target marks that alias
         bad = set()
         lines = out.splitlines()
         for i, l in enumerate(lines):
-            if "warning" in l or not re.search(r"conflict|previous declaration|error|undeclared|cannot convert", l):
+            if "warning" in l or not re.search(r"conflict|previous|error|undeclared|cannot convert|mismatch", l):
                 continue
-            words = set(re.findall(r"\w+", l + " " + (lines[i + 1] if i + 1 < len(lines) else "")))
+            m = re.search(re.escape(base) + r"(\d+):", l)
+            if m and int(m.group(1)) in decl_at:
+                bad.add(decl_at[int(m.group(1))])
+            words = set(re.findall(r"[\w$]+", l + " " + (lines[i + 1] if i + 1 < len(lines) else "")))
             for loc, t in aliases.items():
                 if t in words or loc in words:
                     bad.add(loc)
-        # an error that names no alias target: compare object by object is
-        # out of reach here, so drop the lot
         if not bad - skip:
             break
         skip |= bad
+    # it compiles but no longer matches, or an error names no alias: one alias
+    # at a time, keeping those the object still matches with
+    good = set()
+    for loc in sorted(set(aliases) - skip):
+        trial = set(aliases) - good - {loc}
+        src.write_text(apply(orig, aliases, trial), encoding="utf8", newline="\n")
+        if compile_ok(name, host=True)[0]:
+            good.add(loc)
+    kept = set(aliases) - good
+    src.write_text(apply(orig, aliases, kept), encoding="utf8", newline="\n")
+    if good and compile_ok(name, host=True)[0]:
+        return f"{name}: {len(good)} aliases paid one by one ({len(kept)} kept: {', '.join(sorted(kept)) or '-'})"
     src.write_text(orig, encoding="utf8", newline="\n")
     return f"{name}: left as it was (would not compile or match: {out.strip().splitlines()[-1][:80]})"
 

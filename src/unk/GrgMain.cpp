@@ -105,7 +105,7 @@ STATIC_ASSERT(sizeof(GrgOutWalk) == 0x3C, GrgOutWalk_size);
 struct GrgOutTest : EmyOut {
 };
 
-extern int vtbl_GrgMain asm("_vt$7GrgMain");
+extern int _vt$7GrgMain;
 extern int _vt$11GrgOutCatch;
 extern int _vt$10GrgOutWalk;
 extern int _vt$12GrgOutBitten;
@@ -229,7 +229,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", func_00153E40);
 
 extern "C" void GrgMain__vfunc_01(GrgMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_GrgMain;
+    self->m_vtbl = &_vt$7GrgMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
         return Xv___builtin_delete(self);

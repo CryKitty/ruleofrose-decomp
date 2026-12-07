@@ -135,7 +135,7 @@ struct FshOutDead : EmyOut {
 };
 STATIC_ASSERT(sizeof(FshOutDead) == 0x3C, FshOutDead_size);
 
-extern int vtbl_FshMain asm("_vt$7FshMain");
+extern int _vt$7FshMain;
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
@@ -193,7 +193,7 @@ extern const unsigned short D_002F0C78[];
 
 extern "C" void FshMain__vfunc_01(FshMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_FshMain;
+    self->m_vtbl = &_vt$7FshMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
         return Xv___builtin_delete(self);

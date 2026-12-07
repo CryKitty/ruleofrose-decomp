@@ -40,8 +40,8 @@ struct EmyVtblEntry {
 };
 
 extern EmyMemFn D_002F14B0;
-extern int vtbl_EmyMain asm("_vt$7EmyMain");
-extern int vtbl_EmyManager asm("_vt$10EmyManager");
+extern int _vt$7EmyMain;
+extern int _vt$10EmyManager;
 
 extern "C" void *X_memset(void *, int, int) asm("memset");
 extern "C" void X_memset_v(void *, int, int) asm("memset");
@@ -82,7 +82,7 @@ extern "C" void func_00163570(EmyManager *self);
 
 extern "C" void func_0016265C(EmyManager *self)
 {
-    self->m_vtbl = &vtbl_EmyManager;
+    self->m_vtbl = &_vt$10EmyManager;
     func_00162698(self);
     return X_memset_v(self->m_unk104, 0x64, sizeof(self->m_unk104));
 }
@@ -103,7 +103,7 @@ extern "C" void func_00162698(EmyManager *self)
 extern "C" void EmyManager_vfunc06(EmyManager *self, int flags) asm("EmyManager__vfunc_06");
 extern "C" void EmyManager_vfunc06(EmyManager *self, int flags)
 {
-    self->m_vtbl = &vtbl_EmyManager;
+    self->m_vtbl = &_vt$10EmyManager;
     func_00163570(self);
     if (flags & 1) {
         return __builtin_delete(self);
@@ -778,7 +778,7 @@ extern "C" void *func_00164118(EmyMain *self, int id, int arg2, void *objStat, i
     (void)arg2;
     (void)arg4;
     self->m_id = id;
-    self->m_vtbl = &vtbl_EmyMain;
+    self->m_vtbl = &_vt$7EmyMain;
     self->m_nextState = -1;
     self->m_unkE8 = arg5;
     self->m_unk08 = 1;
@@ -809,7 +809,7 @@ extern "C" void *func_00164118(EmyMain *self, int id, int arg2, void *objStat, i
 extern "C" void EmyMain__vfunc_01(EmyMain *self, int flags)
 {
     unsigned int sp0;
-    self->m_vtbl = &vtbl_EmyMain;
+    self->m_vtbl = &_vt$7EmyMain;
     func_001DA228(self->m_objStat, 0x67, &sp0);
     if (sp0 != 0) {
         attachActor__9MagSystemiii(&D_006E9840, func_001CBE38(&D_007812C0, sp0), -1, 0);

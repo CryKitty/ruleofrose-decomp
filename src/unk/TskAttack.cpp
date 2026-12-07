@@ -19,7 +19,7 @@ public:
 }; // size 0x80
 
 extern "C" char vtbl_9TskAttack[] asm("_vt$9TskAttack");
-extern "C" void *X___builtin_new(int) asm("__builtin_new");
+extern "C" void *__builtin_new(int);
 extern "C" void *func_001D2B8C(void *, int);
 extern "C" void func_001DA07C(void *);
 extern "C" int func_001E71FC(int, int, int, int, int, int, int, int, int);
@@ -72,7 +72,7 @@ extern "C" void func_001F9D90(int arg0, int arg1)
     char *obj = (char *)func_001D2B8C(&D_007812C0, arg0);
     func_001DA07C(obj);
     obj += 0x3E0;
-    TskAttack *tsk = (TskAttack *)X___builtin_new(sizeof(TskAttack));
+    TskAttack *tsk = (TskAttack *)__builtin_new(sizeof(TskAttack));
     func_001F985C(tsk, arg0, arg1);
     func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, (int)tsk, 0, (int)obj, 0x11);
 }

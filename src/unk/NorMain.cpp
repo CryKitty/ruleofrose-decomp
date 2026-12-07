@@ -51,10 +51,10 @@ struct NorActorVtbl17 {
     virtual int getNodePos(void *, int);
 };
 
-extern int vtbl_NorMain asm("_vt$7NorMain");
+extern int _vt$7NorMain;
 extern int D_006FE6A0;
 
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" void X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_00166108(...);
 extern "C" int func_00166198(...);
@@ -71,10 +71,10 @@ INCLUDE_RODATA("asm/nonmatchings/unk/NorMain", D_002EFA00);
 
 extern "C" void NorMain__vfunc_01(NorMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_NorMain;
+    self->m_vtbl = &_vt$7NorMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
-        return X___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 

@@ -90,22 +90,22 @@ struct DwfMainVtbl {
     virtual int v3();
 };
 
-extern int vtbl_DwfMain asm("_vt$7DwfMain");
-extern int vtbl_DwfOutDead asm("_vt$10DwfOutDead");
-extern int vtbl_DwfOutFort asm("_vt$10DwfOutFort");
-extern int vtbl_DwfOutTest asm("_vt$10DwfOutTest");
-extern int vtbl_DwfOutWait asm("_vt$10DwfOutWait");
-extern int vtbl_DwfOutWalk asm("_vt$10DwfOutWalk");
-extern int vtbl_DwfOutParts asm("_vt$11DwfOutParts");
-extern int vtbl_DwfOutSerch asm("_vt$11DwfOutSerch");
-extern int vtbl_DwfOutAppear asm("_vt$12DwfOutAppear");
-extern int vtbl_DwfOutAtkFar asm("_vt$12DwfOutAtkFar");
-extern int vtbl_DwfOutPickup asm("_vt$12DwfOutPickup");
-extern int vtbl_DwfOutStared asm("_vt$12DwfOutStared");
-extern int vtbl_DwfOutAtkNear asm("_vt$13DwfOutAtkNear");
-extern int vtbl_DwfOutIrritate asm("_vt$14DwfOutIrritate");
-extern int vtbl_DwfOutDisappear asm("_vt$15DwfOutDisappear");
-extern int vtbl_DwfOutWin asm("_vt$9DwfOutWin");
+extern int _vt$7DwfMain;
+extern int _vt$10DwfOutDead;
+extern int _vt$10DwfOutFort;
+extern int _vt$10DwfOutTest;
+extern int _vt$10DwfOutWait;
+extern int _vt$10DwfOutWalk;
+extern int _vt$11DwfOutParts;
+extern int _vt$11DwfOutSerch;
+extern int _vt$12DwfOutAppear;
+extern int _vt$12DwfOutAtkFar;
+extern int _vt$12DwfOutPickup;
+extern int _vt$12DwfOutStared;
+extern int _vt$13DwfOutAtkNear;
+extern int _vt$14DwfOutIrritate;
+extern int _vt$15DwfOutDisappear;
+extern int _vt$9DwfOutWin;
 
 extern float D_002F0FC0[];
 extern float D_002F0FD0[];
@@ -114,8 +114,8 @@ extern DwfGlobals7812C0 D_007812C0;
 extern int D_007A3208;
 extern DwfAppearEntry D_007B2294[];
 
-extern "C" void *X___builtin_new(unsigned int) asm("__builtin_new");
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void *__builtin_new(unsigned int);
+extern "C" void __builtin_delete(void *);
 extern "C" void X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_0010423C(int, int);
 extern "C" unsigned int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
@@ -190,10 +190,10 @@ static inline int DwfAnimDone(void *world, EmyOut *obj)
 
 extern "C" void DwfMain__vfunc_01(DwfMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_DwfMain;
+    self->m_vtbl = &_vt$7DwfMain;
     X_EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
-        return Xv___builtin_delete(self);
+        return __builtin_delete(self);
     }
 }
 
@@ -252,79 +252,79 @@ extern "C" void func_0015C304(DwfMain *self)
     self->m_stateFlags[14] = one;
     self->m_stateFlags[15] = 0;
 
-    out = (EmyOut *)X___builtin_new(0x38);
+    out = (EmyOut *)__builtin_new(0x38);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutDisappear;
+    out->m_vtbl = &_vt$15DwfOutDisappear;
     ((EmyOut **)self->m_unk48)[1] = out;
 
-    out = (EmyOut *)X___builtin_new(0x38);
+    out = (EmyOut *)__builtin_new(0x38);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutAppear;
+    out->m_vtbl = &_vt$12DwfOutAppear;
     ((EmyOut **)self->m_unk48)[2] = out;
 
-    out = (EmyOut *)X___builtin_new(0x84);
+    out = (EmyOut *)__builtin_new(0x84);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutAtkNear;
+    out->m_vtbl = &_vt$13DwfOutAtkNear;
     ((EmyOut **)self->m_unk48)[3] = out;
 
-    out = (EmyOut *)X___builtin_new(0x40);
+    out = (EmyOut *)__builtin_new(0x40);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutDead;
+    out->m_vtbl = &_vt$10DwfOutDead;
     ((EmyOut **)self->m_unk48)[4] = out;
 
-    out = (EmyOut *)X___builtin_new(0x48);
+    out = (EmyOut *)__builtin_new(0x48);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutStared;
+    out->m_vtbl = &_vt$12DwfOutStared;
     ((EmyOut **)self->m_unk48)[5] = out;
 
-    out = (EmyOut *)X___builtin_new(0x40);
+    out = (EmyOut *)__builtin_new(0x40);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutWin;
+    out->m_vtbl = &_vt$9DwfOutWin;
     ((EmyOut **)self->m_unk48)[6] = out;
 
-    out = (EmyOut *)X___builtin_new(0x38);
+    out = (EmyOut *)__builtin_new(0x38);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutSerch;
+    out->m_vtbl = &_vt$11DwfOutSerch;
     ((EmyOut **)self->m_unk48)[7] = out;
 
-    out = (EmyOut *)X___builtin_new(0x50);
+    out = (EmyOut *)__builtin_new(0x50);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutWalk;
+    out->m_vtbl = &_vt$10DwfOutWalk;
     ((EmyOut **)self->m_unk48)[8] = out;
 
-    out = (EmyOut *)X___builtin_new(0x38);
+    out = (EmyOut *)__builtin_new(0x38);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutWait;
+    out->m_vtbl = &_vt$10DwfOutWait;
     ((EmyOut **)self->m_unk48)[9] = out;
 
-    out = (EmyOut *)X___builtin_new(0x40);
+    out = (EmyOut *)__builtin_new(0x40);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutAtkFar;
+    out->m_vtbl = &_vt$12DwfOutAtkFar;
     ((EmyOut **)self->m_unk48)[10] = out;
 
-    out = (EmyOut *)X___builtin_new(0x40);
+    out = (EmyOut *)__builtin_new(0x40);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutPickup;
+    out->m_vtbl = &_vt$12DwfOutPickup;
     ((EmyOut **)self->m_unk48)[11] = out;
 
-    out = (EmyOut *)X___builtin_new(0x3C);
+    out = (EmyOut *)__builtin_new(0x3C);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutParts;
+    out->m_vtbl = &_vt$11DwfOutParts;
     ((EmyOut **)self->m_unk48)[12] = out;
 
-    out = (EmyOut *)X___builtin_new(0x68);
+    out = (EmyOut *)__builtin_new(0x68);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutFort;
+    out->m_vtbl = &_vt$10DwfOutFort;
     ((EmyOut **)self->m_unk48)[13] = out;
 
-    out = (EmyOut *)X___builtin_new(0x44);
+    out = (EmyOut *)__builtin_new(0x44);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutIrritate;
+    out->m_vtbl = &_vt$14DwfOutIrritate;
     ((EmyOut **)self->m_unk48)[14] = out;
 
-    out = (EmyOut *)X___builtin_new(0x38);
+    out = (EmyOut *)__builtin_new(0x38);
     func_00166A1C(out, self->m_id, self->m_objStat, self);
-    out->m_vtbl = &vtbl_DwfOutTest;
+    out->m_vtbl = &_vt$10DwfOutTest;
     ((EmyOut **)self->m_unk48)[15] = out;
 
     func_001DA228(self->m_objStat, 0x18, &stack);

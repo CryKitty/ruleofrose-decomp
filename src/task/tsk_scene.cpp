@@ -59,7 +59,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *strncpy(char *, const char *, size_t);
 extern "C" char vtbl_15ScenePlaySingle[] asm("_vt$15ScenePlaySingle");
 extern "C" char vtbl_11PLScenePlay[] asm("_vt$11PLScenePlay");
-extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
+extern "C" void __builtin_delete(void *);
 extern "C" void ScenePlaySingle__vfunc_01(int arg0, int arg1);
 extern "C" void PLScenePlay__vfunc_06(int arg0, int arg1);
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -112,7 +112,7 @@ extern "C" void ScenePlaySingle__vfunc_01(int arg0, int arg1)
 {
     M2C_FIELD(arg0, void **, 0x9c) = vtbl_15ScenePlaySingle;
     if (arg1 & 1) {
-        return Xv___builtin_delete((void *)arg0);
+        return __builtin_delete((void *)arg0);
     }
 }
 
@@ -346,7 +346,7 @@ extern "C" void PLScenePlay__vfunc_06(int arg0, int arg1)
 {
     M2C_FIELD(arg0, void **, 0x0) = vtbl_11PLScenePlay;
     if (arg1 & 1) {
-        return Xv___builtin_delete((void *)arg0);
+        return __builtin_delete((void *)arg0);
     }
 }
 

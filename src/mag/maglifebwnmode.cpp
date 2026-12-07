@@ -12,7 +12,7 @@ extern "C" int func_00124D7C(MagLifeBwn *);
 extern "C" int func_00124E18(MagLifeBwn *);
 extern "C" int func_00125014(MagLifeBwn *);
 extern "C" int X_live__14MagLifeBwnModeR10MagLifeBwn(MagLifeBwnMode *, MagLifeBwn *) asm("live__14MagLifeBwnModeR10MagLifeBwn");
-extern "C" void Xiiii_ror_assert(const char *, int, const char *) asm("ror_assert");
+extern "C" void ror_assert(const char *, int, const char *);
 extern "C" int func_0011A320(MagLifeBwn *, int, short);
 extern const char D_002EBC70[];
 extern "C" void func_001264F8(MagLifeBwnModeRotate *, MagLifeBwn *);
@@ -104,7 +104,7 @@ extern "C" void func_001264F8(MagLifeBwnModeRotate *arg0, MagLifeBwn *arg1)
 
     temp_f1 = arg0->m_target_rot;
     if (!(temp_f1 >= -3.141593039035797f) || !(temp_f1 < 3.141593039035797f)) {
-        Xiiii_ror_assert(D_002EBC70, 0x278, "(m_target_rot >= -DOG_PI) && (m_target_rot < DOG_PI)");
+        ror_assert(D_002EBC70, 0x278, "(m_target_rot >= -DOG_PI) && (m_target_rot < DOG_PI)");
     }
     arg1->m_unkCC0 = 0;
     var_f1 = arg0->m_target_rot - func_00119FB0(arg1);

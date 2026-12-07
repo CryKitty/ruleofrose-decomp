@@ -48,7 +48,7 @@ extern "C" void func_0011C2AC(MagLifePC *, int);
 extern "C" int func_0011C520(void);
 extern "C" int func_0011CB70(MagLifePC *, int);
 extern "C" void func_0011DF7C(MagLifePC *);
-extern "C" void Xiiii_ror_assert(const char *, int, const char *) asm("ror_assert");
+extern "C" void ror_assert(const char *, int, const char *);
 extern "C" int func_0011D790(MagLifePC *, int, int, int, int, float);
 extern "C" int func_0011D7C0(MagLifePC *, const char *, int, const char *, int, float);
 extern "C" void func_0011DC64(MagLifePC *, int, int);
@@ -108,7 +108,7 @@ extern "C" float func_0011D720(MagLifePC *arg0)
     float temp_f20;
 
     if ((unsigned int) arg0->m_unkE4 >= 5U) {
-        Xiiii_ror_assert(D_002EA758, 0x69, "0 <= m_health_stat && m_health_stat < HEALTH_END");
+        ror_assert(D_002EA758, 0x69, "0 <= m_health_stat && m_health_stat < HEALTH_END");
     }
     temp_f20 = D_002EA740[(unsigned int) arg0->m_unkE4];
     return temp_f20 * Xfi_func_0010DAD8__8DogActor(arg0->m_actor);
@@ -116,7 +116,7 @@ extern "C" float func_0011D720(MagLifePC *arg0)
 
 extern "C" int func_0011D790(MagLifePC *arg0, int arg1, int arg2, int arg3, int arg4, float fparg0)
 {
-    Xiiii_ror_assert(D_002EA758, 0xBA, D_002EA7A8);
+    ror_assert(D_002EA758, 0xBA, D_002EA7A8);
     return -1;
 }
 
@@ -125,10 +125,10 @@ INCLUDE_RODATA("asm/nonmatchings/mag/maglifepc3", D_002EA7A8);
 extern "C" int func_0011D7C0(MagLifePC *arg0, const char *arg1, int arg2, const char *arg3, int arg4, float fparg0)
 {
     if (arg1 == 0) {
-        Xiiii_ror_assert(D_002EA758, 0xC5, "theMotion");
+        ror_assert(D_002EA758, 0xC5, "theMotion");
     }
     if (arg0->m_actor == 0) {
-        Xiiii_ror_assert(D_002EA758, 0xC6, D_002EA7C0);
+        ror_assert(D_002EA758, 0xC6, D_002EA7C0);
     }
     int var_v0 = -1;
     if (arg1 != 0 && arg0->m_actor != 0) {
@@ -175,7 +175,7 @@ extern "C" int func_0011D990(MagLifePC *arg0, int arg1, const char *theFileName,
 {
     char work[0x800 + 0x40];
     if (!theFileName) {
-        Xiiii_ror_assert(D_002EA758, 0xFC, "theFileName");
+        ror_assert(D_002EA758, 0xFC, "theFileName");
     }
     X_func_00109B88__8DogActori(arg0->m_actor, arg1);
     FileReader reader;
@@ -187,23 +187,23 @@ extern "C" int func_0011D990(MagLifePC *arg0, int arg1, const char *theFileName,
     reader.func_001BE524(&req, 0);
     BedPfh pfh1(req.m_buf);
     if (pfh1.getFileOffset(0) != 2048) {
-        Xiiii_ror_assert(D_002EA758, 0x114, "pfh1.getFileOffset(0) == (2048)");
+        ror_assert(D_002EA758, 0x114, "pfh1.getFileOffset(0) == (2048)");
     }
     if (!(theIndex >= 0 && theIndex < pfh1.getNumFile())) {
-        Xiiii_ror_assert(D_002EA758, 0x116, "theIndex >= 0 && theIndex < pfh1.getNumFile()");
+        ror_assert(D_002EA758, 0x116, "theIndex >= 0 && theIndex < pfh1.getNumFile()");
     }
     int size = pfh1.getFileSize(theIndex);
     if (size <= 0) {
-        Xiiii_ror_assert(D_002EA758, 0x11C, D_002EA7A8);
+        ror_assert(D_002EA758, 0x11C, D_002EA7A8);
         return 0;
     }
     int bytes = (size + 2047) / 2048 * 2048;
     void *p = D_006E9800.alloc(bytes, D_002EA758, 0x121, 0, 1);
     if (!(p != __null)) {
-        Xiiii_ror_assert(D_002EA758, 0x122, "p != __null");
+        ror_assert(D_002EA758, 0x122, "p != __null");
     }
     if (!((((int)p) % 64) == 0)) {
-        Xiiii_ror_assert(D_002EA758, 0x123, "(((int)p)%64)==0");
+        ror_assert(D_002EA758, 0x123, "(((int)p)%64)==0");
     }
     req.m_offset = pfh1.getFileOffset(theIndex);
     req.m_unk14 = 0;
@@ -244,7 +244,7 @@ extern "C" void func_0011DC64(MagLifePC *arg0, int arg1, int arg2)
             var_s2 = 1;
             break;
         default:
-            Xiiii_ror_assert(D_002EA758, 0x168, D_002EA7A8);
+            ror_assert(D_002EA758, 0x168, D_002EA7A8);
             break;
         }
     } else {
@@ -276,7 +276,7 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepc3", func_0011DD40);
 extern "C" int func_0011DDF4(MagLifePC *arg0, int arg1, float fparg0)
 {
     if (arg1 < 0) {
-        Xiiii_ror_assert(D_002EA758, 0x1E3, "theNo >= 0");
+        ror_assert(D_002EA758, 0x1E3, "theNo >= 0");
     }
     if (arg0->m_unkF4 < 0) {
         func_0011D790(arg0, arg1, 0, -1, -1, fparg0);
@@ -290,7 +290,7 @@ extern "C" int func_0011DE78(MagLifePC *arg0, const char *arg1, float fparg0)
     int temp_s2;
 
     if (arg1 == 0) {
-        Xiiii_ror_assert(D_002EA758, 0x1F6, "theMotion != __null");
+        ror_assert(D_002EA758, 0x1F6, "theMotion != __null");
     }
     temp_s2 = Xiii_func_0010AA9C__8DogActorPCc(arg0->m_actor, arg1);
     if (arg0->m_unkF4 < 0) {
@@ -306,7 +306,7 @@ extern "C" int func_0011DF14(MagLifePC *arg0)
         return 1;
     }
     if (arg0->m_actor == 0) {
-        Xiiii_ror_assert(D_002EA758, 0x20E, D_002EA7C0);
+        ror_assert(D_002EA758, 0x20E, D_002EA7C0);
     }
     if (X_func_0010A834__8DogActor(arg0->m_actor) == 0) {
         arg0->m_unkF4 = -1;
