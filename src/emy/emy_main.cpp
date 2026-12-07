@@ -46,23 +46,23 @@ extern int vtbl_EmyManager asm("_vt$10EmyManager");
 extern "C" void *X_memset(void *, int, int) asm("memset");
 extern "C" void X_memset_v(void *, int, int) asm("memset");
 extern "C" void __builtin_delete(void *) ASM_NOTHROW;
-extern "C" void X_func_0014582C(EmyMain *, int) asm("func_0014582C");
-extern "C" int X_func_00154734(EmyMain *) asm("func_00154734");
-extern "C" void X_func_00154748(EmyMain *) asm("func_00154748");
-extern "C" void X_func_0016278C(...) asm("func_0016278C");
-extern "C" void X_func_001629C0(EmyManager *) asm("func_001629C0");
-extern "C" void X_func_00162C88(int, int, unsigned short, int, int, int, int, int, int, int, int) asm("func_00162C88");
+extern "C" void func_0014582C(EmyMain *, int);
+extern "C" int func_00154734(EmyMain *);
+extern "C" void func_00154748(EmyMain *);
+extern "C" void func_0016278C(...);
+extern "C" void func_001629C0(EmyManager *);
+extern "C" void func_00162C88(int, int, unsigned short, int, int, int, int, int, int, int, int);
 extern "C" EmyMain *X_func_001636A4(...) asm("func_001636A4");
 extern "C" EmyMain *X_func_001636A4_ii(EmyManager *, int) asm("func_001636A4");
-extern "C" int X_func_001656B4(EmyMain *) asm("func_001656B4");
-extern "C" int X_func_00165710(EmyMain *) asm("func_00165710");
-extern "C" void X_func_001661DC(EmyMain *, int) asm("func_001661DC");
-extern "C" void X_func_00166378(EmyMain *, int) asm("func_00166378");
-extern "C" void X_func_001664A4(EmyMain *, int) asm("func_001664A4");
-extern "C" void X_func_00166518(EmyMain *) asm("func_00166518");
-extern "C" int X_func_001665B8(EmyMain *, int) asm("func_001665B8");
-extern "C" int X_func_00166A0C(EmyMain *) asm("func_00166A0C");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
+extern "C" int func_001656B4(EmyMain *);
+extern "C" int func_00165710(EmyMain *);
+extern "C" void func_001661DC(EmyMain *, int);
+extern "C" void func_00166378(EmyMain *, int);
+extern "C" void func_001664A4(EmyMain *, int);
+extern "C" void func_00166518(EmyMain *);
+extern "C" int func_001665B8(EmyMain *, int);
+extern "C" int func_00166A0C(EmyMain *);
+extern "C" int func_0016968C(void *, int);
 extern "C" void func_0016957C(void *, int);
 extern "C" int func_001CBE38(void *, unsigned int);
 extern "C" void attachActor__9MagSystemiii(void *, int, int, int);
@@ -71,7 +71,7 @@ extern "C" void func_001DA228(void *, int, void *);
 extern "C" void func_001DA740(void *, int, void *);
 extern "C" void func_001E7724(void *, int);
 extern "C" int func_001E7D7C(void *, int);
-extern "C" void X_func_00202F10(void *) asm("func_00202F10");
+extern "C" void func_00202F10(void *);
 
 extern int D_006E9840;
 extern int D_007812C0;
@@ -112,8 +112,8 @@ extern "C" void EmyManager_vfunc06(EmyManager *self, int flags)
 
 extern "C" int EmyManager__vfunc_04(EmyManager *self)
 {
-    X_func_0016278C();
-    X_func_001629C0(self);
+    func_0016278C();
+    func_001629C0(self);
     return 0;
 }
 
@@ -198,12 +198,12 @@ extern "C" void func_00162B68(EmyManager *self, int idx, int arg2, int arg3, int
 
 extern "C" void func_00162C2C(int a0, int a1, unsigned short a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
-    X_func_00162C88(a0, a1, a2, a3, a4, a5, a6, a7, a8, 1, 0);
+    func_00162C88(a0, a1, a2, a3, a4, a5, a6, a7, a8, 1, 0);
 }
 
 extern "C" void func_00162C5C(int a0, int a1, unsigned short a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
-    X_func_00162C88(a0, a1, a2, a3, a4, a5, a6, a7, 0, 0, a8);
+    func_00162C88(a0, a1, a2, a3, a4, a5, a6, a7, 0, 0, a8);
 }
 
 INCLUDE_ASM("asm/nonmatchings/emy/emy_main", func_00162C88);
@@ -258,7 +258,7 @@ extern "C" void func_00163624(EmyManager *self, int id, int arg2)
     (void)id;
     EmyMain *e = X_func_001636A4();
     if (e != 0) {
-        X_func_001661DC(e, arg2);
+        func_001661DC(e, arg2);
     }
 }
 
@@ -273,7 +273,7 @@ extern "C" void func_0016366C(EmyManager *self, int id, int arg2)
     (void)id;
     EmyMain *e = X_func_001636A4();
     if (e != 0) {
-        X_func_00166378(e, arg2);
+        func_00166378(e, arg2);
     }
 }
 
@@ -324,7 +324,7 @@ extern "C" int func_0016373C()
     if (p == 0) {
         return 0;
     }
-    return X_func_001656B4(p);
+    return func_001656B4(p);
 }
 
 extern "C" int func_00163770()
@@ -333,7 +333,7 @@ extern "C" int func_00163770()
     if (p == 0) {
         return 0;
     }
-    return X_func_00165710(p);
+    return func_00165710(p);
 }
 
 extern "C" int func_001637A4()
@@ -540,7 +540,7 @@ extern "C" int func_00163B80()
 {
     EmyMain *p = X_func_001636A4();
     if (p != 0) {
-        return X_func_00154734(p);
+        return func_00154734(p);
     }
     return 1;
 }
@@ -549,7 +549,7 @@ extern "C" void func_00163BB8()
 {
     EmyMain *p = X_func_001636A4();
     if (p != 0) {
-        X_func_00154748(p);
+        func_00154748(p);
     }
 }
 
@@ -641,7 +641,7 @@ extern "C" void func_00163E10(EmyManager *self, int id, int arg2)
     (void)id;
     EmyMain *p = X_func_001636A4();
     if (p != 0) {
-        X_func_001664A4(p, arg2);
+        func_001664A4(p, arg2);
     }
 }
 
@@ -649,7 +649,7 @@ extern "C" void func_00163E48()
 {
     EmyMain *p = X_func_001636A4();
     if (p != 0) {
-        X_func_00202F10(p->m_unk1F0);
+        func_00202F10(p->m_unk1F0);
     }
 }
 
@@ -665,7 +665,7 @@ extern "C" int func_00163EA0(EmyManager *self, int id, int arg2)
 {
     EmyMain *p = X_func_001636A4_ii(self, id);
     if (p != 0) {
-        return X_func_001665B8(p, arg2);
+        return func_001665B8(p, arg2);
     }
     return 0;
 }
@@ -676,7 +676,7 @@ extern "C" void func_00163EE4(EmyManager *self, int id, int arg2)
     (void)id;
     EmyMain *p = X_func_001636A4();
     if (p != 0) {
-        X_func_0014582C(p, arg2);
+        func_0014582C(p, arg2);
     }
 }
 
@@ -735,7 +735,7 @@ extern "C" void func_0016404C()
 {
     EmyMain *p = X_func_001636A4();
     if (p != 0) {
-        X_func_00166518(p);
+        func_00166518(p);
     }
 }
 
@@ -745,7 +745,7 @@ extern "C" int func_00164078()
     if (p == 0) {
         return 0;
     }
-    return X_func_00166A0C(p);
+    return func_00166A0C(p);
 }
 
 extern "C" void func_001640AC(EmyManager *self, int id, int val)
@@ -898,7 +898,7 @@ extern "C" void EmyMain__vfunc_05(EmyMain *self)
     self->m_stateChanged = 0;
     int next = self->m_nextState;
     if (next != -1) {
-        int st = X_func_0016968C(self->m_brain, next);
+        int st = func_0016968C(self->m_brain, next);
         if (st != 0) {
             self->m_curState = st;
             self->m_stateChanged = 1;

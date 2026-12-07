@@ -5,22 +5,21 @@
 #include "snd/sndman.h"
 
 extern "C" void *X_alloc__9BedMemoryiPCciii(void *, int, const char *, int, int, int) asm("alloc__9BedMemoryiPCciii");
-extern "C" void X_func_001348B0(void *, int) asm("func_001348B0");
-extern "C" void X_func_001351B0(void *, int, int) asm("func_001351B0");
-extern "C" void X_func_0018741C(void *) asm("func_0018741C");
-extern "C" void X_func_00187464(void *) asm("func_00187464");
+extern "C" void func_001348B0(void *, int);
+extern "C" void func_001351B0(void *, int, int);
+extern "C" void func_0018741C(void *);
+extern "C" void func_00187464(void *);
 extern "C" void X_func_001879C4(void *) asm("func_001879C4");
 extern "C" void X_func_00187C30(void *) asm("func_00187C30");
 extern "C" void X_func_00187C4C(void *) asm("func_00187C4C");
-extern "C" int X_func_001A17FC(...) asm("func_001A17FC");
-extern "C" int X_func_001A1CE4(...) asm("func_001A1CE4");
-extern "C" int X_func_001A47F0(void *) asm("func_001A47F0");
-extern "C" int X_func_001A4E88(...) asm("func_001A4E88");
-extern "C" int X_func_001A4F60(void *) asm("func_001A4F60");
-extern "C" void X_func_001A4FF0(void *) asm("func_001A4FF0");
-extern "C" void X_func_001A5034(void *) asm("func_001A5034");
+extern "C" int func_001A17FC(...);
+extern "C" int func_001A1CE4(...);
+extern "C" int func_001A47F0(void *);
+extern "C" int func_001A4E88(...);
+extern "C" int func_001A4F60(void *);
+extern "C" void func_001A4FF0(void *);
+extern "C" void func_001A5034(void *);
 extern "C" void X_heapFree__FPv(void *) asm("heapFree__FPv");
-extern "C" char *X_strcpy(char *, const char *) asm("strcpy");
 extern int _9MagSystem$m_current_system;
 extern int D_006E9800;
 extern SndMan D_007B2580;
@@ -238,7 +237,7 @@ extern "C" int func_001A140C(MnuMcd *arg0)
 
 extern "C" int func_001A1414()
 {
-    return X_func_001A17FC();
+    return func_001A17FC();
 }
 
 extern "C" void func_001A1428(void)
@@ -265,16 +264,16 @@ extern "C" int func_001A1468(MnuMcd *arg0)
         return -1;
     }
     if (arg0->m_winId0 >= 0) {
-        X_func_001348B0((char *)arg0->m_sys + 0x12540, arg0->m_winId0);
+        func_001348B0((char *)arg0->m_sys + 0x12540, arg0->m_winId0);
         arg0->m_winId0 = -1;
     }
     if (arg0->m_winId1 >= 0) {
-        X_func_001348B0((char *)arg0->m_sys + 0x12540, arg0->m_winId1);
+        func_001348B0((char *)arg0->m_sys + 0x12540, arg0->m_winId1);
         arg0->m_winId1 = -1;
     }
     X_func_00187C30(&arg0->m_card);
     X_func_001879C4(&arg0->m_card);
-    X_func_00187464(arg0->m_msgWin);
+    func_00187464(arg0->m_msgWin);
     arg0->m_open = 0;
     arg0->m_active = 0;
     return 0;
@@ -435,9 +434,9 @@ extern "C" int func_001A1B2C(MnuMcd *arg0)
 
 extern "C" int func_001A1B54(MnuMcd *arg0)
 {
-    X_func_001A1CE4(arg0);
+    func_001A1CE4(arg0);
     X_func_00187C4C(&arg0->m_card);
-    X_func_001A47F0(arg0);
+    func_001A47F0(arg0);
     return 0;
 }
 
@@ -446,12 +445,12 @@ extern "C" void func_001A1B8C(MnuMcd *arg0, const char *dir, const char *file, i
     if (dir == 0) {
         arg0->m_dirName[0] = 0;
     } else {
-        X_strcpy(arg0->m_dirName, dir);
+        strcpy(arg0->m_dirName, dir);
     }
     if (file == 0) {
         arg0->m_fileName[0] = 0;
     } else {
-        X_strcpy(arg0->m_fileName, file);
+        strcpy(arg0->m_fileName, file);
     }
     arg0->m_saveSize = size;
     arg0->m_saveBuf = buf;
@@ -462,7 +461,7 @@ extern "C" void func_001A1C08(MnuMcd *arg0, const char *dir, int size, int buf)
     if (dir == 0) {
         arg0->m_dirName[0] = 0;
     } else {
-        X_strcpy(arg0->m_dirName, dir);
+        strcpy(arg0->m_dirName, dir);
     }
     arg0->m_saveBuf = buf;
     arg0->m_saveSize = size;
@@ -475,7 +474,7 @@ extern "C" void func_001A1C64(MnuMcd *arg0, const char *file)
         arg0->m_fileName[0] = 0;
         return;
     }
-    X_strcpy(arg0->m_fileName, file);
+    strcpy(arg0->m_fileName, file);
 }
 
 extern "C" int func_001A1C8C(MnuMcd *arg0)
@@ -725,7 +724,7 @@ INCLUDE_ASM("asm/nonmatchings/mnu/mnudlg", func_001A47F0);
 MnuDlgObj::MnuDlgObj()
 {
     m_open = 0;
-    X_func_001A4F60(this);
+    func_001A4F60(this);
 }
 
 MnuDlgObj::~MnuDlgObj()
@@ -735,7 +734,7 @@ MnuDlgObj::~MnuDlgObj()
 
 extern "C" int func_001A4CC8()
 {
-    return X_func_001A4E88();
+    return func_001A4E88();
 }
 
 extern "C" int func_001A4CDC(MnuDlgObj *arg0)
@@ -749,8 +748,8 @@ extern "C" int func_001A4CDC(MnuDlgObj *arg0)
     arg0->m_step = 0;
     arg0->m_mode = 0;
     arg0->m_subStep = 0;
-    X_func_001A4FF0(arg0);
-    X_func_0018741C(arg0->m_msgWin);
+    func_001A4FF0(arg0);
+    func_0018741C(arg0->m_msgWin);
     return 0;
 }
 
@@ -759,11 +758,11 @@ extern "C" int func_001A4D38(MnuDlgObj *arg0)
     if (arg0->m_open == 0) {
         return -1;
     }
-    X_func_001A5034(arg0);
-    X_func_00187464(arg0->m_msgWin);
+    func_001A5034(arg0);
+    func_00187464(arg0->m_msgWin);
     if (arg0->m_winId >= 0) {
-        X_func_001351B0((char *)arg0->m_sys + 0x12540, arg0->m_winId, 1);
-        X_func_001348B0((char *)arg0->m_sys + 0x12540, arg0->m_winId);
+        func_001351B0((char *)arg0->m_sys + 0x12540, arg0->m_winId, 1);
+        func_001348B0((char *)arg0->m_sys + 0x12540, arg0->m_winId);
     }
     arg0->m_open = 0;
     return 0;

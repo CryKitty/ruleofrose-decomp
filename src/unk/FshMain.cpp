@@ -139,48 +139,48 @@ extern int vtbl_FshMain asm("_vt$7FshMain");
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
-extern "C" float X_func_001044B8(float, float) asm("func_001044B8");
+extern "C" int func_0010423C(int, int);
+extern "C" float func_001044B8(float, float);
 extern "C" int func_00169BAC(int, int, void *, float, float);
 extern "C" void func_001DA228(void *, int, void *);
-extern "C" int X_func_001442A4(void) asm("func_001442A4");
+extern "C" int func_001442A4(void);
 extern "C" int func_00144244(void);
 extern "C" int func_001693EC(EmyOut *, int, int, int);
 extern "C" void func_0016947C(EmyOut *);
-extern "C" int X_func_00157230(FshOutAtk *, int, void *) asm("func_00157230");
-extern "C" int X_func_00165280(FshMain *, void *) asm("func_00165280");
-extern "C" int X_func_00165398(EmyMain *, int, int, int) asm("func_00165398");
-extern "C" int X_func_00165734(...) asm("func_00165734");
-extern "C" int X_func_00165794(...) asm("func_00165794");
-extern "C" int X_func_00165A68(...) asm("func_00165A68");
-extern "C" int X_func_00165AA8(...) asm("func_00165AA8");
-extern "C" int X_func_00165D38(...) asm("func_00165D38");
-extern "C" int X_func_00165D7C(...) asm("func_00165D7C");
-extern "C" int X_func_00166004(...) asm("func_00166004");
-extern "C" int X_func_00166108(...) asm("func_00166108");
-extern "C" int X_func_00166178(...) asm("func_00166178");
-extern "C" int X_func_00166198(...) asm("func_00166198");
-extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
-extern "C" int X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" int X_func_00167230(EmyOut *, int, float) asm("func_00167230");
-extern "C" int X_func_001679B4(EmyOut *, int, int, float, float) asm("func_001679B4");
-extern "C" int X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
-extern "C" int X_func_001682B0(...) asm("func_001682B0");
-extern "C" int X_func_001689E8(EmyOut *) asm("func_001689E8");
-extern "C" int X_func_001694CC(EmyOut *, int) asm("func_001694CC");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_00169A98(void *, void *, float) asm("func_00169A98");
-extern "C" int X_func_0016A6B4(void *) asm("func_0016A6B4");
-extern "C" int X_func_00180EEC(void *, int, int) asm("func_00180EEC");
-extern "C" int X_func_001D10D0(void *, int, int) asm("func_001D10D0");
-extern "C" int X_func_001D1410(void *, int, int) asm("func_001D1410");
-extern "C" int X_func_001D19A8(void *, int) asm("func_001D19A8");
-extern "C" int X_func_001D23F8(void *, int, int) asm("func_001D23F8");
-extern "C" float X_func_001D4A3C(void *, int, int) asm("func_001D4A3C");
-extern "C" int X_func_001DA740(void *, int, void *) asm("func_001DA740");
-extern "C" int X_func_001FAC60(unsigned int, int, int, int, int, unsigned int, int) asm("func_001FAC60");
-extern "C" int X_func_00202F10(void *) asm("func_00202F10");
+extern "C" int func_00157230(FshOutAtk *, int, void *);
+extern "C" int func_00165280(FshMain *, void *);
+extern "C" int func_00165398(EmyMain *, int, int, int);
+extern "C" int func_00165734(...);
+extern "C" int func_00165794(...);
+extern "C" int func_00165A68(...);
+extern "C" int func_00165AA8(...);
+extern "C" int func_00165D38(...);
+extern "C" int func_00165D7C(...);
+extern "C" int func_00166004(...);
+extern "C" int func_00166108(...);
+extern "C" int func_00166178(...);
+extern "C" int func_00166198(...);
+extern "C" int func_00166AD0(...);
+extern "C" int func_00166DA4(EmyOut *, int);
+extern "C" int func_00166F50(EmyOut *, int, float);
+extern "C" int func_00167230(EmyOut *, int, float);
+extern "C" int func_001679B4(EmyOut *, int, int, float, float);
+extern "C" int func_001680A0(EmyOut *, int, int);
+extern "C" int func_001682B0(...);
+extern "C" int func_001689E8(EmyOut *);
+extern "C" int func_001694CC(EmyOut *, int);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_00169A98(void *, void *, float);
+extern "C" int func_0016A6B4(void *);
+extern "C" int func_00180EEC(void *, int, int);
+extern "C" int func_001D10D0(void *, int, int);
+extern "C" int func_001D1410(void *, int, int);
+extern "C" int func_001D19A8(void *, int);
+extern "C" int func_001D23F8(void *, int, int);
+extern "C" float func_001D4A3C(void *, int, int);
+extern "C" int func_001DA740(void *, int, void *);
+extern "C" int func_001FAC60(unsigned int, int, int, int, int, unsigned int, int);
+extern "C" int func_00202F10(void *);
 
 extern MagSystem D_006E9840;
 extern FshWrdGlobal D_007812C0;
@@ -310,7 +310,7 @@ extern "C" void FshMain__vfunc_05(FshMain *self)
         self->m_flags30 = 0;
     } else if ((next = self->m_nextState) != -1) {
         self->m_flags30 = 0;
-        res = X_func_0016968C(self->m_brain, next);
+        res = func_0016968C(self->m_brain, next);
         switch (res) {
             case 0:
             case 1:
@@ -327,7 +327,7 @@ extern "C" void FshMain__vfunc_05(FshMain *self)
                 break;
             case 2:
                 if (self->m_unk0C != 0) {
-                    res = X_func_0016968C(self->m_brain, 0x14);
+                    res = func_0016968C(self->m_brain, 0x14);
                 }
                 break;
         }
@@ -404,12 +404,12 @@ extern "C" int FshMain__vfunc_02(FshMain *self)
 
 extern "C" int func_00156284(void)
 {
-    return X_func_00165734();
+    return func_00165734();
 }
 
 extern "C" int func_00156298(FshMain *self)
 {
-    return X_func_00165794();
+    return func_00165794();
 }
 
 static inline int FshHasBit0(FshObjStatView *s)
@@ -493,47 +493,47 @@ extern "C" int func_0015640C(FshMain *self)
     int target;
     FshActorPtr *pc;
 
-    X_func_00165280(self, &stack);
-    X_func_0016A6B4(&stack.sp10);
-    radius = X_func_001D4A3C(&D_007812C0, self->m_id, 0);
+    func_00165280(self, &stack);
+    func_0016A6B4(&stack.sp10);
+    radius = func_001D4A3C(&D_007812C0, self->m_id, 0);
     pc = D_007812C0.m_pc;
     target = (pc != 0) ? (int)pc->m_objStat100 : 0;
-    return X_func_00169A98(&stack, &stack.sp10, radius + X_func_001D4A3C(&D_007812C0, target, 0) + 10.0f);
+    return func_00169A98(&stack, &stack.sp10, radius + func_001D4A3C(&D_007812C0, target, 0) + 10.0f);
 }
 
 extern "C" int func_001564C0(FshMain *self)
 {
-    return X_func_00165A68();
+    return func_00165A68();
 }
 
 extern "C" int func_001564D4(FshMain *self)
 {
-    return X_func_00165AA8();
+    return func_00165AA8();
 }
 
 extern "C" int func_001564E8(FshMain *self)
 {
-    return X_func_00165D38();
+    return func_00165D38();
 }
 
 extern "C" int func_001564FC(FshMain *self)
 {
-    return X_func_00165D7C();
+    return func_00165D7C();
 }
 
 extern "C" int func_00156510(FshMain *self)
 {
-    return X_func_00166004();
+    return func_00166004();
 }
 
 extern "C" int func_00156524(FshMain *self)
 {
-    return X_func_00166108();
+    return func_00166108();
 }
 
 extern "C" int func_00156538(FshMain *self)
 {
-    return X_func_00166178();
+    return func_00166178();
 }
 
 extern "C" int func_0015654C(FshMain *self)
@@ -587,30 +587,30 @@ extern "C" int func_001565E0(FshMain *self)
 
 extern "C" int func_0015660C(void)
 {
-    return X_func_00166198();
+    return func_00166198();
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/FshMain", func_00156620);
 
 extern "C" void FshOutDisappear__vfunc_02(FshOutDisappear *self)
 {
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 1);
-    X_func_001680A0(self, 0x16, 0x100);
+    func_001D23F8(&D_007812C0, self->m_unk00, 1);
+    func_001680A0(self, 0x16, 0x100);
     self->m_owner->m_unk0C = 0;
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x40);
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x40);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
     self->m_unk04 = 0;
 }
 
 extern "C" void FshOutDisappear__vfunc_04(FshOutDisappear *self)
 {
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
+    func_001D23F8(&D_007812C0, self->m_unk00, 0);
     self->m_owner->m_unk0C = 1;
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x400);
-    X_func_00166AD0(self);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x400);
+    func_00166AD0(self);
 }
 
 extern "C" void FshOutAppear__vfunc_02(FshOutAppear *self)
@@ -637,12 +637,12 @@ extern "C" int FshOutAppear__vfunc_03(FshOutAppear *self)
     ret = -1;
     switch (state) {
         case 0:
-            X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
-            X_func_001680A0(self, 0x17, 0);
+            func_001D23F8(&D_007812C0, self->m_unk00, 0);
+            func_001680A0(self, 0x17, 0);
             self->m_unk04 = 1;
             break;
         case 1:
-            res = X_func_001D19A8(&D_007812C0, self->m_unk00);
+            res = func_001D19A8(&D_007812C0, self->m_unk00);
             if (res != 0) {
                 self->m_owner->m_unk2C = state;
                 if (res != 0) {
@@ -666,7 +666,7 @@ extern "C" void FshOutAtk__vfunc_02(FshOutAtk *self)
     int val;
     int entry;
 
-    self->m_unk38 = X_func_0010423C(0x32, 0x50);
+    self->m_unk38 = func_0010423C(0x32, 0x50);
     self->m_unk3C = 0;
     val = ((FshObjStatView *)self->m_unk08)->m_unk13C;
     if (val == 0x20 || val == 0x23 || val == 0x1C || val == 0x20 || val == 0x1E || val == 0x2A || val == 0x2B) {
@@ -678,7 +678,7 @@ extern "C" void FshOutAtk__vfunc_02(FshOutAtk *self)
     }
     entry = D_002F0BF8[self->m_unk40];
     self->m_unk04 = 0;
-    X_func_001680A0(self, entry, 0x100);
+    func_001680A0(self, entry, 0x100);
     self->m_unk54 = 0;
     self->m_unk58 = 0;
 }
@@ -687,7 +687,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutAtk__vfunc_03);
 
 extern "C" void FshOutAtk__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void func_001570FC(FshOutAtk *self)
@@ -701,21 +701,21 @@ extern "C" void func_001570FC(FshOutAtk *self)
             target = D_007A3350->m_objStat100;
         }
         target2 = target;
-        if (X_func_00157230(self, 0, target2) != 0) {
+        if (func_00157230(self, 0, target2) != 0) {
             self->m_unk54 = self->m_unk54 + 1;
-            self->m_unk2C = X_func_001694CC(self, 0);
-            X_func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x17, (unsigned int)target2, 0);
+            self->m_unk2C = func_001694CC(self, 0);
+            func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x17, (unsigned int)target2, 0);
         }
     }
-    if ((X_func_001442A4() == 0) && (self->m_unk58 < 2)) {
+    if ((func_001442A4() == 0) && (self->m_unk58 < 2)) {
         target2 = 0;
         if (D_007A3354 != 0) {
             target2 = D_007A3354->m_objStat100;
         }
-        if (X_func_00157230(self, 1, target2) != 0) {
+        if (func_00157230(self, 1, target2) != 0) {
             self->m_unk58 = self->m_unk58 + 1;
-            self->m_unk2C = X_func_001694CC(self, 0);
-            X_func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x17, (unsigned int)target2, 0);
+            self->m_unk2C = func_001694CC(self, 0);
+            func_001FAC60(0xBU, self->m_unk00, 0, 0, 0x17, (unsigned int)target2, 0);
         }
     }
 }
@@ -730,7 +730,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/FshMain", func_00157230);
 
 extern "C" void FshOutWait__vfunc_02(FshOutWait *self)
 {
-    X_func_001682B0();
+    func_001682B0();
     self->m_unk04 = 0;
 }
 
@@ -741,8 +741,8 @@ extern "C" int FshOutWait__vfunc_03(void)
 
 extern "C" void FshOutWalk__vfunc_02(FshOutWalk *self)
 {
-    X_func_001682B0();
-    X_func_00166DA4(self, 0x64);
+    func_001682B0();
+    func_00166DA4(self, 0x64);
     self->m_unk04 = 0;
 }
 
@@ -750,7 +750,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutWalk__vfunc_03);
 
 extern "C" void FshOutWalk__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void func_001577F8(FshOutWalk *self, int state)
@@ -763,15 +763,15 @@ extern "C" void func_001577F8(FshOutWalk *self, int state)
 
 extern "C" void FshOutSerch__vfunc_02(FshOutSerch *self)
 {
-    X_func_00166DA4(self, 0x64);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
-    X_func_00165398(self->m_owner, 1, 2, 0x5A);
+    func_00166DA4(self, 0x64);
+    func_00166F50(self, self->m_unk14, 10.0f);
+    func_00165398(self->m_owner, 1, 2, 0x5A);
 }
 
 extern "C" int FshOutSerch__vfunc_03(FshOutSerch *self)
 {
     int ret;
-    int res = X_func_001679B4(self, self->m_unk14, 0, 10.0f, 3.1415926218032837f);
+    int res = func_001679B4(self, self->m_unk14, 0, 10.0f, 3.1415926218032837f);
     switch (res) {
         case 0:
             ret = -1;
@@ -789,14 +789,14 @@ extern "C" int FshOutSerch__vfunc_03(FshOutSerch *self)
 
 extern "C" void FshOutSerch__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void FshOutRound__vfunc_02(FshOutRound *self)
 {
-    X_func_00165398(self->m_owner, 1, 2, 0x5A);
-    X_func_00166DA4(self, 0x64);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    func_00165398(self->m_owner, 1, 2, 0x5A);
+    func_00166DA4(self, 0x64);
+    func_00166F50(self, self->m_unk14, 10.0f);
 }
 
 extern "C" int FshOutRound__vfunc_03(FshOutRound *arg0)
@@ -808,14 +808,14 @@ extern "C" int FshOutRound__vfunc_03(FshOutRound *arg0)
 
     self = arg0;
     ret = -1;
-    res = X_func_001679B4(self, self->m_unk14, 0, 30.0f, 3.141592562198639f);
+    res = func_001679B4(self, self->m_unk14, 0, 30.0f, 3.141592562198639f);
     if (res != 0) {
         one = 1;
         if (res == one) {
-            X_func_00202F10(self->m_owner->m_unk1F0);
+            func_00202F10(self->m_owner->m_unk1F0);
             ret = 0x13;
         } else {
-            X_func_00202F10(self->m_owner->m_unk1F0);
+            func_00202F10(self->m_owner->m_unk1F0);
             ret = 0x14;
         }
     }
@@ -824,16 +824,16 @@ extern "C" int FshOutRound__vfunc_03(FshOutRound *arg0)
 
 extern "C" void FshOutRound__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void FshOutStared__vfunc_02(FshOutStared *self)
 {
-    X_func_00167230(self, 1, 0.39269906282424927f);
+    func_00167230(self, 1, 0.39269906282424927f);
     self->m_unk04 = 0;
     self->m_unk38 = 0;
     self->m_unk3C = 0;
-    self->m_unk3A = D_002F0C78[X_func_0010423C(0, 2)];
+    self->m_unk3A = D_002F0C78[func_0010423C(0, 2)];
 }
 
 // NON_MATCHING: 62/80 differ, 6 relocs differ (size 0x140, game 0x144), 12 edits
@@ -860,9 +860,9 @@ extern "C" int FshOutStared__vfunc_03(FshOutStared *self)
                 goto play;
             }
         }
-        sel = (X_func_0010423C(0, sel) < 0x1E) ? 0x19 : 0x2E;
+        sel = (func_0010423C(0, sel) < 0x1E) ? 0x19 : 0x2E;
     play:
-        X_func_001680A0(self, sel, 0x100);
+        func_001680A0(self, sel, 0x100);
         self->m_unk04 = 1;
         break;
     case 1:
@@ -896,7 +896,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/FshMain", FshOutStared__vfunc_03);
 
 extern "C" void FshOutStared__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/FshMain", D_002F0BE8);
@@ -927,18 +927,18 @@ extern "C" void FshOutCollision__vfunc_02(FshOutCollision *self)
     float yaw;
     int mtn;
 
-    X_func_0016A6B4(targetPos);
+    func_0016A6B4(targetPos);
     func_00166B74(self, selfPos);
     yaw = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
     func_001D8964((void *)self->m_unk08, rot);
     mtn = (ABS_F(fshWrapAngle(yaw - rot[1])) < 3.14159265358979323846 / 2.0) ? 0x1D : 0x20;
-    X_func_001694CC(self, 8);
-    X_func_001680A0(self, mtn, 0);
+    func_001694CC(self, 8);
+    func_001680A0(self, mtn, 0);
 }
 
 extern "C" int FshOutCollision__vfunc_03(FshOutCollision *self)
 {
-    register int r PS2_REG("$4") = X_func_001D19A8(&D_007812C0, self->m_unk00);
+    register int r PS2_REG("$4") = func_001D19A8(&D_007812C0, self->m_unk00);
     register int ret PS2_REG("$2") = (r != 0) ? 0x13 : -1;
     if (r != 0) {
         self->m_owner->m_unk2C = 1;
@@ -949,10 +949,10 @@ extern "C" int FshOutCollision__vfunc_03(FshOutCollision *self)
 extern "C" void FshOutWin__vfunc_02(FshOutWin *self)
 {
     if ((unsigned int)self->m_unk10 >= 2U) {
-        X_func_00166DA4(self, 0x64);
+        func_00166DA4(self, 0x64);
     }
-    self->m_unk38 = X_func_001044B8(100.0f, 200.0f);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    self->m_unk38 = func_001044B8(100.0f, 200.0f);
+    func_00166F50(self, self->m_unk14, 10.0f);
     self->m_unk04 = 0;
 }
 
@@ -960,11 +960,11 @@ extern "C" int FshOutWin__vfunc_03(FshOutWin *self)
 {
     int id;
 
-    if ((self->m_unk04 == 0) && (X_func_001679B4(self, self->m_unk14, 1, self->m_unk38, 0.7853981405496597f) != 0)) {
-        X_func_001680A0(self, 1, 0x100);
-        id = X_func_001694CC(self, 0xD);
+    if ((self->m_unk04 == 0) && (func_001679B4(self, self->m_unk14, 1, self->m_unk38, 0.7853981405496597f) != 0)) {
+        func_001680A0(self, 1, 0x100);
+        id = func_001694CC(self, 0xD);
         self->m_unk2C = id;
-        X_func_00180EEC(&D_007B2580, id, 1);
+        func_00180EEC(&D_007B2580, id, 1);
         self->m_unk04 = 1;
     }
     return -1;
@@ -972,7 +972,7 @@ extern "C" int FshOutWin__vfunc_03(FshOutWin *self)
 
 extern "C" void FshOutWin__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void FshOutTest__vfunc_02(FshOutTest *self)
@@ -991,40 +991,40 @@ extern "C" int FshOutTest__vfunc_03(FshOutTest *self)
 
     switch (self->m_unk04) {
     case 1:
-        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        animDone = func_001D19A8(&D_007812C0, self->m_unk00);
         if (animDone != 0) {
             tries = animDone != 0;
             self->m_owner->m_unk2C = 1;
             if (tries) {
-                X_func_001680A0(self, 0x2C, 0);
+                func_001680A0(self, 0x2C, 0);
                 self->m_unk04 = 2;
             }
         }
         break;
     case 2:
-        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        animDone = func_001D19A8(&D_007812C0, self->m_unk00);
         if (animDone != 0) {
             tries = animDone != 0;
             self->m_owner->m_unk2C = 1;
             if (tries) {
-                X_func_001680A0(self, 0x2D, 0);
+                func_001680A0(self, 0x2D, 0);
                 self->m_unk04 = 3;
             }
         }
         break;
     case 3:
-        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        animDone = func_001D19A8(&D_007812C0, self->m_unk00);
         if (animDone != 0) {
             tries = animDone != 0;
             self->m_owner->m_unk2C = 1;
             if (tries) {
-                X_func_001680A0(self, 0x28, 0);
+                func_001680A0(self, 0x28, 0);
                 self->m_unk04 = 4;
             }
         }
         break;
     case 4:
-        animDone = X_func_001D19A8(&D_007812C0, self->m_unk00);
+        animDone = func_001D19A8(&D_007812C0, self->m_unk00);
         if (animDone != 0) {
             tries = animDone != 0;
             self->m_owner->m_unk2C = 1;
@@ -1035,7 +1035,7 @@ extern "C" int FshOutTest__vfunc_03(FshOutTest *self)
         break;
     case 0:
     test_done:
-        X_func_001680A0(self, 0x2A, 0);
+        func_001680A0(self, 0x2A, 0);
         self->m_unk04 = 1;
         break;
     }
@@ -1053,16 +1053,16 @@ extern "C" int FshOutDead__vfunc_03(FshOutDead *self)
                 ret = 0x13;
                 ((FshObjStatView *)self->m_unk08)->m_flags &= ~0x400;
                 buf[0] = self->m_owner->m_unk1D8;
-                X_func_001DA740((void *)self->m_unk08, 0x1B, buf);
+                func_001DA740((void *)self->m_unk08, 0x1B, buf);
                 self->m_owner->m_unk0C = 1;
                 ((FshObjStatView *)self->m_unk08)->m_flags &= ~0x2000;
-                X_func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
-                X_func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
-                X_func_001D1410(&D_007812C0, self->m_unk00, 0x400);
+                func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
+                func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
+                func_001D1410(&D_007812C0, self->m_unk00, 0x400);
             }
             break;
         case 1:
-            X_func_001689E8(self);
+            func_001689E8(self);
             {
                 unsigned int idx = self->m_owner->m_unk04 + 0x33;
                 ((int *)D_007B205C)[idx]++;
@@ -1079,7 +1079,7 @@ extern "C" void FshOutDead__vfunc_04(FshOutDead *self)
 {
     FshObjStatView *stat = (FshObjStatView *)self->m_unk08;
     stat->m_flags &= ~0x400;
-    X_func_00166AD0(self);
+    func_00166AD0(self);
 }
 
 // NON_MATCHING: 11/111 differ, 3 edits
@@ -1114,19 +1114,19 @@ extern "C" void FshOutDead__vfunc_02(FshOutDead *self)
     }
     func_00176CC8(D_006FBD80 + off, &param);
     self->m_owner->m_unk0C = 0;
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x40);
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x40);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
     self->m_unk38 = 0;
     func_00165570(self->m_owner);
     ((FshObjStatView *)self->m_unk08)->m_flags |= 0x400;
     ((FshObjStatView *)self->m_unk08)->m_flags |= 0x2000;
-    X_func_001680A0(self, (self->m_owner->m_unk18 != 0) ? 0xB : 0xA, 0x100);
+    func_001680A0(self, (self->m_owner->m_unk18 != 0) ? 0xB : 0xA, 0x100);
     func_001DA228((void *)self->m_unk08, 0x5E, &sp0);
     if (sp0 != 0 && self->m_owner->m_unk1C8 == 0) {
         self->m_unk04 = 0;
         sp0 -= func_001042EC(1, sp0, 4);
-        X_func_001DA740((void *)self->m_unk08, 0x5E, &sp0);
+        func_001DA740((void *)self->m_unk08, 0x5E, &sp0);
         self->m_unk38 = func_001042EC(0xFA, 0x1D4C, 4);
     } else {
         self->m_unk04 = 1;

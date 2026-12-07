@@ -77,7 +77,7 @@ struct Vec2A14 {
     float z;
 };
 extern "C" int X_func_001D890C(...) asm("func_001D890C");
-extern "C" int X_func_001D89C4(...) asm("func_001D89C4");
+extern "C" int func_001D89C4(...);
 extern "C" void Xvpi_func_00130DE0(void *, int) asm("func_00130DE0");
 struct Obj2D00 {
     struct Node {
@@ -132,7 +132,7 @@ struct Obj2B10 {
 extern "C" int func_001D1C80(GamMan *, unsigned int, int, void *) ASM_NOTHROW;
 extern "C" int func_001D1D5C(GamMan *, unsigned int, int, void *) ASM_NOTHROW;
 extern "C" void Xv_func_001DAC8C(int, int, int) asm("func_001DAC8C");
-extern "C" float Xf_func_001D8C50(int) asm("func_001D8C50");
+extern "C" float func_001D8C50(int);
 extern "C" void Xvp_func_001D10D0(int, int, int) asm("func_001D10D0");
 extern "C" void Xvp_func_001D1410(int, int, int) asm("func_001D1410");
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
@@ -145,25 +145,25 @@ extern "C" int Xiiu_func_001D2D00(int, unsigned int) asm("func_001D2D00");
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 extern "C" int X_attachActor__9MagSystemiii(...) asm("attachActor__9MagSystemiii");
 extern "C" int X_func_00130DE0(...) asm("func_00130DE0");
-extern "C" int X_func_0013FB3C(...) asm("func_0013FB3C");
+extern "C" int func_0013FB3C(...);
 extern "C" int X_func_001CBE38(...) asm("func_001CBE38");
 extern "C" int X_func_001D046C(...) asm("func_001D046C");
-extern "C" int X_func_001D0EFC(...) asm("func_001D0EFC");
+extern "C" int func_001D0EFC(...);
 extern "C" int X_func_001D10D0(...) asm("func_001D10D0");
 extern "C" int X_func_001D1410(...) asm("func_001D1410");
 extern "C" int X_func_001D2B8C(...) asm("func_001D2B8C");
-extern "C" int X_func_001D2BA8(...) asm("func_001D2BA8");
+extern "C" int func_001D2BA8(...);
 extern "C" int X_func_001D2D00(...) asm("func_001D2D00");
 extern "C" int X_func_001D3A38(...) asm("func_001D3A38");
-extern "C" int X_func_001D9F08(...) asm("func_001D9F08");
-extern "C" int X_func_001DA228(...) asm("func_001DA228");
-extern "C" int X_func_001DA740(...) asm("func_001DA740");
+extern "C" int func_001D9F08(...);
+extern "C" int func_001DA228(...);
+extern "C" int func_001DA740(...);
 extern "C" int X_func_001DAC8C(...) asm("func_001DAC8C");
-extern "C" int X_func_001DB17C(...) asm("func_001DB17C");
+extern "C" int func_001DB17C(...);
 extern "C" int X_func_001DB18C(...) asm("func_001DB18C");
 extern "C" int X_func_001DB19C(...) asm("func_001DB19C");
 extern "C" int X_func_001DB31C(...) asm("func_001DB31C");
-extern "C" int X_func_001DB520(...) asm("func_001DB520");
+extern "C" int func_001DB520(...);
 extern int D_006E9840;
 extern int D_006FE6A0;
 extern int D_00724EA0;

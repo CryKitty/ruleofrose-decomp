@@ -12,17 +12,17 @@ struct HfmObj3 {
 extern int D_002EF418[];
 struct HfmRect { float f[8]; } __attribute__((aligned(8)));
 struct HfmObj { char pad[0x2AB40]; HfmRect rect; };
-extern "C" int Xh_func_001D19A8(...) asm("func_001D19A8");
+extern "C" int func_001D19A8(...);
 static inline int check_001D19A8(int arg0, int d)
 {
-    int ret = Xh_func_001D19A8(d, (*(int *)(arg0 + 0)));
+    int ret = func_001D19A8(d, (*(int *)(arg0 + 0)));
     if (ret != 0) {
         (*(int *)((*(int *)(arg0 + 0xC)) + 0x2C)) = 1;
     }
     return ret;
 }
-extern "C" int Xii_func_0012A974(int, int) asm("func_0012A974");
-extern "C" int Xii_func_0012A9EC(int, int) asm("func_0012A9EC");
+extern "C" int func_0012A974(int, int);
+extern "C" int func_0012A9EC(int, int);
 extern int D_007A3350;
 extern int _vt$7HfmMain;
 extern "C" void Xv_func_0012B7CC(int, int) asm("func_0012B7CC");
@@ -32,21 +32,21 @@ extern "C" int Xii_func_00143D7C(int, int, int) asm("func_00143D7C");
 struct m2c_v200_10_i { char pad[512]; virtual void v1(); virtual int call(); };
 struct m2c_v34_18_i { char pad[52]; virtual void v1(); virtual void v2(); virtual int call(); };
 struct m2c_v34_20_i { char pad[52]; virtual void v1(); virtual void v2(); virtual void v3(); virtual int call(); };
-extern "C" int Xii_func_001308BC(int) asm("func_001308BC");
+extern "C" int func_001308BC(int);
 extern int _vt$18MagLifeWindowDebug;
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_0012A6A8(...) asm("func_0012A6A8");
-extern "C" int X_func_0012A6CC(...) asm("func_0012A6CC");
-extern "C" int X_func_0012A6DC(...) asm("func_0012A6DC");
-extern "C" int X_func_0012A71C(...) asm("func_0012A71C");
-extern "C" int X_func_0012A758(...) asm("func_0012A758");
-extern "C" int X_func_0012A808(...) asm("func_0012A808");
-extern "C" int X_func_0012A89C(...) asm("func_0012A89C");
-extern "C" int X_func_0012AB18(...) asm("func_0012AB18");
+extern "C" int func_0012A6A8(...);
+extern "C" int func_0012A6CC(...);
+extern "C" int func_0012A6DC(...);
+extern "C" int func_0012A71C(...);
+extern "C" int func_0012A758(...);
+extern "C" int func_0012A808(...);
+extern "C" int func_0012A89C(...);
+extern "C" int func_0012AB18(...);
 extern "C" int X_func_0012B7CC(...) asm("func_0012B7CC");
-extern "C" int X_func_0012BA54(...) asm("func_0012BA54");
-extern "C" int X_func_00215BB4(...) asm("func_00215BB4");
+extern "C" int func_0012BA54(...);
+extern "C" int func_00215BB4(...);
 extern int D_006E9840;
 extern int D_006FBD80;
 extern int D_00727AE4;
@@ -102,7 +102,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/MagLifeWindowDebug", func_00143FD0);
 
 extern "C" void func_00144214(int arg0)
 {
-    Xii_func_001308BC(arg0);
+    func_001308BC(arg0);
     M2C_FIELD(arg0, int *, 0x14) = (int)&_vt$18MagLifeWindowDebug;
 }
 
@@ -110,21 +110,21 @@ extern "C" int func_00144244()
 {
     int off = 0x2BD20;
 
-    return X_func_0012BA54((int)&D_006FBD80 + off);
+    return func_0012BA54((int)&D_006FBD80 + off);
 }
 
 extern "C" void func_0014426C(int arg0, int arg1)
 {
     int off = 0x2BD20;
 
-    X_func_0012A6A8((int)&D_006FBD80 + off, arg0, arg1);
+    func_0012A6A8((int)&D_006FBD80 + off, arg0, arg1);
 }
 
 extern "C" int func_001442A4()
 {
     int off = 0x2BD20;
 
-    return X_func_0012A6CC((int)&D_006FBD80 + off);
+    return func_0012A6CC((int)&D_006FBD80 + off);
 }
 
 extern "C" void func_001442CC(void) {
@@ -140,14 +140,14 @@ extern "C" int func_001442DC(int arg0)
 {
     int off = 0x2BD20;
 
-    return X_func_0012A6DC((int)&D_006FBD80 + off, arg0);
+    return func_0012A6DC((int)&D_006FBD80 + off, arg0);
 }
 
 extern "C" int func_00144308(int arg0)
 {
     int off = 0x2BD20;
 
-    return X_func_0012A71C((int)&D_006FBD80 + off, arg0);
+    return func_0012A71C((int)&D_006FBD80 + off, arg0);
 }
 
 extern "C" void func_00144334(int arg0)
@@ -170,16 +170,16 @@ extern "C" void func_00144398(int arg0)
 {
     int off = 0x2BD20;
 
-    X_func_00215BB4(arg0);
-    X_func_0012A808((int)&D_006FBD80 + off, arg0);
+    func_00215BB4(arg0);
+    func_0012A808((int)&D_006FBD80 + off, arg0);
 }
 
 extern "C" void func_001443D8(int arg0)
 {
     int off = 0x2BD20;
 
-    X_func_00215BB4(arg0);
-    X_func_0012A89C((int)&D_006FBD80 + off, arg0);
+    func_00215BB4(arg0);
+    func_0012A89C((int)&D_006FBD80 + off, arg0);
 }
 
 extern "C" void func_00144418(int arg0)
@@ -195,7 +195,7 @@ extern "C" void func_00144418(int arg0)
         zero = 0.0f;
         stack.sp0 = stack.sp4 = stack.sp8 = zero;
         stack.spC = 1.0f;
-        Xii_func_0012A974((int)&D_006FBD80 + off, (int)&stack);
+        func_0012A974((int)&D_006FBD80 + off, (int)&stack);
         a = stack.sp0;
         b = stack.sp4;
         c = stack.sp8;
@@ -218,7 +218,7 @@ extern "C" void func_0014448C(int arg0)
         zero = 0.0f;
         stack.sp0 = stack.sp4 = stack.sp8 = zero;
         stack.spC = 1.0f;
-        Xii_func_0012A9EC((int)&D_006FBD80 + off, (int)&stack);
+        func_0012A9EC((int)&D_006FBD80 + off, (int)&stack);
         a = stack.sp0;
         b = stack.sp4;
         c = stack.sp8;
@@ -232,14 +232,14 @@ extern "C" void func_00144500(int arg0)
 {
     int off = 0x2BD20;
 
-    X_func_0012A758((int)&D_006FBD80 + off, arg0, 0, 0);
+    func_0012A758((int)&D_006FBD80 + off, arg0, 0, 0);
 }
 
 extern "C" void func_00144538()
 {
     int off = 0x2BD20;
 
-    X_func_0012AB18((int)&D_006FBD80 + off);
+    func_0012AB18((int)&D_006FBD80 + off);
 }
 
 extern "C" void func_00144564(void) {

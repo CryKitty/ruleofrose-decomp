@@ -129,11 +129,11 @@ struct TskVec4_ee954 {
     float f[4];
 };
 extern "C" int X_func_00118E6C_ee954(void *, int, float, float, TskVec4_ee954 *, float *, TskVec4_ee954 *) asm("func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector");
-extern "C" void X_func_001874F4_50b8(int, int, int, int) asm("func_001874F4");
+extern "C" void func_001874F4(int, int, int, int);
 extern "C" int X_func_00135594_50b8(int, unsigned int) asm("func_00135594");
 extern "C" int X_func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector(
     void *, int, float, float, TskVec4 *, float *, TskVec4 *) asm("func_00118E6C__9MagSystemiffR9DogVectorPfP9DogVector");
-extern "C" int Xiii_func_00143D7C(int, float *, int) asm("func_00143D7C");
+extern "C" int func_00143D7C(int, float *, int);
 extern int D_006FE6A0;
 extern "C" int Xiiiii_func_001311BC_loc(int, int, int, int) asm("func_001311BC");
 struct DogVtblEntry {
@@ -3829,7 +3829,7 @@ extern "C" int func_001F3C44(TskFrameFunc *arg0)
         stack[6] = f6;
         stack[7] = f7;
         int off = 0x12540;
-        Xiii_func_00143D7C((int)&D_006E9840 + off, stack, 0);
+        func_00143D7C((int)&D_006E9840 + off, stack, 0);
         arg0->m_cnt++;
         return 0;
     }
@@ -4265,7 +4265,7 @@ extern "C" void func_001F4A24(TskMsgMan *arg0, const char *arg1, int arg2, GamMs
     }
     X_func_00135594_50b8((int)&D_006E9840 + off, arg0->m_window_no);
     func_0018741C(sub0);
-    X_func_001874F4_50b8((int)sub0, arg0->m_window_no, (int)arg0->m_msgPtr, arg3->m_unk14);
+    func_001874F4((int)sub0, arg0->m_window_no, (int)arg0->m_msgPtr, arg3->m_unk14);
     print4a((int) "TskMsgMan::TskMsgMan \n");
     print4a((int) "m_window_no : %d %s \n", arg0->m_window_no, (int)arg0->m_msgPtr);
     return print4a((int) "======= ======= ======= ======= ======= ======= ======= ======= ======= \n");
@@ -4389,7 +4389,7 @@ extern "C" void func_001F50B8(TskMsgMan *arg0, const char *arg1, int arg2, int a
     }
     X_func_00135594_50b8((int)&D_006E9840 + off, (unsigned int)arg0->m_window_no);
     func_0018741C(sub);
-    X_func_001874F4_50b8((int)sub, 0, (int)arg0->m_msgPtr, arg0->m_rect.m_unk14);
+    func_001874F4((int)sub, 0, (int)arg0->m_msgPtr, arg0->m_rect.m_unk14);
 }
 
 struct TskAttachCtor {

@@ -115,28 +115,28 @@ extern int _vt$10GrgOutTest;
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
+extern "C" int func_0010423C(int, int);
 extern "C" int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
 extern "C" int func_001679B4(EmyOut *, int, int, float, float);
 extern "C" int func_0016976C(const float *, const float *);
 extern "C" int *func_001D7F48(void *, float *, int);
 extern "C" void func_001E9A3C(void *, int, int, float *, int, float, float);
-extern "C" int X_func_00154408(GrgMain *) asm("func_00154408");
+extern "C" int func_00154408(GrgMain *);
 extern "C" int X_func_00154668(...) asm("func_00154668");
 extern "C" int func_00154E20(GrgOutDisappear *);
-extern "C" short X_func_0015558C(GrgOutWalk *) asm("func_0015558C");
-extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
+extern "C" short func_0015558C(GrgOutWalk *);
+extern "C" int func_00166AD0(...);
 extern "C" void func_00166A1C(EmyOut *, int, void *, EmyMain *);
-extern "C" int X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" int X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_00169BAC(float, float, int, void *, void *) asm("func_00169BAC");
-extern "C" int X_func_001C6CCC(void *, int, void *) asm("func_001C6CCC");
-extern "C" int X_func_001D19A8(void *, int) asm("func_001D19A8");
-extern "C" int X_func_001D23F8(void *, int, int) asm("func_001D23F8");
-extern "C" int X_func_001D890C(void *, void *) asm("func_001D890C");
-extern "C" int X_func_001DA228(void *, int, void *) asm("func_001DA228");
+extern "C" int func_00166DA4(EmyOut *, int);
+extern "C" int func_00166F50(EmyOut *, int, float);
+extern "C" int func_001680A0(EmyOut *, int, int);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_00169BAC(float, float, int, void *, void *);
+extern "C" int func_001C6CCC(void *, int, void *);
+extern "C" int func_001D19A8(void *, int);
+extern "C" int func_001D23F8(void *, int, int);
+extern "C" int func_001D890C(void *, void *);
+extern "C" int func_001DA228(void *, int, void *);
 extern "C" void func_001DA740(void *, int, void *);
 
 extern int D_006E9840;
@@ -147,7 +147,7 @@ extern GrgGlobalB *D_007B205C;
 
 static inline int GrgAnimDone(void *world, EmyOut *obj)
 {
-    int r = X_func_001D19A8(world, obj->m_unk00);
+    int r = func_001D19A8(world, obj->m_unk00);
     if (r) {
         obj->m_owner->m_unk2C = 1;
     }
@@ -287,7 +287,7 @@ extern "C" void GrgMain__vfunc_05(GrgMain *self)
     next = self->m_nextState;
     if (next != -1) {
         self->m_flags30 = 0;
-        res = X_func_0016968C(self->m_brain, next);
+        res = func_0016968C(self->m_brain, next);
         self->m_unk236 = 0;
         if (res != 0) {
             self->m_curState = res;
@@ -306,9 +306,9 @@ extern "C" void GrgMain__vfunc_06(GrgMain *self)
     EmyOut *curOut;
     GrgVtblEntry *vt;
 
-    X_func_001DA228(self->m_objStat, 8, &val);
+    func_001DA228(self->m_objStat, 8, &val);
     D_007A4440.m_unkDC1C->m_unk150 = val;
-    X_func_001D890C(self->m_objStat, pos);
+    func_001D890C(self->m_objStat, pos);
     neg1 = -1;
     D_007A4440.m_unkDC1C->m_unk154 = neg1;
     if (self->m_stateChanged != 0) {
@@ -370,8 +370,8 @@ extern "C" int func_00154408(GrgMain *self)
     if (D_007812C0.m_unk22090 == 0) {
         return 0;
     }
-    X_func_001C6CCC(&D_007812C0, 5, &a);
-    X_func_001DA228(self->m_objStat, 8, &b);
+    func_001C6CCC(&D_007812C0, 5, &a);
+    func_001DA228(self->m_objStat, 8, &b);
     return a == b;
 }
 
@@ -380,8 +380,8 @@ extern "C" int func_00154474(GrgMain *self)
     int a;
     int b;
 
-    X_func_001C6CCC(&D_007812C0, 5, &a);
-    X_func_001DA228(self->m_objStat, 8, &b);
+    func_001C6CCC(&D_007812C0, 5, &a);
+    func_001DA228(self->m_objStat, 8, &b);
     return a == b;
 }
 
@@ -399,13 +399,13 @@ extern "C" int func_001544D0(GrgMain *self)
     if (self->m_unk234 != 0) {
         return 0;
     }
-    X_func_001C6CCC(&D_007812C0, 5, &a);
+    func_001C6CCC(&D_007812C0, 5, &a);
     if (a == 0x81) {
         self->m_unk234 = 1;
         return 1;
     }
     if (self->m_unk237 >= 0x10) {
-        X_func_001DA228(self->m_objStat, 8, &b);
+        func_001DA228(self->m_objStat, 8, &b);
         if (b != a) {
             if (X_func_00118FEC(&D_006E9840) != 10) {
                 self->m_unk234 = 1;
@@ -429,13 +429,13 @@ extern "C" int func_00154584(GrgMain *self)
     if (self->m_unk238 == 2 || self->m_unk238 == 3) {
         return 0;
     }
-    X_func_001C6CCC(&D_007812C0, 5, &a);
-    X_func_001DA228(self->m_objStat, 8, &b);
+    func_001C6CCC(&D_007812C0, 5, &a);
+    func_001DA228(self->m_objStat, 8, &b);
     if (a == b) {
         if (self->m_unk238 == 1) {
-            X_func_001DA228(self->m_objStat, 0x5F, &dist);
+            func_001DA228(self->m_objStat, 0x5F, &dist);
             obj = (D_007812C0.m_unk22090 != 0) ? D_007812C0.m_unk22090->m_objStat100 : 0;
-            if (X_func_00169BAC(dist, 3.1415926218032837f, 1, obj, self->m_objStat) != 0) {
+            if (func_00169BAC(dist, 3.1415926218032837f, 1, obj, self->m_objStat) != 0) {
                 self->m_unk234 = 0;
                 return 1;
             }
@@ -455,14 +455,14 @@ extern "C" int func_00154668(GrgMain *self)
     int r0;
     int r1;
 
-    if (X_func_00154408(self) == 0) {
+    if (func_00154408(self) == 0) {
         return 0;
     }
-    X_func_001DA228(self->m_objStat, 0x5F, &dist);
+    func_001DA228(self->m_objStat, 0x5F, &dist);
     obj0 = (D_007812C0.m_unk22090 != 0) ? D_007812C0.m_unk22090->m_objStat100 : 0;
-    r0 = X_func_00169BAC(dist, 3.1415926218032837f, 1, obj0, self->m_objStat);
+    r0 = func_00169BAC(dist, 3.1415926218032837f, 1, obj0, self->m_objStat);
     obj1 = (D_007812C0.m_unk22094 != 0) ? D_007812C0.m_unk22094->m_objStat100 : 0;
-    r1 = X_func_00169BAC(dist, 3.1415926218032837f, 1, obj1, self->m_objStat);
+    r1 = func_00169BAC(dist, 3.1415926218032837f, 1, obj1, self->m_objStat);
     return (r0 != 0) | (r1 != 0);
 }
 
@@ -486,9 +486,9 @@ extern "C" void func_00154748(GrgMain *self)
 extern "C" void GrgOutCatch__vfunc_02(GrgOutCatch *self)
 {
     D_007B205C->m_unk14C = 1;
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
-    X_func_00166DA4(self, 0x64);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    func_001D23F8(&D_007812C0, self->m_unk00, 0);
+    func_00166DA4(self, 0x64);
+    func_00166F50(self, self->m_unk14, 10.0f);
     self->m_unk04 = 0;
 }
 
@@ -504,8 +504,8 @@ extern "C" int GrgOutCatch__vfunc_03(GrgOutCatch *self)
         case 1: {
             float selfPos[4];
             float pcPos[4];
-            X_func_001D890C(pc, pcPos);
-            X_func_001D890C((void *)self->m_unk08, selfPos);
+            func_001D890C(pc, pcPos);
+            func_001D890C((void *)self->m_unk08, selfPos);
             int *sect = func_001D7F48(&D_007812C0, selfPos, 0);
             if (sect == 0) {
                 return 0xA;
@@ -516,12 +516,12 @@ extern "C" int GrgOutCatch__vfunc_03(GrgOutCatch *self)
             } else {
                 anim = 0xD;
             }
-            if (X_func_00169BAC(50.0f, 0.7853981405496597f, 0, (void *)self->m_unk14, (void *)self->m_unk08) != 0) {
-                X_func_001680A0(self, anim, 0);
+            if (func_00169BAC(50.0f, 0.7853981405496597f, 0, (void *)self->m_unk14, (void *)self->m_unk08) != 0) {
+                func_001680A0(self, anim, 0);
                 ret = 9;
                 self->m_unk04 = 1;
             } else {
-                X_func_001680A0(self, 0xE, 0);
+                func_001680A0(self, 0xE, 0);
                 self->m_unk04 = 3;
             }
             break;
@@ -533,7 +533,7 @@ extern "C" int GrgOutCatch__vfunc_03(GrgOutCatch *self)
         break;
     case 1:
         if (GrgAnimDone(&D_007812C0, self)) {
-            X_func_001680A0(self, 0xF, 0x100);
+            func_001680A0(self, 0xF, 0x100);
             self->m_unk04 = 2;
         }
         break;
@@ -541,7 +541,7 @@ extern "C" int GrgOutCatch__vfunc_03(GrgOutCatch *self)
         break;
     case 3:
         if (GrgAnimDone(&D_007812C0, self)) {
-            X_func_00166F50(self, self->m_unk14, 10.0f);
+            func_00166F50(self, self->m_unk14, 10.0f);
             self->m_unk04 = 0;
         }
         break;
@@ -551,7 +551,7 @@ extern "C" int GrgOutCatch__vfunc_03(GrgOutCatch *self)
 
 extern "C" void GrgOutCatch__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void GrgOutBitten__vfunc_02(GrgOutBitten *self)
@@ -559,10 +559,10 @@ extern "C" void GrgOutBitten__vfunc_02(GrgOutBitten *self)
     int rnd;
 
     D_007B205C->m_unk14C = 1;
-    rnd = X_func_0010423C(0x3C, 0xB4);
+    rnd = func_0010423C(0x3C, 0xB4);
     self->m_unk38 = 1;
     self->m_unk3C = rnd;
-    X_func_001680A0(self, 0x13, 0x100);
+    func_001680A0(self, 0x13, 0x100);
     self->m_unk04 = 0;
 }
 
@@ -575,11 +575,11 @@ extern "C" int GrgOutBitten__vfunc_03(GrgOutBitten *self)
             if (--self->m_unk3C != 0) {
                 return -1;
             }
-            X_func_001680A0(self, self->m_unk38 == 0 ? 0x16 : 0x14, 0);
+            func_001680A0(self, self->m_unk38 == 0 ? 0x16 : 0x14, 0);
             self->m_unk04 = 1;
             break;
         case 1: {
-            int res = X_func_001D19A8(&D_007812C0, self->m_unk00);
+            int res = func_001D19A8(&D_007812C0, self->m_unk00);
             if (res != 0) {
                 ret = 9;
             }
@@ -594,7 +594,7 @@ extern "C" int GrgOutBitten__vfunc_03(GrgOutBitten *self)
 
 extern "C" void GrgOutBitten__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void GrgOutDisappear__vfunc_02(GrgOutDisappear *self)
@@ -602,9 +602,9 @@ extern "C" void GrgOutDisappear__vfunc_02(GrgOutDisappear *self)
     int res;
 
     D_007B205C->m_unk14C = 1;
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 1);
+    func_001D23F8(&D_007812C0, self->m_unk00, 1);
     self->m_unk3C = 0;
-    X_func_001C6CCC(&D_007812C0, 5, &self->m_unk44);
+    func_001C6CCC(&D_007812C0, 5, &self->m_unk44);
     self->m_unk48 = 0;
     res = func_00154E20(self);
     self->m_unk04 = 0;
@@ -622,7 +622,7 @@ extern "C" int GrgOutDisappear__vfunc_03(GrgOutDisappear *self)
     switch (self->m_unk04) {
     case 0:
         self->m_unk3C++;
-        X_func_001C6CCC(&D_007812C0, 5, area);
+        func_001C6CCC(&D_007812C0, 5, area);
         if (self->m_unk48 != 0 || area[0] != self->m_unk44) {
             self->m_unk48 = 0;
             self->m_unk40 = func_00154E20(self);
@@ -638,7 +638,7 @@ extern "C" int GrgOutDisappear__vfunc_03(GrgOutDisappear *self)
             rot[0] = rot[2] = rot[3] = 0.0f;
             rot[1] = D_002EFC98[a][0][3];
             func_001DA740((void *)self->m_unk08, 6, rot);
-            X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
+            func_001D23F8(&D_007812C0, self->m_unk00, 0);
             self->m_unk04 = 1;
         }
         break;
@@ -662,7 +662,7 @@ extern "C" int func_00154D78(GrgOutDisappear *self)
     GrgAreaInfo info;
     (void)self;
 
-    X_func_001C6CCC(&D_007812C0, 5, &info);
+    func_001C6CCC(&D_007812C0, 5, &info);
     switch (info.m_id) {
         case 0x88:
             return 3;
@@ -698,23 +698,23 @@ extern "C" int func_00154E20(GrgOutDisappear *self)
     target[0] = D_002EFC98[area][idx][0];
     target[1] = D_002EFC98[area][idx][1];
     target[2] = D_002EFC98[area][idx][2];
-    X_func_001D890C((void *)self->m_unk08, pos);
+    func_001D890C((void *)self->m_unk08, pos);
     float dx = target[0] - pos[0];
     float dz = target[2] - pos[2];
     float half = sqrtf(dx * dx + dz * dz) * 0.5f;
-    return X_func_0010423C((int)(half * 0.7f), (int)(half * 1.3f));
+    return func_0010423C((int)(half * 0.7f), (int)(half * 1.3f));
 }
 
 extern "C" void GrgOutDisappear__vfunc_04(GrgOutDisappear *self)
 {
-    X_func_00166AD0();
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
+    func_00166AD0();
+    func_001D23F8(&D_007812C0, self->m_unk00, 0);
 }
 
 extern "C" void GrgOutEvent__vfunc_02(GrgOutEvent *self)
 {
     D_007B205C->m_unk14C = 0;
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 1);
+    func_001D23F8(&D_007812C0, self->m_unk00, 1);
 }
 
 extern "C" int GrgOutEvent__vfunc_03(void)
@@ -727,7 +727,7 @@ extern "C" void GrgOutWalk__vfunc_02(GrgOutWalk *self)
     short val;
 
     D_007B205C->m_unk14C = 1;
-    val = X_func_0015558C(self);
+    val = func_0015558C(self);
     self->m_unk38 = 0;
     self->m_unk3A = val;
     func_00155648(self);
@@ -744,7 +744,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", GrgOutWalk__vfunc_03);
 
 extern "C" int func_00155498(GrgOutWalk *self)
 {
-    int r = X_func_0010423C(0, D_002F0410[(unsigned short)self->m_unk3A][2]);
+    int r = func_0010423C(0, D_002F0410[(unsigned short)self->m_unk3A][2]);
     unsigned short idx = (unsigned short)self->m_unk3A;
     if (r < D_002F0410[idx][0]) {
         if (func_00155648(self) != 0) {
@@ -789,8 +789,8 @@ extern "C" short func_0015558C(GrgOutWalk *self)
     int id;
     float pos[4];
 
-    X_func_001DA228((void *)self->m_unk08, 8, &id);
-    X_func_001D890C((void *)self->m_unk08, pos);
+    func_001DA228((void *)self->m_unk08, 8, &id);
+    func_001D890C((void *)self->m_unk08, pos);
     switch (id) {
         case 0x88:
             return 3;
@@ -820,7 +820,7 @@ extern "C" int func_00155648(GrgOutWalk *self)
 {
     float target[4];
     float pos[4];
-    int r = X_func_0010423C(0, 2);
+    int r = func_0010423C(0, 2);
     if ((signed char)r >= self->m_unk38) {
         r++;
     }
@@ -829,7 +829,7 @@ extern "C" int func_00155648(GrgOutWalk *self)
     target[1] = D_002F01D0[(unsigned short)self->m_unk3A][r][1];
     target[2] = D_002F01D0[(unsigned short)self->m_unk3A][r][2];
     target[3] = D_002F01D0[(unsigned short)self->m_unk3A][r][3];
-    X_func_001D890C((void *)self->m_unk08, pos);
+    func_001D890C((void *)self->m_unk08, pos);
     if (func_0016976C(target, pos) == 0) {
         return 0;
     }
@@ -859,14 +859,14 @@ INCLUDE_ASM("asm/nonmatchings/unk/GrgMain", func_0015582C);
 
 extern "C" int func_00155BB4(GrgOutWalk *self)
 {
-    self->m_unk39 = X_func_0010423C(2, 6);
-    X_func_001680A0(self, 0x28, 0);
+    self->m_unk39 = func_0010423C(2, 6);
+    func_001680A0(self, 0x28, 0);
     return 4U;
 }
 
 extern "C" void GrgOutWalk__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void GrgOutTest__vfunc_02(GrgOutTest *self)
@@ -879,18 +879,18 @@ extern "C" int GrgOutTest__vfunc_03(GrgOutTest *self)
 {
     switch (self->m_unk04) {
     case 0:
-        X_func_001680A0(self, 0x15, 0);
+        func_001680A0(self, 0x15, 0);
         self->m_unk04 = 1;
         break;
     case 1:
         if (GrgAnimDone(&D_007812C0, self)) {
-            X_func_001680A0(self, 0x16, 0);
+            func_001680A0(self, 0x16, 0);
             self->m_unk04 = 2;
         }
         break;
     case 2:
         if (GrgAnimDone(&D_007812C0, self)) {
-            X_func_001680A0(self, 0x15, 0);
+            func_001680A0(self, 0x15, 0);
             self->m_unk04 = 1;
         }
         break;

@@ -43,21 +43,21 @@ extern int vtbl_GotMain asm("_vt$7GotMain");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
 extern "C" int func_001637CC(void *, int);
-extern "C" int X_func_00165734(...) asm("func_00165734");
-extern "C" int X_func_00165794(GotMain *) asm("func_00165794");
-extern "C" int X_func_00165A68(GotMain *) asm("func_00165A68");
-extern "C" int X_func_00165AA8(GotMain *) asm("func_00165AA8");
-extern "C" int X_func_00165D38(GotMain *) asm("func_00165D38");
-extern "C" int X_func_00165D7C(GotMain *) asm("func_00165D7C");
-extern "C" int X_func_00166004(GotMain *) asm("func_00166004");
-extern "C" int X_func_00166048(GotMain *) asm("func_00166048");
-extern "C" int X_func_00166108(GotMain *) asm("func_00166108");
-extern "C" int X_func_00166128(GotMain *) asm("func_00166128");
-extern "C" int X_func_00166178(GotMain *) asm("func_00166178");
-extern "C" int X_func_00166198(GotMain *) asm("func_00166198");
-extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
+extern "C" int func_00165734(...);
+extern "C" int func_00165794(GotMain *);
+extern "C" int func_00165A68(GotMain *);
+extern "C" int func_00165AA8(GotMain *);
+extern "C" int func_00165D38(GotMain *);
+extern "C" int func_00165D7C(GotMain *);
+extern "C" int func_00166004(GotMain *);
+extern "C" int func_00166048(GotMain *);
+extern "C" int func_00166108(GotMain *);
+extern "C" int func_00166128(GotMain *);
+extern "C" int func_00166178(GotMain *);
+extern "C" int func_00166198(GotMain *);
+extern "C" int func_00166AD0(...);
 extern "C" int func_001685C0(EmyOut *, int, int);
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
+extern "C" int func_0016968C(void *, int);
 extern "C" int func_001696FC(void *, int);
 extern "C" int func_0016976C(const float *, const float *);
 extern "C" int func_00169BAC(float, float, int, int, void *);
@@ -112,7 +112,7 @@ extern "C" void GotMain__vfunc_05(GotMain *self)
         next = self->m_nextState;
         if (next != -1) {
             self->m_flags30 = 0;
-            res = X_func_0016968C(self->m_brain, next);
+            res = func_0016968C(self->m_brain, next);
             self->m_unk264 = 0;
             self->m_unk265 = 0;
             if (res != 0) {
@@ -187,13 +187,13 @@ extern "C" int GotMain__vfunc_02(GotMain *self)
 
 extern "C" int func_00158EA0(void)
 {
-    return X_func_00165734();
+    return func_00165734();
 }
 
 extern "C" int func_00158EB4(GotMain *self)
 {
     if (GotCheckBlocked(self, 1) == 0) {
-        return X_func_00165794(self);
+        return func_00165794(self);
     }
     return 0;
 }
@@ -266,7 +266,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/GotMain", func_00158F2C);
 extern "C" int func_0015908C(GotMain *self)
 {
     if (GotCheckBlocked(self, 7) == 0) {
-        return X_func_00165A68(self);
+        return func_00165A68(self);
     }
     return 0;
 }
@@ -274,7 +274,7 @@ extern "C" int func_0015908C(GotMain *self)
 extern "C" int func_00159104(GotMain *self)
 {
     if (GotCheckBlocked(self, 8) == 0) {
-        return X_func_00165AA8(self);
+        return func_00165AA8(self);
     }
     return 0;
 }
@@ -282,7 +282,7 @@ extern "C" int func_00159104(GotMain *self)
 extern "C" int func_0015917C(GotMain *self)
 {
     if (GotCheckBlocked(self, 9) == 0) {
-        return X_func_00165D38(self);
+        return func_00165D38(self);
     }
     return 0;
 }
@@ -290,7 +290,7 @@ extern "C" int func_0015917C(GotMain *self)
 extern "C" int func_001591F4(GotMain *self)
 {
     if (GotCheckBlocked(self, 0xA) == 0) {
-        return X_func_00165D7C(self);
+        return func_00165D7C(self);
     }
     return 0;
 }
@@ -298,7 +298,7 @@ extern "C" int func_001591F4(GotMain *self)
 extern "C" int func_0015926C(GotMain *self)
 {
     if (GotCheckBlocked(self, 0xB) == 0) {
-        return X_func_00166004(self);
+        return func_00166004(self);
     }
     return 0;
 }
@@ -306,7 +306,7 @@ extern "C" int func_0015926C(GotMain *self)
 extern "C" int func_001592F0(GotMain *self)
 {
     if (GotCheckBlocked(self, 0xC) == 0) {
-        return X_func_00166048(self);
+        return func_00166048(self);
     }
     return 0;
 }
@@ -314,7 +314,7 @@ extern "C" int func_001592F0(GotMain *self)
 extern "C" int func_00159368(GotMain *self)
 {
     if (GotCheckBlocked(self, 0xD) == 0) {
-        return X_func_00166128(self);
+        return func_00166128(self);
     }
     return 0;
 }
@@ -322,7 +322,7 @@ extern "C" int func_00159368(GotMain *self)
 extern "C" int func_001593E0(GotMain *self)
 {
     if (GotCheckBlocked(self, 0xE) == 0) {
-        return X_func_00166108(self);
+        return func_00166108(self);
     }
     return 0;
 }
@@ -330,7 +330,7 @@ extern "C" int func_001593E0(GotMain *self)
 extern "C" int func_00159458(GotMain *self)
 {
     if (GotCheckBlocked(self, 0xF) == 0) {
-        return X_func_00166178(self);
+        return func_00166178(self);
     }
     return 0;
 }
@@ -402,7 +402,7 @@ extern "C" int func_001596F8(GotMain *self)
 extern "C" int func_00159788(GotMain *self)
 {
     if (GotCheckBlocked(self, 0x15) == 0) {
-        return X_func_00166198(self);
+        return func_00166198(self);
     }
     return 0;
 }
@@ -495,7 +495,7 @@ extern "C" int GotOutParts__vfunc_03(void)
 
 extern "C" void GotOutParts__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void GotOutTest__vfunc_02(GotOutTest *self)

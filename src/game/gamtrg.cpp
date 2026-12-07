@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "game/gamtrg.h"
 #include "game/gamman.h"
+#include "sdk/string.h"
 
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 
@@ -59,39 +60,38 @@ static inline GamTrgDogActor *getDogActor(void *base, int idx)
 
 extern "C" char vtbl_7ObjStat[] asm("_vt$7ObjStat");
 
-extern "C" int X_func_001C6FE0(void *, int, int) asm("func_001C6FE0");
-extern "C" void X_func_001DE104(GamTrgMan *, GamTrgElem) asm("func_001DE104");
-extern "C" void X_func_001D35AC(void *, float *, void *, int, int, int, float) asm("func_001D35AC");
-extern "C" void *X_memset(void *, int, __SIZE_TYPE__) asm("memset");
+extern "C" int func_001C6FE0(void *, int, int);
+extern "C" void func_001DE104(GamTrgMan *, GamTrgElem);
+extern "C" void func_001D35AC(void *, float *, void *, int, int, int, float);
 extern "C" void func_001DDDAC(GamTrgMan *);
 extern "C" void func_001DDC80(GamTrgMan *);
-extern "C" void X_func_002113DC(void *, int, int, int, int, int, int, const char *) asm("func_002113DC");
-extern "C" int X_func_001D05F4(void *, unsigned int, float *) asm("func_001D05F4");
-extern "C" void X_func_001E0C2C(void *, int, int, unsigned int) asm("func_001E0C2C");
-extern "C" void X_func_001D7EB8(void *, int) asm("func_001D7EB8");
+extern "C" void func_002113DC(void *, int, int, int, int, int, int, const char *);
+extern "C" int func_001D05F4(void *, unsigned int, float *);
+extern "C" void func_001E0C2C(void *, int, int, unsigned int);
+extern "C" void func_001D7EB8(void *, int);
 extern "C" void func_001D890C(ObjStat *, float *);
 extern "C" int func_001D8D28(ObjStat *, int *);
-extern "C" int *X_func_001D7F48(void *, float *, int) asm("func_001D7F48");
-extern "C" int X_func_001F6878(unsigned int) asm("func_001F6878");
+extern "C" int *func_001D7F48(void *, float *, int);
+extern "C" int func_001F6878(unsigned int);
 extern "C" void *X_alloc__9BedMemory(void *, int, const char *, int, int, int) asm("alloc__9BedMemoryiPCciii");
 extern "C" int X_heapFree(void *) asm("heapFree__FPv");
-extern "C" void X_func_001E8F88(int) asm("func_001E8F88");
-extern "C" int *X_func_001D811C(void *, int, void *, int) asm("func_001D811C");
-extern "C" int X_func_001333C0(void *, int, float) asm("func_001333C0");
+extern "C" void func_001E8F88(int);
+extern "C" int *func_001D811C(void *, int, void *, int);
+extern "C" int func_001333C0(void *, int, float);
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_func_001D5BC8(void *, int *, int) asm("func_001D5BC8");
-extern "C" int X_func_001E7724(void *, int) asm("func_001E7724");
-extern "C" int X_func_001E7D7C(void *, int) asm("func_001E7D7C");
-extern "C" int X_func_001E7414(void *, int, int) asm("func_001E7414");
-extern "C" float X_func_001D817C(void *, int *, float *, int) asm("func_001D817C");
-extern "C" int X_func_001C6C28(void *) asm("func_001C6C28");
+extern "C" int func_001D5BC8(void *, int *, int);
+extern "C" int func_001E7724(void *, int);
+extern "C" int func_001E7D7C(void *, int);
+extern "C" int func_001E7414(void *, int, int);
+extern "C" float func_001D817C(void *, int *, float *, int);
+extern "C" int func_001C6C28(void *);
 extern "C" void func_001DA07C(ACHRstat *);
-extern "C" GamTrgMapInfo *X_func_0017EA44(void *, int) asm("func_0017EA44");
+extern "C" GamTrgMapInfo *func_0017EA44(void *, int);
 extern "C" void func_001D89C4(ObjStat *, float *);
 extern "C" int X_setActorRot(void *, int, const float *) asm("setActorRot__9MagSystemiPCf");
-extern "C" int *X_func_001D8064(void *, float *, int *, int) asm("func_001D8064");
-extern "C" void X_func_0017EB3C(void *, void *, int, int) asm("func_0017EB3C");
-extern "C" void X_func_0017EBAC(void *, void *, int, int) asm("func_0017EBAC");
+extern "C" int *func_001D8064(void *, float *, int *, int);
+extern "C" void func_0017EB3C(void *, void *, int, int);
+extern "C" void func_0017EBAC(void *, void *, int, int);
 extern "C" GamUnq200 *func_001DBFA0(GamUnqMan *, unsigned short);
 extern "C" int X_func_001D966C_v(...) asm("func_001D966C");
 
@@ -279,7 +279,7 @@ extern "C" void func_001D89C4(ObjStat *arg0, float *arg1)
         actor->m_dirty = 1;
         int *secta = arg0->m_secta;
         if (secta == 0 || (arg0->m_flg & 0x40)) {
-            func_001D8D28(arg0, X_func_001D8064(&D_007812C0, pos, secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2));
+            func_001D8D28(arg0, func_001D8064(&D_007812C0, pos, secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2));
         }
     }
 }
@@ -297,7 +297,7 @@ extern "C" void func_001D8A8C(ObjStat *arg0, float *arg1)
 
 extern "C" int func_001D8ADC(ObjStat *arg0, float *arg1)
 {
-    int *a = X_func_001D8064(&D_007812C0, arg1, arg0->m_secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
+    int *a = func_001D8064(&D_007812C0, arg1, arg0->m_secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
     if (a != 0) {
         func_001D8D28(arg0, a);
         arg1[1] = arg0->m_posParam[1];
@@ -309,15 +309,15 @@ extern "C" int func_001D8ADC(ObjStat *arg0, float *arg1)
 
 extern "C" int func_001D8B5C(ObjStat *arg0, float *arg1)
 {
-    return X_func_001D8064(&D_007812C0, arg1, arg0->m_secta,
+    return func_001D8064(&D_007812C0, arg1, arg0->m_secta,
                            (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2) != 0;
 }
 
 extern "C" void func_001D8B9C(ObjStat *arg0, float *arg1)
 {
-    int *secta = X_func_001D8064(&D_007812C0, arg1, arg0->m_secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
+    int *secta = func_001D8064(&D_007812C0, arg1, arg0->m_secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
     func_001D8D28(arg0, secta);
-    float y = X_func_001D817C(&D_007812C0, secta, arg1, 0);
+    float y = func_001D817C(&D_007812C0, secta, arg1, 0);
     if (y != 100000.0f) {
         arg1[1] = y;
     }
@@ -329,10 +329,10 @@ extern "C" float func_001D8C50(ObjStat *arg0)
     int *var_s2 = 0;
 
     if (arg0->m_secta == 0) {
-        int r = X_func_001F6878((unsigned int)arg0->m_oid);
-        X_func_001D7EB8(&D_007812C0, r);
-        var_s2 = X_func_001D7F48(&D_007812C0, arg0->m_posParam, 0);
-        X_func_001D7EB8(&D_007812C0, 0);
+        int r = func_001F6878((unsigned int)arg0->m_oid);
+        func_001D7EB8(&D_007812C0, r);
+        var_s2 = func_001D7F48(&D_007812C0, arg0->m_posParam, 0);
+        func_001D7EB8(&D_007812C0, 0);
         if (var_s2 != 0) {
             func_001D8D28(arg0, var_s2);
         } else {
@@ -340,7 +340,7 @@ extern "C" float func_001D8C50(ObjStat *arg0)
         }
     }
     func_001D890C(arg0, arg0->m_posParam);
-    return X_func_001D817C(&D_007812C0, var_s2, arg0->m_posParam, 0);
+    return func_001D817C(&D_007812C0, var_s2, arg0->m_posParam, 0);
 }
 
 extern "C" int func_001D8D28(ObjStat *arg0, int *arg1)
@@ -348,7 +348,7 @@ extern "C" int func_001D8D28(ObjStat *arg0, int *arg1)
     unsigned int flg = arg0->m_flg;
     if (flg & 0x40) {
         if (!(flg & 0x10000000)) {
-            X_func_001D5BC8(&D_007812C0, arg1, arg0->m_oid);
+            func_001D5BC8(&D_007812C0, arg1, arg0->m_oid);
         }
         arg0->m_secta = arg1;
         arg0->m_unk110 = arg1;
@@ -377,7 +377,7 @@ extern "C" void func_001D8DC4(ObjStat *arg0)
     int *newSecta;
 
     if ((chrID != -1) && ((actor = &D_006FE6A0[chrID], x = actor->pos[0], arg0->m_posParam[0] = x, pos[1] = actor->pos[1], pos[2] = actor->pos[2], secta = (GamTrgSecta *)arg0->m_secta, (secta == 0)) || !(secta->m_minX <= x) || !(x <= secta->m_maxX) || (z = arg0->m_posParam[2], !(secta->m_minZ <= z)) || !(z <= secta->m_maxZ))) {
-        newSecta = X_func_001D8064(&D_007812C0, pos, (int *)secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
+        newSecta = func_001D8064(&D_007812C0, pos, (int *)secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
         if (newSecta != 0) {
             func_001D8D28(arg0, newSecta);
         }
@@ -386,7 +386,7 @@ extern "C" void func_001D8DC4(ObjStat *arg0)
 
 extern "C" void func_001D8EA8(ObjStat *arg0)
 {
-    int *secta = X_func_001D8064(&D_007812C0, arg0->m_posParam, arg0->m_secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
+    int *secta = func_001D8064(&D_007812C0, arg0->m_posParam, arg0->m_secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
     if (secta != 0) {
         arg0->m_unk110 = 0;
         func_001D8D28(arg0, secta);
@@ -410,7 +410,7 @@ extern "C" void func_001D8F04(ObjStat *arg0, u_long128 *arg1)
     float x;
     float z;
     if ((secta == 0) || (x = pos[0], !(secta->m_minX <= x)) || !(x <= secta->m_maxX) || (z = arg0->m_posParam[2], !(secta->m_minZ <= z)) || !(z <= secta->m_maxZ)) {
-        int *newSecta = X_func_001D8064(&D_007812C0, pos, (int *)secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
+        int *newSecta = func_001D8064(&D_007812C0, pos, (int *)secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2);
         if (newSecta != 0) {
             func_001D8D28(arg0, newSecta);
         }
@@ -424,7 +424,7 @@ extern "C" void func_001D8FEC(ObjStat *arg0, int arg1)
 {
     float buf[4];
 
-    func_001D8D28(arg0, X_func_001D811C(&D_007812C0, arg1, buf, 0));
+    func_001D8D28(arg0, func_001D811C(&D_007812C0, arg1, buf, 0));
     if (arg0->m_secta != 0) {
         func_001D89C4(arg0, buf);
     }
@@ -503,7 +503,7 @@ INCLUDE_ASM("asm/nonmatchings/game/gamtrg", func_001D9908);
 
 extern "C" void func_001D9B2C(ACHRstat *arg0)
 {
-    X_memset(arg0->m_unk280, 0, 0x109);
+    memset(arg0->m_unk280, 0, 0x109);
     arg0->m_getters[0] = D_002FC418;
     arg0->m_getters[1] = D_002FC420;
     arg0->m_getters[2] = D_002FC428;
@@ -541,11 +541,11 @@ extern "C" void func_001D9B2C(ACHRstat *arg0)
 extern "C" void func_001D9E9C(ACHRstat *arg0)
 {
     X_func_001D966C_v();
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_unk3E8) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_unk3E8);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_unk3E8) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_unk3E8);
     }
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_unk3E4) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_unk3E4);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_unk3E4) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_unk3E4);
     }
 }
 
@@ -564,23 +564,23 @@ extern "C" void func_001D9F10(ACHRstat *arg0, int arg1)
 
 extern "C" void func_001D9F40(ACHRstat *arg0)
 {
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_mtnTaskID) != 0) {
-        return X_func_001E8F88(arg0->m_unk3D0);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_mtnTaskID) != 0) {
+        return func_001E8F88(arg0->m_unk3D0);
     }
 }
 
-extern "C" float X_func_00133440(void *, int) asm("func_00133440");
+extern "C" float func_00133440(void *, int);
 extern "C" int X_func_0010A834__8DogActor(GamTrgDogActor *) asm("func_0010A834__8DogActor");
 extern "C" int func_001D9F84(ACHRstat *arg0)
 {
     int temp_s2 = X_func_0010A834__8DogActor(getDogActor(&D_006FBD80, arg0->m_chrID)) == 0;
     if (arg0->m_flg & 0x100) {
-        if (X_func_00133440(&D_006FBD80, arg0->m_chrID) < 0.0f) {
-            if (X_func_00133440(&D_006FBD80, arg0->m_chrID) >= -0.0000001f) {
+        if (func_00133440(&D_006FBD80, arg0->m_chrID) < 0.0f) {
+            if (func_00133440(&D_006FBD80, arg0->m_chrID) >= -0.0000001f) {
                 goto ret0;
             }
         } else {
-            if (X_func_00133440(&D_006FBD80, arg0->m_chrID) <= 0.0000001f) {
+            if (func_00133440(&D_006FBD80, arg0->m_chrID) <= 0.0000001f) {
             ret0:
                 return 0;
             }
@@ -602,17 +602,17 @@ extern "C" void func_001DA074(void) {
 
 extern "C" void func_001DA07C(ACHRstat *arg0)
 {
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_mtnTaskID) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_mtnTaskID);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_mtnTaskID) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_mtnTaskID);
     }
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_moveTaskID) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_moveTaskID);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_moveTaskID) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_moveTaskID);
     }
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_unk3E0) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_unk3E0);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_unk3E0) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_unk3E0);
     }
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_rotTaskID) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_rotTaskID);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_rotTaskID) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_rotTaskID);
     }
     arg0->m_mtnTaskID = -1;
     arg0->m_moveTaskID = -1;
@@ -623,20 +623,20 @@ extern "C" void func_001DA07C(ACHRstat *arg0)
 extern "C" void func_001DA130(ACHRstat *arg0, int arg1, int arg2)
 {
     if (arg2 != 0) {
-        X_func_001E7414(&D_007A3D80, arg0->m_mtnTaskID, arg1);
+        func_001E7414(&D_007A3D80, arg0->m_mtnTaskID, arg1);
     }
-    X_func_001E7414(&D_007A3D80, arg0->m_moveTaskID, arg1);
-    X_func_001E7414(&D_007A3D80, arg0->m_unk3E0, arg1);
-    X_func_001E7414(&D_007A3D80, arg0->m_rotTaskID, arg1);
+    func_001E7414(&D_007A3D80, arg0->m_moveTaskID, arg1);
+    func_001E7414(&D_007A3D80, arg0->m_unk3E0, arg1);
+    func_001E7414(&D_007A3D80, arg0->m_rotTaskID, arg1);
 }
 
 extern "C" void func_001DA1B4(ACHRstat *arg0)
 {
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_moveTaskID) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_moveTaskID);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_moveTaskID) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_moveTaskID);
     }
-    if (X_func_001E7D7C(&D_007A3D80, arg0->m_unk3E0) != 0) {
-        X_func_001E7724(&D_007A3D80, arg0->m_unk3E0);
+    if (func_001E7D7C(&D_007A3D80, arg0->m_unk3E0) != 0) {
+        func_001E7724(&D_007A3D80, arg0->m_unk3E0);
     }
     arg0->m_moveTaskID = -1;
     arg0->m_unk3E0 = -1;
@@ -732,7 +732,7 @@ extern "C" void func_001DB1B8(ACHRstat *arg0, float fparg0)
     int off = 0x12540;
 
     arg0->m_unk418 = fparg0;
-    X_func_001333C0((char *)&D_006E9840 + off, arg0->m_chrID, fparg0);
+    func_001333C0((char *)&D_006E9840 + off, arg0->m_chrID, fparg0);
 }
 
 static inline GamUnqMan *gamSub22220_db1f0() { void *p = (void *)&D_007812C0; return (GamUnqMan *)((char *)p + 0x22220); }
@@ -834,7 +834,7 @@ extern "C" void func_001DB7CC(ObjStat *arg0, float *arg1)
     }
     int *secta = arg0->m_secta;
     if ((secta == 0) || (arg0->m_flg & 0x40)) {
-        func_001D8D28(arg0, X_func_001D8064(&D_007812C0, pos, secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2));
+        func_001D8D28(arg0, func_001D8064(&D_007812C0, pos, secta, (((unsigned int)arg0->m_oid >> 0x17) & 0x1F) == 2));
     }
 }
 
@@ -857,11 +857,11 @@ extern "C" int func_001DB8E8(GamMapObj *arg0, unsigned int arg1, int arg2)
 {
     GamTrgMapInfo *info;
 
-    if (X_func_001C6C28(&D_007812C0) != -1) {
+    if (func_001C6C28(&D_007812C0) != -1) {
         if (arg2 == -1) {
-            info = X_func_0017EA44(&D_00298EE0, X_func_001C6C28(&D_007812C0));
+            info = func_0017EA44(&D_00298EE0, func_001C6C28(&D_007812C0));
         } else {
-            info = X_func_0017EA44(&D_00298EE0, arg2);
+            info = func_0017EA44(&D_00298EE0, arg2);
         }
         if (info != 0) {
             switch (arg1) {
@@ -885,7 +885,7 @@ extern "C" float func_001DB9C4()
     float var_f0;
     GamTrgMapInfo *info;
 
-    info = X_func_0017EA44(&D_00298EE0, X_func_001C6C28(&D_007812C0));
+    info = func_0017EA44(&D_00298EE0, func_001C6C28(&D_007812C0));
     var_f0 = 0.0f;
     if (info != 0) {
         var_f0 = info->m_unk20;
@@ -898,7 +898,7 @@ extern "C" float func_001DBA00()
     float var_f0;
     GamTrgMapInfo *info;
 
-    info = X_func_0017EA44(&D_00298EE0, X_func_001C6C28(&D_007812C0));
+    info = func_0017EA44(&D_00298EE0, func_001C6C28(&D_007812C0));
     var_f0 = 0.0f;
     if (info != 0) {
         var_f0 = info->m_unk28;
@@ -912,13 +912,13 @@ extern "C" void func_001DBA3C(GamMapObj *arg0, unsigned int arg1, float *arg2, i
 
     switch (arg1) {
     case 0:
-        X_func_0017EBAC(&D_00298EE0, arg2, arg3, X_func_001C6C28(&D_007812C0));
+        func_0017EBAC(&D_00298EE0, arg2, arg3, func_001C6C28(&D_007812C0));
         return;
     case 1:
-        X_func_0017EB3C(&D_00298EE0, arg2, X_func_001C6C28(&D_007812C0), arg3);
+        func_0017EB3C(&D_00298EE0, arg2, func_001C6C28(&D_007812C0), arg3);
         return;
     case 2:
-        info = X_func_0017EA44(&D_00298EE0, X_func_001C6C28(&D_007812C0));
+        info = func_0017EA44(&D_00298EE0, func_001C6C28(&D_007812C0));
         arg2[0] = info->m_unk20;
         arg2[1] = 0.0f;
         arg2[2] = info->m_unk28;
@@ -999,7 +999,7 @@ INCLUDE_ASM("asm/nonmatchings/game/gamtrg", func_001DBC5C);
 
 extern "C" void func_001DBCF0(GamMapObj *arg0)
 {
-    GamTrgMapInfo *info = X_func_0017EA44(&D_00298EE0, X_func_001C6C28(&D_007812C0));
+    GamTrgMapInfo *info = func_0017EA44(&D_00298EE0, func_001C6C28(&D_007812C0));
     if (info == 0) {
         arg0->m_unk1D0 = 0;
         return;
@@ -1291,7 +1291,7 @@ extern "C" void func_001DD5E8(GamTrgMan *arg0, GamTrgElem *arg1, int arg2)
         arg1->m_flg |= 0x400000;
     }
     if (arg2 != 0) {
-        arg1->m_id = X_func_001C6FE0(&D_007812C0, 0, 0xD);
+        arg1->m_id = func_001C6FE0(&D_007812C0, 0, 0xD);
     }
     it = arg0->m_list0.begin();
     last = arg0->m_list0.end();
@@ -1303,7 +1303,7 @@ extern "C" void func_001DD5E8(GamTrgMan *arg0, GamTrgElem *arg1, int arg2)
     }
     arg0->m_list0.push_back(*arg1);
     if (arg1->m_flg & 0x01000000) {
-        X_func_001DE104(arg0, *arg1);
+        func_001DE104(arg0, *arg1);
     }
 }
 
@@ -1423,7 +1423,7 @@ extern "C" void func_001DDDBC(GamTrgMan *arg0, int arg1)
 extern "C" int func_001DDF48(GamTrgMan *arg0, float *arg1, unsigned short arg2)
 {
     GamDynPool<ObjStat *> list(8);
-    X_func_001D35AC(&D_007812C0, arg1, &list, 5, 0x8000, 0x04000001, 50.0f);
+    func_001D35AC(&D_007812C0, arg1, &list, 5, 0x8000, 0x04000001, 50.0f);
     if (list.size() != 0) {
         GamDynPool<ObjStat *>::iterator last = list.end();
         int count = 0;
@@ -1456,7 +1456,7 @@ extern "C" void func_001DE4E4(GamTrgMan *arg0)
         last = arg0->m_list0.end();
         while (it != last) {
             if ((*it).m_flg & 0x01000000) {
-                X_func_001DE104(arg0, *it);
+                func_001DE104(arg0, *it);
             }
             ++it;
         }
@@ -1505,7 +1505,7 @@ extern "C" void func_001DE6FC(GamTrgMan *arg0, int arg1, unsigned int arg2)
         }
         ++it;
     }
-    X_memset(&elem.m_data, 0, sizeof(elem.m_data));
+    memset(&elem.m_data, 0, sizeof(elem.m_data));
     elem.m_data.m_key = arg1;
     elem.m_data.m_vals[0] = (int)arg2;
     arg0->m_ftbPool->push_back(elem);
@@ -1558,7 +1558,7 @@ extern "C" void func_001DEAAC(GamTrgMan *arg0)
     float pos[4];
     int oid = D_007812C0.m_pc ? D_007812C0.m_pc->m_oid : 0;
 
-    X_func_001D05F4(&D_007812C0, oid, pos);
+    func_001D05F4(&D_007812C0, oid, pos);
     if (arg0->m_list1.size() != 0) {
         it = arg0->m_list1.begin();
         last = arg0->m_list1.end();
@@ -1567,7 +1567,7 @@ extern "C" void func_001DEAAC(GamTrgMan *arg0)
                 (*it).m_minX <= pos[0] && pos[0] <= (*it).m_maxX &&
                 (*it).m_minZ <= pos[2] && pos[2] <= (*it).m_maxZ &&
                 (*it).m_unk30 != 0 && (*it).m_unk34 != 0) {
-                X_func_002113DC(&D_007A4440, (*it).m_unk30, (*it).m_unk34, (*it).m_unk44, 2, 0, (*it).m_id, D_002FD640);
+                func_002113DC(&D_007A4440, (*it).m_unk30, (*it).m_unk34, (*it).m_unk44, 2, 0, (*it).m_id, D_002FD640);
                 return;
             }
             ++it;
@@ -1581,7 +1581,7 @@ extern "C" void func_001DEC14(GamTrgMan *arg0)
     GamList<GamTrgElem>::iterator last;
     float pos[4];
     int oid = D_007812C0.m_pc ? D_007812C0.m_pc->m_oid : 0;
-    X_func_001D05F4(&D_007812C0, oid, pos);
+    func_001D05F4(&D_007812C0, oid, pos);
     if (arg0->m_list1.size() != 0) {
         it = arg0->m_list1.begin();
         last = arg0->m_list1.end();
@@ -1590,7 +1590,7 @@ extern "C" void func_001DEC14(GamTrgMan *arg0)
                 (*it).m_minX <= pos[0] && pos[0] <= (*it).m_maxX &&
                 (*it).m_minZ <= pos[2] && pos[2] <= (*it).m_maxZ &&
                 (*it).m_unk30 != 0 && (*it).m_unk34 != 0) {
-                X_func_001E0C2C(arg0, 2, (*it).m_id, 0x10000000);
+                func_001E0C2C(arg0, 2, (*it).m_id, 0x10000000);
                 return;
             }
             ++it;
@@ -1615,7 +1615,7 @@ extern "C" int func_001DED70(GamTrgMan *arg0, int arg1, int *arg2)
     if ((unsigned int)(Xii_func_00118FEC__9MagSystem(ms) - 5) >= 3U) {
         return 0;
     }
-    if (X_func_001E7D7C(&D_007A3D80, D_007812C0.m_itemUseTaskID) != 0) {
+    if (func_001E7D7C(&D_007A3D80, D_007812C0.m_itemUseTaskID) != 0) {
         return 0;
     }
     BedPad_ded70 *pad = *(BedPad_ded70 **)(ms + 0x97A40);

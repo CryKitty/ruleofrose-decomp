@@ -78,35 +78,35 @@ extern BdlMagSystem *g_magSystem asm("_9MagSystem$m_current_system");
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
+extern "C" int func_0010423C(int, int);
 extern "C" float X_func_0010A650(void *) asm("func_0010A650__8DogActor");
 extern "C" int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
-extern "C" int X_func_00144244(void) asm("func_00144244");
+extern "C" int func_00144244(void);
 extern "C" int X_func_0014B8C0(BdlMain *) asm("func_0014B8C0");
 extern "C" int X_func_0014B8D4(BdlMain *) asm("func_0014B8D4");
 extern "C" int X_func_0014B8E8(BdlMain *) asm("func_0014B8E8");
-extern "C" int X_func_0014B910(BdlMain *) asm("func_0014B910");
+extern "C" int func_0014B910(BdlMain *);
 extern "C" void func_0014BE48(BdlOutWalk *, int);
 extern "C" void func_0014BED0(BdlOutWalk *, int);
 extern "C" int func_0014C0A4(BdlOutStared *, float *, float);
-extern "C" int X_func_00165734(...) asm("func_00165734");
-extern "C" int X_func_00165794(...) asm("func_00165794");
-extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
-extern "C" int X_func_00166B74(EmyOut *, void *) asm("func_00166B74");
-extern "C" int X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" int X_func_001679B4(EmyOut *, int, int, float, float) asm("func_001679B4");
-extern "C" int X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
-extern "C" int X_func_001693EC(EmyOut *, int, int, int) asm("func_001693EC");
-extern "C" int X_func_0016947C(EmyOut *) asm("func_0016947C");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_00169BAC(float, float, int, void *, void *) asm("func_00169BAC");
-extern "C" int X_func_0016A7AC(void *) asm("func_0016A7AC");
-extern "C" int X_func_001DA228(void *, int, void *) asm("func_001DA228");
-extern "C" int X_func_001F13A8(int, int, int, int, float, float, float) asm("func_001F13A8");
-extern "C" int X_func_001F603C(int, int, int, int, float, float, int) asm("func_001F603C");
+extern "C" int func_00165734(...);
+extern "C" int func_00165794(...);
+extern "C" int func_00166AD0(...);
+extern "C" int func_00166B74(EmyOut *, void *);
+extern "C" int func_00166DA4(EmyOut *, int);
+extern "C" int func_00166F50(EmyOut *, int, float);
+extern "C" int func_001679B4(EmyOut *, int, int, float, float);
+extern "C" int func_001680A0(EmyOut *, int, int);
+extern "C" int func_001693EC(EmyOut *, int, int, int);
+extern "C" int func_0016947C(EmyOut *);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_00169BAC(float, float, int, void *, void *);
+extern "C" int func_0016A7AC(void *);
+extern "C" int func_001DA228(void *, int, void *);
+extern "C" int func_001F13A8(int, int, int, int, float, float, float);
+extern "C" int func_001F603C(int, int, int, int, float, float, int);
 extern "C" int X_func_00202F10(void *) asm("func_00202F10");
-extern "C" float X_func_0026CB00(float, float) asm("func_0026CB00");
+extern "C" float func_0026CB00(float, float);
 
 extern int D_006E9840;
 extern BdlActorPtr *D_007A3350;
@@ -194,7 +194,7 @@ extern "C" void BdlMain__vfunc_04(BdlMain *self)
         } else if (self->m_unk210 && (self->m_flags30 & 1)) {
             self->m_nextState = 2;
         } else {
-            int result = X_func_0014B910(self);
+            int result = func_0014B910(self);
             if (self->m_unk204) {
                 if (!result) {
                     self->m_unk204 = 0;
@@ -232,7 +232,7 @@ extern "C" void BdlMain__vfunc_05(BdlMain *self)
         brain->m_state = next;
         self->m_stateChanged = 1;
     } else if (self->m_nextState != -1) {
-        int next = X_func_0016968C(self->m_brain, self->m_nextState);
+        int next = func_0016968C(self->m_brain, self->m_nextState);
         self->m_unk205 = 0;
         self->m_unk204 = 0;
         if (next != 0) {
@@ -301,12 +301,12 @@ extern "C" int BdlMain__vfunc_02(BdlMain *self)
 
 extern "C" int func_0014B8C0(void)
 {
-    return X_func_00165734();
+    return func_00165734();
 }
 
 extern "C" int func_0014B8D4(void)
 {
-    return X_func_00165794();
+    return func_00165794();
 }
 
 extern "C" int func_0014B8E8(void)
@@ -319,9 +319,9 @@ extern "C" int func_0014B910(BdlMain *self)
     float dist = 0.0f;
     void *obj;
 
-    X_func_001DA228(self->m_objStat, 0x5F, &dist);
+    func_001DA228(self->m_objStat, 0x5F, &dist);
     obj = (D_007A3350 != 0) ? D_007A3350->m_objStat100 : 0;
-    return X_func_00169BAC(dist, 3.1415926218032837f, 1, obj, self->m_objStat);
+    return func_00169BAC(dist, 3.1415926218032837f, 1, obj, self->m_objStat);
 }
 
 extern "C" void BdlOutWalk__vfunc_02(BdlOutWalk *self)
@@ -390,11 +390,11 @@ INCLUDE_ASM("asm/nonmatchings/unk/BdlMain", func_0014BAF8);
 extern "C" void func_0014BDBC(BdlOutWalk *self, int arg1)
 {
     if (arg1 < 0x56) {
-        int r = X_func_0010423C(1, 0x64);
+        int r = func_0010423C(1, 0x64);
         func_0014BE48(self, (r < 0x1F) ? 1 : ((r < 0x3D) ? 0x1C : 0x1D));
         return func_0014BED0(self, 2);
     }
-    X_func_001680A0(self, 0x14, 0);
+    func_001680A0(self, 0x14, 0);
     func_0014BED0(self, 3);
 }
 
@@ -408,12 +408,12 @@ extern "C" void func_0014BE48(BdlOutWalk *self, int anim)
     } else {
         v = 0.016666666f;
     }
-    X_func_001F603C(self->m_unk00, anim, -1, 0x100, v, 32769.0f, 1);
+    func_001F603C(self->m_unk00, anim, -1, 0x100, v, 32769.0f, 1);
 }
 
 extern "C" void BdlOutWalk__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void func_0014BED0(BdlOutWalk *self, int state)
@@ -440,37 +440,37 @@ extern "C" int BdlOutStared__vfunc_03(BdlOutStared *self)
     switch (self->m_unk04) {
         case 0:
             if (func_0014C0A4(self, &ang, 0.52359876f) == 0) {
-                X_func_001F13A8(self->m_unk00, (ang >= 0.0f) ? 9 : 8, 0, 1, ang, 1.5f, 32769.0f);
+                func_001F13A8(self->m_unk00, (ang >= 0.0f) ? 9 : 8, 0, 1, ang, 1.5f, 32769.0f);
                 self->m_unk04 = 1;
             } else {
-                X_func_001680A0(self, 0x17, 0x100);
+                func_001680A0(self, 0x17, 0x100);
                 self->m_unk04 = 2;
             }
             break;
         case 1:
-            if (X_func_00144244() == 0) {
+            if (func_00144244() == 0) {
                 return 6;
             }
             if (self->m_unk24 != 0) {
-                X_func_001680A0(self, 0x17, 0x100);
+                func_001680A0(self, 0x17, 0x100);
                 self->m_unk04 = 2;
             }
             break;
         case 2:
-            if (X_func_00144244() != 0) {
+            if (func_00144244() != 0) {
                 return -1;
             }
             self->m_unk38 = 0;
             self->m_unk04 = 3;
             break;
         case 3:
-            X_func_001693EC(self, 8, 0x18, 9);
-            if (X_func_00144244() != 0) {
+            func_001693EC(self, 8, 0x18, 9);
+            if (func_00144244() != 0) {
                 self->m_unk04 = 0;
                 break;
             }
             if (++self->m_unk38 >= 0x3C) {
-                X_func_0016947C(self);
+                func_0016947C(self);
                 return 6;
             }
             break;
@@ -480,7 +480,7 @@ extern "C" int BdlOutStared__vfunc_03(BdlOutStared *self)
 
 extern "C" void BdlOutStared__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" int func_0014C0A4(BdlOutStared *self, float *outAngle, float limit)
@@ -491,10 +491,10 @@ extern "C" int func_0014C0A4(BdlOutStared *self, float *outAngle, float limit)
     float ang;
     float half;
 
-    X_func_00166B74(self, posA);
-    X_func_0016A7AC(posB);
+    func_00166B74(self, posA);
+    func_0016A7AC(posB);
     yaw = X_func_0010A650(&g_magSystem->m_actors[((EmyObjStatView *)self->m_unk08)->m_actorId]);
-    ang = X_func_0026CB00(posB[0] - posA[0], posB[2] - posA[2]) - yaw;
+    ang = func_0026CB00(posB[0] - posA[0], posB[2] - posA[2]) - yaw;
     if (ang < -3.14159265358979323846) {
         ang += 6.28318530717958647692;
     }
@@ -516,14 +516,14 @@ extern "C" int func_0014C0A4(BdlOutStared *self, float *outAngle, float limit)
 
 extern "C" void BdlOutSearch__vfunc_02(BdlOutSearch *self)
 {
-    X_func_00166DA4(self, 0x64);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    func_00166DA4(self, 0x64);
+    func_00166F50(self, self->m_unk14, 10.0f);
 }
 
 extern "C" int BdlOutSearch__vfunc_03(BdlOutSearch *self)
 {
     int next;
-    int result = X_func_001679B4(self, self->m_unk14, 0, 300.0f, 3.141592562198639f);
+    int result = func_001679B4(self, self->m_unk14, 0, 300.0f, 3.141592562198639f);
     switch (result) {
         case 0:
             next = -1;
@@ -546,7 +546,7 @@ extern "C" int BdlOutSearch__vfunc_03(BdlOutSearch *self)
 
 extern "C" void BdlOutSearch__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/BdlMain", D_002EF670);

@@ -2,12 +2,12 @@
 #include "sdk/math.h"
 #include "sdk/stddef.h"
 #include "emy/emy.h"
-extern "C" float X_func_001D4A3C_16A424(void *, unsigned int, int) asm("func_001D4A3C");
-extern "C" int X_func_00169A98_16A424(const float *, const float *, float) asm("func_00169A98");
+extern "C" float func_001D4A3C(void *, unsigned int, int);
+extern "C" int func_00169A98(const float *, const float *, float);
 extern "C" void X_ror_assert_16A594(const char *, int, const char *) asm("ror_assert");
-extern "C" void X_func_001D05F4_16A594(void *, unsigned int, float *) asm("func_001D05F4");
-extern "C" int X_func_001CBE38_16A594(void *, unsigned int) throw() asm("func_001CBE38");
-extern "C" int X_func_0022B3D8_16A594(void *, const char *) throw() asm("func_0022B3D8");
+extern "C" void func_001D05F4(void *, unsigned int, float *);
+extern "C" int func_001CBE38(void *, unsigned int) throw();
+extern "C" int func_0022B3D8(void *, const char *) throw();
 extern char D_002F1E10[];
 extern char D_002F1E20[];
 extern char D_002F1E30[];
@@ -39,10 +39,10 @@ struct DogActorStub_16A594 : public DogEntityStub_16A594 {
     int getNodeIndexByName(const char *p) {
         if (!m_i3r_root) X_ror_assert_16A594(D_002F1E10, 0x131, D_002F1E20);
         if (!p) X_ror_assert_16A594(D_002F1E10, 0x131, D_002F1E30);
-        return X_func_0022B3D8_16A594(m_i3r_root, p);
+        return func_0022B3D8(m_i3r_root, p);
     } // getNodeIndexByName
 }; // DogActorStub_16A594
-extern DogActorStub_16A594 D_006FE6A0_16A594[] asm("D_006FE6A0");
+extern DogActorStub_16A594 D_006FE6A0[];
 struct MagSceneStub_169F94 {
     unsigned char m_pad00[0x2920];
     DogActorStub_16A594 m_actors[128];
@@ -73,18 +73,18 @@ struct S_16957C {
 extern "C" int X_func_0025B890(...) asm("sceVu0SubVector");
 extern "C" int Xii_func_00169A14(int) asm("func_00169A14");
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_0010423C(...) asm("func_0010423C");
+extern "C" int func_0010423C(...);
 extern "C" int X_func_001694CC(...) asm("func_001694CC");
 extern "C" int X_func_00169604(...) asm("func_00169604");
-extern "C" int X_func_00180CA8(...) asm("func_00180CA8");
-extern "C" int X_func_00180EA8(...) asm("func_00180EA8");
+extern "C" int func_00180CA8(...);
+extern "C" int func_00180EA8(...);
 extern "C" int X_func_001D7F48(...) asm("func_001D7F48");
 extern "C" int X_func_001D81C4(...) asm("func_001D81C4");
 extern "C" int X_func_001D859C(...) asm("func_001D859C");
-extern "C" void Xiii_func_00166B74(int, int) asm("func_00166B74");
-extern "C" int Xiii_func_001665B8(int, int) asm("func_001665B8");
-extern "C" int Xiiiiii_func_001E4EBC(int, int, int, int, int) asm("func_001E4EBC");
-extern "C" int X_func_001D8778(...) asm("func_001D8778");
+extern "C" void func_00166B74(int, int);
+extern "C" int func_001665B8(int, int);
+extern "C" int func_001E4EBC(int, int, int, int, int);
+extern "C" int func_001D8778(...);
 extern "C" int X_memset(...) asm("memset");
 extern int D_007812C0;
 extern int D_007B2580;
@@ -111,13 +111,13 @@ extern "C" int func_001693EC(int arg0, int arg1, int arg2, int arg3)
         temp_v0_2 = (*(int *)(int *)((char *)(arg0) + 0x30)) - 1;
         (*(int *)(int *)((char *)(arg0) + 0x30)) = temp_v0_2;
         if (temp_v0_2 < 0) {
-            (*(int *)(int *)((char *)(arg0) + 0x30)) = X_func_0010423C(arg1, arg2);
+            (*(int *)(int *)((char *)(arg0) + 0x30)) = func_0010423C(arg1, arg2);
             (*(int *)(int *)((char *)(arg0) + 0x2C)) = X_func_001694CC(arg0, arg3);
             return 1;
         }
         goto block_5;
     }
-    temp_v0_3 = X_func_00180CA8((int)&D_007B2580, temp_v0);
+    temp_v0_3 = func_00180CA8((int)&D_007B2580, temp_v0);
     if (temp_v0_3 == -1) {
         (*(int *)(int *)((char *)(arg0) + 0x2C)) = temp_v0_3;
     }
@@ -128,9 +128,9 @@ block_5:
 
 extern "C" void func_0016947C(int arg0)
 {
-    X_func_00180EA8((int)&D_007B2580, (*(int *)(int *)((char *)(arg0) + 0x2C)));
+    func_00180EA8((int)&D_007B2580, (*(int *)(int *)((char *)(arg0) + 0x2C)));
     (*(int *)(int *)((char *)(arg0) + 0x2C)) = -1;
-    (*(int *)(int *)((char *)(arg0) + 0x30)) = X_func_0010423C(8, 0x18);
+    (*(int *)(int *)((char *)(arg0) + 0x30)) = func_0010423C(8, 0x18);
 }
 
 
@@ -144,11 +144,11 @@ static inline char *getSnd(void *g) { return (char *)g + 0x18E00; }
 extern "C" int func_001694CC(int arg0, int arg1)
 {
     struct { int w[4]; } stack;
-    Xiii_func_00166B74(arg0, (int)&stack);
+    func_00166B74(arg0, (int)&stack);
     int v = *(int *)(arg0 + 0xC);
     stack.w[3] = 0;
-    int oid = Xiii_func_001665B8(v, arg1);
-    return Xiiiiii_func_001E4EBC((int)getSnd(&D_007812C0), oid, 0, (int)&stack, 0);
+    int oid = func_001665B8(v, arg1);
+    return func_001E4EBC((int)getSnd(&D_007812C0), oid, 0, (int)&stack, 0);
 }
 
 extern "C" void func_00169538(int arg0, int arg1)
@@ -205,7 +205,7 @@ extern "C" int func_0016968C(int arg0, int arg1)
         *(int *)(arg0 + 0xA4) = 0;
         return v;
     }
-    v = X_func_001D8778(v, arg1);
+    v = func_001D8778(v, arg1);
     if (v != 0)
         *(int *)(arg0 + 0xA4) = v;
     return v;
@@ -221,7 +221,7 @@ extern "C" int func_001696FC(int arg0, int arg1)
         *(int *)(arg0 + 0xA4) = 0;
         return v;
     }
-    return X_func_001D8778(v, arg1);
+    return func_001D8778(v, arg1);
 }
 
 extern "C" int func_0016976C(int arg0, int arg1)
@@ -248,14 +248,14 @@ INCLUDE_RODATA("asm/nonmatchings/unk/001693A4", D_002F1DF0);
 extern "C" int func_00169810(unsigned int arg0, unsigned int arg1)
 {
     if (func_001D046C(&D_007812C0, arg1) != 0) {
-        int idx1 = X_func_001CBE38_16A594(&D_007812C0, arg1);
+        int idx1 = func_001CBE38(&D_007812C0, arg1);
         void *obj = func_001D2BA8(&D_007812C0, arg1);
         if (obj != 0 && func_001D1720(&D_007812C0, arg1, 0x04000000) == 0) {
             float vec[4];
             vec[0] = vec[1] = vec[2] = vec[3] = 0.0f;
             func_001DB520(obj, 5, vec);
             func_001DB520(obj, 6, vec);
-            int idx0 = X_func_001CBE38_16A594(&D_007812C0, arg0);
+            int idx0 = func_001CBE38(&D_007812C0, arg0);
             const char *bone = "p_hn_r";
             unsigned int actorAddr = idx0 * sizeof(DogActorStub_16A594) + (unsigned int)&D_006FBD80;
             actorAddr += offsetof(MagSceneStub_169F94, m_actors);
@@ -333,17 +333,17 @@ extern "C" int func_00169F94(unsigned int arg0, int arg1, unsigned int arg2, flo
         return 0;
     }
     const char *bone = D_002F1E38;
-    int idx = X_func_001CBE38_16A594(&D_007812C0, arg2);
-    DogActorStub_16A594 *actor = &D_006FE6A0_16A594[idx];
+    int idx = func_001CBE38(&D_007812C0, arg2);
+    DogActorStub_16A594 *actor = &D_006FE6A0[idx];
     int node = actor->getNodeIndexByName(bone);
     actor->vfunc17(mat, node);
     pos2[0] = mat[3][0];
     pos2[1] = mat[3][1];
     pos2[2] = mat[3][2];
-    fparg0 += X_func_001D4A3C_16A424(&D_007812C0, arg2, 0);
+    fparg0 += func_001D4A3C(&D_007812C0, arg2, 0);
     for (int i = 0; i < arg1; i++) {
         const char *name = D_00298DE8[i];
-        int idx0 = X_func_001CBE38_16A594(&D_007812C0, arg0);
+        int idx0 = func_001CBE38(&D_007812C0, arg0);
         int off = idx0 * (int)sizeof(DogActorStub_16A594);
         DogActorStub_16A594 *actor0 = &D_006FBD80.m_actors[0];
         actor0 = (DogActorStub_16A594 *)((char *)actor0 + off);
@@ -373,17 +373,17 @@ extern "C" int func_0016A1DC(unsigned int arg0, int arg1, unsigned int arg2, flo
         return 0;
     }
     const char *bone = D_002F1E38;
-    int idx = X_func_001CBE38_16A594(&D_007812C0, arg2);
-    DogActorStub_16A594 *actor = &D_006FE6A0_16A594[idx];
+    int idx = func_001CBE38(&D_007812C0, arg2);
+    DogActorStub_16A594 *actor = &D_006FE6A0[idx];
     int node = actor->getNodeIndexByName(bone);
     actor->vfunc17(mat, node);
     pos2[0] = mat[3][0];
     pos2[1] = mat[3][1];
     pos2[2] = mat[3][2];
-    fparg0 += X_func_001D4A3C_16A424(&D_007812C0, arg2, 0);
+    fparg0 += func_001D4A3C(&D_007812C0, arg2, 0);
     for (int i = 0; i < arg1; i++) {
         const char *name = D_00298DE8[i];
-        int idx0 = X_func_001CBE38_16A594(&D_007812C0, arg0);
+        int idx0 = func_001CBE38(&D_007812C0, arg0);
         unsigned int actorBase = idx0 * sizeof(DogActorStub_16A594) + (unsigned int)&D_006FBD80;
         actorBase += offsetof(MagSceneStub_169F94, m_actors);
         DogActorStub_16A594 *actor0 = (DogActorStub_16A594 *)actorBase;
@@ -392,7 +392,7 @@ extern "C" int func_0016A1DC(unsigned int arg0, int arg1, unsigned int arg2, flo
         pos1[0] = mat[3][0];
         pos1[1] = mat[3][1];
         pos1[2] = mat[3][2];
-        if (X_func_00169A98_16A424(pos1, pos2, fparg0) != 0) {
+        if (func_00169A98(pos1, pos2, fparg0) != 0) {
             return 1;
         }
     }
@@ -408,8 +408,8 @@ extern "C" int func_0016A424(float (*arg0)[3], int arg1, unsigned int arg2, floa
         return 0;
     }
     const char *bone = D_002F1E38;
-    int idx = X_func_001CBE38_16A594(&D_007812C0, arg2);
-    DogActorStub_16A594 *actor = &D_006FE6A0_16A594[idx];
+    int idx = func_001CBE38(&D_007812C0, arg2);
+    DogActorStub_16A594 *actor = &D_006FE6A0[idx];
     int node = actor->getNodeIndexByName(bone);
     float pos[4];
     float mat[4][4];
@@ -417,9 +417,9 @@ extern "C" int func_0016A424(float (*arg0)[3], int arg1, unsigned int arg2, floa
     pos[0] = mat[3][0];
     pos[1] = mat[3][1];
     pos[2] = mat[3][2];
-    fparg0 += X_func_001D4A3C_16A424(&D_007812C0, arg2, 0);
+    fparg0 += func_001D4A3C(&D_007812C0, arg2, 0);
     for (int i = 0; i < arg1; i++) {
-        if (X_func_00169A98_16A424(arg0[i], pos, fparg0) != 0) {
+        if (func_00169A98(arg0[i], pos, fparg0) != 0) {
             return 1;
         }
     }
@@ -429,11 +429,11 @@ extern "C" int func_0016A424(float (*arg0)[3], int arg1, unsigned int arg2, floa
 extern "C" void func_0016A594(unsigned int arg0, float *arg1)
 {
     int type = (arg0 >> 28) & 3;
-    X_func_001D05F4_16A594(&D_007812C0, arg0, arg1);
+    func_001D05F4(&D_007812C0, arg0, arg1);
     if (type == 1) {
         const char *bone = D_002F1E38;
-        int idx = X_func_001CBE38_16A594(&D_007812C0, arg0);
-        DogActorStub_16A594 *actor = &D_006FE6A0_16A594[idx];
+        int idx = func_001CBE38(&D_007812C0, arg0);
+        DogActorStub_16A594 *actor = &D_006FE6A0[idx];
         int node = actor->getNodeIndexByName(bone);
         float pos[4];
         float mat[4][4];
@@ -517,8 +517,8 @@ extern "C" void func_0016A7AC(float *arg0)
 {
     int oid = D_007812C0_16A7AC.getOid();
     const char *bone = D_002F1E38;
-    int idx = X_func_001CBE38_16A594(&D_007812C0_16A7AC, oid);
-    DogActorStub_16A594 *actor = &D_006FE6A0_16A594[idx];
+    int idx = func_001CBE38(&D_007812C0_16A7AC, oid);
+    DogActorStub_16A594 *actor = &D_006FE6A0[idx];
     int node = actor->getNodeIndexByName(bone);
     float mat[4][4];
     actor->vfunc17(mat, node);

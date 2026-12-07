@@ -37,30 +37,30 @@ struct DwfAtkFarParam {
 extern void *D_007B205C;
 extern int D_007B2580;
 
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
-extern "C" float X_func_001044B8(float, float) asm("func_001044B8");
-extern "C" void X_func_00160D94(DwfOutWin *) asm("func_00160D94");
-extern "C" void X_func_00160E44(DwfOutWin *) asm("func_00160E44");
-extern "C" void X_func_0016649C(EmyMain *, int) asm("func_0016649C");
-extern "C" void X_func_00166AD0_v(...) asm("func_00166AD0");
-extern "C" void X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" void X_func_00166EB4(EmyOut *, int) asm("func_00166EB4");
-extern "C" void X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" void X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
-extern "C" void X_func_001687BC(EmyOut *, int, int) asm("func_001687BC");
-extern "C" int X_func_001694CC(EmyOut *, int) asm("func_001694CC");
-extern "C" void X_func_00180EEC(void *, int, int) asm("func_00180EEC");
-extern "C" void X_func_001DA228(void *, int, int *) asm("func_001DA228");
-extern "C" void X_func_001F9D90(int, DwfAtkFarParam *) asm("func_001F9D90");
-extern "C" void X_func_00202F10(void *) asm("func_00202F10");
+extern "C" int func_0010423C(int, int);
+extern "C" float func_001044B8(float, float);
+extern "C" void func_00160D94(DwfOutWin *);
+extern "C" void func_00160E44(DwfOutWin *);
+extern "C" void func_0016649C(EmyMain *, int);
+extern "C" void func_00166AD0(...);
+extern "C" void func_00166DA4(EmyOut *, int);
+extern "C" void func_00166EB4(EmyOut *, int);
+extern "C" void func_00166F50(EmyOut *, int, float);
+extern "C" void func_001680A0(EmyOut *, int, int);
+extern "C" void func_001687BC(EmyOut *, int, int);
+extern "C" int func_001694CC(EmyOut *, int);
+extern "C" void func_00180EEC(void *, int, int);
+extern "C" void func_001DA228(void *, int, int *);
+extern "C" void func_001F9D90(int, DwfAtkFarParam *);
+extern "C" void func_00202F10(void *);
 
 #ifdef NON_MATCHING
 extern "C" void DwfOutAtkFar__vfunc_02(DwfOutAtkFar *self)
 {
     int val;
-    self->m_unk38 = X_func_0010423C(0x5A, 0x96);
-    X_func_00166EB4(self, 0x64);
-    X_func_001DA228((void *)self->m_unk08, 0x67, &val);
+    self->m_unk38 = func_0010423C(0x5A, 0x96);
+    func_00166EB4(self, 0x64);
+    func_001DA228((void *)self->m_unk08, 0x67, &val);
     int f = *(int *)((char *)self->m_unk08 + 0x3EC);
     int b1 = f & 0x10;
     int b0 = f & 8;
@@ -68,7 +68,7 @@ extern "C" void DwfOutAtkFar__vfunc_02(DwfOutAtkFar *self)
         self->m_unk04 = 3;
     } else if (val != 0) {
         self->m_unk04 = 0;
-        X_func_00166F50(self, self->m_unk14, 150.0f);
+        func_00166F50(self, self->m_unk14, 150.0f);
     } else {
         self->m_unk04 = 3;
     }
@@ -81,13 +81,13 @@ INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", DwfOutAtkFar__vfunc_03);
 
 extern "C" void DwfOutAtkFar__vfunc_04()
 {
-    X_func_00166AD0_v();
+    func_00166AD0();
 }
 
 extern "C" void func_00160998(DwfOutAtkFar *self, int *outState)
 {
     int val;
-    X_func_001DA228((void *)self->m_unk08, 0x67, &val);
+    func_001DA228((void *)self->m_unk08, 0x67, &val);
     if (val != 0) {
         DwfAtkFarParam arg;
         self->m_unk04 = 1;
@@ -95,9 +95,9 @@ extern "C" void func_00160998(DwfOutAtkFar *self, int *outState)
         arg.m_unk08 = 0x15;
         arg.m_dist = 20.0f;
         arg.m_target = self->m_unk14;
-        X_func_0016649C(self->m_owner, 0);
-        X_func_001F9D90(self->m_unk00, &arg);
-        X_func_001694CC(self, 0xB);
+        func_0016649C(self->m_owner, 0);
+        func_001F9D90(self->m_unk00, &arg);
+        func_001694CC(self, 0xB);
     } else {
         *outState = 0x16;
     }
@@ -123,7 +123,7 @@ extern "C" void DwfOutStared__vfunc_02(DwfOutStared *self)
     self->m_unk04 = 0;
     self->m_unk38 = 0;
     self->m_unk44 = 0;
-    int idx = X_func_0010423C(0, 2);
+    int idx = func_0010423C(0, 2);
     self->m_unk30 = 0;
     self->m_unk3A = D_002F1068[idx];
 }
@@ -156,19 +156,19 @@ extern "C" int DwfOutStared__vfunc_03(DwfOutStared *self)
             }
             if (self->m_unk3C == 2) {
                 int id;
-                X_func_001DA228(achr, 0x67, &id);
+                func_001DA228(achr, 0x67, &id);
                 if (func_001CBEDC(&D_007812C0, id) == 0xA2E) {
                     motion = 0x50;
                     goto play;
                 }
             }
-            if (X_func_0010423C(0, 0x63) < 0x1E) {
+            if (func_0010423C(0, 0x63) < 0x1E) {
                 motion = 0x25;
             } else {
                 motion = self->m_unk40;
             }
         play:
-            X_func_001687BC(self, motion, 0x100);
+            func_001687BC(self, motion, 0x100);
             self->m_unk04 = 1;
         }
         break;
@@ -201,32 +201,32 @@ INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", DwfOutStared__vfunc_03);
 
 extern "C" void DwfOutStared__vfunc_04()
 {
-    X_func_00166AD0_v();
+    func_00166AD0();
 }
 
 extern "C" void DwfOutWin__vfunc_02(DwfOutWin *self)
 {
     if (*(int *)((char *)D_007B205C + 0x5CC) != 0) {
-        X_func_001687BC(self, 0x44, 0);
-        X_func_00166EB4(self, 0x64);
+        func_001687BC(self, 0x44, 0);
+        func_00166EB4(self, 0x64);
         self->m_unk38 = 0;
         return;
     }
     if ((unsigned int)self->m_unk10 >= 2U) {
-        X_func_00166DA4(self, 0x64);
+        func_00166DA4(self, 0x64);
     }
-    float dist = X_func_001044B8(100.0f, 200.0f);
+    float dist = func_001044B8(100.0f, 200.0f);
     self->m_unk3C = dist;
-    X_func_00166F50(self, self->m_unk14, dist);
+    func_00166F50(self, self->m_unk14, dist);
     self->m_unk04 = 0;
 }
 
 extern "C" int DwfOutWin__vfunc_03(DwfOutWin *self)
 {
     if (*(int *)((char *)D_007B205C + 0x5CC) != 0) {
-        X_func_00160E44(self);
+        func_00160E44(self);
     } else {
-        X_func_00160D94(self);
+        func_00160D94(self);
     }
     return -1;
 }
@@ -234,7 +234,7 @@ extern "C" int DwfOutWin__vfunc_03(DwfOutWin *self)
 extern "C" void func_00160D94(DwfOutWin *self)
 {
     if (self->m_unk04 == 0 && self->m_unk24 != 0) {
-        X_func_00202F10(self->m_owner->m_unk1F0);
+        func_00202F10(self->m_owner->m_unk1F0);
         register EmyOut *receiver PS2_REG("$4") = self;
         char *obj = (char *)self->m_unk08;
         register int animFlags PS2_REG("$6") = 0x100;
@@ -246,12 +246,12 @@ extern "C" void func_00160D94(DwfOutWin *self)
         } while (0);
         int b0 = f & 8;
         if (b0 && b1) {
-            X_func_001687BC(receiver, 0xA, animFlags);
+            func_001687BC(receiver, 0xA, animFlags);
         } else {
-            X_func_001687BC(receiver, 0x15, animFlags);
-            int snd = X_func_001694CC(self, 0xD);
+            func_001687BC(receiver, 0x15, animFlags);
+            int snd = func_001694CC(self, 0xD);
             self->m_unk2C = snd;
-            X_func_00180EEC(&D_007B2580, snd, 1);
+            func_00180EEC(&D_007B2580, snd, 1);
         }
         self->m_unk04 = 1;
     }
@@ -261,7 +261,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", func_00160E44);
 
 extern "C" void DwfOutWin__vfunc_04()
 {
-    X_func_00166AD0_v();
+    func_00166AD0();
 }
 
 #ifdef NON_MATCHING
@@ -284,7 +284,7 @@ extern "C" void DwfOutParts__vfunc_02(EmyOut *self)
         }
     }
     self->m_unk04 = 0;
-    X_func_001687BC(self, motion, 0);
+    func_001687BC(self, motion, 0);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/unk/DwfOutAtkFar", DwfOutParts__vfunc_02);
@@ -297,13 +297,13 @@ extern "C" int DwfOutParts__vfunc_03()
 
 extern "C" void DwfOutParts__vfunc_04()
 {
-    X_func_00166AD0_v();
+    func_00166AD0();
 }
 
 extern "C" void DwfOutTest__vfunc_02(EmyOut *self)
 {
     self->m_unk04 = 0;
-    X_func_001680A0(self, 6, 0);
+    func_001680A0(self, 6, 0);
 }
 
 extern "C" int DwfOutTest__vfunc_03()

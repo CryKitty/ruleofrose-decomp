@@ -50,28 +50,28 @@ extern int vtbl_PigMain asm("_vt$7PigMain");
 
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_00165734(...) asm("func_00165734");
-extern "C" int X_func_00165794(PigMain *) asm("func_00165794");
-extern "C" int X_func_00165A68(PigMain *) asm("func_00165A68");
-extern "C" int X_func_00165AA8(PigMain *) asm("func_00165AA8");
-extern "C" int X_func_00165D38(PigMain *) asm("func_00165D38");
-extern "C" int X_func_00165D7C(PigMain *) asm("func_00165D7C");
-extern "C" int X_func_00166004(PigMain *) asm("func_00166004");
-extern "C" int X_func_00166048(PigMain *) asm("func_00166048");
-extern "C" int X_func_00166108(PigMain *) asm("func_00166108");
-extern "C" int X_func_00166128(PigMain *) asm("func_00166128");
-extern "C" int X_func_00166178(PigMain *) asm("func_00166178");
-extern "C" int X_func_00166198(PigMain *) asm("func_00166198");
-extern "C" int X_func_00166AD0(...) asm("func_00166AD0");
-extern "C" int X_func_00166EB4(void *, int) asm("func_00166EB4");
-extern "C" int X_func_00166F50(void *, int, float) asm("func_00166F50");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_001696FC(void *, int) asm("func_001696FC");
+extern "C" int func_00165734(...);
+extern "C" int func_00165794(PigMain *);
+extern "C" int func_00165A68(PigMain *);
+extern "C" int func_00165AA8(PigMain *);
+extern "C" int func_00165D38(PigMain *);
+extern "C" int func_00165D7C(PigMain *);
+extern "C" int func_00166004(PigMain *);
+extern "C" int func_00166048(PigMain *);
+extern "C" int func_00166108(PigMain *);
+extern "C" int func_00166128(PigMain *);
+extern "C" int func_00166178(PigMain *);
+extern "C" int func_00166198(PigMain *);
+extern "C" int func_00166AD0(...);
+extern "C" int func_00166EB4(void *, int);
+extern "C" int func_00166F50(void *, int, float);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_001696FC(void *, int);
 extern "C" void func_001680A0(void *, int, int);
 
 static inline int PigCheckBlocked(PigMain *self, int idx)
 {
-    int next = X_func_001696FC(self->m_brain, idx);
+    int next = func_001696FC(self->m_brain, idx);
     if (next == 0xB && self->m_unk268 == 0) {
         return 1;
     }
@@ -111,7 +111,7 @@ extern "C" void PigMain__vfunc_05(PigMain *self)
         next = self->m_nextState;
         if (next != -1) {
             self->m_flags30 = 0;
-            res = X_func_0016968C(self->m_brain, next);
+            res = func_0016968C(self->m_brain, next);
             self->m_unk265 = 0;
             self->m_unk264 = 0;
             self->m_unk266 = 0;
@@ -187,13 +187,13 @@ extern "C" int PigMain__vfunc_02(PigMain *self)
 
 extern "C" int func_0015AC8C(void)
 {
-    return X_func_00165734();
+    return func_00165734();
 }
 
 extern "C" int func_0015ACA0(PigMain *self)
 {
     if (PigCheckBlocked(self, 1) == 0) {
-        return X_func_00165794(self);
+        return func_00165794(self);
     }
     return 0;
 }
@@ -256,7 +256,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/PigMain", func_0015AD18);
 extern "C" int func_0015AE78(PigMain *self)
 {
     if (PigCheckBlocked(self, 7) == 0) {
-        return X_func_00165A68(self);
+        return func_00165A68(self);
     }
     return 0;
 }
@@ -264,7 +264,7 @@ extern "C" int func_0015AE78(PigMain *self)
 extern "C" int func_0015AEF0(PigMain *self)
 {
     if (PigCheckBlocked(self, 8) == 0) {
-        return X_func_00165AA8(self);
+        return func_00165AA8(self);
     }
     return 0;
 }
@@ -272,7 +272,7 @@ extern "C" int func_0015AEF0(PigMain *self)
 extern "C" int func_0015AF68(PigMain *self)
 {
     if (PigCheckBlocked(self, 9) == 0) {
-        return X_func_00165D38(self);
+        return func_00165D38(self);
     }
     return 0;
 }
@@ -280,7 +280,7 @@ extern "C" int func_0015AF68(PigMain *self)
 extern "C" int func_0015AFE0(PigMain *self)
 {
     if (PigCheckBlocked(self, 0xA) == 0) {
-        return X_func_00165D7C(self);
+        return func_00165D7C(self);
     }
     return 0;
 }
@@ -288,7 +288,7 @@ extern "C" int func_0015AFE0(PigMain *self)
 extern "C" int func_0015B058(PigMain *self)
 {
     if (PigCheckBlocked(self, 0xB) == 0) {
-        return X_func_00166004(self);
+        return func_00166004(self);
     }
     return 0;
 }
@@ -296,7 +296,7 @@ extern "C" int func_0015B058(PigMain *self)
 extern "C" int func_0015B0DC(PigMain *self)
 {
     if (PigCheckBlocked(self, 0xC) == 0) {
-        return X_func_00166048(self);
+        return func_00166048(self);
     }
     return 0;
 }
@@ -304,7 +304,7 @@ extern "C" int func_0015B0DC(PigMain *self)
 extern "C" int func_0015B154(PigMain *self)
 {
     if (PigCheckBlocked(self, 0xD) == 0) {
-        return X_func_00166128(self);
+        return func_00166128(self);
     }
     return 0;
 }
@@ -312,7 +312,7 @@ extern "C" int func_0015B154(PigMain *self)
 extern "C" int func_0015B1CC(PigMain *self)
 {
     if (PigCheckBlocked(self, 0xE) == 0) {
-        return X_func_00166108(self);
+        return func_00166108(self);
     }
     return 0;
 }
@@ -320,7 +320,7 @@ extern "C" int func_0015B1CC(PigMain *self)
 extern "C" int func_0015B244(PigMain *self)
 {
     if (PigCheckBlocked(self, 0xF) == 0) {
-        return X_func_00166178(self);
+        return func_00166178(self);
     }
     return 0;
 }
@@ -392,7 +392,7 @@ extern "C" int func_0015B4E4(PigMain *self)
 extern "C" int func_0015B574(PigMain *self)
 {
     if (PigCheckBlocked(self, 0x15) == 0) {
-        return X_func_00166198(self);
+        return func_00166198(self);
     }
     return 0;
 }
@@ -435,15 +435,15 @@ extern "C" int PigOutParts__vfunc_03(void)
 
 extern "C" void PigOutParts__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void PigOutTackle__vfunc_02(PigOutTackle *self)
 {
-    X_func_00166EB4(self, 0x64);
+    func_00166EB4(self, 0x64);
     self->m_unk38 = 0;
     self->m_unk3C = 0;
-    X_func_00166F50(self, self->m_unk14, 300.0f);
+    func_00166F50(self, self->m_unk14, 300.0f);
     self->m_unk04 = 0;
 }
 
@@ -451,7 +451,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/PigMain", PigOutTackle__vfunc_03);
 
 extern "C" void PigOutTackle__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void PigOutTest__vfunc_02(PigOutTest *self)

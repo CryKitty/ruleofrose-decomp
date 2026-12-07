@@ -50,19 +50,19 @@ public:
 
 extern "C" char vtbl_12TskEnemyTurn[] asm("_vt$12TskEnemyTurn");
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
+extern "C" int func_0010423C(int, int);
 extern "C" float X_func_0010A650__8DogActor(void *) asm("func_0010A650__8DogActor");
 extern "C" int X_func_0010A834__8DogActor(void *) asm("func_0010A834__8DogActor");
 extern "C" void X_func_0010B1B0__8DogActoriifii(void *, int, int, float, int, int) asm("func_0010B1B0__8DogActoriifii");
-extern "C" void X_func_0016A594(int, float *) asm("func_0016A594");
-extern "C" void X_func_00180EA8(void *, int) asm("func_00180EA8");
-extern "C" int X_func_001D046C(void *, int) asm("func_001D046C");
-extern "C" TskEnemyTurnObj *X_func_001D2B8C(void *, int) asm("func_001D2B8C");
-extern "C" void X_func_00203684(TskEnemyTurn *, float *) asm("func_00203684");
-extern "C" void X_func_00203828(TskEnemyTurn *, float *) asm("func_00203828");
-extern "C" void X_func_00203A28(TskEnemyTurn *, float *) asm("func_00203A28");
-extern "C" void X_func_00203B44(TskEnemyTurn *, int, float *) asm("func_00203B44");
-extern "C" float X_atan2f(float, float) asm("func_0026CB00");
+extern "C" void func_0016A594(int, float *);
+extern "C" void func_00180EA8(void *, int);
+extern "C" int func_001D046C(void *, int);
+extern "C" TskEnemyTurnObj *func_001D2B8C(void *, int);
+extern "C" void func_00203684(TskEnemyTurn *, float *);
+extern "C" void func_00203828(TskEnemyTurn *, float *);
+extern "C" void func_00203A28(TskEnemyTurn *, float *);
+extern "C" void func_00203B44(TskEnemyTurn *, int, float *);
+extern "C" float func_0026CB00(float, float);
 struct TskEnemyTurnScene {
     unsigned char m_pad00[0x2920];
     TskEnemyTurnActor m_actors[1];      // +0x2920
@@ -77,7 +77,7 @@ extern "C" void TskEnemyTurn__vfunc_05(TskEnemyTurn *self)
 {
     int h = self->m_sndHandle;
     if (h >= 0) {
-        X_func_00180EA8(&D_007B2580, h);
+        func_00180EA8(&D_007B2580, h);
     }
 }
 
@@ -85,7 +85,7 @@ extern "C" void TskEnemyTurn__vfunc_03(TskEnemyTurn *self)
 {
     int h = self->m_sndHandle;
     if (h >= 0) {
-        X_func_00180EA8(&D_007B2580, h);
+        func_00180EA8(&D_007B2580, h);
     }
 }
 
@@ -109,7 +109,7 @@ extern "C" void func_0020350C(TskEnemyTurn *self, TskEnemyTurnParam *arg1)
     self->m_active = 1;
     int oid = arg1->m_oid;
     self->m_oid = oid;
-    int chrId = X_func_001D2B8C(&D_007812C0, oid)->m_chrID;
+    int chrId = func_001D2B8C(&D_007812C0, oid)->m_chrID;
     self->m_chrID = chrId;
     self->m_actor = &D_006FE6A0[chrId];
     int *done = arg1->m_donePtr;
@@ -120,7 +120,7 @@ extern "C" void func_0020350C(TskEnemyTurn *self, TskEnemyTurnParam *arg1)
     self->m_turnDir = 1;
     self->m_curMtn = 0;
     self->m_stopAngle = arg1->m_stopAngle;
-    self->m_sndTimer = X_func_0010423C(0xF, 0x1E);
+    self->m_sndTimer = func_0010423C(0xF, 0x1E);
     self->m_sndHandle = -1;
     self->m_sndType = arg1->m_sndType;
 }
@@ -135,15 +135,15 @@ extern "C" int TskEnemyTurn__vfunc_04(TskEnemyTurn *self)
     if (self->m_active == 0) {
         return 0;
     }
-    if (X_func_001D046C(&D_007812C0, self->m_targetOid) == 0) {
+    if (func_001D046C(&D_007812C0, self->m_targetOid) == 0) {
         *self->m_donePtr = 2;
         self->m_targetPos[0] = self->m_targetPos[1] = self->m_targetPos[2] = 0.0f;
     } else {
-        X_func_0016A594(self->m_oid, pos);
-        X_func_00203B44(self, self->m_targetOid, self->m_targetPos);
-        X_func_00203828(self, pos);
-        X_func_00203684(self, pos);
-        X_func_00203A28(self, pos);
+        func_0016A594(self->m_oid, pos);
+        func_00203B44(self, self->m_targetOid, self->m_targetPos);
+        func_00203828(self, pos);
+        func_00203684(self, pos);
+        func_00203A28(self, pos);
     }
     return 0;
 }
@@ -170,7 +170,7 @@ extern "C" void func_00203684(TskEnemyTurn *self, float *pos)
     volatile float *p1 = &yaw1;
     float diff;
 
-    yaw0 = X_atan2f(self->m_targetPos[0] - pos[0], self->m_targetPos[2] - pos[2]);
+    yaw0 = func_0026CB00(self->m_targetPos[0] - pos[0], self->m_targetPos[2] - pos[2]);
     *p1 = X_func_0010A650__8DogActor(self->m_actor);
     diff = yaw0 - yaw1;
     if (diff < -3.14159265358979323846) {
@@ -181,15 +181,15 @@ extern "C" void func_00203684(TskEnemyTurn *self, float *pos)
     }
     if (diff > 0.0f) {
         if (self->m_turnDir != 0) {
-            X_func_00203828(self, pos);
+            func_00203828(self, pos);
         }
     } else {
         if (self->m_turnDir == 0) {
-            X_func_00203828(self, pos);
+            func_00203828(self, pos);
         }
     }
     if (X_func_0010A834__8DogActor(getTurnActor(&D_006FBD80, self->m_chrID)) == 0) {
-        X_func_00203828(self, pos);
+        func_00203828(self, pos);
     }
     if (absF(diff) < self->m_stopAngle) {
         *self->m_donePtr = 1;
@@ -204,7 +204,7 @@ extern "C" void func_00203828(TskEnemyTurn *self, float *pos)
     float diff;
     int mtn;
 
-    *p0 = X_atan2f(self->m_targetPos[0] - pos[0], self->m_targetPos[2] - pos[2]);
+    *p0 = func_0026CB00(self->m_targetPos[0] - pos[0], self->m_targetPos[2] - pos[2]);
     yaw1 = X_func_0010A650__8DogActor(self->m_actor);
     diff = yaw0 - yaw1;
     if (diff < -3.14159265358979323846) {

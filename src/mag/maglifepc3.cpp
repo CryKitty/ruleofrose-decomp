@@ -2,6 +2,7 @@
 #include "mag/maglifepc.h"
 #include "bed/bedmemory.h"
 #include "bed/bedpfh.h"
+#include "sdk/string.h"
 
 extern BedMemory D_006E9800;
 
@@ -43,12 +44,11 @@ extern "C" int X_func_0010C17C__8DogActorPCcii(DogActor *, const char *, int, in
 extern "C" int X_func_0010C568__8DogActorP6BedPfhi(DogActor *, BedPfh *, int) asm("func_0010C568__8DogActorP6BedPfhi");
 extern "C" float Xfi_func_0010DAD8__8DogActor(DogActor *) asm("func_0010DAD8__8DogActor");
 extern "C" int X_getMainMotionNo__C14DogMotionBlend(const DogMotionBlend *) asm("getMainMotionNo__C14DogMotionBlend");
-extern "C" void X_func_0011C2AC(MagLifePC *, int) asm("func_0011C2AC");
-extern "C" int X_func_0011C520(void) asm("func_0011C520");
-extern "C" int X_func_0011CB70(MagLifePC *, int) asm("func_0011CB70");
-extern "C" void X_func_0011DF7C(MagLifePC *) asm("func_0011DF7C");
+extern "C" void func_0011C2AC(MagLifePC *, int);
+extern "C" int func_0011C520(void);
+extern "C" int func_0011CB70(MagLifePC *, int);
+extern "C" void func_0011DF7C(MagLifePC *);
 extern "C" void Xiiii_ror_assert(const char *, int, const char *) asm("ror_assert");
-extern "C" char *X_strcpy(char *, const char *) asm("strcpy");
 extern "C" int func_0011D790(MagLifePC *, int, int, int, int, float);
 extern "C" int func_0011D7C0(MagLifePC *, const char *, int, const char *, int, float);
 extern "C" void func_0011DC64(MagLifePC *, int, int);
@@ -137,7 +137,7 @@ extern "C" int func_0011D7C0(MagLifePC *arg0, const char *arg1, int arg2, const 
         if (arg0->m_unk54 == 2) {
             char *temp_s3 = D_002971D5;
             char *temp_s6 = temp_s3 - 5;
-            X_strcpy(temp_s3, arg1 + 3);
+            strcpy(temp_s3, arg1 + 3);
             var_s0 = X_func_0010AB40__8DogActorPCc(arg0->m_actor, temp_s6);
             if (var_s0 < 0) {
                 var_s0 = X_func_0010AB40__8DogActorPCc(arg0->m_actor, arg1);
@@ -147,7 +147,7 @@ extern "C" int func_0011D7C0(MagLifePC *arg0, const char *arg1, int arg2, const 
                 }
             }
             if (arg3 != 0) {
-                X_strcpy(temp_s3, arg3 + 3);
+                strcpy(temp_s3, arg3 + 3);
                 var_s5 = X_func_0010AB40__8DogActorPCc(arg0->m_actor, temp_s6);
                 if (var_s5 < 0) {
                     var_s5 = X_func_0010AB40__8DogActorPCc(arg0->m_actor, arg3);
@@ -258,13 +258,13 @@ extern "C" void func_0011DC64(MagLifePC *arg0, int arg1, int arg2)
 extern "C" void func_0011DD40(MagLifePC *arg0)
 {
     if (arg0->m_actor != 0) {
-        int wep = X_func_0011CB70(arg0, X_func_0011C520());
+        int wep = func_0011CB70(arg0, func_0011C520());
         arg0->m_unk21C = wep;
         if (X_func_0010A8B8__8DogActorPCc(arg0->m_actor, D_00298178[wep].m_motion) < 0) {
             func_0011DC64(arg0, D_00297210[arg0->m_unk21C], -1);
-            X_func_0011DF7C(arg0);
+            func_0011DF7C(arg0);
             if (X_getMainMotionNo__C14DogMotionBlend(&arg0->m_actor->m_motion_now) <= 0) {
-                X_func_0011C2AC(arg0, 1);
+                func_0011C2AC(arg0, 1);
             }
         }
     }

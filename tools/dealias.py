@@ -47,7 +47,8 @@ def compile_ok(name, host=False):
     r = subprocess.run([PY, "tools/match.py", name], cwd=ROOT, capture_output=True, text=True,
                        errors="replace")
     out = r.stdout + r.stderr
-    ok = "OK:" in out.splitlines()[-1] if out.strip() else False
+    last = r.stdout.strip().splitlines()      # the verdict is stdout's last line (warnings go to stderr)
+    ok = bool(last) and last[-1].startswith("OK:")
     if ok and host:
         h = subprocess.run([PY, "tools/host_check.py", name], cwd=ROOT, capture_output=True, text=True,
                            errors="replace")

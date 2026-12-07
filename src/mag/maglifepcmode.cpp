@@ -44,31 +44,31 @@ extern "C" int func_0011CE50(MagLifePC *);
 extern "C" int func_0011AF04(MagLifePC *);
 extern "C" int func_0011B204(MagLifePC *, float, float);
 
-extern "C" void X_func_001026B0(int, int, int) asm("func_001026B0");
+extern "C" void func_001026B0(int, int, int);
 extern "C" float X_func_0010DA18__8DogActor(DogActor *) asm("func_0010DA18__8DogActor");
-extern "C" int Xii_func_0011A054(MagLifePC *) asm("func_0011A054");
-extern "C" void Xiiis_func_0011A320(MagLifePC *, int, short) asm("func_0011A320");
-extern "C" void X_func_0011AF30(MagLifePC *, int, int) asm("func_0011AF30");
-extern "C" float X_func_0011B128(MagLifePC *) asm("func_0011B128");
-extern "C" void X_func_0011BDC0(MagLifePC *) asm("func_0011BDC0");
-extern "C" void X_func_0011BE00(MagLifePC *) asm("func_0011BE00");
-extern "C" int Xiiiui_func_0011C1E8(MagLifePC *, int, unsigned int, int) asm("func_0011C1E8");
-extern "C" void X_func_0011D06C(MagLifePC *) asm("func_0011D06C");
-extern "C" void X_func_0011DF7C(MagLifePC *) asm("func_0011DF7C");
-extern "C" void X_func_0011DFD0(MagLifePC *) asm("func_0011DFD0");
-extern "C" void X_func_0011EE00(MagLifePC *, int) asm("func_0011EE00");
-extern "C" void X_func_0011FF10(MagLifePC *, const BedPad *) asm("func_0011FF10");
+extern "C" int func_0011A054(MagLifePC *);
+extern "C" void func_0011A320(MagLifePC *, int, short);
+extern "C" void func_0011AF30(MagLifePC *, int, int);
+extern "C" float func_0011B128(MagLifePC *);
+extern "C" void func_0011BDC0(MagLifePC *);
+extern "C" void func_0011BE00(MagLifePC *);
+extern "C" int func_0011C1E8(MagLifePC *, int, unsigned int, int);
+extern "C" void func_0011D06C(MagLifePC *);
+extern "C" void func_0011DF7C(MagLifePC *);
+extern "C" void func_0011DFD0(MagLifePC *);
+extern "C" void func_0011EE00(MagLifePC *, int);
+extern "C" void func_0011FF10(MagLifePC *, const BedPad *);
 extern "C" void X_func_001207A8(...) asm("func_001207A8");
 extern "C" void X_func_00120DEC(...) asm("func_00120DEC");
-extern "C" void X_func_0012B788(void *, unsigned int) asm("func_0012B788");
-extern "C" int X_func_0012C31C(MagLifePC *, int) asm("func_0012C31C");
+extern "C" void func_0012B788(void *, unsigned int);
+extern "C" int func_0012C31C(MagLifePC *, int);
 extern "C" void X_ror_assert(const char *, int, const char *) asm("ror_assert");
 extern const char D_002EAD28[];
 extern const char D_002EAD60[];
 
 extern "C" void func_00120788(MagLifePCMode *arg0, MagLifePC *arg1, DogVector *arg2, float arg3, float arg4)
 {
-    X_func_0011EE00(arg1, (int)arg2);
+    func_0011EE00(arg1, (int)arg2);
 }
 
 extern "C" void func_001207A8(MagLifePCMode *arg0, MagLifePC *arg1)
@@ -94,8 +94,8 @@ extern "C" void func_001207A8(MagLifePCMode *arg0, MagLifePC *arg1)
 extern "C" void live__13MagLifePCModeR9MagLifePC(MagLifePCMode *arg0, MagLifePC *arg1)
 {
     X_func_001207A8();
-    if (Xii_func_0011A054(arg1) != 0) {
-        Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+    if (func_0011A054(arg1) != 0) {
+        func_0011C1E8(arg1, 0, 0, 0);
     }
 }
 
@@ -130,9 +130,9 @@ extern "C" void init__17MagLifePCModeNullR9MagLifePC(MagLifePCModeNull *arg0, Ma
             var_a1 = 0xE;
             var_a2 = 0x11;
         set_mode:
-            Xiiiui_func_0011C1E8(arg1, var_a1, var_a2, 0);
+            func_0011C1E8(arg1, var_a1, var_a2, 0);
         } else {
-            Xiiiui_func_0011C1E8(arg1, 1, 0, 0);
+            func_0011C1E8(arg1, 1, 0, 0);
         }
     }
 }
@@ -143,7 +143,7 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", init__17MagLifePCModeNullR9Mag
 extern "C" void live__17MagLifePCModeNullR9MagLifePC(MagLifePCModeNull *arg0, MagLifePC *arg1)
 {
     if (arg1->m_actor != 0) {
-        Xiiiui_func_0011C1E8(arg1, 1, 0, 0);
+        func_0011C1E8(arg1, 1, 0, 0);
     }
 }
 
@@ -165,7 +165,7 @@ extern "C" void init__17MagLifePCModeWaitR9MagLifePC(MagLifePCModeWait *arg0, Ma
     } else {
         var_a1 = D_002EAD10[v1];
     }
-    Xiiis_func_0011A320(arg1, var_a1, -1);
+    func_0011A320(arg1, var_a1, -1);
     func_0011DFF8(arg1, 0);
 }
 #else
@@ -178,32 +178,32 @@ extern "C" void func_00120A54(MagLifePCModeWait *arg0, MagLifePC *arg1)
     int prev = arg1->m_unkF0;
     if (prev != cur) {
         if (prev == 1 && cur == 0) {
-            Xiiis_func_0011A320(arg1, 8, -1);
+            func_0011A320(arg1, 8, -1);
         } else {
-            Xiiis_func_0011A320(arg1, 0, -1);
+            func_0011A320(arg1, 0, -1);
         }
     }
     if (cur == 0 && (arg1->m_unk130 + 1) % 5400 == 0) {
         unsigned int r = func_0010423C(0, 7);
         if (r < 5U) {
             if (r != 4) {
-                Xiiis_func_0011A320(arg1, r + 0x9F, -1);
+                func_0011A320(arg1, r + 0x9F, -1);
                 return;
             }
             DogVector pos;
             arg1->func_00119F88(&pos);
             if (func_001034B8() == 0x35 && pos.m_x >= 1000.0f) {
-                Xiiis_func_0011A320(arg1, 0xA3, -1);
+                func_0011A320(arg1, 0xA3, -1);
                 return;
             }
-            Xiiis_func_0011A320(arg1, func_0010423C(0, 3) + 0x9F, -1);
+            func_0011A320(arg1, func_0010423C(0, 3) + 0x9F, -1);
         }
     }
 }
 
 extern "C" void live__17MagLifePCModeWaitR9MagLifePC(MagLifePCModeWait *arg0, MagLifePC *arg1)
 {
-    X_func_0011BE00(arg1);
+    func_0011BE00(arg1);
     X_func_001207A8(arg0, arg1);
 }
 
@@ -225,9 +225,9 @@ extern "C" int pad__17MagLifePCModeWaitR9MagLifePCRC6BedPad(MagLifePCModeWait *a
         return 1;
     }
 
-    int turn = func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, X_func_0011B128(arg1));
+    int turn = func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, func_0011B128(arg1));
     if (arg1->m_unkDC != 0) {
-        Xiiiui_func_0011C1E8(arg1, 5, 0U, 0);
+        func_0011C1E8(arg1, 5, 0U, 0);
         return 2;
     }
 
@@ -262,21 +262,21 @@ extern "C" int pad__17MagLifePCModeWaitR9MagLifePCRC6BedPad(MagLifePCModeWait *a
         if ((unsigned int)(healthsw - 1) >= 2U) {
             X_ror_assert(D_002EAD28, 0x1D7, "1 <= healthsw && healthsw <= 2");
         }
-        Xiiis_func_0011A320(arg1, D_002973CC[healthsw][dir], -1);
+        func_0011A320(arg1, D_002973CC[healthsw][dir], -1);
         return 0;
     }
 
     if (mag > 0.0f) {
         if (turn != 0 || health >= 2) {
             if (arg1->m_unkE0 == 1) {
-                Xiiiui_func_0011C1E8(arg1, 2, 0U, 0);
+                func_0011C1E8(arg1, 2, 0U, 0);
             } else if (arg1->m_unkE0 == 2) {
-                Xiiiui_func_0011C1E8(arg1, 3, 0U, 0);
+                func_0011C1E8(arg1, 3, 0U, 0);
             } else {
                 X_ror_assert(D_002EAD28, 0x1F4, D_002EAD60);
             }
         } else {
-            Xiiiui_func_0011C1E8(arg1, 4, 0U, 0);
+            func_0011C1E8(arg1, 4, 0U, 0);
         }
         return 2;
     }
@@ -290,7 +290,7 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", pad__17MagLifePCModeWaitR9MagL
 extern "C" void func_00120DEC(MagLifePCMode *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
     DogActor *actor = arg1->m_actor;
-    float diff = X_func_0011B128(arg1) - actor->m_unk50.m_y;
+    float diff = func_0011B128(arg1) - actor->m_unk50.m_y;
     normAngle(&diff);
     float max = 0.2f;
     if (arg1->m_unkE4 == 2) {
@@ -312,12 +312,12 @@ extern "C" void MagLifePCModeWalk2D__vfunc_01(MagLifePCModeWalk2D *arg0, MagLife
     int r = func_0011BE30(arg1);
     int *last = &arg1->m_last0;
     if (r != 0 || ec == 2 || *last == 4) {
-        return Xiiis_func_0011A320(arg1, D_002EAD68[e4], -1);
+        return func_0011A320(arg1, D_002EAD68[e4], -1);
     }
     if (ec == 0) {
-        return Xiiis_func_0011A320(arg1, D_002EAD78[e4], -1);
+        return func_0011A320(arg1, D_002EAD78[e4], -1);
     }
-    Xiiis_func_0011A320(arg1, D_002EAD88[e4], -1);
+    func_0011A320(arg1, D_002EAD88[e4], -1);
 }
 
 extern "C" void func_00121054(MagLifePCModeWalk2D *arg0, MagLifePC *arg1, const BedPad *arg2)
@@ -331,33 +331,33 @@ extern "C" void MagLifePCModeWalk2D__vfunc_02(void) {
 extern "C" int MagLifePCModeWalk2D__vfunc_03(MagLifePCModeWalk2D *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
     if (arg1->m_unkDC != 0) {
-        Xiiiui_func_0011C1E8(arg1, 5, 0U, 0);
+        func_0011C1E8(arg1, 5, 0U, 0);
         return 2;
     }
     if (arg1->m_unk104 > 0.0f) {
-        int r = func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, X_func_0011B128(arg1));
+        int r = func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, func_0011B128(arg1));
         int e4 = arg1->m_unkE4;
         if (r == 0 && e4 < 2) {
-            Xiiiui_func_0011C1E8(arg1, 4, 0U, 0);
+            func_0011C1E8(arg1, 4, 0U, 0);
             return 2;
         }
         if (arg1->m_unkE0 == 2) {
-            Xiiiui_func_0011C1E8(arg1, 3, 0U, 0);
+            func_0011C1E8(arg1, 3, 0U, 0);
             return 2;
         }
         func_00121054(arg0, arg1, arg2);
         return 1;
     }
-    Xiiiui_func_0011C1E8(arg1, 1, 0U, 0);
+    func_0011C1E8(arg1, 1, 0U, 0);
     return 0;
 }
 
 extern "C" void MagLifePCModeRun2D__vfunc_01(MagLifePCModeRun2D *arg0, MagLifePC *arg1)
 {
     if (arg1->m_unkEC == 0) {
-        return Xiiis_func_0011A320(arg1, 0x2F, -1);
+        return func_0011A320(arg1, 0x2F, -1);
     }
-    Xiiis_func_0011A320(arg1, 0x31, -1);
+    func_0011A320(arg1, 0x31, -1);
 }
 
 extern "C" void func_001211AC(MagLifePCModeRun2D *arg0, MagLifePC *arg1, const BedPad *arg2)
@@ -367,7 +367,7 @@ extern "C" void func_001211AC(MagLifePCModeRun2D *arg0, MagLifePC *arg1, const B
 
 extern "C" void MagLifePCModeRun2D__vfunc_02(MagLifePCModeRun2D *arg0, MagLifePC *arg1)
 {
-    X_func_0011BDC0(arg1);
+    func_0011BDC0(arg1);
 }
 
 // NON_MATCHING: 26/58 differ, 3 relocs differ (size 0xE8, game 0xE4), 14 edits
@@ -375,22 +375,22 @@ extern "C" void MagLifePCModeRun2D__vfunc_02(MagLifePCModeRun2D *arg0, MagLifePC
 extern "C" int MagLifePCModeRun2D__vfunc_03(MagLifePCModeRun2D *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
     if (arg1->m_unkDC != 0) {
-        Xiiiui_func_0011C1E8(arg1, 5, 0U, 0);
+        func_0011C1E8(arg1, 5, 0U, 0);
         return 2;
     }
     if (arg1->m_unk104 > 0.0f) {
-        if (func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, X_func_0011B128(arg1)) != 0) {
+        if (func_0011B204(arg1, arg1->m_actor->m_unk50.m_y, func_0011B128(arg1)) != 0) {
             if (arg1->m_unkE0 == 1) {
-                Xiiiui_func_0011C1E8(arg1, 2, 0U, 0);
+                func_0011C1E8(arg1, 2, 0U, 0);
                 return 2;
             }
             func_001211AC(arg0, arg1, arg2);
             return 1;
         }
-        Xiiiui_func_0011C1E8(arg1, 4, 0U, 0);
+        func_0011C1E8(arg1, 4, 0U, 0);
         return 2;
     }
-    Xiiiui_func_0011C1E8(arg1, 1, 0U, 0);
+    func_0011C1E8(arg1, 1, 0U, 0);
     return 0;
 }
 #else
@@ -400,13 +400,13 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", MagLifePCModeRun2D__vfunc_03);
 extern "C" void MagLifePCModeTurn__vfunc_01(MagLifePCModeTurn *arg0, MagLifePC *arg1)
 {
     if (arg1->m_unkEC == 0) {
-        Xiiis_func_0011A320(arg1, 0x32, -1);
+        func_0011A320(arg1, 0x32, -1);
     } else if (arg1->m_unkEC == 1) {
-        Xiiis_func_0011A320(arg1, 0x34, -1);
+        func_0011A320(arg1, 0x34, -1);
     } else if (arg1->m_unkEC == 2) {
-        Xiiis_func_0011A320(arg1, 0x36, -1);
+        func_0011A320(arg1, 0x36, -1);
     }
-    arg0->m_unk04 = X_func_0011B128(arg1);
+    arg0->m_unk04 = func_0011B128(arg1);
 }
 
 extern "C" void func_00121348(MagLifePCModeTurn *arg0, MagLifePC *arg1, const BedPad *arg2)
@@ -419,7 +419,7 @@ extern "C" void MagLifePCModeTurn__vfunc_02(void) {
 
 extern "C" int MagLifePCModeTurn__vfunc_03(MagLifePCModeTurn *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
-    float diff = X_func_0011B128(arg1) - arg0->m_unk04;
+    float diff = func_0011B128(arg1) - arg0->m_unk04;
     if (diff < -DOG_PI) {
         diff += DOG_PI2;
     } else if (diff >= DOG_PI) {
@@ -430,17 +430,17 @@ extern "C" int MagLifePCModeTurn__vfunc_03(MagLifePCModeTurn *arg0, MagLifePC *a
     if (-limit <= diff && diff < limit) {
         ok = 1;
     }
-    if (Xii_func_0011A054(arg1) != 0 || !ok) {
+    if (func_0011A054(arg1) != 0 || !ok) {
         int e0 = arg1->m_unkE0;
         if (e0 == 1) {
-            Xiiiui_func_0011C1E8(arg1, 2, 0U, 0);
+            func_0011C1E8(arg1, 2, 0U, 0);
             return 2;
         }
         if (e0 == 2) {
-            Xiiiui_func_0011C1E8(arg1, 3, 0U, 0);
+            func_0011C1E8(arg1, 3, 0U, 0);
             return 2;
         }
-        Xiiiui_func_0011C1E8(arg1, 1, 0U, 0);
+        func_0011C1E8(arg1, 1, 0U, 0);
         return 0;
     }
     func_00121348(arg0, arg1, arg2);
@@ -478,9 +478,9 @@ extern "C" void init__22MagLifePCModeAtkWait2DR9MagLifePC(MagLifePCModeAtkWait2D
     if (*last == 0xA || *last == 0xF || *last == 0x10 || *last == 0x11 || *last == 6) {
         arg1->func_0011A27C(D_002EAD98[wc * 5 + hhh], -1);
     } else {
-        Xiiis_func_0011A320(arg1, D_002EAD98[wc * 5 + hhh], -1);
+        func_0011A320(arg1, D_002EAD98[wc * 5 + hhh], -1);
     }
-    X_func_0011DFD0(arg1);
+    func_0011DFD0(arg1);
     arg1->m_unk08 = 0;
 }
 
@@ -537,11 +537,11 @@ extern "C" int pad__22MagLifePCModeAtkWait2DR9MagLifePCRC6BedPad(MagLifePCModeAt
         return 0;
     }
     if (arg1->m_unkDC == 0) {
-        Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+        func_0011C1E8(arg1, 0, 0, 0);
         return 2;
     }
     if (arg1->m_unk104 > 0.0f) {
-        Xiiiui_func_0011C1E8(arg1, 6, 0, 0);
+        func_0011C1E8(arg1, 6, 0, 0);
         return 2;
     }
     X_func_001207A8(arg0, arg1);
@@ -550,7 +550,7 @@ extern "C" int pad__22MagLifePCModeAtkWait2DR9MagLifePCRC6BedPad(MagLifePCModeAt
 
 extern "C" void MagLifePCModeAtkMove2D__vfunc_01(MagLifePCModeAtkMove2D *arg0, MagLifePC *arg1)
 {
-    X_func_0011DF7C(arg1);
+    func_0011DF7C(arg1);
     arg1->m_unkF4 = -1;
 }
 
@@ -563,14 +563,14 @@ extern "C" void MagLifePCModeAtkMove2D__vfunc_02(void) {
 extern "C" int MagLifePCModeAtkMove2D__vfunc_03(MagLifePCModeAtkMove2D *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
     if (arg1->m_unkDC == 0) {
-        Xiiiui_func_0011C1E8(arg1, 1, 0, 0);
+        func_0011C1E8(arg1, 1, 0, 0);
         return 2;
     }
     if (!(arg1->m_unk104 > 0.0f)) {
-        Xiiiui_func_0011C1E8(arg1, 5, 0, 0);
+        func_0011C1E8(arg1, 5, 0, 0);
         return 2;
     }
-    X_func_0011FF10(arg1, arg2);
+    func_0011FF10(arg1, arg2);
     return 0;
 }
 
@@ -578,7 +578,7 @@ extern "C" void MagLifePCModeAttacking__vfunc_01(MagLifePCModeAttacking *arg0, M
 {
     arg0->m_unk04 = 0;
     arg0->m_unk08 = 0;
-    arg0->m_unk0C = X_func_0012C31C(arg1, 0);
+    arg0->m_unk0C = func_0012C31C(arg1, 0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmode", MagLifePCModeAttacking__vfunc_02);
@@ -609,74 +609,74 @@ extern "C" void init__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0
     if (!valid) {
         X_ror_assert(D_002EAD28, 0x4EB, "MAG_DAMAGE_NONE < type && type < MAG_MAX_DAMAGE");
     }
-    X_func_0011DFD0(arg1);
+    func_0011DFD0(arg1);
     if (valid) {
         switch (type) {
         case 1:
-            X_func_001026B0(0x1E, 0, 0);
-            Xiiis_func_0011A320(arg1, 0x1C, -1);
+            func_001026B0(0x1E, 0, 0);
+            func_0011A320(arg1, 0x1C, -1);
             arg0->m_unk08 = 0x1C;
             break;
         case 2:
-            X_func_001026B0(0x1F, 0, 0);
+            func_001026B0(0x1F, 0, 0);
             if (arg1->m_unkE4 == 2) {
-                Xiiis_func_0011A320(arg1, 0x1E, -1);
+                func_0011A320(arg1, 0x1E, -1);
                 arg0->m_unk08 = 0x1E;
             } else {
-                Xiiis_func_0011A320(arg1, 0x1D, -1);
+                func_0011A320(arg1, 0x1D, -1);
                 arg0->m_unk08 = 0x1D;
             }
             break;
         case 3:
-            X_func_001026B0(0x22, 0, 0);
+            func_001026B0(0x22, 0, 0);
             arg0->m_unk08 = -1;
             break;
         case 4:
-            X_func_001026B0(0x20, 0, 0);
-            X_func_001026B0(1, 0, 0);
-            Xiiis_func_0011A320(arg1, 0x20, -1);
+            func_001026B0(0x20, 0, 0);
+            func_001026B0(1, 0, 0);
+            func_0011A320(arg1, 0x20, -1);
             arg0->m_unk08 = 0x20;
             break;
         case 5:
-            X_func_001026B0(0x20, 0, 0);
-            X_func_001026B0(1, 0, 0);
-            Xiiis_func_0011A320(arg1, 0x23, -1);
+            func_001026B0(0x20, 0, 0);
+            func_001026B0(1, 0, 0);
+            func_0011A320(arg1, 0x23, -1);
             arg0->m_unk08 = 0x23;
             break;
         case 7:
-            Xiiis_func_0011A320(arg1, 0xB, -1);
+            func_0011A320(arg1, 0xB, -1);
             arg0->m_unk08 = 0xB;
             break;
         case 9:
-            Xiiis_func_0011A320(arg1, 0x8B, -1);
+            func_0011A320(arg1, 0x8B, -1);
             arg0->m_unk08 = 0x8B;
             break;
         case 10:
-            Xiiis_func_0011A320(arg1, 0x8C, -1);
+            func_0011A320(arg1, 0x8C, -1);
             arg0->m_unk08 = 0x8C;
             break;
         case 11:
-            Xiiis_func_0011A320(arg1, 0x92, -1);
+            func_0011A320(arg1, 0x92, -1);
             arg0->m_unk08 = 0x92;
             break;
         case 12:
-            Xiiis_func_0011A320(arg1, 0x8D, -1);
+            func_0011A320(arg1, 0x8D, -1);
             arg0->m_unk08 = 0x8D;
             break;
         case 13:
-            Xiiis_func_0011A320(arg1, 0x97, -1);
+            func_0011A320(arg1, 0x97, -1);
             arg0->m_unk08 = 0x97;
             break;
         case 14:
-            Xiiis_func_0011A320(arg1, 0x9B, -1);
+            func_0011A320(arg1, 0x9B, -1);
             arg0->m_unk08 = 0x9B;
             break;
         case 15:
-            Xiiis_func_0011A320(arg1, 0x95, -1);
+            func_0011A320(arg1, 0x95, -1);
             arg0->m_unk08 = 0x95;
             break;
         case 16:
-            Xiiis_func_0011A320(arg1, 0x96, -1);
+            func_0011A320(arg1, 0x96, -1);
             arg0->m_unk08 = 0x96;
             break;
         case 17:
@@ -701,28 +701,28 @@ extern "C" void init__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0
 extern "C" void live__19MagLifePCModeDamageR9MagLifePC(MagLifePCModeDamage *arg0, MagLifePC *arg1)
 {
     X_func_001207A8(arg0, arg1);
-    if (Xii_func_0011A054(arg1) != 0) {
+    if (func_0011A054(arg1) != 0) {
         int dc = arg1->m_unkDC;
         if (arg1->m_unk54 == 1 || arg1->m_unk54 == 3) {
-            Xiiiui_func_0011C1E8(arg1, 7, 0U, 0);
+            func_0011C1E8(arg1, 7, 0U, 0);
             return;
         }
         if (arg1->m_mode_hold.m_unk04 != 0) {
-            Xiiiui_func_0011C1E8(arg1, 8, 0U, 0);
+            func_0011C1E8(arg1, 8, 0U, 0);
             return;
         }
         if (arg1->m_mode_ride.m_unk04 != 0) {
-            Xiiiui_func_0011C1E8(arg1, 9, 3U, 0);
+            func_0011C1E8(arg1, 9, 3U, 0);
             return;
         }
         if (dc != 0) {
-            Xiiiui_func_0011C1E8(arg1, 5, 0U, 0);
+            func_0011C1E8(arg1, 5, 0U, 0);
             return;
         }
-        Xiiiui_func_0011C1E8(arg1, 1, 0U, 0);
+        func_0011C1E8(arg1, 1, 0U, 0);
         return;
     } else if (arg1->m_actor != 0 && arg1->m_actor->getMotionNo() < 2) {
-        Xiiiui_func_0011C1E8(arg1, 1, 0U, 0);
+        func_0011C1E8(arg1, 1, 0U, 0);
     }
 }
 
@@ -751,22 +751,22 @@ extern "C" void init__17MagLifePCModeItemR9MagLifePC(MagLifePCModeItem *arg0, Ma
         mot = 0x87;
     }
     arg1->m_unk0C = mot;
-    Xiiis_func_0011A320(arg1, mot, -1);
+    func_0011A320(arg1, mot, -1);
 }
 
 extern "C" void live__17MagLifePCModeItemR9MagLifePC(MagLifePCModeItem *arg0, MagLifePC *arg1)
 {
-    int end = Xii_func_0011A054(arg1);
+    int end = func_0011A054(arg1);
     int &mot = arg1->m_unk0C;
     MagScene *scene = arg1->m_scene;
     if (((mot - 0x81) & 1) == 0) {
         if (end != 0) {
             mot = mot + 1;
-            Xiiis_func_0011A320(arg1, mot, -1);
+            func_0011A320(arg1, mot, -1);
             MagPCItemData itemdata[10];
             if (func_0011C64C(arg1, itemdata, 10, 50.0f) > 0) {
                 if (func_0011CBF4(arg1, itemdata[0].m_obj_id) != 0) {
-                    X_func_001026B0(3, 0, 0);
+                    func_001026B0(3, 0, 0);
                     func_0011CC14(arg1, itemdata[0].m_obj_id);
                     int param[16];
                     param[0] = itemdata[0].m_unk14[0];
@@ -781,7 +781,7 @@ extern "C" void live__17MagLifePCModeItemR9MagLifePC(MagLifePCModeItem *arg0, Ma
             }
         }
     } else if (end != 0) {
-        Xiiiui_func_0011C1E8(arg1, 1, 0U, 0);
+        func_0011C1E8(arg1, 1, 0U, 0);
     }
 }
 
@@ -796,23 +796,23 @@ extern "C" void init__18MagLifePCModeDogGoR9MagLifePC(MagLifePCModeDogGo *arg0, 
     } else if (arg1->m_unkE4 == 2) {
         mot = 0x15;
     }
-    Xiiis_func_0011A320(arg1, mot, -1);
-    X_func_0011AF30(arg1, 0xF, 1);
+    func_0011A320(arg1, mot, -1);
+    func_0011AF30(arg1, 0xF, 1);
     arg1->m_unk08 = 1;
 }
 
 extern "C" void live__18MagLifePCModeDogGoR9MagLifePC(MagLifePCModeDogGo *arg0, MagLifePC *arg1)
 {
     int s1 = arg1->m_unk08;
-    int v1 = Xii_func_0011A054(arg1);
+    int v1 = func_0011A054(arg1);
     if (s1 == 1) {
         if (v1 != 0) {
-            X_func_0011AF30(arg1, 0xF, 2);
-            Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+            func_0011AF30(arg1, 0xF, 2);
+            func_0011C1E8(arg1, 0, 0, 0);
         }
     } else if (s1 == 2) {
         if (v1 != 0) {
-            Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+            func_0011C1E8(arg1, 0, 0, 0);
         }
     }
 }
@@ -836,7 +836,7 @@ extern "C" void init__20MagLifePCModeDogComeR9MagLifePC(MagLifePCModeDogCome *ar
             diff -= DOG_PI2;
         }
         if (diff >= -DOG_PI * 0.25f && diff < DOG_PI * 0.25f && dist >= 100.0f && dist < 130.0f && func_0012B870(ctrl, 0) > 0) {
-            Xiiiui_func_0011C1E8(arg1, 0x12, 0U, 0);
+            func_0011C1E8(arg1, 0x12, 0U, 0);
             return;
         }
     }
@@ -849,22 +849,22 @@ extern "C" void init__20MagLifePCModeDogComeR9MagLifePC(MagLifePCModeDogCome *ar
     } else if (arg1->m_unkE4 == 2) {
         mot = 0x16;
     }
-    Xiiis_func_0011A320(arg1, mot, -1);
-    X_func_0011AF30(arg1, 0x10, 1);
+    func_0011A320(arg1, mot, -1);
+    func_0011AF30(arg1, 0x10, 1);
     arg1->m_unk08 = 1;
 }
 
 extern "C" void live__20MagLifePCModeDogComeR9MagLifePC(MagLifePCModeDogCome *arg0, MagLifePC *arg1)
 {
-    if (((unsigned int) (arg1->m_unk08 - 1) < 2U) && (Xii_func_0011A054(arg1) != 0)) {
-        X_func_0011AF30(arg1, 0x10, 2);
-        Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+    if (((unsigned int) (arg1->m_unk08 - 1) < 2U) && (func_0011A054(arg1) != 0)) {
+        func_0011AF30(arg1, 0x10, 2);
+        func_0011C1E8(arg1, 0, 0, 0);
     }
 }
 
 extern "C" void init__20MagLifePCModeDogStayR9MagLifePC(MagLifePCModeDogStay *arg0, MagLifePC *arg1)
 {
-    X_func_0011AF30(arg1, 0x11, 3);
+    func_0011AF30(arg1, 0x11, 3);
     int v = func_0011AF04(arg1);
     int mot = 0x11;
     if (arg1->m_unk54 == 3) {
@@ -874,21 +874,21 @@ extern "C" void init__20MagLifePCModeDogStayR9MagLifePC(MagLifePCModeDogStay *ar
     } else if (arg1->m_unkE4 == 2) {
         mot = 0x17;
     }
-    Xiiis_func_0011A320(arg1, mot, -1);
+    func_0011A320(arg1, mot, -1);
     arg1->m_unk08 = 1;
 }
 
 extern "C" void live__20MagLifePCModeDogStayR9MagLifePC(MagLifePCModeDogStay *arg0, MagLifePC *arg1)
 {
     int s1 = arg1->m_unk08;
-    int v1 = Xii_func_0011A054(arg1);
+    int v1 = func_0011A054(arg1);
     if (s1 == 1) {
         if (v1 != 0) {
-            Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+            func_0011C1E8(arg1, 0, 0, 0);
         }
     } else if (s1 == 2) {
         if (v1 != 0) {
-            Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+            func_0011C1E8(arg1, 0, 0, 0);
         }
     }
 }
@@ -897,8 +897,8 @@ extern "C" void init__17MagLifePCModeHoldR9MagLifePC(MagLifePCModeHold *arg0, Ma
 {
     arg1->m_unkEC = 0;
     arg1->m_unkE0 = 0;
-    X_func_0011DFD0(arg1);
-    Xiiis_func_0011A320(arg1, 0xA, -1);
+    func_0011DFD0(arg1);
+    func_0011A320(arg1, 0xA, -1);
     arg1->m_unk08 = 0;
 }
 
@@ -908,22 +908,22 @@ extern "C" int pad__17MagLifePCModeHoldR9MagLifePCRC6BedPad(MagLifePCModeHold *a
     int temp_v1;
 
     temp_s2 = arg1->m_unk08;
-    temp_v1 = Xii_func_0011A054(arg1);
+    temp_v1 = func_0011A054(arg1);
     if (arg2->m_dirCount >= 0x10) {
-        Xiiiui_func_0011C1E8(arg1, 0xC, 0U, 0);
+        func_0011C1E8(arg1, 0xC, 0U, 0);
         return 2;
     }
     if (temp_s2 == 0) {
         if (!(arg1->m_unk104 > 0.0f)) {
-            Xiiis_func_0011A320(arg1, 0xA, -1);
+            func_0011A320(arg1, 0xA, -1);
             goto block_8;
         }
-        Xiiis_func_0011A320(arg1, 0xC, -1);
+        func_0011A320(arg1, 0xC, -1);
         arg1->m_unk08 = 1;
         return 1;
     }
     if (temp_v1 != 0) {
-        Xiiis_func_0011A320(arg1, 0xA, -1);
+        func_0011A320(arg1, 0xA, -1);
         arg1->m_unk08 = 0;
     }
 block_8:
@@ -932,47 +932,47 @@ block_8:
 
 extern "C" void init__23MagLifePCModeHoldAttackR9MagLifePC(MagLifePCModeHoldAttack *arg0, MagLifePC *arg1)
 {
-    Xiiis_func_0011A320(arg1, 0xD, -1);
-    X_func_001026B0(0x2E, 0, 0);
+    func_0011A320(arg1, 0xD, -1);
+    func_001026B0(0x2E, 0, 0);
 }
 
 extern "C" void init__19MagLifePCModeUnholdR9MagLifePC(MagLifePCModeUnhold *arg0, MagLifePC *arg1)
 {
-    Xiiis_func_0011A320(arg1, 0xE, -1);
+    func_0011A320(arg1, 0xE, -1);
 }
 
 extern "C" void init__17MagLifePCModeRideR9MagLifePC(MagLifePCModeRide *arg0, MagLifePC *arg1)
 {
     switch (arg1->m_unk08) {
     case 2:
-        Xiiis_func_0011A320(arg1, 0x89, -1);
+        func_0011A320(arg1, 0x89, -1);
         arg0->m_unk08 = 1;
         break;
     case 7:
-        Xiiis_func_0011A320(arg1, 0x90, -1);
+        func_0011A320(arg1, 0x90, -1);
         arg0->m_unk08 = 2;
         break;
     case 10:
-        Xiiis_func_0011A320(arg1, 0x98, -1);
+        func_0011A320(arg1, 0x98, -1);
         arg0->m_unk08 = 3;
         break;
     case 12:
-        Xiiis_func_0011A320(arg1, 0x9C, -1);
+        func_0011A320(arg1, 0x9C, -1);
         arg0->m_unk08 = 4;
         break;
     case 3:
         switch (arg0->m_unk08) {
         case 1:
-            Xiiis_func_0011A320(arg1, 0x8A, -1);
+            func_0011A320(arg1, 0x8A, -1);
             break;
         case 2:
-            Xiiis_func_0011A320(arg1, 0x91, -1);
+            func_0011A320(arg1, 0x91, -1);
             break;
         case 3:
-            Xiiis_func_0011A320(arg1, 0x98, -1);
+            func_0011A320(arg1, 0x98, -1);
             break;
         case 4:
-            Xiiis_func_0011A320(arg1, 0x9C, -1);
+            func_0011A320(arg1, 0x9C, -1);
             break;
         default:
             X_ror_assert(D_002EAD28, 0x81D, D_002EAD60);
@@ -992,18 +992,18 @@ extern "C" void live__17MagLifePCModeRideR9MagLifePC(MagLifePCModeRide *arg0, Ma
     X_func_001207A8(arg0, arg1);
     int &flag = arg1->m_unk0C;
     if (flag >= 2) {
-        if (Xii_func_0011A054(arg1) != 0) {
-            Xiiiui_func_0011C1E8(arg1, 0, 0U, 0);
+        if (func_0011A054(arg1) != 0) {
+            func_0011C1E8(arg1, 0, 0U, 0);
         }
-    } else if (flag > 0 && Xii_func_0011A054(arg1) != 0) {
+    } else if (flag > 0 && func_0011A054(arg1) != 0) {
         if (arg0->m_unk08 == 1) {
-            Xiiis_func_0011A320(arg1, 0x8A, -1);
+            func_0011A320(arg1, 0x8A, -1);
         } else if (arg0->m_unk08 == 2) {
-            Xiiis_func_0011A320(arg1, 0x91, -1);
+            func_0011A320(arg1, 0x91, -1);
         } else if (arg0->m_unk08 == 3) {
-            Xiiis_func_0011A320(arg1, 0x98, -1);
+            func_0011A320(arg1, 0x98, -1);
         } else if (arg0->m_unk08 == 4) {
-            Xiiis_func_0011A320(arg1, 0x9C, -1);
+            func_0011A320(arg1, 0x9C, -1);
         }
         flag = 0;
     }
@@ -1015,16 +1015,16 @@ extern "C" int pad__17MagLifePCModeRideR9MagLifePCRC6BedPad(MagLifePCModeRide *a
     if (flag <= 0 && arg1->m_unk104 > 0.0f) {
         int mot = func_0011A028(arg1);
         if ((unsigned int)(mot - 0x8A) < 4U) {
-            Xiiis_func_0011A320(arg1, 0x8E, -1);
+            func_0011A320(arg1, 0x8E, -1);
             flag |= 1;
         } else if ((unsigned int)(mot - 0x91) < 2U) {
-            Xiiis_func_0011A320(arg1, 0x93, -1);
+            func_0011A320(arg1, 0x93, -1);
             flag |= 1;
         } else if (mot == 0x98) {
-            Xiiis_func_0011A320(arg1, 0x99, -1);
+            func_0011A320(arg1, 0x99, -1);
             flag |= 1;
         } else if (mot == 0x9C) {
-            Xiiis_func_0011A320(arg1, 0x9D, -1);
+            func_0011A320(arg1, 0x9D, -1);
             flag |= 1;
         }
     }
@@ -1039,22 +1039,22 @@ extern "C" void func_00122C9C(MagLifePCModeRide *arg0, MagLifePC *arg1, int arg2
         step = arg2;
         switch (arg2) {
         case 6:
-            Xiiis_func_0011A320(arg1, 0x8F, -1);
+            func_0011A320(arg1, 0x8F, -1);
             flag = 2;
             arg0->m_unk04 = 0;
             return;
         case 9:
-            Xiiis_func_0011A320(arg1, 0x94, -1);
+            func_0011A320(arg1, 0x94, -1);
             flag = 2;
             arg0->m_unk04 = 0;
             return;
         case 11:
-            Xiiis_func_0011A320(arg1, 0x9A, -1);
+            func_0011A320(arg1, 0x9A, -1);
             flag = 2;
             arg0->m_unk04 = 0;
             return;
         case 13:
-            Xiiis_func_0011A320(arg1, 0x9E, -1);
+            func_0011A320(arg1, 0x9E, -1);
             flag = 2;
             arg0->m_unk04 = 0;
             return;
@@ -1079,19 +1079,19 @@ extern "C" void init__18MagLifePCModeRopedR9MagLifePC(MagLifePCModeRoped *arg0, 
         X_ror_assert(D_002EAD28, 0x8C9, D_002EAD60);
         break;
     }
-    Xiiis_func_0011A320(arg1, var_s0, -1);
+    func_0011A320(arg1, var_s0, -1);
 }
 
 extern "C" void live__18MagLifePCModeRopedR9MagLifePC(MagLifePCModeRoped *arg0, MagLifePC *arg1)
 {
-    X_func_0011BE00(arg1);
+    func_0011BE00(arg1);
     X_func_001207A8(arg0, arg1);
 }
 
 extern "C" int pad__18MagLifePCModeRopedR9MagLifePCRC6BedPad(MagLifePCModeRoped *arg0, MagLifePC *arg1, const BedPad *arg2)
 {
     if (arg1->m_unkDC != 0) {
-        Xiiiui_func_0011C1E8(arg1, 5, 0U, 0);
+        func_0011C1E8(arg1, 5, 0U, 0);
         return 2;
     }
     int flag = arg1->m_unk54;
@@ -1104,7 +1104,7 @@ extern "C" int pad__18MagLifePCModeRopedR9MagLifePCRC6BedPad(MagLifePCModeRoped 
         }
         mot = 0x79;
     }
-    if (Xii_func_0011A054(arg1) != 0 || func_0011A028(arg1) == mot) {
+    if (func_0011A054(arg1) != 0 || func_0011A028(arg1) == mot) {
         int dir = 0;
         if (arg1->m_unk104 > 0.0f) {
             if (arg1->m_unk108 > 0.3f) {
@@ -1117,7 +1117,7 @@ extern "C" int pad__18MagLifePCModeRopedR9MagLifePCRC6BedPad(MagLifePCModeRoped 
                 dir = 3;
             }
         }
-        Xiiis_func_0011A320(arg1, mot + dir, -1);
+        func_0011A320(arg1, mot + dir, -1);
         if (dir != 0) {
             int r = func_0010423C(0, 0x63);
             int snd;
@@ -1135,7 +1135,7 @@ extern "C" int pad__18MagLifePCModeRopedR9MagLifePCRC6BedPad(MagLifePCModeRoped 
                 snd = -1;
             }
             if (snd >= 0) {
-                X_func_001026B0(snd, 0xF, 0);
+                func_001026B0(snd, 0xF, 0);
             }
         }
     }
@@ -1144,30 +1144,30 @@ extern "C" int pad__18MagLifePCModeRopedR9MagLifePCRC6BedPad(MagLifePCModeRoped 
 
 extern "C" void init__19MagLifePCModeReloadR9MagLifePC(MagLifePCModeReload *arg0, MagLifePC *arg1)
 {
-    X_func_0011DFD0(arg1);
-    Xiiis_func_0011A320(arg1, 4, -1);
-    X_func_0011D06C(arg1);
+    func_0011DFD0(arg1);
+    func_0011A320(arg1, 4, -1);
+    func_0011D06C(arg1);
 }
 
 extern "C" void live__19MagLifePCModeReloadR9MagLifePC(MagLifePCModeReload *arg0, MagLifePC *arg1)
 {
-    if (Xii_func_0011A054(arg1) != 0) {
+    if (func_0011A054(arg1) != 0) {
         int id = func_0011CE50(arg1);
         if ((unsigned int)id < MAG_MAX_ACTOR) {
             DogActor *actor = arg1->m_scene->getActor(id);
             actor->func_0010B1B0(actor->func_0010AA5C("wait2"), 1, 0.016666694f, -1, -1);
         }
-        Xiiiui_func_0011C1E8(arg1, 0, 0, 0);
+        func_0011C1E8(arg1, 0, 0, 0);
     }
 }
 
 extern "C" void init__16MagLifePCModeHugR9MagLifePC(MagLifePCModeHug *arg0, MagLifePC *arg1)
 {
     arg1->m_unk08 = 0;
-    Xiiis_func_0011A320(arg1, 5, -1);
+    func_0011A320(arg1, 5, -1);
     arg1->m_unkEC = 0;
     arg1->m_unkE0 = 0;
-    X_func_0012B788((char *)arg1->m_scene + 0x2BD20, 0U);
+    func_0012B788((char *)arg1->m_scene + 0x2BD20, 0U);
 }
 
 extern "C" void live__16MagLifePCModeHugR9MagLifePC(MagLifePCModeHug *arg0, MagLifePC *arg1)
@@ -1210,11 +1210,11 @@ extern "C" void live__16MagLifePCModeHugR9MagLifePC(MagLifePCModeHug *arg0, MagL
         arg1->getActor()->func_0010E7DC(diff);
     } else if (step == 1 || step == 2) {
         if (func_0012B870(ctrl, step) > 0) {
-            Xiiis_func_0011A320(arg1, step + 0x18, -1);
-            X_func_0012B788(ctrl, step);
+            func_0011A320(arg1, step + 0x18, -1);
+            func_0012B788(ctrl, step);
             step = 3;
         }
-    } else if (Xii_func_0011A054(arg1) != 0) {
-        Xiiiui_func_0011C1E8(arg1, 0, 0U, 0);
+    } else if (func_0011A054(arg1) != 0) {
+        func_0011C1E8(arg1, 0, 0U, 0);
     }
 }

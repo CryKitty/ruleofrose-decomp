@@ -1,12 +1,13 @@
 #include "include_asm.h"
 #include "unk/WrdSrv.h"
+#include "sdk/string.h"
 extern "C" int X_func_0016AD94_17B7CC() asm("func_0016AD94");
-extern "C" void X_func_00237340_17BA54(float (*)[4]) asm("func_00237340");
-extern "C" void X_func_00237A40_17BA54(float (*)[4], float (*)[4], float *) asm("func_00237A40");
-extern "C" int X_func_002268B0_17BA54(int, float (*)[4]) asm("func_002268B0");
+extern "C" void func_00237340(float (*)[4]);
+extern "C" void func_00237A40(float (*)[4], float (*)[4], float *);
+extern "C" int func_002268B0(int, float (*)[4]);
 struct Vec4_17BA54 { float v[4]; } ALIGNED(8);
-extern "C" SctCell *X_func_0017C994_17C340(SctLayer *, void *, SctCell *, float, float) asm("func_0017C994");
-extern "C" void X_func_0017E4D0_17C4F4(SctLayer *, int, int) asm("func_0017E4D0");
+extern "C" SctCell *func_0017C994(SctLayer *, void *, SctCell *, float, float);
+extern "C" void func_0017E4D0(SctLayer *, int, int);
 extern "C" void X_func_0017C2C0_17C14C(void *) throw() asm("func_0017C2C0");
 struct SctLayerDtorStub_17C14C {
     char pad[20];
@@ -14,18 +15,17 @@ struct SctLayerDtorStub_17C14C {
 }; // SctLayerDtorStub_17C14C
 extern "C" void X_func_0017C754_17C2C0(SctLayer *) throw() asm("func_0017C754");
 extern "C" void X_free__9BedMemoryPv_17C2C0(void *, void *) asm("free__9BedMemoryPv");
-extern "C" int X_func_0017C7B0_17C3F0(void *) asm("func_0017C7B0");
-extern "C" void X_func_0017C58C_17C0F0(SctLayer *) throw() asm("func_0017C58C");
-extern "C" void X_func_0017E464_17C45C(SctLayer *, int, int) asm("func_0017E464");
+extern "C" int func_0017C7B0(void *);
+extern "C" void func_0017C58C(SctLayer *) throw();
+extern "C" void func_0017E464(SctLayer *, int, int);
 
 extern int vtbl_SctLayer asm("_vt$8SctLayer");
 extern int D_006E9800;
 
 extern "C" void *X_alloc__9BedMemoryii(void *, int, int) asm("alloc__9BedMemoryii");
-extern "C" void *X_memcpy(void *, const void *, int) asm("memcpy");
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_func_0017C3F0(SctMapHeader *) asm("func_0017C3F0");
-extern "C" void X_func_0017C60C(SctLayer *, void *, int) asm("func_0017C60C");
+extern "C" int func_0017C3F0(SctMapHeader *);
+extern "C" void func_0017C60C(SctLayer *, void *, int);
 extern "C" void X_func_0017C754(SctLayer *) asm("func_0017C754");
 
 extern "C" void func_0017B7CC(const float *arg0, float *arg1, const float *arg2)
@@ -92,15 +92,15 @@ extern "C" int func_0017BA54(const SctCell *arg0, const float *arg1, int arg2)
 {
     Vec4_17BA54 scale = { { 1.0f, 1.0f, 1.0f, 1.0f } };
     float mat[4][4];
-    X_func_00237340_17BA54(mat);
+    func_00237340(mat);
     scale.v[0] = (arg1[2] - arg1[0]) * 0.5f;
     scale.v[1] = (arg0->m_yX - arg0->m_y0) * 0.5f;
     scale.v[2] = (arg1[3] - arg1[1]) * 0.5f;
-    X_func_00237A40_17BA54(mat, mat, scale.v);
+    func_00237A40(mat, mat, scale.v);
     mat[3][0] = arg1[0] + scale.v[0];
     mat[3][1] = arg0->m_y0 + scale.v[1];
     mat[3][2] = arg1[1] + scale.v[2];
-    return (unsigned int)(X_func_002268B0_17BA54(arg2, mat) - 1) < 2;
+    return (unsigned int)(func_002268B0(arg2, mat) - 1) < 2;
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/SctLayer", func_0017BB50);
@@ -110,7 +110,7 @@ extern "C" void func_0017C0F0(SctMap *self)
     SctLayer *p = self->m_layers;
     int n = 3;
     do {
-        X_func_0017C58C_17C0F0(p++);
+        func_0017C58C(p++);
         n--;
     } while (n != -1);
     self->m_flags = 0;
@@ -136,9 +136,9 @@ extern "C" void func_0017C14C(SctMap *self, int arg1)
 extern "C" int func_0017C1F4(SctMap *self, SctMapHeader *hdr, int copy)
 {
     if (copy != 0) {
-        int size = X_func_0017C3F0(hdr);
+        int size = func_0017C3F0(hdr);
         SctMapHeader *buf = (SctMapHeader *)X_alloc__9BedMemoryii(&D_006E9800, size, -1);
-        X_memcpy(buf, hdr, size);
+        memcpy(buf, hdr, size);
         self->m_data = buf;
         self->m_flags |= 2;
     } else {
@@ -148,7 +148,7 @@ extern "C" int func_0017C1F4(SctMap *self, SctMapHeader *hdr, int copy)
         SctMapHeader *data = self->m_data;
         int off = data->m_layerOff[i];
         if (off != 0) {
-            X_func_0017C60C(&self->m_layers[i], (char *)data + off, 0);
+            func_0017C60C(&self->m_layers[i], (char *)data + off, 0);
         }
     }
     return 1;
@@ -175,7 +175,7 @@ extern "C" void func_0017C340(SctMap *self, void *arg1, SctCell **arg2, int arg3
         }
     }
     for (i = 0; i < 4; i++) {
-        arg2[i] = X_func_0017C994_17C340(&self->m_layers[i], arg1, arg2[i], fparg0, fparg1);
+        arg2[i] = func_0017C994(&self->m_layers[i], arg1, arg2[i], fparg0, fparg1);
     }
 }
 
@@ -185,7 +185,7 @@ extern "C" int func_0017C3F0(SctMapHeader *hdr)
     for (int i = 0; i < 4; i++) {
         int off = hdr->m_layerOff[i];
         if (off != 0) {
-            size += X_func_0017C7B0_17C3F0((char *)hdr + off);
+            size += func_0017C7B0((char *)hdr + off);
         }
     }
     return size;
@@ -195,10 +195,10 @@ extern "C" void func_0017C45C(SctMap *self, int arg1, int arg2, int arg3)
 {
     if (arg3 < 0) {
         for (int i = 0; i < 4; i++) {
-            X_func_0017E464_17C45C(&self->m_layers[i], arg1, arg2);
+            func_0017E464(&self->m_layers[i], arg1, arg2);
         }
     } else {
-        X_func_0017E464_17C45C(&self->m_layers[arg3], arg1, arg2);
+        func_0017E464(&self->m_layers[arg3], arg1, arg2);
     }
 }
 
@@ -206,10 +206,10 @@ extern "C" void func_0017C4F4(SctMap *self, int arg1, int arg2, int arg3)
 {
     if (arg3 < 0) {
         for (int i = 0; i < 4; i++) {
-            X_func_0017E4D0_17C4F4(&self->m_layers[i], arg1, arg2);
+            func_0017E4D0(&self->m_layers[i], arg1, arg2);
         }
     } else {
-        X_func_0017E4D0_17C4F4(&self->m_layers[arg3], arg1, arg2);
+        func_0017E4D0(&self->m_layers[arg3], arg1, arg2);
     }
 }
 
