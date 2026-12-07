@@ -3,11 +3,11 @@ What has worked here so far (55 matches on 2026-11-30): start from the twin or f
 Never add inline assembly or alignment directives (__asm__, .balign, .align) to the C: when only padding or alignment differs (the function matches but the object does not), commit the function as NON_MATCHING with a "Blocker: align:" line and the coordinator fixes it in the build (configure.py already pads the end of .text to 8 for this file).
 
 <!-- techniques:begin (tools/techniques.py --refresh-docs) -->
-Recent mw/i3d (363 matches, mw/; regenerated nightly):
+Recent mw/i3d (413 matches, mw/; regenerated nightly):
 - first draft / twin (122): e.g. "first draft with aligned matrix and two row scales"
-- width / type (86): e.g. "loaded the free-list pointer with the adjacent memcpy idiom"
-- other (50): e.g. "adapted sibling allocation to three quadwords per entry"
-- statement order (49): e.g. "accumulated node sizes before removing list entries"
-- loop shape (12): e.g. "reused the cache list loop and subtracted the removed node size"
-Still blocking: sched 22, other 16, regs 12, size 4.
+- width / type (90): e.g. "used an aligned midpoint vector and the floating-point square-root builtin"
+- statement order (56): e.g. "computed the scale and translation before the matrix stores and kept the source Z maximum in f12"
+- other (52): e.g. "kept the last key time address in t6 and let the allocator place the key count and search step"
+- loop shape (28): e.g. "stored the homogeneous component first and advanced the corner index in the loop condition"
+Still blocking: sched 35, regs 17, other 16, align 4.
 <!-- techniques:end -->

@@ -105,12 +105,12 @@ not), `align` (the function matches, only the `.rodata` alignment differs),
 Never push. Never commit `asm/`, `build/`, `disc/` or `.s` files.
 
 <!-- techniques:begin (tools/techniques.py --refresh-docs) -->
-### Last 14 days, all files (683 matches; regenerated nightly):
+### Last 14 days, all files (760 matches; regenerated nightly):
 - first draft / twin (149): e.g. "first draft with aligned matrix and two row scales"
-- width / type (100): e.g. "loaded the free-list pointer with the adjacent memcpy idiom"
-- statement order (90): e.g. "accumulated node sizes before removing list entries"
-- other (68): e.g. "adapted sibling allocation to three quadwords per entry"
-- inline helper (62): e.g. "early return on func_0011BE30 != 0, pass &d to inline normAngle and DOG_PI * 0.85f to inline isInRange"
-- loop shape (49): e.g. "declare GamVec3 pos at top of function and use while/else-if iterator loop with sqrtf and ObjStat::setTmp"
-Still blocking: sched 69, regs 41, other 27, bnel 20.
+- width / type (105): e.g. "used an aligned midpoint vector and the floating-point square-root builtin"
+- statement order (98): e.g. "computed the scale and translation before the matrix stores and kept the source Z maximum in f12"
+- loop shape (74): e.g. "stored the homogeneous component first and advanced the corner index in the loop condition"
+- inline helper (73): e.g. "called the link helper in each anchor branch so GCC shared the call and reproduced the loop delay slots"
+- other (71): e.g. "kept the last key time address in t6 and let the allocator place the key count and search step"
+Still blocking: sched 90, regs 50, other 27, bnel 22.
 <!-- techniques:end -->
