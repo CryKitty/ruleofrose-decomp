@@ -76,7 +76,7 @@ extern int _vt$6EmyOut;
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int func_0010423C(int, int);
 extern "C" int func_00104394(int, int, int);
-extern "C" int X_func_00118FEC__9MagSystem(void *) asm("func_00118FEC__9MagSystem");
+extern "C" int func_00118FEC__9MagSystem(void *sys);
 extern "C" int func_001442D4();
 extern "C" void func_00165280(EmyMain *, float *);
 extern "C" void func_00165570(EmyMain *);
@@ -327,7 +327,7 @@ extern "C" int func_00165794(EmyMain *self)
 
 extern "C" int func_00165A68()
 {
-    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 1) || !(func_001442D4() != 0)) {
+    if (!(func_00118FEC__9MagSystem(&D_006E9840) != 1) || !(func_001442D4() != 0)) {
         return 1;
     }
     return 0;
@@ -357,7 +357,7 @@ extern "C" int func_00165AA8(EmyMain *self)
 
 extern "C" int func_00165D38()
 {
-    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 2) || !(func_001442D4() != 1)) {
+    if (!(func_00118FEC__9MagSystem(&D_006E9840) != 2) || !(func_001442D4() != 1)) {
         return 1;
     }
     return 0;
@@ -431,7 +431,7 @@ extern "C" int func_00166178(EmyMain *self)
 
 extern "C" int func_00166198()
 {
-    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 4) || !(func_001442D4() != 2)) {
+    if (!(func_00118FEC__9MagSystem(&D_006E9840) != 4) || !(func_001442D4() != 2)) {
         return 1;
     }
     return 0;
