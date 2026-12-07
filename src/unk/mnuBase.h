@@ -189,4 +189,6 @@ typedef char MnuBase_size_check[sizeof(MnuBase) == 0x110 ? 1 : -1];
 typedef char MnuPBook_size_check[sizeof(MnuPBook) == 0x8BC ? 1 : -1];
 typedef char MnuMap_size_check[sizeof(MnuMap) == 0x8E0 ? 1 : -1];
 
+extern void *_vt$7mnuBase[];
+
 #endif

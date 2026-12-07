@@ -6,6 +6,7 @@
 #include "mag/magsystem.h"
 #include "unk/0018BD94.h"
 #include "spr/sprtexture.h"
+#include "snd/rxmpeg.h"
 #include "sdk/string.h"
 inline void *operator new(size_t, void *p) { return p; }
 
@@ -43,51 +44,47 @@ extern "C" void func_00191844(S2dMes *);
 extern "C" char *func_00194588(unsigned int);
 extern "C" void func_00194688(char *);
 extern "C" void func_001946E4();
-extern "C" int Xiii_func_0021B5A0(int, int) asm("func_0021B5A0");
-extern "C" int Xiiii_func_0021E5A0(int, int, int) asm("func_0021E5A0");
-extern "C" int Xif_func_00223298(int, float) asm("func_00223298");
+extern "C" int func_0021B5A0(int, int);
+extern "C" int func_0021E5A0(int, int, int);
+extern "C" int func_00223298(int, float);
 extern int D_0029BBA8[14];
 extern int D_0029BBE0[14];
 extern int D_0029BC18[14];
 extern int D_0029BC50[14];
 extern int D_0029BC88[14];
 extern int D_0029BCC0[14];
-extern "C" void Xvii_func_00223228(int, int) asm("func_00223228");
-extern "C" int Xii_func_00223558(int, void *) asm("func_00223558");
-extern "C" int Xiii_func_0021B550(int, int, unsigned long long) asm("func_0021B550");
-extern "C" void Xvii_func_00223240(int, int) asm("func_00223240");
-extern "C" void Xvii_func_00223260(int, int) asm("func_00223260");
-extern "C" int Xii_func_00223378(int) asm("func_00223378");
-extern "C" void Xvii_func_00223398(int, int) asm("func_00223398");
-extern "C" void Xvii_func_001812A8(int, int) asm("func_001812A8");
-extern "C" char vtbl_7mnuBase[] asm("_vt$7mnuBase");
-extern "C" void Xv_func_0018154C(int, int, int, int) asm("func_0018154C");
+extern "C" void func_00223228(int, int);
+extern "C" int func_00223558(int, void *);
+extern "C" int func_0021B550(int, int, unsigned long long);
+extern "C" void func_00223240(int, int);
+extern "C" void func_00223260(int, int);
+extern "C" int func_00223378(int);
+extern "C" void func_00223398(int, int);
+extern "C" void func_001812A8(RxMpegPlayer *, int);
+extern "C" void func_0018154C(RxMpegPlayer *, const char *, int, int);
 extern int D_0029BFB0[];
 extern int D_0029A388;
 extern MnuRpkInitEnt D_0029B7F8[];
 extern int D_0029BD28;
 extern MnuRpkInitEnt D_0029BF10[];
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern int D_00299990;
 extern int D_0029BB70[14];
-// Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_00181150(...) asm("func_00181150");
-extern "C" int X_func_00181644(...) asm("func_00181644");
-extern "C" int X_func_001816B0(...) asm("func_001816B0");
-extern "C" int X_func_0018173C(...) asm("func_0018173C");
-extern "C" int X_func_0018176C(...) asm("func_0018176C");
-extern "C" int X_func_0021B260(...) asm("func_0021B260");
-extern "C" int X_func_0021B4F8(...) asm("func_0021B4F8");
-extern "C" int X_func_0021E688(...) asm("func_0021E688");
-extern "C" int X_func_0021F7E0(...) asm("func_0021F7E0");
-extern "C" int X_func_00223260(...) asm("func_00223260");
-extern "C" int X_func_002232F0(...) asm("func_002232F0");
-extern "C" int X_func_00226C58(...) asm("func_00226C58");
+extern "C" void func_00181150(RxMpegPlayer *);
+extern "C" int func_00181644(RxMpegPlayer *);
+extern "C" int func_001816B0(RxMpegPlayer *);
+extern "C" int func_0018173C(RxMpegPlayer *);
+extern "C" int func_0018176C(RxMpegPlayer *);
+extern "C" int func_0021B260(int, int);
+extern "C" int func_0021B4F8(int, int);
+extern "C" int func_0021E688(int);
+extern "C" int func_0021F7E0(int, float);
+extern "C" void func_002232F0(int, int);
+extern "C" int func_00226C58(int, float *, float (*)[4]);
 extern int D_00298EE0;
 extern int D_002999B0;
 extern MnuRpkEntry D_0029BCF8[];
 extern GamMan D_007812C0;
-extern int D_007B40C0;
+extern RxMpegPlayer D_007B40C0;
 
 extern "C" int func_001916C4(S2dMes *arg0)
 {
@@ -404,6 +401,7 @@ extern "C" int func_00191FF0(S2dMes *arg0, int arg1)
 
 // NON_MATCHING: 83/103 differ, 10 relocs differ (size 0x19C, game 0x1A8), 83 edits
 #ifdef NON_MATCHING
+#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern "C" int Xiiii_func_00191DC8(int, int, int) asm("func_00191DC8");
 extern "C" int func_001920C4(int arg0, int arg1)
 {
@@ -527,15 +525,15 @@ extern "C" int func_00192408(S2dMan *arg0)
 extern "C" void func_0019241C(S2dMan *arg0, int arg1, int arg2, int arg3)
 {
     int temp_v0;
-    int *p = &D_007B40C0;
+    RxMpegPlayer *p = &D_007B40C0;
 
-    if (p[1] == 1) {
+    if (p->m_unk04 == 1) {
         temp_v0 = func_001925F0(arg0, arg1, 890.0f);
         if (temp_v0 != 0) {
-            Xvii_func_00223240(temp_v0, arg2);
-            Xvii_func_00223260(temp_v0, arg3);
-            Xvii_func_00223398(temp_v0, Xiii_func_0021B550(Xii_func_00223378(temp_v0), 0x47, 0x5000D));
-            Xvii_func_001812A8((int)p, temp_v0);
+            func_00223240(temp_v0, arg2);
+            func_00223260(temp_v0, arg3);
+            func_00223398(temp_v0, func_0021B550(func_00223378(temp_v0), 0x47, 0x5000D));
+            func_001812A8(p, temp_v0);
         }
     }
 }
@@ -552,12 +550,12 @@ extern "C" void func_001924E0(S2dMan *arg0, int arg1, int arg2, int arg3)
     temp_s1 = func_001925F0(arg0, arg1, 900.0f);
     temp_s0 = func_001925F0(arg0, arg1, 1000.0f);
     if ((temp_s1 != 0) && (temp_s0 != 0)) {
-        Xvii_func_00223240(temp_s1, arg2);
-        Xvii_func_00223260(temp_s1, arg3);
-        Xvii_func_00223398(temp_s1, Xiii_func_0021B550(Xii_func_00223378(temp_s1), 0x47, 0x5000D));
-        Xvii_func_00223240(temp_s0, arg2);
-        Xvii_func_00223260(temp_s0, arg3);
-        Xvii_func_00223398(temp_s0, Xiii_func_0021B550(Xii_func_00223378(temp_s0), 0x47, 0x5000D));
+        func_00223240(temp_s1, arg2);
+        func_00223260(temp_s1, arg3);
+        func_00223398(temp_s1, func_0021B550(func_00223378(temp_s1), 0x47, 0x5000D));
+        func_00223240(temp_s0, arg2);
+        func_00223260(temp_s0, arg3);
+        func_00223398(temp_s0, func_0021B550(func_00223378(temp_s0), 0x47, 0x5000D));
         rpk = &arg0->m_rpk;
         rpk->m_renderCtx[0] = reinterpret_cast<void *>(temp_s1);
         rpk->m_renderCtx[1] = reinterpret_cast<void *>(temp_s0);
@@ -565,15 +563,15 @@ extern "C" void func_001924E0(S2dMan *arg0, int arg1, int arg2, int arg3)
     }
 }
 
-extern "C" int func_001925F0(S2dMan *arg0, int arg1, float)
+extern "C" int func_001925F0(S2dMan *arg0, int arg1, float fparg0)
 {
     MagScene *scene;
     int temp_s2;
 
-    temp_s2 = X_func_0021F7E0(arg1);
+    temp_s2 = func_0021F7E0(arg1, fparg0);
     scene = arg0->m_scene;
     float *projection = &scene->m_unk2AA10;
-    X_func_00223260(temp_s2, X_func_00226C58(arg1, projection, scene->getCamera()->getViewMatrix()));
+    func_00223260(temp_s2, func_00226C58(arg1, projection, scene->getCamera()->getViewMatrix()));
     return temp_s2;
 }
 
@@ -687,32 +685,32 @@ extern "C" void func_00192834(S2dMan *arg0, const char *arg1)
 
 extern "C" void func_00192850(S2dMan *, const char *arg1, int arg2, int arg3)
 {
-    char *base;
+    RxMpegPlayer *base;
     char *p;
 
-    base = (char *)&D_007B40C0;
-    p = base + 0x44;
+    base = &D_007B40C0;
+    p = (char *)base->m_unk44;
     strcpy(p, arg1);
-    X_func_00181150((int)base);
-    return Xv_func_0018154C((int)base, (int)p, arg2, arg3);
+    func_00181150(base);
+    return func_0018154C(base, p, arg2, arg3);
 }
 
 extern "C" int func_001928B8()
 {
-    return X_func_0018176C((int)&D_007B40C0);
+    return func_0018176C(&D_007B40C0);
 }
 
 
 extern "C" int func_001928D4(S2dMan *arg0)
 {
     func_00132744(&arg0->m_system->m_scene);
-    return X_func_00181644((int)&D_007B40C0);
+    return func_00181644(&D_007B40C0);
 }
 
 
 extern "C" int func_00192904()
 {
-    return X_func_0018173C((int)&D_007B40C0);
+    return func_0018173C(&D_007B40C0);
 }
 
 
@@ -720,7 +718,7 @@ extern "C" int func_00192920(S2dMan *arg0)
 {
     int temp_v0;
 
-    temp_v0 = X_func_001816B0((int)&D_007B40C0);
+    temp_v0 = func_001816B0(&D_007B40C0);
     if (temp_v0 >= 0) {
         func_00132784(&arg0->m_system->m_scene);
     }
@@ -784,7 +782,7 @@ extern "C" int func_00192A70(S2dMan *arg0, int arg1, int arg2)
 
 extern "C" void func_00192AC0(MnuBase *arg0)
 {
-    M2C_FIELD(arg0, void **, 0x10C) = vtbl_7mnuBase;
+    *(void **)((char *)arg0 + 0x10C) = _vt$7mnuBase;
     new (&arg0->m_fileReader) FileReader;
     arg0->m_type = 0;
     arg0->m_state = -1;
@@ -807,7 +805,7 @@ extern "C" void func_00192AC0(MnuBase *arg0)
 
 extern "C" void mnuBase__vfunc_01(MnuBase *arg0, int arg1)
 {
-    M2C_FIELD(arg0, void **, 0x10C) = vtbl_7mnuBase;
+    *(void **)((char *)arg0 + 0x10C) = _vt$7mnuBase;
     mnuBase__vfunc_03(arg0);
     arg0->m_fileReader.~FileReader();
     if (arg1 & 1) {
@@ -965,37 +963,37 @@ extern "C" void func_00192F68(MnuBase *arg0, int arg1)
     int temp_v0_5;
     MagScene *scene;
     DogEntityEx *transform;
-    int temp_s2_2;
+    float *projection;
 
     scene = reinterpret_cast<MagScene *>(arg0->m_scene);
     transform = &scene->m_soundTransform;
     transform->transform();
     *reinterpret_cast<Mat64 *>(arg0->m_camMat) = *reinterpret_cast<const Mat64 *>(transform->m_unk00);
-    temp_s2_2 = reinterpret_cast<int>(&reinterpret_cast<MagScene *>(arg0->m_scene)->m_unk2AA10);
-    temp_f2 = M2C_FIELD(temp_s2_2, float *, 4) / M2C_FIELD(temp_s2_2, float *, 0);
-    arg0->m_projW = (M2C_FIELD(temp_s2_2, float *, 0xC) - M2C_FIELD(temp_s2_2, float *, 8)) * temp_f2;
-    arg0->m_projH = (M2C_FIELD(temp_s2_2, float *, 0x14) - M2C_FIELD(temp_s2_2, float *, 0x10)) * temp_f2;
+    projection = &reinterpret_cast<MagScene *>(arg0->m_scene)->m_unk2AA10;
+    temp_f2 = projection[1] / projection[0];
+    arg0->m_projW = (projection[3] - projection[2]) * temp_f2;
+    arg0->m_projH = (projection[5] - projection[4]) * temp_f2;
     func_00237340(mat.m);
     long long a = reinterpret_cast<const Mat64 *>(arg0->m_camMat)->q[6];
     long long b = reinterpret_cast<const Mat64 *>(arg0->m_camMat)->q[7];
     mat.s.r3.p[0] = a;
     mat.s.r3.p[1] = b;
-    float y = M2C_FIELD(temp_s2_2, float *, 4);
+    float y = projection[1];
     mat.s.r3.f[2] += y;
     func_002377D0(arg0->m_camMat, mat.m, arg0->m_camMat);
     arg0->vfunc07(arg1);
-    temp_v0_3 = Xif_func_00223298(arg1, 0.0f);
+    temp_v0_3 = func_00223298(arg1, 0.0f);
     arg0->m_unkB0 = temp_v0_3;
-    temp_v0_4 = Xiii_func_0021B5A0(temp_v0_3, arg1);
+    temp_v0_4 = func_0021B5A0(temp_v0_3, arg1);
     arg0->m_unkB0 = temp_v0_4;
-    temp_v0_5 = Xiii_func_0021B550(temp_v0_4, 0x47, 0x5000D);
+    temp_v0_5 = func_0021B550(temp_v0_4, 0x47, 0x5000D);
     arg0->m_unkB0 = temp_v0_5;
-    arg0->m_unkB0 = Xiiii_func_0021E5A0(temp_v0_5, arg1, 1);
+    arg0->m_unkB0 = func_0021E5A0(temp_v0_5, arg1, 1);
 }
 
 extern "C" void func_001930F8(MnuBase *arg0, int arg1)
 {
-    X_func_002232F0(arg1, X_func_0021E688(arg0->m_unkB0));
+    func_002232F0(arg1, func_0021E688(arg0->m_unkB0));
     arg0->m_unkB0 = 0;
     arg0->m_unkAC = 0;
 }
@@ -1031,14 +1029,14 @@ extern "C" void mnuBase__vfunc_07(MnuBase *arg0, int arg1)
     q.unk0C = 0;
     q.unk10 = 0;
     q.unk14 = 0;
-    int v = Xii_func_00223558(arg1, &q);
+    int v = func_00223558(arg1, &q);
     arg0->m_unkAC = v;
-    Xvii_func_00223228(arg1, v);
+    func_00223228(arg1, v);
 }
 
 extern "C" void func_00193210(MnuBase *arg0, int arg1)
 {
-    arg0->m_unkB0 = X_func_0021B4F8(arg0->m_unkB0, X_func_0021B260(arg0->m_unkAC, arg0->m_texSlots[arg1].m_unk0C));
+    arg0->m_unkB0 = func_0021B4F8(arg0->m_unkB0, func_0021B260(arg0->m_unkAC, arg0->m_texSlots[arg1].m_unk0C));
 }
 
 
