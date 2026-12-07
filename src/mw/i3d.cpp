@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern I3dRenderNode *func_00223558(I3dRenderStage *, const I3dRenderNodeParams *);
 extern const unsigned long long D_00302858;
 extern void func_0022F8D0(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
 extern void func_0022F9D8(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
@@ -2195,7 +2196,42 @@ unsigned long long func_00223498(const I3dRenderStage *theStage, int theIndex)
     return theStage->m_unk838[theIndex].m_unk8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002234A8);
+I3dRenderNode *func_002234A8(I3dRenderStage *theStage, const I3rItem *theItem,
+                              const I3rRenderItemAdjustment *theAdjustment)
+{
+    I3dRenderNodeParams params;
+    unsigned int indices[16] ALIGNED(16);
+    unsigned int count = 0;
+    const I3rItemData *list = theItem->m_data;
+    unsigned int size = I3D_U24(list->m_unk4);
+    const I3rRenderItemInfo *info = theItem->m_info;
+
+    if (size != 0) {
+        const I3rItemEntry *entry = list->m_entries;
+        const I3rItemEntry *end = entry + size;
+        do {
+            const I3rRenderItemEntryData *data = entry->m_renderData;
+            unsigned int index = data->m_unk1C;
+            ++entry;
+            if (index != (unsigned int)-1) {
+                indices[count++] = index;
+            }
+        } while (entry != end);
+    }
+
+    float base = info->m_unk00;
+    const unsigned int *indexList = indices;
+    __builtin_memcpy(&params.m_unk04, &indexList, sizeof(indexList));
+    __builtin_memcpy(&params.m_unk08, &count, sizeof(count));
+    params.m_unk00 = base;
+    params.m_unk0C = info->m_unk0A;
+    params.m_unk10 = info->m_unk0B;
+    params.m_unk14 = info->m_unk04;
+    if (theAdjustment != 0) {
+        params.m_unk00 = base + theAdjustment->m_unk20;
+    }
+    return func_00223558(theStage, &params);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223558);
 

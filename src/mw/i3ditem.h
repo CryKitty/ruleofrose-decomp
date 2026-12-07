@@ -9,8 +9,13 @@
 
 /* An i3r item and its data, as the per-type accessors after the fixup
    pairs see them (0x22C5A0..0x22E840). */
+struct I3rRenderItemEntryData;
+
 typedef struct I3rItemEntry {       /* 0x10 */
-    int m_unk0;
+    union {
+        int m_unk0;
+        const struct I3rRenderItemEntryData *m_renderData;
+    };
     int m_unk4;
     int m_unk8;
     union {
@@ -62,8 +67,26 @@ typedef struct I3rItemData {             /* 0x10 */
     int m_unkC;                     /* +0x0C */
 } I3rItemData;
 
+typedef struct I3rRenderItemInfo {
+    float m_unk00;
+    unsigned int m_unk04;
+    unsigned short m_unk08;
+    unsigned char m_unk0A;
+    unsigned char m_unk0B;
+} I3rRenderItemInfo;
+
+typedef struct I3rRenderItemEntryData {
+    unsigned char m_pad00[0x1C];
+    unsigned int m_unk1C;
+} I3rRenderItemEntryData;
+
+typedef struct I3rRenderItemAdjustment {
+    unsigned char m_pad00[0x20];
+    float m_unk20;
+} I3rRenderItemAdjustment;
+
 typedef struct I3rItem {
-    int m_unk0;                     /* +0x00 */
+    const I3rRenderItemInfo *m_info; /* +0x00 */
     int m_unk4;                     /* +0x04 */
     I3rItemData *m_data;            /* +0x08 */
 } I3rItem;
