@@ -3910,7 +3910,58 @@ void func_00226498(I3dViewBounds *theBounds)
 void func_00226530(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226538);
+void func_00226538(const I3dVector theSourceMax, const I3dVector theSourceMin,
+                   const I3dVector theTargetMax, const I3dVector theTargetMin, I3dMatrix theMatrix)
+{
+    float targetMinX = theTargetMin[0];
+    float sourceMaxX = theSourceMax[0];
+    float sourceMinX = theSourceMin[0];
+    float targetMaxX = theTargetMax[0];
+    float offsetX = sourceMaxX * targetMinX - sourceMinX * targetMaxX;
+    float sourceMaxY = theSourceMax[1];
+    float sourceMinY = theSourceMin[1];
+    float spanX = sourceMaxX - sourceMinX;
+    float targetSpanX = targetMaxX - targetMinX;
+    float spanY = sourceMaxY - sourceMinY;
+    float targetMinY = theTargetMin[1];
+    float one = 1.0f;
+    float targetMaxY = theTargetMax[1];
+    float offsetY = sourceMaxY * targetMinY - sourceMinY * targetMaxY;
+    float invX = one / spanX;
+    register float sourceMaxZ PS2_REG("$f12") = theSourceMax[2];
+    float sourceMinZ = theSourceMin[2];
+    float targetMinZ = theTargetMin[2];
+    float targetMaxZ = theTargetMax[2];
+    float spanZ = sourceMaxZ - sourceMinZ;
+    float invY = one / spanY;
+    float targetSpanZ = targetMaxZ - targetMinZ;
+    float offsetZ = sourceMaxZ * targetMinZ - sourceMinZ * targetMaxZ;
+    float targetSpanY = targetMaxY - targetMinY;
+    float scaleX = targetSpanX * invX;
+    float translateX = offsetX * invX;
+    float invZ = one / spanZ;
+    float scaleY = targetSpanY * invY;
+    float translateY = offsetY * invY;
+    float scaleZ = targetSpanZ * invZ;
+    float translateZ = offsetZ * invZ;
+
+    theMatrix[3][3] = one;
+    theMatrix[0][1] = 0.0f;
+    theMatrix[0][2] = 0.0f;
+    theMatrix[0][3] = 0.0f;
+    theMatrix[1][0] = 0.0f;
+    theMatrix[1][2] = 0.0f;
+    theMatrix[1][3] = 0.0f;
+    theMatrix[2][0] = 0.0f;
+    theMatrix[2][1] = 0.0f;
+    theMatrix[2][3] = 0.0f;
+    theMatrix[3][0] = translateX;
+    theMatrix[0][0] = scaleX;
+    theMatrix[3][1] = translateY;
+    theMatrix[1][1] = scaleY;
+    theMatrix[3][2] = translateZ;
+    theMatrix[2][2] = scaleZ;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226628);
 
