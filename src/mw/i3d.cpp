@@ -5000,7 +5000,55 @@ int func_0022B500(const I3mRoot *theRoot)
     return theRoot->m_version == 0x20001;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B518);
+int func_0022B518(I3mRoot *theRoot)
+{
+    register int status PS2_REG("$14") = func_0022B4B8(theRoot);
+
+    int versionOk;
+
+    if (status != 0) {
+        goto done;
+    }
+    versionOk = func_0022B500(theRoot);
+    status = 4;
+    if (versionOk == 0) {
+        goto done;
+    }
+    status = 0;
+    if (theRoot->m_unk16 != 0) {
+        unsigned short count = theRoot->m_nodeCount;
+        I3mNode *node;
+        register I3mNode *nodes PS2_REG("$4");
+        unsigned int offset;
+
+        func_0022B4E8((unsigned int *)&theRoot->m_nodes, theRoot);
+        func_0022B4E8(&theRoot->m_unk20, theRoot);
+        func_0022B4E8((unsigned int *)&theRoot->m_unk24, theRoot);
+        func_0022B4E8(&theRoot->m_unk28, theRoot);
+
+        if (count != 0) {
+            unsigned int remaining = count;
+
+            offset = 0;
+            do {
+                nodes = theRoot->m_nodes;
+                remaining--;
+                node = (I3mNode *)((unsigned char *)nodes + offset);
+                func_0022B4E8((unsigned int *)&node->m_name, theRoot);
+                nodes = theRoot->m_nodes;
+                node = (I3mNode *)((unsigned char *)nodes + offset);
+                offset += sizeof(*node);
+                func_0022B4E8((unsigned int *)&node->m_unk08, theRoot);
+            } while (remaining != 0);
+        }
+
+        theRoot->m_unk16 = 0;
+        status = 0;
+    }
+
+done:
+    return status;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B5F8);
 
