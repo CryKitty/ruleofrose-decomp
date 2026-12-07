@@ -437,6 +437,7 @@ extern "C" void func_00173840(void *self, DogActor *actor, EffFoot2State *state)
 #define ASSERT_FILE D_002F2720
 #include "mag/magscene.h"
 #include "unk/EffMan.h"
+#include "sdk/stdio.h"
 #undef ASSERT_FILE
 extern "C" void func_00173948(void *, DogActor *actor, const char *name, EffFoot2State *state)
 {
@@ -1022,7 +1023,6 @@ struct EffSceneObj_17653C {
     char pad0[0x11C];
     char *f11C;
 };
-extern "C" int X_17653C_sprintf(char *, const char *, ...) asm("func_00279C98");
 extern "C" int X_17653C_22B3D8(char *, char *) asm("func_0022B3D8");
 extern "C" void *X_17653C_22B0E8(char *, int) asm("func_0022B0E8");
 extern "C" void **X_17653C_22AC08(void *) asm("func_0022AC08");
@@ -1035,7 +1035,7 @@ extern "C" void func_0017653C(char *arg0)
         if (obj != 0) {
             char *sub = obj + 0x10;
             for (int i = 0; ; i++) {
-                X_17653C_sprintf(buf, "light3_%02d", i);
+                sprintf(buf, "light3_%02d", i);
                 int idx = X_17653C_22B3D8(obj, buf);
                 if (idx < 0) {
                     break;

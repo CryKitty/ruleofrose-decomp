@@ -4,11 +4,11 @@
 #include "bed/bedmemory.h"
 #include "sdk/string.h"
 #include "task/naga_chunk.h"
+#include "sdk/stdio.h"
 
 void heapFree(void *);
 
 extern "C" {
-int func_00279C98(char *, const char *, ...);
 int sceLseek(int fd, int offset, int whence);
 int sceRead(int fd, void *buf, int nbyte);
 }
@@ -181,7 +181,7 @@ extern "C" int func_001FC9E8(NagaChunkWriter *arg0, const char *arg1)
     if (arg0->m_buf == 0) {
         return 0;
     }
-    func_00279C98(buf, D_002FF008, arg1);
+    sprintf(buf, D_002FF008, arg1);
     fd = sceOpen(buf, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
     if (fd < 0) {
         return 0;
@@ -228,7 +228,7 @@ extern "C" int func_001FCB14(NagaChunkFile *arg0, const char *arg1)
     if (arg0->m_buf != 0) {
         return 0;
     }
-    func_00279C98(buf, D_002FF008, arg1);
+    sprintf(buf, D_002FF008, arg1);
     fd = sceOpen(buf, 1);
     if (fd < 0) {
         return 0;

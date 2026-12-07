@@ -7,9 +7,9 @@
 #include "sdk/string.h"
 #include "sdk/math.h"
 #include "mw/i3d.h"
+#include "sdk/stdio.h"
 extern "C" void func_00192E94(MnuBase *, float, float);
 extern "C" void func_0019381C(MnuBase *);
-extern "C" int func_00279C98(char *, const char *, ...);
 extern "C" void func_00192BA4(MnuPBook *, int, int, int, int, int);
 extern "C" int func_001D83D0(void *, int, int, int);
 extern "C" void func_00196EA4(MnuPBook *);
@@ -1421,7 +1421,6 @@ extern "C" void func_001959EC(MnuMap *arg0, float *arg1)
 // NON_MATCHING: 24/81 differ, 4 relocs differ, 9 edits
 #ifdef NON_MATCHING
 extern "C" float func_00196790(MnuMap *arg0);
-extern "C" int X_func_00279C98(...) asm("func_00279C98");
 extern "C" int func_00195A34(MnuMap *arg0)
 {
     float t;
@@ -1452,7 +1451,7 @@ extern "C" int func_00195A34(MnuMap *arg0)
     }
     while (i < limit + 2 && i < arg0->m_unk110->m_tileCount) {
         if (func_001943D8(arg0, i + 2) == 0) {
-            X_func_00279C98(sp, "%s_%02d.tm2\0\0\0\0", arg0->m_unk110->m_texPrefix, i + 1);
+            sprintf(sp, "%s_%02d.tm2\0\0\0\0", arg0->m_unk110->m_texPrefix, i + 1);
             func_0019397C(arg0, (char *)sp, 4, i + 2);
         }
         i++;
@@ -1726,7 +1725,6 @@ extern "C" void func_00196EA4(MnuPBook *arg0)
 
 // NON_MATCHING: 23/204 differ, 28 edits
 #ifdef NON_MATCHING
-extern "C" int X_func_00279C98_init(...) asm("func_00279C98");
 extern "C" MnuBookPage *Xii_func_00194588_init(int) asm("func_00194588");
 extern char D_002F80D0[];
 extern char D_002F80E0[];
@@ -1810,7 +1808,7 @@ extern "C" void func_00196EFC(MnuPBook *arg0)
     func_0019397C(self, (char *)"pb_pagedmy01_tcc\0\0\0\0", 0x14, 0x21);
     if (self->m_pageNum > 0) {
         do {
-            X_func_00279C98_init((int)&stack, (int)"%s%d_base.i3s", self->m_info->m_prefix, var_s1);
+            sprintf((char *)&stack, (const char *)"%s%d_base.i3s", self->m_info->m_prefix, var_s1);
             func_0019397C(self, (char *)&stack, 0x11, var_s1++);
         } while (var_s1 < self->m_pageNum);
     }
@@ -1818,7 +1816,7 @@ extern "C" void func_00196EFC(MnuPBook *arg0)
     if (var_s3 >= 0) {
         var_s2 = 1;
         do {
-            X_func_00279C98_init((int)&stack, (int)D_002F80D0, self->m_info->m_prefix, var_s1);
+            sprintf((char *)&stack, (const char *)D_002F80D0, self->m_info->m_prefix, var_s1);
             temp_a3_2 = var_s2;
             var_s2 += 2;
             func_0019397C(self, (char *)&stack, 0x12, temp_a3_2);
@@ -1826,7 +1824,7 @@ extern "C" void func_00196EFC(MnuPBook *arg0)
         } while (var_s3 >= var_s1);
     }
     for (; var_s1 < self->m_pageNum; var_s1++) {
-        X_func_00279C98_init((int)&stack, (int)D_002F80E0, self->m_info->m_prefix, var_s1);
+        sprintf((char *)&stack, (const char *)D_002F80E0, self->m_info->m_prefix, var_s1);
         func_0019397C(self, (char *)&stack, 0x12, var_s1 * 2);
         func_0019844C((int)self, var_s1, 1, 0);
     }
@@ -1857,11 +1855,11 @@ extern "C" void func_0019722C(MnuPBook *self)
         func_00193FEC(self, i, p->m_animIdx);
     }
     for (i = 0; i <= split; i++) {
-        func_00279C98(buf, D_002F80E0, self->m_info->m_prefix, i);
+        sprintf(buf, D_002F80E0, self->m_info->m_prefix, i);
         func_0019397C(self, buf, 2, i * 2);
     }
     for (; i < self->m_pageNum; i++) {
-        func_00279C98(buf, D_002F80D0, self->m_info->m_prefix, i);
+        sprintf(buf, D_002F80D0, self->m_info->m_prefix, i);
         func_0019397C(self, buf, 2, i * 2 + 1);
     }
 }
@@ -1967,7 +1965,7 @@ extern "C" int MnuPBook__vfunc_05(MnuPBook *arg0, int arg1)
         if (!(temp_v1_2 & 0x10000) && (arg0->m_resUsed == 0)) {
             arg0->m_flags = temp_v1_2 | 0x10000;
             arg0->vfunc11();
-            func_00279C98(arg0->m_rpkPath, "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
+            sprintf(arg0->m_rpkPath, "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
             arg0->vfunc10();
             func_00196EFC(arg0);
             arg0->m_flags = arg0->m_flags | 0x20000;

@@ -23,7 +23,6 @@ extern "C" int func_00191F98(S2dMes *, int);
 extern "C" int func_001E5250(void *, int, int, int, int, int);
 extern "C" int func_001DC48C(void *, int, int, int *);
 extern "C" void func_001801C8(void *, int);
-extern "C" int func_00279C98(char *, const char *, ...);
 extern "C" long long strtol(const char *, int, int);
 extern "C" int func_00183BB8(MsgWin *);
 extern "C" int func_00184A94(MsgWin *);
@@ -221,6 +220,7 @@ extern MsgWin::Parser D_002F71A8;
 extern MsgWin::Command D_002F71B0;
 extern MsgWin::Parser D_002F71B8;
 #include "sdk/string.h"
+#include "sdk/stdio.h"
 static inline S2dMes *messageSprites(MagScene *scene) { return &scene->m_s2dMes; }
 static inline void *uniqueObjects(GamMan *game) { return game->m_unq; }
 static inline void *getGamSnd(GamMan *game) { return game->m_snd; }
@@ -2501,7 +2501,7 @@ extern "C" int func_001872D4(MsgWin *self)
         return 0;
     }
     v = D_007B205C[v];
-    func_00279C98(buf, D_002F7200, v);
+    sprintf(buf, D_002F7200, v);
     self->m_str104 = buf;
     self->m_unkFC = 0;
     return 0;
@@ -2516,7 +2516,7 @@ extern "C" int func_00187368(MsgWin *self, const char *theStr, int *theLen)
         return 0;
     }
     v = D_007B205C[v];
-    func_00279C98(self->m_buf10C, D_002F7200, v);
+    sprintf(self->m_buf10C, D_002F7200, v);
     self->m_str108 = self->m_buf10C;
     self->m_unk100 = 0;
     return 0;

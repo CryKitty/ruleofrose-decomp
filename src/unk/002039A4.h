@@ -91,7 +91,6 @@ void func_001C0D44(GamMan *);
 void func_001C0D70(GamMan *);
 void func_0020E664(void *);
 void func_0020E690(void *);
-int func_00279C98(char *, const char *, ...);
 void rxGsVSync(int);
 int LoadExecPS2(const char *, int, char **);
 

@@ -15,6 +15,7 @@
 #include "sdk/string.h"
 #include "sdk/math.h"
 #include "sdk/stddef.h"
+#include "sdk/stdio.h"
 extern "C" void func_001C6A40(GamMan *, unsigned int flags);
 extern "C" int func_001C58B8(GamMan *, int);
 extern "C" void func_001CD404(GamMan *);
@@ -323,11 +324,10 @@ extern "C" void func_001CC250(GamMan *, int, int, int, int, int);
 extern "C" int func_001CFBE4(int, unsigned int, int);
 extern "C" int func_0017EA44(void *, int);
 extern "C" int func_001DB8E8(char *, int, int);
-extern "C" int func_00279C98(void *, const char *, ...);
 extern "C" void func_001CF7D0(GamMan *, const GamMsgRect *);
 extern "C" void func_001CF854(GamMan *, int, int, int);
 extern int D_00298EE0;
-extern int D_006E9640;
+extern char D_006E9640[];   // a text buffer: sprintf writes it
 struct Header1F84 {
     int data[8];
 };
@@ -848,7 +848,7 @@ INCLUDE_RODATA("asm/nonmatchings/game/gamman", D_002FB8C0);
 extern "C" void func_001C46FC(GamMan *arg0)
 {
     if (func_0017EA44(&D_00298EE0, arg0->m_unk21F7C) != 0) {
-        func_00279C98(&D_006E9640, "%s #f060 \n", func_001DB8E8((char *)arg0->m_mapObj, 2, -1));
+        sprintf(D_006E9640, "%s #f060 \n", func_001DB8E8((char *)arg0->m_mapObj, 2, -1));
         GamMsgRect param;
         param.m_x = 0x30;
         param.m_y = 0xE0;
@@ -858,7 +858,7 @@ extern "C" void func_001C46FC(GamMan *arg0)
         param.m_unk14 = 0;
         param.m_unk18 = 0;
         func_001CF7D0(arg0, &param);
-        func_001CF854(arg0, (int)&D_006E9640, 0, 0xB4);
+        func_001CF854(arg0, (int)D_006E9640, 0, 0xB4);
     }
 }
 

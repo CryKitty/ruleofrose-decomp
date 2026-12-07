@@ -23,6 +23,7 @@ extern "C" {
 #endif
 
 int printf(const char *, ...);
+int sprintf(char *, const char *, ...);
 int vsprintf(char *, const char *, va_list);
 int fflush(FILE *);
 

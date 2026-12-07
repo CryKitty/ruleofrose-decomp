@@ -44,7 +44,6 @@ extern "C" void func_001CC250(GamMan *, int, int, int, int, int);
 extern "C" int func_001CFBE4(int, unsigned int, int);
 extern "C" int func_0017EA44(void *, int);
 extern "C" int func_001DB8E8(char *, int, int);
-extern "C" int func_00279C98(void *, const char *, ...);
 extern int D_00298EE0;
 extern int D_006E9640;
 struct Header1F84 {
@@ -477,6 +476,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/001B64C4", func_001BA8E4);
 #ifdef NON_MATCHING
 #include "sdk/string.h"
 #include "msg/msgman.h"
+#include "sdk/stdio.h"
 extern "C" int func_001D83D0(GamMan *, int, int, int);
 extern int *D_007B2060; //
 extern "C" void func_001BAFF4(MnuItemView *self)

@@ -25,7 +25,7 @@ mag/magscenerender	2	5
 mag/magscenetenkyu	3	0
 mnu/mnudlg	4	17
 mnu/mnuselect	0	1
-mnu/mnusvld	2	43
+mnu/mnusvld	2	42
 sequence/sequence	0	5
 task/tsk_bg_load	9	5
 task/tsk_scene	8	6
@@ -46,7 +46,7 @@ unk/DwfOutAtkFar	2	16
 unk/DwfOutFort	1	12
 unk/EffBreath2Prim	0	46
 unk/EffFire1	0	34
-unk/EffLight2	1	39
+unk/EffLight2	1	38
 unk/EffMan	0	43
 unk/EffWater1	1	4
 unk/EmyOut	0	14
@@ -71,7 +71,7 @@ unk/TskMsgMan	0	25
 unk/TskMtnMove	0	4
 unk/TskSnd	0	1
 unk/VoiceManager	3	10
-unk/WrdSrv	2	6
+unk/WrdSrv	2	5
 unk/mnuBase	2	0
 utl/utlbtl	0	1
 utl/utlgame	3	6

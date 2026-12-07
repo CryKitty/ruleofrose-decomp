@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "mnu/mnusvld.h"
 #include <sdk/string.h>
+#include "sdk/stdio.h"
 extern "C" void func_0018C4D8(MnuRpk *, int, int);
 extern "C" void func_001A1C08(MnuMcd *, const char *, int, void *, int, void *);
 extern "C" void func_001A7498(MnuSvld *, int, unsigned int);
@@ -52,8 +53,6 @@ extern "C" void X_func_001D68A0(void *, void *) asm("func_001D68A0");
 extern "C" void X_func_002155F4(const char *, int, const char *) asm("func_002155F4");
 extern "C" void X_heapFree__FPv(void *) asm("heapFree__FPv");
 extern "C" void *X_memset(void *, int, int) asm("memset");
-extern "C" int X_func_00279C98(char *, const char *, ...) asm("func_00279C98");
-extern "C" int func_00279C98(char *, const char *, ...);
 extern "C" int func_001A1C8C(MnuMcd *);
 extern "C" int Xvp_snprintf(void *, int, const char *, ...) asm("snprintf");
 extern "C" char *Xvp_strcpy(char *, const char *) asm("strcpy");
@@ -582,7 +581,7 @@ extern "C" int func_001A6830(MnuSvld *arg0, int arg1)
 
 extern "C" void func_001A6858(MnuSvld *arg0, int arg1, char *arg2)
 {
-    X_func_00279C98(
+    sprintf(
         arg2, D_002F9248, D_002F9268, D_002F9278,
         arg1,
         arg0->m_slots[arg1].m_status,
@@ -595,7 +594,7 @@ extern "C" void func_001A6858(MnuSvld *arg0, int arg1, char *arg2)
 
 extern "C" void func_001A68E0(MnuSvld *arg0, int arg1, char *arg2)
 {
-    X_func_00279C98(
+    sprintf(
         arg2, D_002F9248, D_002F9268, D_002F9278,
         arg1,
         arg0->m_slots[arg1].m_status,
@@ -649,7 +648,7 @@ extern "C" void func_001A6968(MnuSvld *arg0, int arg1, char *arg2)
             clearFlg = 0;
         }
     }
-    func_00279C98(arg2, D_002F9248, D_002F9268, D_002F9278, arg1, 0, clearFlg, chapter, hrs, mins);
+    sprintf(arg2, D_002F9248, D_002F9268, D_002F9278, arg1, 0, clearFlg, chapter, hrs, mins);
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/mnu/mnusvld", func_001A6968);
@@ -671,13 +670,13 @@ extern "C" void func_001A6AB8(MnuSvld *arg0, int arg1, char *arg2)
     char c1 = d1 + zero;
     int c0 = d0 + zero;
     *arg2 = 0;
-    func_00279C98(arg2, "%s/%s%d%d________", D_002F9268, D_002F9278, d1, d0);
+    sprintf(arg2, "%s/%s%d%d________", D_002F9268, D_002F9278, d1, d0);
     if (func_001A1C8C(&arg0->m_mcd) > 0) {
         for (int i = 0; i < func_001A1C8C(&arg0->m_mcd); i++) {
             char *name = arg0->m_mcd.m_card.getName(i);
             if (name[0] == 'd' && name[1] == 't' && name[2] == c1 && name[3] == c0) {
                 *arg2 = 0;
-                func_00279C98(arg2, "%s/%s", D_002F9268, name);
+                sprintf(arg2, "%s/%s", D_002F9268, name);
                 return;
             }
         }

@@ -4,6 +4,7 @@
 #include "unk/001BE2CC.h"
 #include "ror.h"
 #include "sdk/string.h"
+#include "sdk/stdio.h"
 extern "C" int func_001BEE8C(FntCanvas *);
 extern int D_002B8DA8[];
 extern "C" void func_001D5DA0(GamMan *, int);
@@ -48,7 +49,6 @@ extern "C" void func_001CC250(GamMan *, int, int, int, int, int);
 extern "C" int func_001CFBE4(int, unsigned int, int);
 extern "C" int func_0017EA44(void *, int);
 extern "C" int func_001DB8E8(char *, int, int);
-extern "C" int func_00279C98(void *, const char *, ...);
 extern int D_00298EE0;
 extern int D_006E9640;
 struct Header1F84 {

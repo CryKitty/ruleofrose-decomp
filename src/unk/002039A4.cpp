@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "unk/002039A4.h"
+#include "sdk/stdio.h"
 
 extern const int D_002FF6A8[];
 extern const int D_002FF6E8[];
@@ -232,7 +233,7 @@ extern "C" void func_002041A0()
     char path[256];
     int fd;
 
-    func_00279C98(path, "host0:main.ee.elf");
+    sprintf(path, "host0:main.ee.elf");
     do {
         fd = sceOpen(path, 1);
     } while (fd < 0);

@@ -4,6 +4,7 @@
 #include "bed/bedpfh.h"
 #include "utl/filereader.h"
 #include "sdk/string.h"
+#include "sdk/stdio.h"
 
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 
@@ -12,7 +13,6 @@ extern WrdSrv D_00298EE0;
 extern void *_vt_WrdSrv[] asm("_vt$6WrdSrv");
 extern "C" int memcmp(const void *, const void *, unsigned int);
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" int X_sprintf(char *, const char *, ...) asm("func_00279C98");
 extern "C" void X_initFileReadReq(FileReadReq *) asm("__11FileReadReq");
 
 extern "C" void func_0017C754(SctLayer *self);
@@ -966,7 +966,7 @@ extern "C" int func_0017E5C0(WrdSrv *self, int idx)
 
     BedPfh pfh;
     char name[16];
-    X_sprintf(name, "%03d", idx);
+    sprintf(name, "%03d", idx);
     pfh.setTop(buf);
     int fileIdx = pfh.getIndex(name);
     int fileSize = pfh.getFileSize(fileIdx);

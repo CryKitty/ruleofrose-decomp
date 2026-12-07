@@ -53,7 +53,9 @@ extern "C" void func_001F6C64(void *);
 extern "C" void func_001F6EDC(void *);
 extern "C" void func_001F73D4(void *);
 extern void *_vt$9ScenePlay[];
-extern "C" int func_00279C98(char *, const char *, ...);
+// Not sdk/stdio.h: with it ee-gcc 2.96 segfaults compiling PLScenePlay__vfunc_06
+// (2026-12-07; it still does with any one of its declarations removed).
+extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *strncpy(char *, const char *, size_t);
 extern "C" char vtbl_15ScenePlaySingle[] asm("_vt$15ScenePlaySingle");
 extern "C" char vtbl_11PLScenePlay[] asm("_vt$11PLScenePlay");
@@ -318,7 +320,7 @@ extern "C" char *func_001F839C(char *dst, const char *src)
     char buf[0x20];
     strcpy(buf, src);
     *strstr(buf, ".") = '\0';
-    func_00279C98(dst, "%s/%s", buf, buf);
+    sprintf(dst, "%s/%s", buf, buf);
     return dst;
 }
 

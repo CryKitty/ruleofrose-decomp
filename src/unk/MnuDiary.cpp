@@ -4,6 +4,7 @@
 #include "bed/bedpad.h"
 #include "unk/0018BD94.h"
 #include "game/gamflags.h"
+#include "sdk/stdio.h"
 
 struct DiaryRGB { signed char r,g,b; };
 
@@ -66,7 +67,6 @@ extern "C" int func_0019AE20(MnuStock *);
 extern "C" void func_0019C0E4(MnuStock *, int);
 extern "C" void func_0019DBC8(MnuStock *, int, int);
 extern "C" int func_001DD00C(void *, int, int);
-extern "C" int func_00279C98(char *, const char *, ...);
 extern "C" int func_00194404(void *, int, int);
 extern "C" int func_001DC48C(void *, unsigned short, int, void *);
 extern "C" void func_00199B3C(MnuDiary *, int, int);
@@ -188,9 +188,9 @@ extern "C" void func_0019844C(MnuPBook *arg0, int arg1, int arg2, int arg3)
     if (arg2 != 0 && e->m_leftTex == -1 && !(e->m_flags & 4)) {
         e->m_leftTex = func_00194404(arg0, 2, 0x21);
         if (e->m_flags & 0x10) {
-            func_00279C98(buf, "pb_pagebrk%02d_tcc", page);
+            sprintf(buf, "pb_pagebrk%02d_tcc", page);
         } else {
-            func_00279C98(buf, "pb_page%02d_tcc", page);
+            sprintf(buf, "pb_page%02d_tcc", page);
         }
         func_0019397C(arg0, buf, 4, e->m_leftTex);
         var_a1 = e->m_leftTex + 1;
@@ -198,9 +198,9 @@ extern "C" void func_0019844C(MnuPBook *arg0, int arg1, int arg2, int arg3)
     if (arg3 != 0 && e->m_rightTex == -1 && !(e->m_flags & 8)) {
         e->m_rightTex = func_00194404(arg0, var_a1, 0x21);
         if (e->m_flags & 0x20) {
-            func_00279C98(buf, "pb_pagebrk%02d_tcc", page + 1);
+            sprintf(buf, "pb_pagebrk%02d_tcc", page + 1);
         } else {
-            func_00279C98(buf, "pb_page%02d_tcc", page + 1);
+            sprintf(buf, "pb_page%02d_tcc", page + 1);
         }
         func_0019397C(arg0, buf, 4, e->m_rightTex);
     }
@@ -349,16 +349,16 @@ extern "C" void func_00198B54(MnuDiary *arg0)
         p++;
     } while (i >= 0);
     func_0019397C(arg0, "a_diary", 4, 2);
-    func_00279C98(buf, "%s_base.i3s", arg0->m_info->m_prefix);
+    sprintf(buf, "%s_base.i3s", arg0->m_info->m_prefix);
     func_0019397C(arg0, buf, 1, 5);
     int paper = (arg0->m_curPage + 1) / 2;
     func_0019A290(arg0, paper - 1);
     func_0019A290(arg0, paper);
-    func_00279C98(buf, "%s01_base.i3s", arg0->m_info->m_prefix);
+    sprintf(buf, "%s01_base.i3s", arg0->m_info->m_prefix);
     func_0019397C(arg0, buf, 1, 0);
-    func_00279C98(buf, "%s01_turn_r.i3s", arg0->m_info->m_prefix);
+    sprintf(buf, "%s01_turn_r.i3s", arg0->m_info->m_prefix);
     func_0019397C(arg0, buf, 2, 0);
-    func_00279C98(buf, "%s01_turn_l.i3s", arg0->m_info->m_prefix);
+    sprintf(buf, "%s01_turn_l.i3s", arg0->m_info->m_prefix);
     func_0019397C(arg0, buf, 2, 1);
 }
 
@@ -515,7 +515,7 @@ extern "C" int MnuDiary__vfunc_05(MnuDiary *arg0, int arg1)
         if (!(temp_v1_2 & 0x10000) && (arg0->m_resUsed == 0)) {
             arg0->m_flags = (int) (temp_v1_2 | 0x10000);
             arg0->vfunc11();
-            func_00279C98(arg0->m_rpkPath, "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
+            sprintf(arg0->m_rpkPath, "data/mnurpk/mnupbook/%s.rpk", arg0->m_info->m_prefix);
             arg0->vfunc10();
             diaryV5Xii_func_00198B54((int)arg0);
             arg0->m_flags = (int) (arg0->m_flags | 0x20000);
@@ -1024,14 +1024,14 @@ extern "C" void func_0019A290(MnuDiary *arg0, int arg1)
     if (page >= 0 && page < arg0->m_info->m_pageCount && func_0019A24C(arg0, page) == -1) {
         idx = func_00194404(arg0, 3, 0x12);
         arg0->m_texPageMap[idx] = page;
-        func_00279C98(buf, "dy_page%02d_tcc", page);
+        sprintf(buf, "dy_page%02d_tcc", page);
         func_0019397C(arg0, buf, 4, idx);
     }
     page++;
     if (page >= 0 && page < arg0->m_info->m_pageCount && func_0019A24C(arg0, page) == -1) {
         idx = func_00194404(arg0, 3, 0x12);
         arg0->m_texPageMap[idx] = page;
-        func_00279C98(buf, "dy_page%02d_tcc", page);
+        sprintf(buf, "dy_page%02d_tcc", page);
         func_0019397C(arg0, buf, 4, idx);
     }
 }
@@ -1473,7 +1473,7 @@ extern "C" void func_0019B384(MnuStock *self, int idx)
             rpk->m_sprTbl[num].m_rgba[2] = 0x80;
             rpk->m_sprTbl[num].m_rgba[3] = 0x80;
             if (func_001DD00C(gamSub22220(), item->m_uid, 0x20000) != 0) {
-                func_00279C98(text = D_002A4500[i], "%2d", item->m_num);
+                sprintf(text = D_002A4500[i], "%2d", item->m_num);
                 rpk->m_sprTbl[num].m_unk144 = 0;
                 rpk->m_sprTbl[num].m_unk148 = 0;
                 rpk->m_sprTbl[num].m_text = text;
@@ -1482,12 +1482,12 @@ extern "C" void func_0019B384(MnuStock *self, int idx)
             if (item->m_uid != 0xA3E && item->m_uid != 0xA43) {
                 rpk->m_sprTbl[num].m_vis0C = 0;
                 rpk->m_sprTbl[num].m_vis10 = 0;
-                func_00279C98(text = D_002A4500[i], "  ");
+                sprintf(text = D_002A4500[i], "  ");
                 rpk->m_sprTbl[num].m_unk144 = 0;
                 rpk->m_sprTbl[num].m_unk148 = 0;
                 rpk->m_sprTbl[num].m_text = text;
             } else {
-                func_00279C98(text = D_002A4500[i], "%2d", item->m_num);
+                sprintf(text = D_002A4500[i], "%2d", item->m_num);
                 rpk->m_sprTbl[num].m_unk144 = 0;
                 rpk->m_sprTbl[num].m_unk148 = 0;
                 rpk->m_sprTbl[num].m_text = text;
@@ -1499,7 +1499,7 @@ extern "C" void func_0019B384(MnuStock *self, int idx)
             rpk->m_sprTbl[icon].m_vis10 = 0;
             rpk->m_sprTbl[num].m_vis0C = 0;
             rpk->m_sprTbl[num].m_vis10 = 0;
-            func_00279C98(text = D_002A4500[i], "  ");
+            sprintf(text = D_002A4500[i], "  ");
             rpk->m_sprTbl[num].m_unk144 = 0;
             rpk->m_sprTbl[num].m_unk148 = 0;
             rpk->m_sprTbl[num].m_text = text;
