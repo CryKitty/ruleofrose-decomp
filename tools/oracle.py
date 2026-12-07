@@ -104,7 +104,9 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None, data=()
     rng = random.Random(seed)
     mu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS64 + UC_MODE_LITTLE_ENDIAN)
     if game_mem and GAME_LO <= at < GAME_HI:
-        mu.mem_map(GAME_LO, GAME_HI - GAME_LO, UC_PROT_ALL)
+        # 0 .. GAME_LO too, all zero: the game's pointers in .bss are null
+        # until it runs, and a read through one is not worth ending on
+        mu.mem_map(0, GAME_HI, UC_PROT_ALL)
         mu.mem_write(match.BASE, image())
         for daddr, dbytes in data:          # our own .rodata, where our build puts it
             mu.mem_write(daddr, dbytes)
@@ -117,22 +119,37 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None, data=()
     # buffer; small values (0-3, many zeros); buffers that are copies of each
     # other. Random bytes alone never take an "equal" or "zero" path (a
     # mutation in one went unseen, 2026-12-06)
-    kind = seed % 4
-    if kind == 2:
-        one = bytes(rng.choice((0, 0, 0, 1, 2, 3)) for _ in range(BUFSZ))
+    # Kinds 4 and 5 (2026-12-07): every other word a 16-aligned pointer into
+    # the middle half of some buffer, the rest random (4) or small (5). Most
+    # functions take a structure holding pointers; random bytes made 97 of
+    # 168 "unsupported" (invalid or unaligned address through a member).
+    kind = seed % 6
+    if kind >= 4:
+        words = []
+        for _ in range(NBUF * BUFSZ // 4):
+            if rng.random() < 0.5:
+                words.append(BUF + rng.randrange(NBUF) * BUFSZ + BUFSZ // 4 + rng.randrange(BUFSZ // 32) * 16)
+            elif kind == 4:
+                words.append(rng.getrandbits(32))
+            else:
+                words.append(rng.choice((0, 0, 0, 1, 2, 3)))
+        mem = b"".join(w.to_bytes(4, "little") for w in words)
     else:
-        one = bytes(rng.getrandbits(8) for _ in range(BUFSZ))
-    if kind in (2, 3):
-        mem = one * NBUF
-    else:
-        mem = one + bytes(rng.getrandbits(8) for _ in range((NBUF - 1) * BUFSZ))
+        if kind == 2:
+            one = bytes(rng.choice((0, 0, 0, 1, 2, 3)) for _ in range(BUFSZ))
+        else:
+            one = bytes(rng.getrandbits(8) for _ in range(BUFSZ))
+        if kind in (2, 3):
+            mem = one * NBUF
+        else:
+            mem = one + bytes(rng.getrandbits(8) for _ in range((NBUF - 1) * BUFSZ))
     mu.mem_write(BUF, mem)
     mu.mem_map(STACK, 0x10000, UC_PROT_ALL)
     mu.mem_map(RA, 0x1000, UC_PROT_ALL)
     mu.reg_write(M.UC_MIPS_REG_29, STACK + 0x8000)
     mu.reg_write(M.UC_MIPS_REG_31, RA)
     for i, r in enumerate(ARGS):           # pointers into the middle of a buffer
-        mu.reg_write(r, BUF + (0 if kind == 1 else i) * BUFSZ + BUFSZ // 2)
+        mu.reg_write(r, BUF + (0 if kind == 1 else i % NBUF) * BUFSZ + BUFSZ // 2)
     for r in FARGS:
         bits = rng.choice((0, 0x3F800000, 0xBF800000, rng.getrandbits(32), rng.getrandbits(32)))
         try:
@@ -180,6 +197,18 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None, data=()
     try:
         mu.emu_start(at, RA, count=limit)
     except UcError as e:
+        if "CPU exception" in str(e):
+            # the same error for an instruction the emulator lacks (MMI,
+            # lq/sq, VU0: EE-only) and for a trap the input set off
+            # (break/teq of a division by zero): told apart by the word at pc
+            pc = mu.reg_read(M.UC_MIPS_REG_PC)
+            try:
+                w = int.from_bytes(mu.mem_read(pc, 4), "little")
+            except UcError:
+                w = None
+            if w is not None and (w & 0xFC00003F) in (0x0000000D, 0x00000034, 0x00000036):
+                return "emulator: trap (break/teq: a division by zero?)"
+            return f"emulator: Invalid instruction (EE-only?) {w if w is None else hex(w)} at {pc:08X}"
         return f"emulator: {e}"
     if mu.reg_read(M.UC_MIPS_REG_PC) != RA:
         return "did not return (loop or limit)"
@@ -191,6 +220,7 @@ def run_once(code, at, seed, limit=200000, game_mem=True, code_len=None, data=()
             regs.append(None)
     out = bytes(mu.mem_read(BUF, NBUF * BUFSZ))
     if game_mem and GAME_LO <= at < GAME_HI:
+        out += bytes(mu.mem_read(0, GAME_LO))
         g = bytearray(mu.mem_read(GAME_LO, GAME_HI - GAME_LO))
         # not compared: the function's own code (the two versions differ there)
         # and each skip range (the file's .rodata, laid out per build)
@@ -283,6 +313,21 @@ def callees():
     return _CALLEES
 
 
+# libgcc's soft-float helpers have no side effects: a version that calls one
+# once and reuses the result behaves like one that calls it twice
+# (TskMsgMan func_001F0B50: one fptodp fewer, 2026-12-07). Left out of the
+# call comparison; their (stubbed) results still flow through both versions.
+PURE = {"fptodp", "dptofp", "dpcmp", "fpcmp", "dpadd", "dpsub", "dpmul", "dpdiv", "dpneg",
+        "fpadd", "fpsub", "fpmul", "fpdiv", "fpneg", "litodp", "dptoli", "litofp", "fptoli",
+        "dptoul", "fptoul", "__muldi3", "__divdi3", "__udivdi3", "__moddi3", "__umoddi3",
+        "__ashldi3", "__ashrdi3", "__lshrdi3", "__cmpdi2", "__ucmpdi2"}
+
+
+def effective(calls):
+    names = callees()[0]
+    return [c for c in calls if names.get(c[0], "") not in PURE]
+
+
 def same_call(x, y):
     """Whether two recorded calls are the same call: same target, and the
     same values in the argument registers the target reads."""
@@ -324,22 +369,45 @@ def check(name, fn, obj, trials):
         return "skipped", f"our function lands at {at:08X}, the game's at {addr:08X}"
     ret = returns(name, fn)
     keep = {"void": [], "int": [0], "wide": [0, 1], "float": [2]}[ret]
+    # A trial where both versions stop on an error (a bad address the input
+    # led to, a division by zero's break, the step limit) says nothing: it
+    # does not count. An unknown instruction (EE-only) ends the check. One
+    # version stopping on a memory error where the other ran through is a
+    # difference: the same input took them to different addresses. "same"
+    # needs enough completed trials (2026-12-07; before, any error made the
+    # function "unsupported").
+    ran, first_err = 0, None
+    n = max(len(game), len(code))
+    skip = [(d_at, d_at + len(d)) for d_at, d in ours_data]
     for t in range(trials):
-        n = max(len(game), len(code))
-        skip = [(d_at, d_at + len(d)) for d_at, d in ours_data]
         a = run_once(game, addr, t, code_len=n, skip=skip)
         b = run_once(code, addr, t, code_len=n, data=ours_data, skip=skip)
+        for e in (a, b):
+            if isinstance(e, str) and "Invalid instruction" in e:
+                return "unsupported", e[:80]
+        if isinstance(a, str) and isinstance(b, str):
+            first_err = first_err or a
+            continue
         if isinstance(a, str) or isinstance(b, str):
-            return "unsupported", (a if isinstance(a, str) else b)[:80]
-        if len(a["calls"]) != len(b["calls"]) or not all(map(same_call, a["calls"], b["calls"])):
-            k = next((i for i, (x, y) in enumerate(zip(a["calls"], b["calls"])) if not same_call(x, y)),
-                     min(len(a["calls"]), len(b["calls"])))
-            return "different", f"trial {t}: call {k} differs (game {len(a['calls'])} calls, ours {len(b['calls'])})"
+            e = a if isinstance(a, str) else b
+            if "did not return" in e:      # the step limit: longer code, not behaviour
+                first_err = first_err or e
+                continue
+            who = "game" if isinstance(a, str) else "ours"
+            return "different", f"trial {t}: only {who} stopped ({e[:60]})"
+        ran += 1
+        ca, cb = effective(a["calls"]), effective(b["calls"])
+        if len(ca) != len(cb) or not all(map(same_call, ca, cb)):
+            k = next((i for i, (x, y) in enumerate(zip(ca, cb)) if not same_call(x, y)), min(len(ca), len(cb)))
+            return "different", f"trial {t}: call {k} differs (game {len(ca)} calls, ours {len(cb)})"
         if a["mem"] != b["mem"]:
             return "different", f"trial {t}: memory differs"
         if any(a["regs"][k] != b["regs"][k] for k in keep):
             return "different", f"trial {t}: return value differs ({ret})"
-    return "same", f"{trials} trials"
+    need = max(4, trials // 4)
+    if ran < need:
+        return "unsupported", f"only {ran} of {trials} trials ran ({(first_err or '')[:60]})"
+    return "same", f"{ran} of {trials} trials ran, all equal"
 
 
 def main():
