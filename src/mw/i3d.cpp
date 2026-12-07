@@ -6,6 +6,9 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_002239B8(I3dPacketState *);
+extern int D_0021F4D8(I3dRenderStage *, int);
+extern void func_00224AD8(I3dPacketState *, unsigned int, int (*)(I3dRenderStage *, int), I3dRenderStage *, int);
 extern void (*D_002DB4C8[90])(void *);
 extern float func_00230610(const I3dVector, const I3dVector);
 extern void func_00237408(I3dVector, const I3dVector, const I3dVector);
@@ -3014,7 +3017,47 @@ int func_00223808(I3dRenderStage *theStage, float theDepth)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223808);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223878);
+int func_00223878(I3dRenderStage *theStage, I3dDraw *theDraw)
+{
+    I3dRenderNodeParams params;
+    I3dPacketState *packets = func_0021F850(theDraw, 1, 1, 0);
+    I3dRenderNode *node;
+    unsigned int index;
+
+    func_002239B8((I3dPacketState *)theStage);
+    theStage->m_unk10 = 0;
+    for (index = 0; index < 256; ++index) {
+        theStage->m_unk14[index] = 0;
+    }
+    for (index = 0; index < 256; ++index) {
+        theStage->m_unk414[index] = 0;
+    }
+    theStage->m_draw = theDraw;
+    theStage->m_unk81C = packets;
+    theStage->m_unk820 = 0;
+    theStage->m_unk828 = 0;
+    theStage->m_unk82C = 0;
+    theStage->m_unk830 = 0;
+    theStage->m_unk834 = 0;
+    for (index = 0; index < 0x62; ++index) {
+        theStage->m_unk838[index].m_unk0 = 0;
+        theStage->m_unk838[index].m_unk8 = 0;
+    }
+
+    func_00224AD8(packets, 1, D_0021F4D8, theStage, 0);
+    func_0021B300(&params);
+    params.m_unk00 = 0.0f;
+    params.m_unk04 = 0;
+    params.m_unk08 = 0;
+    params.m_unk0C = 0;
+    params.m_unk10 = 0;
+    params.m_unk14 = 0;
+    node = func_00223558(theStage, &params);
+    __builtin_memcpy(&theStage->m_unk824, &node, sizeof(node));
+    theStage->m_unk828 = theStage->m_unk824;
+    __builtin_memcpy(&theStage->m_unk818, &theStage->m_unk828->m_unk0C, sizeof(theStage->m_unk818));
+    return 0;
+}
 
 void func_002239B8(I3dPacketState *theState)
 {

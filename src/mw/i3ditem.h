@@ -438,11 +438,12 @@ typedef struct tag_I3dRenderStage_s {
     unsigned char m_pad00[0xC];
     I3dPacketCommand *m_tail;
     unsigned int m_unk10;
-    unsigned char m_pad14[0x800];
+    unsigned int m_unk14[256];
+    unsigned int m_unk414[256];
     I3dDraw *m_draw;
     I3dPacketState *m_unk818;
     I3dPacketState *m_unk81C;
-    unsigned char m_pad820[4];
+    I3dPacketState *m_unk820;
     I3dRenderNode *m_unk824;
     I3dRenderNode *m_unk828;
     I3dLightState *m_unk82C;
