@@ -4957,7 +4957,83 @@ int func_00228320(I3dTextureCache *theCache, I3dTextureCacheNode *theNode, unsig
     return 0;
 }
 
+// NON_MATCHING: 66/79 differ, 33 edits
+#ifdef NON_MATCHING
+void func_002283E8(I3dTextureCache *theCache, I3dTextureCacheNode *theNode, unsigned int theSize,
+                  I3dTextureCacheNode **theFirst, I3dTextureCacheNode **theEnd)
+{
+    I3dTextureCacheNode *sentinel = &theCache->m_sentinel;
+    I3dTextureCacheNode *previous;
+    I3dTextureCacheNode *end;
+    unsigned int flags;
+    unsigned int endFlags;
+    unsigned int total = 0;
+    unsigned int cost = 0;
+    unsigned int best = 0x7FFFFFFF;
+    register unsigned char available PS2_REG("$15");
+
+    *theFirst = 0;
+    *theEnd = 0;
+    previous = theNode->m_links[0].m_prev;
+    if (previous != sentinel) {
+        available = ((int)previous->m_unk30 >> 12) & 1;
+        if (available) {
+            do {
+                theNode = previous;
+                previous = previous->m_links[0].m_prev;
+                if (previous == sentinel) {
+                    break;
+                }
+                available = ((int)previous->m_unk30 >> 12) & 1;
+            } while (available);
+        }
+    }
+
+    flags = theNode->m_unk30;
+    end = theNode;
+    available = ((int)flags >> 12) & 1;
+    if (!available) {
+        return;
+    }
+
+    do {
+        unsigned int size;
+
+        endFlags = end->m_unk30;
+        available = ((int)endFlags >> 12) & 1;
+        while (available && total < theSize) {
+            size = end->m_unk38;
+            if (!(endFlags & 1)) {
+                cost += size;
+            }
+            end = end->m_links[0].m_next;
+            total += size;
+            endFlags = end->m_unk30;
+            available = ((int)endFlags >> 12) & 1;
+        }
+
+        if (total < theSize) {
+            return;
+        }
+        if (cost < best) {
+            *theFirst = theNode;
+            best = cost;
+            *theEnd = end;
+            flags = theNode->m_unk30;
+        }
+        size = theNode->m_unk38;
+        if (!(flags & 1)) {
+            cost -= size;
+        }
+        theNode = theNode->m_links[0].m_next;
+        total -= size;
+        flags = theNode->m_unk30;
+        available = ((int)flags >> 12) & 1;
+    } while (available);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002283E8);
+#endif
 
 I3dTextureCacheNode *func_00228528(I3dTextureCache *theCache, I3dTextureResource *theResource)
 {
