@@ -115,6 +115,14 @@ typedef struct I3rItemPointerArray {
     unsigned short m_count;
 } I3rItemPointerArray;
 
+typedef struct I3rItemPointerBlock {
+    void *m_unk00;
+    void *m_unk04;
+    void **m_entries;
+    unsigned char m_pad0C[4];
+    unsigned short m_count;
+} I3rItemPointerBlock;
+
 typedef struct I3rItemPointerList {
     void *m_unk00;
     void **m_unk04;

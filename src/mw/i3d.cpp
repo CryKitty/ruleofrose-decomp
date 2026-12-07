@@ -6018,7 +6018,70 @@ void func_0022D230(void) {
 void func_0022D238(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022D240);
+void func_0022D240(I3rItemPointerBlock *theBlock)
+{
+    register unsigned int count PS2_REG("$9");
+    register unsigned int i PS2_REG("$10");
+    register void **entries PS2_REG("$11");
+    register void **offset PS2_REG("$15");
+
+    if (theBlock->m_unk00 != 0) {
+        theBlock->m_unk00 = (void *)((__SIZE_TYPE__)theBlock->m_unk00 - (__SIZE_TYPE__)theBlock);
+    }
+    if (theBlock->m_unk04 != 0) {
+        theBlock->m_unk04 = (void *)((__SIZE_TYPE__)theBlock->m_unk04 - (__SIZE_TYPE__)theBlock);
+    }
+    count = theBlock->m_count;
+    i = 0;
+    if (count != 0) {
+        entries = theBlock->m_entries;
+        do {
+            register void **entry PS2_REG("$13") = &entries[i];
+
+            ++i;
+            if (*entry != 0) {
+                void *entryOffset = (void *)((__SIZE_TYPE__)*entry - (__SIZE_TYPE__)theBlock);
+
+                __builtin_memcpy(entry, &entryOffset, sizeof(entryOffset));
+                entries = theBlock->m_entries;
+            }
+        } while (i < count);
+    } else {
+        void **emptyEntries;
+
+        __builtin_memcpy(&emptyEntries, &theBlock->m_entries, sizeof(emptyEntries));
+        entries = emptyEntries;
+    }
+    offset = (void **)((__SIZE_TYPE__)entries - (__SIZE_TYPE__)theBlock);
+    if (entries != 0) {
+        theBlock->m_entries = offset;
+    }
+}
+
+void func_0022D2B8(I3rItemPointerBlock *theBlock)
+{
+    register unsigned int count PS2_REG("$10");
+    unsigned int i;
+
+    if (theBlock->m_unk00 != 0) {
+        theBlock->m_unk00 = (void *)((__SIZE_TYPE__)theBlock->m_unk00 + (__SIZE_TYPE__)theBlock);
+    }
+    if (theBlock->m_unk04 != 0) {
+        theBlock->m_unk04 = (void *)((__SIZE_TYPE__)theBlock->m_unk04 + (__SIZE_TYPE__)theBlock);
+    }
+    if (theBlock->m_entries != 0) {
+        theBlock->m_entries = (void **)((__SIZE_TYPE__)theBlock->m_entries + (__SIZE_TYPE__)theBlock);
+    }
+    count = theBlock->m_count;
+    for (i = 0; i < count; ++i) {
+        register void **entry PS2_REG("$14") = theBlock->m_entries;
+        entry += i;
+
+        if (*entry != 0) {
+            *entry = (void *)((__SIZE_TYPE__)*entry + (__SIZE_TYPE__)theBlock);
+        }
+    }
+}
 
 unsigned int func_0022D328(I3rItem *theItem) { return I3D_U24(theItem->m_data->m_unk4); }
 
