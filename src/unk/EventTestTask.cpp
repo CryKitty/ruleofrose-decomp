@@ -2,6 +2,7 @@
 #include "unk/EventTestTask.h"
 #include "sdk/math.h"
 #include "sdk/string.h"
+#include "sdk/ctype.h"
 #define MAGLIFE_EXTERNAL_RTTI
 #include "mag/magsystem.h"
 
@@ -12,7 +13,6 @@ extern unsigned char D_007B4E08[];
 extern unsigned char D_007B4E28[];
 extern EventEntry64 D_007B4EC8[0x28];
 extern int D_007B5968[0x28];
-extern int D_003079A9;
 extern MagSystem D_006E9840;
 extern int D_002DB2B8;
 extern "C" void func_00131618(MagScene *arg0, float fparg0);
@@ -330,7 +330,15 @@ extern "C" char *func_002182C4(char *arg0)
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_00218338);
+extern "C" void func_00218338(char *dst, const char *src)
+{
+    while (*src != '\0') {
+        *dst = tolower(*src);
+        src++;
+        dst++;
+    }
+    *dst = '\0';
+}
 
 INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_0021838C);
 
