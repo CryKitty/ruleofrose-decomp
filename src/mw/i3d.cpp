@@ -7663,7 +7663,64 @@ unsigned short func_00230378(const I3mTrack *theTrack)
     return theTrack->m_unk06;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00230380);
+const unsigned short *func_00230380(const I3mNode *theNode, const float *theTimes,
+                                     float theTime)
+{
+    int stride = (unsigned char)theNode->m_unk04;
+    int count = theNode->m_unk06;
+    register const unsigned short *keys PS2_REG("$4");
+    const unsigned short *key = 0;
+    register const unsigned short *base PS2_REG("$12");
+    int step;
+    int words;
+    register int lastIndex PS2_REG("$15");
+    register __SIZE_TYPE__ lastTime PS2_REG("$14");
+
+    if (count == 0) {
+        goto done;
+    }
+    keys = theNode->m_unk08;
+    if (keys == 0) {
+        goto done;
+    }
+    key = keys;
+    if (theTime <= theTimes[*keys]) {
+        goto done;
+    }
+    lastIndex = count - 1;
+    base = keys;
+    words = lastIndex * stride;
+    keys += words;
+    key = keys;
+    lastTime = *keys;
+    lastTime *= sizeof(float);
+    lastTime += (__SIZE_TYPE__)theTimes;
+    if (*(const float *)lastTime <= theTime) {
+        goto done;
+    }
+
+    words = (count >> 1) * stride;
+    step = (count + 3) >> 2;
+    key = base + words;
+    for (;;) {
+        int distance = stride * step;
+
+        if (theTime < theTimes[*key]) {
+            key -= distance;
+        } else {
+            if (theTime <= theTimes[key[stride]]) {
+                goto done;
+            }
+            key += distance;
+        }
+        if (step != 1) {
+            step >>= 1;
+        }
+    }
+
+done:
+    return key;
+}
 
 void func_00230470(float *theOut, const float *a, const float *b)
 {
