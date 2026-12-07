@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "unk/EffMan.h"
+#include "sdk/string.h"
 
 struct EffNameTable {
     const char *names[54];
@@ -48,11 +49,8 @@ struct EffLoadInfo {
     int pad_2C;                         // +0x2C
 };
 
-extern "C" unsigned int X_strlen(const char *) asm("strlen");
-extern "C" void *X_memcpy(void *, const void *, unsigned int) asm("memcpy");
-extern "C" void *X_memmove(void *, const void *, unsigned int) asm("memmove");
-extern "C" void *X_memset(void *, int, unsigned int) asm("memset");
-extern "C" int X_memcmp(const void *, const void *, unsigned int) asm("memcmp");
+extern "C" void *memmove(void *, const void *, unsigned int);
+extern "C" int memcmp(const void *, const void *, unsigned int);
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
 
 extern "C" void X___10FileReader(void *) asm("__10FileReader");
@@ -62,36 +60,36 @@ extern "C" void *X_alloc__9BedMemoryii(void *, int, int) asm("alloc__9BedMemoryi
 extern "C" void X_free__9BedMemoryPv(void *, void *) asm("free__9BedMemoryPv");
 extern "C" int X_func_001BE524__10FileReaderP11FileReadReqi(int *, EffFileReadReq *, int) asm("func_001BE524__10FileReaderP11FileReadReqi");
 
-extern "C" int X_func_0016AC84() asm("func_0016AC84");
-extern "C" void X_func_0016ADD8() asm("func_0016ADD8");
-extern "C" void X_func_00176C50(EffMan *) asm("func_00176C50");
-extern "C" void X_func_0017756C(EffMan *, int) asm("func_0017756C");
-extern "C" void X_func_0017762C(EffMan *) asm("func_0017762C");
-extern "C" int X_func_001776C4(EffMan *) asm("func_001776C4");
-extern "C" int X_func_001779B8(EffMan *) asm("func_001779B8");
-extern "C" int X_func_00177A8C(EffMan *) asm("func_00177A8C");
-extern "C" void X_func_00177C00(EffMan *, int) asm("func_00177C00");
+extern "C" int func_0016AC84();
+extern "C" void func_0016ADD8();
+extern "C" void func_00176C50(EffMan *);
+extern "C" void func_0017756C(EffMan *, int);
+extern "C" void func_0017762C(EffMan *);
+extern "C" int func_001776C4(EffMan *);
+extern "C" int func_001779B8(EffMan *);
+extern "C" int func_00177A8C(EffMan *);
+extern "C" void func_00177C00(EffMan *, int);
 extern "C" int X_func_00177D20(EffMan *, int, float) asm("func_00177D20");
-extern "C" void X_func_00177E24(EffMan *, int) asm("func_00177E24");
-extern "C" int X_func_00177E9C(EffMan *) asm("func_00177E9C");
-extern "C" void X_func_00177EF8(EffMan *, int) asm("func_00177EF8");
-extern "C" void X_func_00177F54(int, char *, const char *) asm("func_00177F54");
-extern "C" void X_func_001780C0(EffMan *) asm("func_001780C0");
-extern "C" int X_func_00178148(EffMan *, int, const char *) asm("func_00178148");
-extern "C" int X_func_001781D0(EffMan *) asm("func_001781D0");
-extern "C" int X_func_0017820C(EffMan *, int, const char *, void *) asm("func_0017820C");
-extern "C" int X_func_001782CC(EffMan *, EffLoadInfo *) asm("func_001782CC");
-extern "C" int X_func_00178894(EffMan *, int) asm("func_00178894");
+extern "C" void func_00177E24(EffMan *, int);
+extern "C" int func_00177E9C(EffMan *);
+extern "C" void func_00177EF8(EffMan *, int);
+extern "C" void func_00177F54(int, char *, const char *);
+extern "C" void func_001780C0(EffMan *);
+extern "C" int func_00178148(EffMan *, int, const char *);
+extern "C" int func_001781D0(EffMan *);
+extern "C" int func_0017820C(EffMan *, int, const char *, void *);
+extern "C" int func_001782CC(EffMan *, EffLoadInfo *);
+extern "C" int func_00178894(EffMan *, int);
 
-extern "C" int X_func_0021A158(int, void *) asm("func_0021A158");
-extern "C" int X_func_0021B550(int, int, unsigned long) asm("func_0021B550");
-extern "C" int X_func_0021F7E0(int) asm("func_0021F7E0");
-extern "C" void X_func_00223240(int, int) asm("func_00223240");
-extern "C" void X_func_00223250(int, int) asm("func_00223250");
-extern "C" void X_func_00223260(int, int) asm("func_00223260");
-extern "C" int X_func_00223378(int) asm("func_00223378");
-extern "C" void X_func_00223398(int, int) asm("func_00223398");
-extern "C" int X_func_00226C58(int, void *, int) asm("func_00226C58");
+extern "C" int func_0021A158(int, void *);
+extern "C" int func_0021B550(int, int, unsigned long);
+extern "C" int func_0021F7E0(int);
+extern "C" void func_00223240(int, int);
+extern "C" void func_00223250(int, int);
+extern "C" void func_00223260(int, int);
+extern "C" int func_00223378(int);
+extern "C" void func_00223398(int, int);
+extern "C" int func_00226C58(int, void *, int);
 extern "C" int X_getViewMatrix__9DogCamera(void *) asm("getViewMatrix__9DogCamera");
 extern "C" int X_apply__C12DogLightPoolPvifi(void *, int, int, float, int) asm("apply__C12DogLightPoolPvifi");
 
@@ -109,16 +107,16 @@ extern "C" void *func_00176A3C(EffMan *self)
     self->m_scene = 0;
     self->m_nextIdx = 0;
     self->m_activeCount = 0;
-    X_memset(self->m_ptrs, 0, 0x440);
-    X_memset(self->m_sortList, 0, 0x440);
+    memset(self->m_ptrs, 0, 0x440);
+    memset(self->m_sortList, 0, 0x440);
     self->m_effBinBuf = 0;
-    return X_memset(self->m_entries, 0, 0x600);
+    return memset(self->m_entries, 0, 0x600);
 }
 
 
 extern "C" void func_00176AA0(EffMan *self, int arg1)
 {
-    X_func_00176C50(self);
+    func_00176C50(self);
     X_dtor_10FileReader(self->m_reader, 2);
     if (arg1 & 1) {
         return X___builtin_delete(self);
@@ -130,7 +128,7 @@ extern "C" int func_00176AFC(EffMan *self, int arg1, void *arg2)
     self->m_scene = arg2;
     self->m_nextIdx = 0;
     self->m_activeCount = 0;
-    X_memset(self->m_ptrs, 0, 0x440);
+    memset(self->m_ptrs, 0, 0x440);
     for (int i = 0; i < 0x110; i++) {
         self->m_sortList[i] = i;
     }
@@ -139,17 +137,17 @@ extern "C" int func_00176AFC(EffMan *self, int arg1, void *arg2)
     self->m_queueCount = 0;
     D_00298E08 = (int)self->m_scene;
     D_00298E0C = arg1;
-    X_func_0016AC84();
-    X_func_001780C0(self);
-    X_func_0017820C(self, 1, 0, (void *)1);
-    X_func_0017820C(self, 2, 0, (void *)1);
-    X_func_0017820C(self, 3, 0, (void *)1);
-    X_func_0017820C(self, 4, 0, (void *)1);
-    X_func_0017820C(self, 0x32, 0, (void *)1);
-    X_func_0017820C(self, 0x1F, 0, (void *)1);
-    X_func_0017820C(self, 0x26, 0, (void *)1);
-    X_func_0017820C(self, 0x27, 0, (void *)1);
-    X_func_0017820C(self, 0x1A, 0, (void *)1);
+    func_0016AC84();
+    func_001780C0(self);
+    func_0017820C(self, 1, 0, (void *)1);
+    func_0017820C(self, 2, 0, (void *)1);
+    func_0017820C(self, 3, 0, (void *)1);
+    func_0017820C(self, 4, 0, (void *)1);
+    func_0017820C(self, 0x32, 0, (void *)1);
+    func_0017820C(self, 0x1F, 0, (void *)1);
+    func_0017820C(self, 0x26, 0, (void *)1);
+    func_0017820C(self, 0x27, 0, (void *)1);
+    func_0017820C(self, 0x1A, 0, (void *)1);
     return 1;
 }
 
@@ -157,8 +155,8 @@ extern "C" void func_00176C50(EffMan *self)
 {
     void *buf;
 
-    X_func_0017762C(self);
-    X_func_00178894(self, 1);
+    func_0017762C(self);
+    func_00178894(self, 1);
     buf = self->m_effBinBuf;
     if (buf != 0) {
         X_free__9BedMemoryPv(&D_006E9800, buf);
@@ -176,13 +174,13 @@ INCLUDE_ASM("asm/nonmatchings/unk/EffMan", func_00176CC8);
 
 extern "C" int func_001774E0(EffMan *self, Eff0 *arg1)
 {
-    int idx = X_func_001776C4(self);
+    int idx = func_001776C4(self);
     if (idx == -1) {
-        idx = X_func_00177E9C(self);
+        idx = func_00177E9C(self);
         if (idx == -1) {
             return -1;
         }
-        X_func_00177EF8(self, idx);
+        func_00177EF8(self, idx);
     }
     self->m_ptrs[idx] = arg1;
     self->m_activeCount++;
@@ -199,7 +197,7 @@ extern "C" void func_0017756C(EffMan *self, int arg1)
         }
         unsigned int flags = self->m_ptrs[arg1]->m_flags;
         if ((flags >> 4) & 1) {
-            X_func_00177E24(self, arg1);
+            func_00177E24(self, arg1);
         }
         if (self->m_ptrs[arg1] != 0) {
             ((Eff0Poly *)self->m_ptrs[arg1])->vfunc_08(3);
@@ -221,7 +219,7 @@ extern "C" void func_0017762C(EffMan *self)
     self->m_unk1294 = -1;
     self->m_unk1298 = -1;
     self->m_queueCount = 0;
-    X_func_00178894(self, 0);
+    func_00178894(self, 0);
 }
 
 extern "C" int func_001776C4(EffMan *self)
@@ -256,7 +254,7 @@ extern "C" void func_0017772C(EffMan *self)
         for (i = 0; i < 0x100; i++, p++) {
             if (*p != 0) {
                 if (((Eff0Poly *)*p)->vfunc_20() == 0) {
-                    X_func_0017756C(self, i);
+                    func_0017756C(self, i);
                 }
             }
         }
@@ -271,16 +269,16 @@ extern "C" void func_00177830(EffMan *self, int arg1)
         Eff0 **ptrs = self->m_ptrs;
         Eff0 **p = ptrs;
         sp[0] = X_func_00177D20(self, arg1, 850.0f);
-        X_func_00223398(sp[0], X_func_0021B550(X_func_0021B550(X_func_00223378(sp[0]), 8, 0), 0x47, 0x5000DUL));
+        func_00223398(sp[0], func_0021B550(func_0021B550(func_00223378(sp[0]), 8, 0), 0x47, 0x5000DUL));
         sp[1] = X_func_00177D20(self, arg1, 855.0f);
-        X_func_00223398(sp[1], X_func_0021B550(X_func_0021B550(X_func_00223378(sp[1]), 8, 0), 0x47, 0x3000DUL));
+        func_00223398(sp[1], func_0021B550(func_0021B550(func_00223378(sp[1]), 8, 0), 0x47, 0x3000DUL));
         for (i = 0; i < 0x110; i++, p++) {
             if (*p != 0) {
                 ((Eff0Poly *)*p)->vfunc_60();
             }
         }
-        int n = X_func_001779B8(self);
-        X_func_0016ADD8();
+        int n = func_001779B8(self);
+        func_0016ADD8();
         for (i = 0; i < n; i++) {
             ((Eff0Poly *)self->m_ptrs[self->m_sortList[i]])->vfunc_30(sp);
         }
@@ -289,12 +287,12 @@ extern "C" void func_00177830(EffMan *self, int arg1)
 
 extern "C" int func_001779B8(EffMan *self)
 {
-    int n = X_func_00177A8C(self);
+    int n = func_00177A8C(self);
     Eff0 *prev = self->m_ptrs[self->m_sortList[0]];
     for (int i = 1; i < n; i++) {
         Eff0 *cur = self->m_ptrs[self->m_sortList[i]];
         if (prev->m_zDepth < cur->m_zDepth) {
-            X_func_00177C00(self, i);
+            func_00177C00(self, i);
             prev = self->m_ptrs[self->m_sortList[i]];
         } else {
             prev = cur;
@@ -321,12 +319,12 @@ extern "C" int func_00177A8C(EffMan *self)
             int count = j - i;
             if (count == 1) {
                 tmp[0] = self->m_sortList[i];
-                X_memmove(&self->m_sortList[i], &self->m_sortList[j], (0x110 - j) * 4);
+                memmove(&self->m_sortList[i], &self->m_sortList[j], (0x110 - j) * 4);
                 self->m_sortList[0x110 - 1] = tmp[0];
             } else {
-                X_memcpy(tmp, &self->m_sortList[i], count * 4);
-                X_memmove(&self->m_sortList[i], &self->m_sortList[j], (0x110 - j) * 4);
-                X_memcpy((void *)((int)((0x110 - count) * 4 + (int)self) + 0x44C), tmp, count * 4);
+                memcpy(tmp, &self->m_sortList[i], count * 4);
+                memmove(&self->m_sortList[i], &self->m_sortList[j], (0x110 - j) * 4);
+                memcpy((void *)((int)((0x110 - count) * 4 + (int)self) + 0x44C), tmp, count * 4);
             }
         }
     }
@@ -354,7 +352,7 @@ extern "C" void func_00177C00(EffMan *self, int arg1)
         lo++;
     }
     idx = self->m_sortList[arg1];
-    X_memmove(&self->m_sortList[lo + 1], &self->m_sortList[lo], (arg1 - lo) * 4);
+    memmove(&self->m_sortList[lo + 1], &self->m_sortList[lo], (arg1 - lo) * 4);
     self->m_sortList[lo] = idx;
 }
 
@@ -363,15 +361,15 @@ extern "C" int func_00177D20(EffMan *self, int arg1)
     int temp_s2;
     EffSceneStub *scene;
 
-    temp_s2 = X_func_0021F7E0(arg1);
-    X_func_00223240(temp_s2, X_apply__C12DogLightPoolPvifi(((EffSceneStub *)self->m_scene)->m_lightPool, arg1, 0, 1.0f, 0));
+    temp_s2 = func_0021F7E0(arg1);
+    func_00223240(temp_s2, X_apply__C12DogLightPoolPvifi(((EffSceneStub *)self->m_scene)->m_lightPool, arg1, 0, 1.0f, 0));
     scene = (EffSceneStub *)self->m_scene;
     if (scene->m_fogFlag != 0) {
-        X_func_00223250(temp_s2, X_func_0021A158(arg1, scene->m_fogParam));
+        func_00223250(temp_s2, func_0021A158(arg1, scene->m_fogParam));
     }
     int temp_a0 = (int)self->m_scene;
     int p = temp_a0 + 0x2AA10;
-    X_func_00223260(temp_s2, X_func_00226C58(arg1, (void *)p, X_getViewMatrix__9DogCamera((void *)(temp_a0 + 0x2AB70))));
+    func_00223260(temp_s2, func_00226C58(arg1, (void *)p, X_getViewMatrix__9DogCamera((void *)(temp_a0 + 0x2AB70))));
     return temp_s2;
 }
 
@@ -384,7 +382,7 @@ extern "C" void func_00177E24(EffMan *self, int arg1)
 {
     for (int i = 0; i < self->m_queueCount; i++) {
         if (self->m_queue[i] == arg1) {
-            X_memmove(&self->m_queue[i], &self->m_queue[i + 1], (self->m_queueCount - i - 1) * 4);
+            memmove(&self->m_queue[i], &self->m_queue[i + 1], (self->m_queueCount - i - 1) * 4);
             self->m_queueCount--;
             return;
         }
@@ -397,7 +395,7 @@ extern "C" int func_00177E9C(EffMan *self)
         return -1;
     }
     int first = self->m_queue[0];
-    X_memmove(&self->m_queue[0], &self->m_queue[1], (self->m_queueCount - 1) * 4);
+    memmove(&self->m_queue[0], &self->m_queue[1], (self->m_queueCount - 1) * 4);
     self->m_queueCount--;
     return first;
 }
@@ -419,11 +417,11 @@ extern "C" void func_00177F54(int arg0, char *arg1, const char *arg2)
 {
     EffNameTable table = D_002F2CD0;
     const char *s = table.names[arg0];
-    int len = X_strlen(s);
-    X_memcpy(arg1, s, len);
+    int len = strlen(s);
+    memcpy(arg1, s, len);
     if (arg2 != 0) {
-        int len2 = X_strlen(arg2);
-        X_memcpy(arg1 + len, arg2, len2);
+        int len2 = strlen(arg2);
+        memcpy(arg1 + len, arg2, len2);
         len += len2;
     }
     arg1[len] = 0;
@@ -514,7 +512,7 @@ extern "C" int func_00178148(EffMan *self, int arg1, const char *arg2)
     EffManEntry *p = self->m_entries;
     for (int i = 0; i < 16; i++, p++) {
         if (p->m_active != 0 &&
-            X_memcmp(p->m_name, arg2, X_strlen(p->m_name)) == 0) {
+            memcmp(p->m_name, arg2, strlen(p->m_name)) == 0) {
             return i;
         }
     }
@@ -537,17 +535,17 @@ extern "C" int func_0017820C(EffMan *self, int arg1, const char *arg2, void *arg
 {
     EffLoadInfo info;
     int ret = -1;
-    X_func_00177F54(arg1, info.name, arg2);
+    func_00177F54(arg1, info.name, arg2);
     if (info.name[0] != 0) {
-        int res = X_func_00178148(self, arg1, info.name);
+        int res = func_00178148(self, arg1, info.name);
         if (res != -1) {
             return res;
         }
-        int idx = X_func_001781D0(self);
+        int idx = func_001781D0(self);
         info.arg1 = arg1;
         info.arg3 = arg3;
         info.entry = &self->m_entries[idx];
-        if (X_func_001782CC(self, &info) != 0) {
+        if (func_001782CC(self, &info) != 0) {
             ret = idx;
         }
     }

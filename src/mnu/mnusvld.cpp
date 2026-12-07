@@ -2,6 +2,7 @@
 #include "mnu/mnusvld.h"
 #include <sdk/string.h>
 #include "sdk/stdio.h"
+#include "sdk/string.h"
 extern "C" void func_0018C4D8(MnuRpk *, int, int);
 extern "C" void func_001A1C08(MnuMcd *, const char *, int, void *, int, void *);
 extern "C" void func_001A7498(MnuSvld *, int, unsigned int);
@@ -18,45 +19,42 @@ extern "C" void func_001A6BF8(MnuSvld *);
 extern "C" int Xii_func_001A6BF8(int) asm("func_001A6BF8");
 extern "C" void X_func_001A6C90_6FE8(MnuSvld *, int, int) asm("func_001A6C90");
 extern "C" void func_001A6FE8(MnuSvld *);
-extern "C" void Xiii_func_0018C190(void *, void *) asm("func_0018C190");
+extern "C" void func_0018C190(void *, void *);
 extern "C" int Xiiii_func_0018C4D8(int, int, int) asm("func_0018C4D8");
 extern "C" void X_func_0018C6C4_7418(void *, int, int) asm("func_0018C6C4");
-extern "C" void Xiiii_func_001A4E34(void *, void *, int) asm("func_001A4E34");
-extern "C" int Xiiiii_func_001A4DB8(void *, void *, int, int) asm("func_001A4DB8");
-extern "C" int Xiii_func_001A5584(void *, int) asm("func_001A5584");
+extern "C" void func_001A4E34(void *, void *, int);
+extern "C" int func_001A4DB8(void *, void *, int, int);
+extern "C" int func_001A5584(void *, int);
 extern "C" void Xvii_func_001A557C(void *, int) asm("func_001A557C");
 extern "C" void *X_alloc__9BedMemoryiPCciii(void *, int, const char *, int, int, int) asm("alloc__9BedMemoryiPCciii");
-extern "C" int X_func_00131550(void *) asm("func_00131550");
-extern "C" void X_func_001348B0(void *, int) asm("func_001348B0");
-extern "C" void X_func_00135088(void *, int, int, int, int) asm("func_00135088");
-extern "C" void X_func_0013511C(void *, int, int, int, int) asm("func_0013511C");
-extern "C" void X_func_001351B0(void *, int, int) asm("func_001351B0");
-extern "C" void X_func_00135594(void *, int) asm("func_00135594");
-extern "C" void X_func_0017F8FC(void *, int) asm("func_0017F8FC");
+extern "C" int func_00131550(void *);
+extern "C" void func_001348B0(void *, int);
+extern "C" void func_00135088(void *, int, int, int, int);
+extern "C" void func_0013511C(void *, int, int, int, int);
+extern "C" void func_001351B0(void *, int, int);
+extern "C" void func_00135594(void *, int);
+extern "C" void func_0017F8FC(void *, int);
 extern "C" unsigned int X_func_0018741C(void *) asm("func_0018741C");
-extern "C" void X_func_00187464(void *) asm("func_00187464");
-extern "C" void X_func_001874AC(void *) asm("func_001874AC");
-extern "C" void X_func_0018BCC0(void *, int) asm("func_0018BCC0");
-extern "C" void X_func_0018BD94(void *) asm("func_0018BD94");
-extern "C" void X_func_0018C068(void *) asm("func_0018C068");
-extern "C" void X_func_0018C130(void *) asm("func_0018C130");
-extern "C" void X_func_0018C2E4(void *, const char *, int) asm("func_0018C2E4");
-extern "C" void X_func_0018F744(void *, void *, const char *) asm("func_0018F744");
-extern "C" int X_func_0018FEBC(void *) asm("func_0018FEBC");
-extern "C" void X_func_001A1514(void *, void *) asm("func_001A1514");
-extern "C" int X_func_001A5ED0(...) asm("func_001A5ED0");
-extern "C" void X_func_001C5094(void *, int, int, int) asm("func_001C5094");
-extern "C" void X_func_001C51E0(void *, int, int) asm("func_001C51E0");
-extern "C" void X_func_001C5240(void *, int, int) asm("func_001C5240");
-extern "C" void X_func_001D6078(void *, void *) asm("func_001D6078");
-extern "C" void X_func_001D68A0(void *, void *) asm("func_001D68A0");
-extern "C" void X_func_002155F4(const char *, int, const char *) asm("func_002155F4");
+extern "C" void func_00187464(void *);
+extern "C" void func_001874AC(void *);
+extern "C" void func_0018BCC0(void *, int);
+extern "C" void func_0018BD94(void *);
+extern "C" void func_0018C068(void *);
+extern "C" void func_0018C130(void *);
+extern "C" void func_0018C2E4(void *, const char *, int);
+extern "C" void func_0018F744(void *, void *, const char *);
+extern "C" int func_0018FEBC(void *);
+extern "C" void func_001A1514(void *, void *);
+extern "C" int func_001A5ED0(...);
+extern "C" void func_001C5094(void *, int, int, int);
+extern "C" void func_001C51E0(void *, int, int);
+extern "C" void func_001C5240(void *, int, int);
+extern "C" void func_001D6078(void *, void *);
+extern "C" void func_001D68A0(void *, void *);
+extern "C" void func_002155F4(const char *, int, const char *);
 extern "C" void X_heapFree__FPv(void *) asm("heapFree__FPv");
-extern "C" void *X_memset(void *, int, int) asm("memset");
 extern "C" int func_001A1C8C(MnuMcd *);
 extern "C" int Xvp_snprintf(void *, int, const char *, ...) asm("snprintf");
-extern "C" char *Xvp_strcpy(char *, const char *) asm("strcpy");
-extern "C" unsigned int Xvp_strlen(const char *) asm("strlen");
 extern int D_002A4530;
 extern int D_002A45C0;
 extern int D_002A64E0;
@@ -95,7 +93,7 @@ extern "C" int func_001A4E88(MnuDlg *arg0, int arg1)
         break;
     case 2:
         if (arg0->m_mode == 0) {
-            int r = Xiii_func_001A5584(arg0, arg1);
+            int r = func_001A5584(arg0, arg1);
             if (r == 0) {
             } else if (r == 1) {
                 arg0->m_step = 4;
@@ -137,14 +135,14 @@ extern "C" int func_001A4F60(MnuDlg *arg0)
 
 extern "C" void func_001A4FF0(MnuDlg *arg0)
 {
-    Xiiiii_func_001A4DB8(arg0, arg0->m_titleLines, 0x10, 0x100);
-    Xiiiii_func_001A4DB8(arg0, arg0->m_bodyLines, 0x10, 0x100);
+    func_001A4DB8(arg0, arg0->m_titleLines, 0x10, 0x100);
+    func_001A4DB8(arg0, arg0->m_bodyLines, 0x10, 0x100);
 }
 
 extern "C" void func_001A5034(MnuDlg *arg0)
 {
-    Xiiii_func_001A4E34(arg0, arg0->m_titleLines, 0x10);
-    Xiiii_func_001A4E34(arg0, arg0->m_bodyLines, 0x10);
+    func_001A4E34(arg0, arg0->m_titleLines, 0x10);
+    func_001A4E34(arg0, arg0->m_bodyLines, 0x10);
 }
 
 // NON_MATCHING: 178/180 differ, 20 relocs differ (size 0x2D0, game 0x2F8), 208 edits
@@ -374,35 +372,35 @@ INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F91D0);
 extern "C" void func_001A5AF4(MnuSvld *arg0, int arg1)
 {
     MnuRpk *rpk = &arg0->m_rpk;
-    X_func_0018BCC0(rpk, 0x49);
+    func_0018BCC0(rpk, 0x49);
     rpk->setUnk8E8(1);
     arg0->m_rpk.m_loader.m_texInfo = (DogTexInfo *)arg1;
     func_001A5D04(arg0);
     func_001A5C80(arg0);
     rpk->setUnk8E8(1);
-    X_func_0018C2E4(rpk, "fnt16US.bin", 0);
-    X_func_0018C2E4(rpk, "fnt16US.bin", 1);
+    func_0018C2E4(rpk, "fnt16US.bin", 0);
+    func_0018C2E4(rpk, "fnt16US.bin", 1);
     arg0->m_active = 1;
     arg0->m_result = 0;
     if (arg0->m_saveBuf == 0) {
         arg0->m_saveBuf = X_alloc__9BedMemoryiPCciii(&D_006E9800, 0x3000, D_002F91E8, 0x86, 0, 2);
         if (arg0->m_saveBuf == 0) {
-            X_func_002155F4(D_002F91E8, 0x87, D_002F91F8);
+            func_002155F4(D_002F91E8, 0x87, D_002F91F8);
         }
-        X_memset(arg0->m_saveBuf, 0, 0x3000);
+        memset(arg0->m_saveBuf, 0, 0x3000);
     }
 }
 
 extern "C" void func_001A5BF4(MnuSvld *arg0)
 {
     if (arg0->m_active != 0) {
-        X_func_0018C130(&arg0->m_rpk);
+        func_0018C130(&arg0->m_rpk);
         register char *base PS2_REG("$16") = (char *)&D_006E9840;
         func_001A5D74(arg0);
         char *sc = base + 0x12540;
-        X_func_00135594(sc, arg0->m_winId);
-        X_func_001348B0(sc, arg0->m_winId);
-        X_func_00187464(arg0->m_msgWin);
+        func_00135594(sc, arg0->m_winId);
+        func_001348B0(sc, arg0->m_winId);
+        func_00187464(arg0->m_msgWin);
         X_heapFree__FPv(arg0->m_saveBuf);
         arg0->m_saveBuf = 0;
         arg0->m_active = 0;
@@ -420,14 +418,14 @@ INCLUDE_RODATA("asm/nonmatchings/mnu/mnusvld", D_002F91F8);
 
 extern "C" void func_001A5C80(MnuSvld *arg0)
 {
-    X_func_0018F744(&arg0->m_rpk.m_loader, &D_002A4530, "data/mnurpk/mnusvld.rpk");
+    func_0018F744(&arg0->m_rpk.m_loader, &D_002A4530, "data/mnurpk/mnusvld.rpk");
     do {
-    } while (X_func_0018FEBC(&arg0->m_rpk.m_loader) == 0);
+    } while (func_0018FEBC(&arg0->m_rpk.m_loader) == 0);
 }
 
 extern "C" int func_001A5CC4()
 {
-    return X_func_001A5ED0();
+    return func_001A5ED0();
 }
 
 extern "C" void func_001A5CD8(MnuSvld *arg0, int arg1)
@@ -436,7 +434,7 @@ extern "C" void func_001A5CD8(MnuSvld *arg0, int arg1)
     arg0->m_renderCtx = arg1;
     if (arg1 != 0) {
         rpk->setRenderCtx((void *)arg1);
-        X_func_0018BD94(rpk);
+        func_0018BD94(rpk);
     }
 }
 
@@ -488,21 +486,21 @@ extern "C" void func_001A5DA0(MnuSvld *arg0, int show)
         if (arg0->m_winShown == 0) {
             register char *base PS2_REG("$16") = (char *)&D_006E9840;
             char *sc = base + 0x12540;
-            X_func_001351B0(sc, arg0->m_winId, 0);
-            X_func_001C5094(&D_007812C0, 5, 1, 0);
-            X_func_001C5094(&D_007812C0, 4, 1, 0);
-            X_func_00135088(sc, arg0->m_winId, 0xF, 0, 0x80);
-            X_func_001C51E0(&D_007812C0, 5, 0xF);
-            X_func_001C51E0(&D_007812C0, 4, 0xF);
+            func_001351B0(sc, arg0->m_winId, 0);
+            func_001C5094(&D_007812C0, 5, 1, 0);
+            func_001C5094(&D_007812C0, 4, 1, 0);
+            func_00135088(sc, arg0->m_winId, 0xF, 0, 0x80);
+            func_001C51E0(&D_007812C0, 5, 0xF);
+            func_001C51E0(&D_007812C0, 4, 0xF);
             arg0->m_winShown = 1;
         }
     } else {
         if (arg0->m_winShown != 0) {
             register char *base PS2_REG("$4") = (char *)&D_006E9840;
             char *sc = base + 0x12540;
-            X_func_0013511C(sc, arg0->m_winId, 0xF, 0, 0x80);
-            X_func_001C5240(&D_007812C0, 5, 0xF);
-            X_func_001C5240(&D_007812C0, 4, 0xF);
+            func_0013511C(sc, arg0->m_winId, 0xF, 0, 0x80);
+            func_001C5240(&D_007812C0, 5, 0xF);
+            func_001C5240(&D_007812C0, 4, 0xF);
             arg0->m_winShown = 0;
         }
     }
@@ -530,7 +528,7 @@ extern "C" void func_001A665C(MnuSvld *arg0)
     MnuRpk *rpk = &arg0->m_rpk;
     arg0->m_sys = _9MagSystem$m_current_system;
     rpk->setTbl(&D_002A45C0);
-    Xiii_func_0018C190(rpk, &D_002A64E0);
+    func_0018C190(rpk, &D_002A64E0);
     int v = arg0->m_isLoad;
     if (v != 0) {
         if (v == 1) {
@@ -544,9 +542,9 @@ extern "C" void func_001A665C(MnuSvld *arg0)
 
 extern "C" int func_001A66F0(MnuSvld *arg0)
 {
-    X_func_001874AC(arg0->m_msgWin);
-    X_func_0018C068(&arg0->m_rpk);
-    bool ok = X_func_00131550((char *)arg0->m_sys + 0x12540) >= 5;
+    func_001874AC(arg0->m_msgWin);
+    func_0018C068(&arg0->m_rpk);
+    bool ok = func_00131550((char *)arg0->m_sys + 0x12540) >= 5;
     if (ok == 1) {
         int *p = (int *)(*(char **)&D_007B2060 + 4);
         *p |= 0x40000000;
@@ -557,20 +555,20 @@ extern "C" int func_001A66F0(MnuSvld *arg0)
 extern "C" void *func_001A6764(MnuSvld *arg0)
 {
     if (arg0->m_saveBuf == 0) {
-        X_func_002155F4(D_002F91E8, 0x2C4, D_002F91F8);
+        func_002155F4(D_002F91E8, 0x2C4, D_002F91F8);
     }
-    X_memset(arg0->m_saveBuf, 0, 0x3000);
-    X_func_001D6078(&D_007812C0, arg0->m_saveBuf);
-    X_func_001A1514(arg0, arg0->m_saveBuf);
+    memset(arg0->m_saveBuf, 0, 0x3000);
+    func_001D6078(&D_007812C0, arg0->m_saveBuf);
+    func_001A1514(arg0, arg0->m_saveBuf);
     return arg0->m_saveBuf;
 }
 
 extern "C" int func_001A67D8(MnuSvld *arg0)
 {
     if (arg0->m_saveBuf == 0) {
-        X_func_002155F4(D_002F91E8, 0x2D7, D_002F91F8);
+        func_002155F4(D_002F91E8, 0x2D7, D_002F91F8);
     }
-    X_func_001D68A0(&D_007812C0, arg0->m_saveBuf);
+    func_001D68A0(&D_007812C0, arg0->m_saveBuf);
     return 1;
 }
 
@@ -1000,7 +998,7 @@ extern "C" void *func_001A7B90(void *arg0, const unsigned char *arg1)
     buf[0] = '\0';
     for (int i = 0; i < count; i++) {
         const char *s = (const char *)&D_002F9428;
-        Xvp_strcpy(buf + Xvp_strlen(buf), s);
+        strcpy(buf + strlen(buf), s);
     }
     Xvp_snprintf(arg0, 0x40, (const char *)&D_002F9430, buf, arg1, 0);
     return arg0;
@@ -1142,7 +1140,7 @@ extern "C" int func_001A7F40(MnuSvld *arg0, int arg1)
     }
     if ((padTrigU_F40(arg1) >> 0xD) & 1) {
         var_s2 = 2;
-        X_func_0017F8FC(&D_007B2580, 2);
+        func_0017F8FC(&D_007B2580, 2);
     }
     return var_s2;
 }

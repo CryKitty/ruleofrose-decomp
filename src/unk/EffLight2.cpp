@@ -44,29 +44,29 @@ extern "C" int X_I3rRoot__CheckIdString(int) asm("I3rRoot__CheckIdString");
 extern "C" int X_func_0013FE64__8MagSceneii(int, int, int) asm("func_0013FE64__8MagSceneii");
 extern "C" float X_func_0010DA4C__8DogActor(void *) asm("func_0010DA4C__8DogActor");
 extern "C" int X_func_0010BCC8__8DogActoriff(void *, int, float, float) asm("func_0010BCC8__8DogActoriff");
-extern "C" float X_func_0016FC20(EffVec4A8 *) asm("func_0016FC20");
+extern "C" float func_0016FC20(EffVec4A8 *);
 extern "C" float func_0016FF18(int, void *);
-extern "C" EffRetSub **X_func_001700B0(char *, float *, int *) asm("func_001700B0");
-extern "C" int X_func_001702E4(EffFoot1CheckArg *) asm("func_001702E4");
-extern "C" void X_func_001703C0(EffFoot1CheckArg *) asm("func_001703C0");
-extern "C" void X_func_001730D4(EffFoot1 *, void *) asm("func_001730D4");
-extern "C" int X_func_00173380(EffFoot1Prim *) asm("func_00173380");
+extern "C" EffRetSub **func_001700B0(char *, float *, int *);
+extern "C" int func_001702E4(EffFoot1CheckArg *);
+extern "C" void func_001703C0(EffFoot1CheckArg *);
+extern "C" void func_001730D4(EffFoot1 *, void *);
+extern "C" int func_00173380(EffFoot1Prim *);
 extern "C" int X_func_001733CC(EffFoot1Prim *, int, int, int) asm("func_001733CC");
-extern "C" int X_func_00173610() asm("func_00173610");
+extern "C" int func_00173610();
 extern "C" int X_func_00173618(EffFoot1Prim *, int, int, int) asm("func_00173618");
-extern "C" int X_func_00173620() asm("func_00173620");
+extern "C" int func_00173620();
 extern "C" int X_func_00173628(EffFoot1Prim *, int, int, int) asm("func_00173628");
 extern "C" void X_func_00173840(void *, void *, EffFoot2State *) asm("func_00173840");
 extern "C" void func_00173948(void *, DogActor *, const char *, EffFoot2State *);
-extern "C" void X_func_00174C4C(EffGeneric1 *, float *, float, float) asm("func_00174C4C");
-extern "C" float X_func_00174D14(EffGeneric1 *, EffGenericTrack *) asm("func_00174D14");
+extern "C" void func_00174C4C(EffGeneric1 *, float *, float, float);
+extern "C" float func_00174D14(EffGeneric1 *, EffGenericTrack *);
 extern "C" void X_func_0017653C(EffLight3 *) asm("func_0017653C");
-extern "C" void X_func_001765E8(EffLight3 *, float) asm("func_001765E8");
+extern "C" void func_001765E8(EffLight3 *, float);
 extern "C" int func_00176CC8(EffMan *, Eff0Arg *);
-extern "C" int X_func_0022AAB8(EffRetSub **) asm("func_0022AAB8");
+extern "C" int func_0022AAB8(EffRetSub **);
 extern "C" int X_func_0022AAD0(EffRetSub **, int) asm("func_0022AAD0");
 extern "C" void X_func_0021AB30(int, EffVec4 *) asm("func_0021AB30");
-extern "C" void X_func_00237408(EffVec4A8 *, EffVec4A8 *, float *) asm("func_00237408");
+extern "C" void func_00237408(EffVec4A8 *, EffVec4A8 *, float *);
 extern "C" float X_modff(float, float *) asm("modff");
 extern "C" void X_render__4Eff0PQ24Eff011RENDERPARAM(...) asm("render__4Eff0PQ24Eff011RENDERPARAM");
 extern "C" int func_0021B260(int, int);
@@ -198,11 +198,11 @@ extern "C" int EffFoot1__vfunc_05(EffFoot1 *self)
     EffActorView *dog = ((EffSceneView *)D_00298E08)->getCurDog();
     if (pcActor != 0) {
         if (pcActor->hasRoot() && pcActor->isInactive() == 0) {
-            X_func_001730D4(self, pcActor);
+            func_001730D4(self, pcActor);
         }
     }
     if (dog->hasRoot() && dog->isInactive() == 0) {
-        X_func_001730D4(self, dog);
+        func_001730D4(self, dog);
     }
     return 1;
 }
@@ -219,7 +219,7 @@ extern "C" void func_001730D4(EffFoot1 *self, void *actor)
     chk.m_unk1C = self->m_size[2];
     chk.m_r2 = 100.0f;
     chk.m_flags = 0;
-    if (X_func_001702E4(&chk) != 0) {
+    if (func_001702E4(&chk) != 0) {
         EffFoot1SpawnParam param;
         param.m_kind = 0x1E;
         param.m_unk1C = self->m_unk3C;
@@ -227,7 +227,7 @@ extern "C" void func_001730D4(EffFoot1 *self, void *actor)
         param.m_unk24 = self->m_unk44;
         param.m_unk28 = self->m_unk48;
         param.m_unk08 = 0;
-        X_func_001703C0(&chk);
+        func_001703C0(&chk);
         for (int i = 0; i < 4; i++) {
             if (chk.m_flags & (1 << i)) {
                 param.m_pos[0] = chk.m_pts[i][0];
@@ -260,11 +260,11 @@ extern "C" int EffFoot1Prim__vfunc_05(EffFoot1Prim *self)
 {
     switch (self->m_mode) {
     case 0:
-        return X_func_00173380(self);
+        return func_00173380(self);
     case 1:
-        return X_func_00173610();
+        return func_00173610();
     case 2:
-        return X_func_00173620();
+        return func_00173620();
     }
     return 0;
 }
@@ -619,7 +619,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/EffLight2", renderPreMain__11EffGeneric1PQ24Ef
 
 extern "C" void func_001749FC(EffGeneric1 *self, EffGenericTrack *track, float *out)
 {
-    float v = X_func_00174D14(self, track);
+    float v = func_00174D14(self, track);
     if (track->m_mask & 1) {
         out[0] = v;
     }
@@ -634,7 +634,7 @@ extern "C" void func_001749FC(EffGeneric1 *self, EffGenericTrack *track, float *
 extern "C" void func_00174A60(EffGeneric1 *self, EffGenericTrack *track, float *out)
 {
     if (!(self->m_data->m_flags & 4)) {
-        float v = X_func_00174D14(self, track);
+        float v = func_00174D14(self, track);
         if (track->m_mask & 1) {
             out[0] = v;
         }
@@ -649,7 +649,7 @@ extern "C" void func_00174A60(EffGeneric1 *self, EffGenericTrack *track, float *
 
 extern "C" void func_00174AD8(EffGeneric1 *self, EffGenericTrack *track, float *out)
 {
-    float v = X_func_00174D14(self, track);
+    float v = func_00174D14(self, track);
     if (track->m_mask & 1) {
         out[0] = v;
     }
@@ -663,7 +663,7 @@ extern "C" void func_00174AD8(EffGeneric1 *self, EffGenericTrack *track, float *
 
 extern "C" void func_00174B3C(EffGeneric1 *self, EffGenericTrack *track, float *out)
 {
-    float v = X_func_00174D14(self, track);
+    float v = func_00174D14(self, track);
     if (track->m_mask & 1) {
         out[0] = v;
     }
@@ -680,7 +680,7 @@ extern "C" void func_00174B3C(EffGeneric1 *self, EffGenericTrack *track, float *
 
 extern "C" void func_00174BB0(EffGeneric1 *self, EffGenericChunk *chunk)
 {
-    X_func_00174C4C(self, chunk->m_tag, chunk->m_u, chunk->m_v);
+    func_00174C4C(self, chunk->m_tag, chunk->m_u, chunk->m_v);
 }
 
 extern "C" void func_00174BD8(EffGeneric1 *self, EffUvTrack *track)
@@ -700,7 +700,7 @@ extern "C" void func_00174BD8(EffGeneric1 *self, EffUvTrack *track)
             k--;
         }
         if (i >= 0) {
-            X_func_00174C4C(self, track->m_tag, k->m_u, k->m_v);
+            func_00174C4C(self, track->m_tag, k->m_u, k->m_v);
         }
     }
 }
@@ -712,12 +712,12 @@ extern "C" void func_00174C44(void)
 extern "C" void func_00174C4C(EffGeneric1 *self, float *tag, float u, float v)
 {
     int idx;
-    EffRetSub **p = X_func_001700B0(self->m_buf24 + 0x10, tag, &idx);
+    EffRetSub **p = func_001700B0(self->m_buf24 + 0x10, tag, &idx);
     if (p != 0) {
         EffVec4 *item = &self->m_uvList[idx];
         item->x = u;
         item->y = v;
-        int n = X_func_0022AAB8(p);
+        int n = func_0022AAB8(p);
         for (idx = 0; idx < n; idx++) {
             X_func_0021AB30(X_func_0022AAD0(p, idx), item);
         }
@@ -879,8 +879,8 @@ extern "C" void render__9EffLight2PQ24Eff011RENDERPARAM(EffLight2Render *self, E
         cam->transform();
         EffMat4 mat = cam->m_mat;
         EffVec4A8 vec;
-        X_func_00237408(&vec, &self->m_pos, mat.m[3]);
-        float dist = X_func_0016FC20(&vec);
+        func_00237408(&vec, &self->m_pos, mat.m[3]);
+        float dist = func_0016FC20(&vec);
         self->m_dist = dist;
         if (!(self->m_unk68 <= dist)) {
             arg1->m_unk08 = arg1->m_unk04;
@@ -955,7 +955,7 @@ extern "C" void EffLight3_dtor(EffLight3 *self, int flags)
         self->m_f360 = self->m_f340[0] = self->m_f340[1] = self->m_f340[2] = self->m_f340[3] = 0.0f;
         self->m_f350[0] = self->m_f350[1] = self->m_f350[2] = self->m_f350[3] = 1.0f;
         X_func_0017653C(self);
-        X_func_001765E8(self, 1.0f);
+        func_001765E8(self, 1.0f);
         void *pool = (void *)(D_00298E08 + 0x2050);
         for (int i = 0; i < 6; i++) {
             for (int j = 0; self->m_entries[i][j][1] != -1; j++) {
@@ -1024,8 +1024,8 @@ struct EffSceneObj_17653C {
     char *f11C;
 };
 extern "C" int X_17653C_22B3D8(char *, char *) asm("func_0022B3D8");
-extern "C" void *X_17653C_22B0E8(char *, int) asm("func_0022B0E8");
-extern "C" void **X_17653C_22AC08(void *) asm("func_0022AC08");
+extern "C" void *func_0022B0E8(char *, int);
+extern "C" void **func_0022AC08(void *);
 extern "C" void func_0017653C(char *arg0)
 {
     char buf[0x20];
@@ -1040,7 +1040,7 @@ extern "C" void func_0017653C(char *arg0)
                 if (idx < 0) {
                     break;
                 }
-                *X_17653C_22AC08(X_17653C_22B0E8(sub, idx)) = arg0 + 0x340;
+                *func_0022AC08(func_0022B0E8(sub, idx)) = arg0 + 0x340;
             }
         }
     }

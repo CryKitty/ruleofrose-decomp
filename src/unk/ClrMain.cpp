@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "emy/emy.h"
 #include "ror.h"
+#include "sdk/string.h"
 
 struct ClrVtblEntry {
     short m_delta;
@@ -178,37 +179,36 @@ extern ClrGlobal7B205C *D_007B205C;
 extern "C" void *X___builtin_new(unsigned int) asm("__builtin_new");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" void X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
-extern "C" float X_func_001044B8(float, float) asm("func_001044B8");
+extern "C" int func_0010423C(int, int);
+extern "C" float func_001044B8(float, float);
 extern "C" float X_func_0010A650(void *) asm("func_0010A650__8DogActor");
-extern "C" int X_func_0014E4D4(ClrMain *) asm("func_0014E4D4");
-extern "C" int X_func_0014E850(ClrOutUp *, int) asm("func_0014E850");
-extern "C" int X_func_0014FEBC(ClrOutAtk *, int) asm("func_0014FEBC");
-extern "C" int X_func_00165A68(ClrMain *) asm("func_00165A68");
-extern "C" int X_func_00165AA8(ClrMain *) asm("func_00165AA8");
-extern "C" int X_func_00165D7C(ClrMain *) asm("func_00165D7C");
-extern "C" void X_func_0016649C(EmyMain *, int) asm("func_0016649C");
-extern "C" void X_func_00166A1C(EmyOut *, int, void *, EmyMain *) asm("func_00166A1C");
-extern "C" void X_func_00166AD0(void) asm("func_00166AD0");
-extern "C" void X_func_00166B74(EmyOut *, float *) asm("func_00166B74");
-extern "C" void X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" void X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" int X_func_001679B4(EmyOut *, int, int, float, float) asm("func_001679B4");
-extern "C" void X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_00169BAC(int, int, void *, float, float) asm("func_00169BAC");
-extern "C" void X_func_0016A6B4(float *) asm("func_0016A6B4");
-extern "C" void X_func_00176CC8(void *, void *) asm("func_00176CC8");
-extern "C" int X_func_001CBE38(void *, int) asm("func_001CBE38");
-extern "C" void X_func_001D10D0(void *, int, int) asm("func_001D10D0");
-extern "C" void X_func_001D1410(void *, int, int) asm("func_001D1410");
-extern "C" void X_func_001D890C(void *, float *) asm("func_001D890C");
-extern "C" void X_func_001D8964(void *, float *) asm("func_001D8964");
-extern "C" void X_func_001D89C4(void *, float *) asm("func_001D89C4");
-extern "C" void X_func_001D8A8C(void *, float *) asm("func_001D8A8C");
-extern "C" void X_func_00202F10(void *) asm("func_00202F10");
-extern "C" float X_func_0026CB00(float, float) asm("func_0026CB00");
-extern "C" void *X_memset(void *, int, unsigned int) asm("memset");
+extern "C" int func_0014E4D4(ClrMain *);
+extern "C" int func_0014E850(ClrOutUp *, int);
+extern "C" int func_0014FEBC(ClrOutAtk *, int);
+extern "C" int func_00165A68(ClrMain *);
+extern "C" int func_00165AA8(ClrMain *);
+extern "C" int func_00165D7C(ClrMain *);
+extern "C" void func_0016649C(EmyMain *, int);
+extern "C" void func_00166A1C(EmyOut *, int, void *, EmyMain *);
+extern "C" void func_00166AD0(void);
+extern "C" void func_00166B74(EmyOut *, float *);
+extern "C" void func_00166DA4(EmyOut *, int);
+extern "C" void func_00166F50(EmyOut *, int, float);
+extern "C" int func_001679B4(EmyOut *, int, int, float, float);
+extern "C" void func_001680A0(EmyOut *, int, int);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_00169BAC(int, int, void *, float, float);
+extern "C" void func_0016A6B4(float *);
+extern "C" void func_00176CC8(void *, void *);
+extern "C" int func_001CBE38(void *, int);
+extern "C" void func_001D10D0(void *, int, int);
+extern "C" void func_001D1410(void *, int, int);
+extern "C" void func_001D890C(void *, float *);
+extern "C" void func_001D8964(void *, float *);
+extern "C" void func_001D89C4(void *, float *);
+extern "C" void func_001D8A8C(void *, float *);
+extern "C" void func_00202F10(void *);
+extern "C" float func_0026CB00(float, float);
 
 extern "C" int func_0014E2EC(ClrMain *self);
 extern "C" int func_0014E300(ClrMain *self);
@@ -248,33 +248,33 @@ extern "C" void ClrMain__vfunc_07(ClrMain *self)
     self->m_stateFlags[3] = 1;
     self->m_stateFlags[4] = 1;
     self->m_stateFlags[5] = 1;
-    self->m_unk26C = X_func_0010423C(0x5A, 0xD2);
-    X_func_001D890C(self->m_objStat, self->m_pos);
+    self->m_unk26C = func_0010423C(0x5A, 0xD2);
+    func_001D890C(self->m_objStat, self->m_pos);
     self->m_pos[1] = -52.652984619140625f;
-    X_func_001D89C4(self->m_objStat, self->m_pos);
+    func_001D89C4(self->m_objStat, self->m_pos);
 
     out = (EmyOut *)X___builtin_new(0x100);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_ClrOutMove;
     ((EmyOut **)self->m_unk48)[1] = out;
 
     out = (EmyOut *)X___builtin_new(0x19C);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_ClrOutAtk;
     ((EmyOut **)self->m_unk48)[2] = out;
 
     out = (EmyOut *)X___builtin_new(0xE0);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_ClrOutUp;
     ((EmyOut **)self->m_unk48)[3] = out;
 
     out = (EmyOut *)X___builtin_new(0xB0);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_ClrOutDeathUp;
     ((EmyOut **)self->m_unk48)[4] = out;
 
     out = (EmyOut *)X___builtin_new(0xE0);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_ClrOutUp;
     ((EmyOut **)self->m_unk48)[5] = out;
 
@@ -387,7 +387,7 @@ extern "C" void ClrMain__vfunc_05(ClrMain *self)
     } else {
         int nextState = self->m_nextState;
         if (nextState != -1) {
-            int next = ClrClampState(X_func_0016968C(self->m_brain, nextState));
+            int next = ClrClampState(func_0016968C(self->m_brain, nextState));
             if (next != 0) {
                 self->m_curState = next;
                 self->m_stateChanged = 1;
@@ -408,9 +408,9 @@ INCLUDE_ASM("asm/nonmatchings/unk/ClrMain", ClrMain__vfunc_05);
 
 extern "C" void ClrMain__vfunc_06(ClrMain *self)
 {
-    int idx = X_func_001CBE38(D_007812C0, self->m_id) & 0xFFFF;
+    int idx = func_001CBE38(D_007812C0, self->m_id) & 0xFFFF;
     D_00724EA0[idx] &= ~0x60;
-    X_func_0014E4D4(self);
+    func_0014E4D4(self);
     if (self->m_stateChanged != 0) {
         ((ClrOutVtbl *)self->m_curOut)->v4();
         ((ClrMainVtbl *)self)->v2();
@@ -460,32 +460,32 @@ extern "C" int ClrMain__vfunc_02(ClrMain *self)
 
 extern "C" int func_0014E2EC(ClrMain *self)
 {
-    return X_func_00165A68(self);
+    return func_00165A68(self);
 }
 
 extern "C" int func_0014E300(ClrMain *self)
 {
-    return X_func_00165A68(self);
+    return func_00165A68(self);
 }
 
 extern "C" int func_0014E314(ClrMain *self)
 {
-    return X_func_00165AA8(self);
+    return func_00165AA8(self);
 }
 
 extern "C" int func_0014E328(ClrMain *self)
 {
-    return X_func_00165AA8(self);
+    return func_00165AA8(self);
 }
 
 extern "C" int func_0014E33C(ClrMain *self)
 {
-    return X_func_00165D7C(self);
+    return func_00165D7C(self);
 }
 
 extern "C" int func_0014E350(ClrMain *self)
 {
-    return X_func_00165D7C(self);
+    return func_00165D7C(self);
 }
 
 extern "C" int func_0014E364(void)
@@ -525,7 +525,7 @@ extern "C" int func_0014E38C(ClrMain *self)
     if (D_007A3350 != 0) {
         var_a1 = D_007A3350->m_id;
     }
-    return X_func_00169BAC(1, var_a1, self->m_objStat, 0.0f, 2.356194317340851f);
+    return func_00169BAC(1, var_a1, self->m_objStat, 0.0f, 2.356194317340851f);
 }
 
 extern "C" int func_0014E3D0(ClrMain *self, float *pos, int delay, int duration, int kind, float radius)
@@ -582,19 +582,19 @@ extern "C" int ClrOutUp__vfunc_03(ClrOutUp *self)
     switch (owner->m_phase) {
     case 5:
         owner->m_phase = 6;
-        X_func_0016649C(self->m_owner, 0);
-        X_func_001D10D0(D_007812C0, self->m_unk00, 0x400);
+        func_0016649C(self->m_owner, 0);
+        func_001D10D0(D_007812C0, self->m_unk00, 0x400);
     case 6:
-        X_func_0014E850(self, 1);
+        func_0014E850(self, 1);
         ((ClrMain *)self->m_owner)->m_phase = 7;
         break;
     case 7:
-        if (X_func_0014E850(self, 0) == 1) {
+        if (func_0014E850(self, 0) == 1) {
             ClrMain *o;
             ((ClrMain *)self->m_owner)->m_phase = 0;
             ret = 0xD;
             o = (ClrMain *)self->m_owner;
-            o->m_unk26C = X_func_0010423C(0x1E, 0x96);
+            o->m_unk26C = func_0010423C(0x1E, 0x96);
         }
         break;
     }
@@ -603,7 +603,7 @@ extern "C" int ClrOutUp__vfunc_03(ClrOutUp *self)
 
 extern "C" void ClrOutUp__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/ClrMain", func_0014E850);
@@ -612,9 +612,9 @@ extern "C" void ClrOutDeathUp__vfunc_02(ClrOutDeathUp *self)
 {
     ClrMain *owner;
 
-    X_func_001D1410(D_007812C0, self->m_unk00, 0x40);
-    X_func_001D10D0(D_007812C0, self->m_unk00, 0x10000000);
-    X_func_001D10D0(D_007812C0, self->m_unk00, 0x400);
+    func_001D1410(D_007812C0, self->m_unk00, 0x40);
+    func_001D10D0(D_007812C0, self->m_unk00, 0x10000000);
+    func_001D10D0(D_007812C0, self->m_unk00, 0x400);
     owner = (ClrMain *)self->m_owner;
     if (owner->m_phase == 5) {
         owner->m_phase = 6;
@@ -637,9 +637,9 @@ extern "C" int ClrOutDeathUp__vfunc_03(ClrOutDeathUp *self)
     case 8:
         break;
     case 5:
-        X_func_001D1410(D_007812C0, self->m_unk00, 0x40);
-        X_func_001D10D0(D_007812C0, self->m_unk00, 0x10000000);
-        X_func_001D10D0(D_007812C0, self->m_unk00, 0x400);
+        func_001D1410(D_007812C0, self->m_unk00, 0x40);
+        func_001D10D0(D_007812C0, self->m_unk00, 0x10000000);
+        func_001D10D0(D_007812C0, self->m_unk00, 0x400);
         ((ClrMain *)self->m_owner)->m_phase = 6;
         break;
     case 6:
@@ -647,14 +647,14 @@ extern "C" int ClrOutDeathUp__vfunc_03(ClrOutDeathUp *self)
         ((ClrMain *)self->m_owner)->m_phase = 7;
         break;
     case 7:
-        X_func_001D1410(D_007812C0, self->m_unk00, 0x40);
-        X_func_001D10D0(D_007812C0, self->m_unk00, 0x10000000);
-        X_func_001D10D0(D_007812C0, self->m_unk00, 0x400);
+        func_001D1410(D_007812C0, self->m_unk00, 0x40);
+        func_001D10D0(D_007812C0, self->m_unk00, 0x10000000);
+        func_001D10D0(D_007812C0, self->m_unk00, 0x400);
         if (func_0014ED10(self, 0) == 1) {
             ClrMain *o;
             ((ClrMain *)self->m_owner)->m_phase = 0;
             o = (ClrMain *)self->m_owner;
-            o->m_unk26C = X_func_0010423C(0x1E, 0x96);
+            o->m_unk26C = func_0010423C(0x1E, 0x96);
         }
         break;
     }
@@ -663,15 +663,15 @@ extern "C" int ClrOutDeathUp__vfunc_03(ClrOutDeathUp *self)
 
 extern "C" void ClrOutDeathUp__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" int func_0014ED10(ClrOutDeathUp *self, int reset)
 {
     int ret = 0;
 
-    X_func_0016649C(self->m_owner, 0);
-    X_func_001D10D0(D_007812C0, self->m_unk00, 0x400);
+    func_0016649C(self->m_owner, 0);
+    func_001D10D0(D_007812C0, self->m_unk00, 0x400);
     if (reset == 1) {
         self->m_step = 0;
     }
@@ -679,17 +679,17 @@ extern "C" int func_0014ED10(ClrOutDeathUp *self, int reset)
     case 0:
         self->m_step = 1;
         self->m_unk90 = 0;
-        X_func_001680A0(self, 0xA, 0x100);
+        func_001680A0(self, 0xA, 0x100);
     case 1:
-        X_func_001D890C((void *)self->m_unk08, self->m_pos);
+        func_001D890C((void *)self->m_unk08, self->m_pos);
         self->m_pos[1] -= 2.0f;
         if (self->m_pos[1] <= -347.345977783203125f) {
             self->m_pos[1] = -347.345977783203125f;
-            X_func_001680A0(self, 1, 0x100);
+            func_001680A0(self, 1, 0x100);
             self->m_step = 2;
             ret = 1;
         }
-        X_func_001D89C4((void *)self->m_unk08, self->m_pos);
+        func_001D89C4((void *)self->m_unk08, self->m_pos);
         break;
     case 2:
         self->m_step = 9999;
@@ -702,9 +702,9 @@ extern "C" int func_0014ED10(ClrOutDeathUp *self, int reset)
 
 extern "C" void ClrOutMove__vfunc_02(ClrOutMove *self)
 {
-    X_func_0016649C(self->m_owner, 1);
-    X_func_001D1410(D_007812C0, self->m_unk00, 0x400);
-    X_func_00166DA4(self, 0x64);
+    func_0016649C(self->m_owner, 1);
+    func_001D1410(D_007812C0, self->m_unk00, 0x400);
+    func_00166DA4(self, 0x64);
     self->m_effId = D_007B205C->m_effId;
 }
 
@@ -714,7 +714,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/ClrMain", ClrOutMove__vfunc_03);
 
 extern "C" void ClrOutMove__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" int func_0014F23C(ClrOutMove *self)
@@ -724,10 +724,10 @@ extern "C" int func_0014F23C(ClrOutMove *self)
     float rot[4];
     float yaw;
 
-    X_func_001D890C(D_007A3350, targetPos);
-    X_func_001D890C((void *)self->m_unk08, selfPos);
-    yaw = X_func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
-    X_func_001D8964((void *)self->m_unk08, rot);
+    func_001D890C(D_007A3350, targetPos);
+    func_001D890C((void *)self->m_unk08, selfPos);
+    yaw = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
+    func_001D8964((void *)self->m_unk08, rot);
     yaw -= rot[1];
     if ((double)yaw < -3.14159265358979323846) {
         yaw = (float)((double)yaw + 6.28318530717958647692);
@@ -736,7 +736,7 @@ extern "C" int func_0014F23C(ClrOutMove *self)
         yaw = (float)((double)yaw - 6.28318530717958647692);
     }
     rot[1] = yaw;
-    X_func_001D8A8C((void *)self->m_unk08, rot);
+    func_001D8A8C((void *)self->m_unk08, rot);
     return 0;
 }
 
@@ -767,7 +767,7 @@ extern "C" void func_0014F72C(ClrOutMove *self)
     self->m_effDir[2] = 0.0f;
     self->m_effDir[3] = 0.0f;
 
-    X_memset(&param0, 0, sizeof(param0));
+    memset(&param0, 0, sizeof(param0));
     param0.m_kind = 0xA;
     param0.m_p0 = self->m_effPos;
     param0.m_p1 = self->m_effDir;
@@ -780,7 +780,7 @@ extern "C" void func_0014F72C(ClrOutMove *self)
     param0.m_f30 = one;
     param0.m_i34 = 8;
     param0.m_unk08 = 0;
-    X_func_00176CC8(effMgr, &param0);
+    func_00176CC8(effMgr, &param0);
 
     param1.m_col[2] = one;
     param1.m_col[3] = half;
@@ -793,7 +793,7 @@ extern "C" void func_0014F72C(ClrOutMove *self)
     param1.m_pos[1] = -10.0f;
     param1.m_pos[2] = self->m_pos[2];
     param1.m_unk1C = 100.0f;
-    X_func_00176CC8(effMgr, &param1);
+    func_00176CC8(effMgr, &param1);
 
     func_0014E3D0((ClrMain *)self->m_owner, param1.m_pos, param1.m_unk08, param1.m_dur, 1, 25.0f);
 }
@@ -803,10 +803,10 @@ INCLUDE_ASM("asm/nonmatchings/unk/ClrMain", func_0014F72C);
 
 extern "C" void ClrOutAtk__vfunc_02(ClrOutAtk *self)
 {
-    X_func_00166DA4(self, 0x64);
-    X_func_0014FEBC(self, 1);
-    X_func_0016649C(self->m_owner, 1);
-    X_func_001D1410(D_007812C0, self->m_unk00, 0x400);
+    func_00166DA4(self, 0x64);
+    func_0014FEBC(self, 1);
+    func_0016649C(self->m_owner, 1);
+    func_001D1410(D_007812C0, self->m_unk00, 0x400);
     self->m_unk184 = -1;
 }
 
@@ -846,10 +846,10 @@ extern "C" int func_001506A0(ClrOutAtk *self)
     float yaw;
     register int ret PS2_REG("$2");
 
-    actor = D_006FE6A0 + X_func_001CBE38(D_007812C0, self->m_unk00) * 0x4D0;
-    X_func_00166B74(self, selfPos);
-    X_func_0016A6B4(targetPos);
-    yaw = X_func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
+    actor = D_006FE6A0 + func_001CBE38(D_007812C0, self->m_unk00) * 0x4D0;
+    func_00166B74(self, selfPos);
+    func_0016A6B4(targetPos);
+    yaw = func_0026CB00(targetPos[0] - selfPos[0], targetPos[2] - selfPos[2]);
     yaw -= X_func_0010A650(actor);
     if ((double)yaw < -3.14159265358979323846) {
         yaw = (float)((double)yaw + 6.28318530717958647692);
@@ -876,21 +876,21 @@ extern "C" int func_00150A1C(void)
 
 extern "C" void ClrOutAtk__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }
 
 extern "C" void ClrOutWin__vfunc_02(ClrOutWin *self)
 {
-    self->m_dist = X_func_001044B8(100.0f, 200.0f);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    self->m_dist = func_001044B8(100.0f, 200.0f);
+    func_00166F50(self, self->m_unk14, 10.0f);
     self->m_unk04 = 0;
 }
 
 extern "C" int ClrOutWin__vfunc_03(ClrOutWin *self)
 {
-    if ((self->m_unk04 == 0) && (X_func_001679B4(self, self->m_unk14, 1, self->m_dist, 0.7853981405496597f) != 0)) {
-        X_func_00202F10(self->m_owner->m_unk1F0);
-        X_func_001680A0(self, 0x15, 0x100);
+    if ((self->m_unk04 == 0) && (func_001679B4(self, self->m_unk14, 1, self->m_dist, 0.7853981405496597f) != 0)) {
+        func_00202F10(self->m_owner->m_unk1F0);
+        func_001680A0(self, 0x15, 0x100);
         self->m_unk04 = 1;
     }
     return -1;
@@ -898,5 +898,5 @@ extern "C" int ClrOutWin__vfunc_03(ClrOutWin *self)
 
 extern "C" void ClrOutWin__vfunc_04(void)
 {
-    X_func_00166AD0();
+    func_00166AD0();
 }

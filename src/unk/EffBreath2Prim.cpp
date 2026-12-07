@@ -1,30 +1,31 @@
 #include "include_asm.h"
 #include "unk/EffBreath2Prim.h"
 #include "sdk/math.h"
+#include "sdk/string.h"
 
 struct Param_f55c { float *sp10; float sp14; float sp18; float sp1C; int sp20; int sp24; int sp28; };
 extern const EffVec4A8 D_002F2230;
 extern "C" void X_f55c_func_00237340(void *) throw() asm("func_00237340");
-extern "C" void X_f55c_func_00237A40(void *, void *, void *) throw() asm("func_00237A40");
-extern "C" void X_f55c_func_00237818(void *, void *, float) throw() asm("func_00237818");
-extern "C" void X_f55c_func_00237830(void *, void *, float) throw() asm("func_00237830");
-extern "C" void X_f55c_func_0016AF20(void *) throw() asm("func_0016AF20");
-extern "C" void X_f55c_func_0016AE00(void *, float) throw() asm("func_0016AE00");
-extern "C" int X_f55c_func_0021E428(int, void *) throw() asm("func_0021E428");
-extern "C" int X_f55c_func_0021E690(int, void *, void *) throw() asm("func_0021E690");
+extern "C" void func_00237A40(void *, void *, void *) throw();
+extern "C" void func_00237818(void *, void *, float) throw();
+extern "C" void func_00237830(void *, void *, float) throw();
+extern "C" void func_0016AF20(void *) throw();
+extern "C" void func_0016AE00(void *, float) throw();
+extern "C" int func_0021E428(int, void *) throw();
+extern "C" int func_0021E690(int, void *, void *) throw();
 
 struct Bg8Pair { long long a, b; };
 extern const int D_002F2200;
 extern const float D_002F2278[4];
 extern const float D_002F2288[4];
 extern const int D_002F2298[4];
-extern "C" int X_bg8_func_0021B260(int, int) asm("func_0021B260");
-extern "C" int X_bg8_func_0021B4F8(int, int) asm("func_0021B4F8");
-extern "C" int X_bg8_func_0021B550(int, int, unsigned long long) asm("func_0021B550");
-extern "C" int X_bg8_func_0021B5A0(int, int) asm("func_0021B5A0");
-extern "C" int X_bg8_func_0021E488(int, void *) asm("func_0021E488");
-extern "C" int X_bg8_func_0021E5A0(int, int, int) asm("func_0021E5A0");
-extern "C" int X_bg8_func_0021E688(int) asm("func_0021E688");
+extern "C" int func_0021B260(int, int);
+extern "C" int func_0021B4F8(int, int);
+extern "C" int func_0021B550(int, int, unsigned long long);
+extern "C" int func_0021B5A0(int, int);
+extern "C" int func_0021E488(int, void *);
+extern "C" int func_0021E5A0(int, int, int);
+extern "C" int func_0021E688(int);
 extern "C" int X_bg8_func_0016F55C(EffBreath2Ground *, void *) asm("func_0016F55C");
 
 struct m2c_block12 { int w[3]; };
@@ -51,33 +52,31 @@ struct Mat4_fda0 { EffVec4A8 x, y, z, w; };
 extern "C" int X_v2_func_0013D5AC(int, int) asm("func_0013D5AC__8MagScenePi");
 extern "C" int X_v2_func_0016F80C(EffCameraAnim1 *, int) asm("func_0016F80C");
 extern "C" int X_v2_func_0013CAF0(int, int, int, int) asm("func_0013CAF0__8MagSceneii");
-extern "C" void *X_memset(void *, int, unsigned int) asm("memset");
-extern "C" void X_func_00237560(float *, float *, float *) asm("func_00237560");
-extern "C" void X_func_00237390(float *, float *, float) asm("func_00237390");
-extern "C" int X_func_0022B3D8(void *, int) asm("func_0022B3D8");
-extern "C" int X_func_0022B6F8(void *) asm("func_0022B6F8");
-extern "C" int X_func_0022B730(void *, int) asm("func_0022B730");
+extern "C" void func_00237560(float *, float *, float *);
+extern "C" void func_00237390(float *, float *, float);
+extern "C" int func_0022B3D8(void *, int);
+extern "C" int func_0022B6F8(void *);
+extern "C" int func_0022B730(void *, int);
 extern "C" short *X_alloc(void *, int, int) asm("alloc__9BedMemoryii");
 extern int D_006E9800;
 extern "C" int Xii_strlen(int) asm("strlen");
-extern "C" int Xpi_func_0022AEC0(void *) asm("func_0022AEC0");
-extern "C" void *Xpi_func_0022AED8(void *, int) asm("func_0022AED8");
-extern "C" const char *Xpi_func_0022AF08(void *, int) asm("func_0022AF08");
-extern "C" const char *X_strstr(const char *, const char *) asm("strstr");
+extern "C" int func_0022AEC0(void *);
+extern "C" void *func_0022AED8(void *, int);
+extern "C" const char *func_0022AF08(void *, int);
 extern "C" int Xiii_Eff0__vfunc_02(Eff0 *, Eff0Arg *) asm("Eff0__vfunc_02");
-extern "C" int Xi_func_0016AD94() asm("func_0016AD94");
-extern "C" void Xvpff_func_00237360(float *, float *, float) asm("func_00237360");
-extern "C" void Xviii_func_002373D8(int, float *, int) asm("func_002373D8");
+extern "C" int func_0016AD94();
+extern "C" void func_00237360(float *, float *, float);
+extern "C" void func_002373D8(int, float *, int);
 extern "C" void Xviii_func_00237408(float *, int, int) asm("func_00237408");
-extern "C" void Xvpp_func_002375D8(float *, float *) asm("func_002375D8");
+extern "C" void func_002375D8(float *, float *);
 extern "C" void Xvp_func_00237340(float *) asm("func_00237340");
-extern "C" void Xvppf_func_00237848(float *, float *, float) asm("func_00237848");
-extern "C" void Xviip_func_002377D0(int, int, float *) asm("func_002377D0");
+extern "C" void func_00237848(float *, float *, float);
+extern "C" void func_002377D0(int, int, float *);
 extern "C" float Xii_func_0016FF18(int, void *) asm("func_0016FF18");
 extern int D_00298E08;
 struct m2c_v94_10_i { char pad[148]; virtual void v1(); virtual int call(); };
 extern "C" int X_func_00237408(...) asm("func_00237408");
-extern "C" int X_func_00237580(...) asm("func_00237580");
+extern "C" int func_00237580(...);
 
 extern "C" int EffBreath2__vfunc_02(EffBreath2 *arg0, EffBreath2Arg *arg1)
 {
@@ -91,7 +90,7 @@ extern "C" int EffBreath2__vfunc_02(EffBreath2 *arg0, EffBreath2Arg *arg1)
     arg0->m_unk30 = arg1->m_unk1C;
     arg0->m_unk34 = arg1->m_unk20;
     arg0->m_color = arg1->m_color;
-    int rnd = Xi_func_0016AD94();
+    int rnd = func_0016AD94();
     arg0->m_unk48 = 0;
     arg0->m_unk50 = rnd;
     return 1;
@@ -177,10 +176,10 @@ extern "C" int EffBreath2Ground__vfunc_02(EffBreath2Ground *arg0, EffBreath2Grou
     }
     arg0->m_life = life;
     for (int i = 0; i < 4; i++) {
-        float r0 = (float)Xi_func_0016AD94();
+        float r0 = (float)func_0016AD94();
         arg0->m_parts[i].x = arg0->m_scale * (((r0 / 255.0f) * 1.1999999582767487f) - 0.5999999791383743f);
-        arg0->m_parts[i].y = arg0->m_scale * ((((float)Xi_func_0016AD94() / 255.0f) * 1.1999999582767487f) - 0.5999999791383743f);
-        arg0->m_parts[i].z = ((((float)Xi_func_0016AD94() * 360.0f) / 255.0f) * 3.141592562198639f) / 180.0f;
+        arg0->m_parts[i].y = arg0->m_scale * ((((float)func_0016AD94() / 255.0f) * 1.1999999582767487f) - 0.5999999791383743f);
+        arg0->m_parts[i].z = ((((float)func_0016AD94() * 360.0f) / 255.0f) * 3.141592562198639f) / 180.0f;
     }
     arg0->m_parts[0].x = arg0->m_parts[0].y = 0.0f;
     return 1;
@@ -211,11 +210,11 @@ extern "C" void EffBreath2Ground__vfunc_08(EffBreath2Ground *arg0, EffRenderPara
     int temp_v0;
 
     var_s4 = 0;
-    temp_s0 = X_bg8_func_0021B550(X_bg8_func_0021B5A0(arg3, arg1->m_unk08), 0x42, 0x44);
-    temp_v0 = X_bg8_func_0021B550(X_bg8_func_0021B4F8(temp_s0, X_bg8_func_0021B260(arg2, 1)), 0x47, 0x51001);
+    temp_s0 = func_0021B550(func_0021B5A0(arg3, arg1->m_unk08), 0x42, 0x44);
+    temp_v0 = func_0021B550(func_0021B4F8(temp_s0, func_0021B260(arg2, 1)), 0x47, 0x51001);
     int texture = arg1->m_unk08;
     *(Bg8Pair *)&stack.sp0 = *(const Bg8Pair *)&D_002F2200;
-    temp_v0 = X_bg8_func_0021E488(X_bg8_func_0021E5A0(temp_v0, texture, 1), &stack);
+    temp_v0 = func_0021E488(func_0021E5A0(temp_v0, texture, 1), &stack);
     stack.sp24 = arg1;
     stack.sp10 = arg0->m_parts;
     stack.sp28 = temp_v0;
@@ -233,7 +232,7 @@ extern "C" void EffBreath2Ground__vfunc_08(EffBreath2Ground *arg0, EffRenderPara
         var_s4 += 1;
         stack.sp10 += 1;
     } while (var_s4 < 4);
-    X_bg8_func_0021B550(X_bg8_func_0021E688(stack.sp28), 0x47, 0x5000D);
+    func_0021B550(func_0021E688(stack.sp28), 0x47, 0x5000D);
 }
 
 extern "C" int func_0016F55C(EffBreath2Ground *arg0, Param_f55c *arg1)
@@ -252,9 +251,9 @@ extern "C" int func_0016F55C(EffBreath2Ground *arg0, Param_f55c *arg1)
     float s = arg0->m_scale * arg1->sp18 * var_f3;
     scale.y = s;
     scale.x = s;
-    X_f55c_func_00237A40(mat, mat, &scale);
-    X_f55c_func_00237818(mat, mat, -1.5707962f);
-    X_f55c_func_00237830(mat, mat, arg1->sp10[2]);
+    func_00237A40(mat, mat, &scale);
+    func_00237818(mat, mat, -1.5707962f);
+    func_00237830(mat, mat, arg1->sp10[2]);
     float *pos = arg1->sp10;
     mat[3][0] = arg0->m_x + pos[0];
     mat[3][1] = arg0->m_y;
@@ -268,11 +267,11 @@ extern "C" int func_0016F55C(EffBreath2Ground *arg0, Param_f55c *arg1)
         var_f2 = (rem < 0xF) ? ((float)rem / 15.0f) : 1.0f;
     }
     color.w *= var_f2 * arg1->sp1C;
-    X_f55c_func_0016AF20(&color);
-    X_f55c_func_0016AE00(&color, arg1->sp14);
-    int pkt = X_f55c_func_0021E428(arg1->sp28, mat);
+    func_0016AF20(&color);
+    func_0016AE00(&color, arg1->sp14);
+    int pkt = func_0021E428(arg1->sp28, mat);
     arg1->sp28 = pkt;
-    return X_f55c_func_0021E690(pkt, mat[3], &color);
+    return func_0021E690(pkt, mat[3], &color);
 }
 
 extern "C" int EffCameraAnim1__vfunc_02(EffCameraAnim1 *arg0, EffCameraAnim1Arg *arg1)
@@ -384,22 +383,22 @@ extern "C" void func_0016FC74(float *arg0)
         temp_s1[0] = 0.0f;
         arg0[10] = 1.0f;
     } else {
-        Xvpp_func_002375D8(temp_s1, temp_s1);
+        func_002375D8(temp_s1, temp_s1);
     }
     arg0[4] = 0.0f;
     arg0[5] = 1.0f;
     arg0[6] = 0.0f;
-    X_func_00237560(arg0, arg0 + 4, temp_s1);
-    X_func_00237390(arg0, arg0, f20);
-    X_func_00237390(temp_s1, temp_s1, f21);
+    func_00237560(arg0, arg0 + 4, temp_s1);
+    func_00237390(arg0, arg0, f20);
+    func_00237390(temp_s1, temp_s1, f21);
 }
 
 extern "C" void func_0016FD4C(int arg0, float fparg0)
 {
     float mat[16];
     Xvp_func_00237340(mat);
-    Xvppf_func_00237848(mat, mat, fparg0);
-    Xviip_func_002377D0(arg0, arg0, mat);
+    func_00237848(mat, mat, fparg0);
+    func_002377D0(arg0, arg0, mat);
 }
 
 extern "C" void func_0016FDA0(Mat4_fda0 *arg0, const EffVec4A8 *arg1)
@@ -407,7 +406,7 @@ extern "C" void func_0016FDA0(Mat4_fda0 *arg0, const EffVec4A8 *arg1)
     float stack[4];
     float temp_f1;
 
-    X_memset(stack, 0, 0x10);
+    memset(stack, 0, 0x10);
     temp_f1 = arg1->y;
     if (temp_f1 > 0.9999990016222f) {
         stack[2] = -1.0f;
@@ -416,8 +415,8 @@ extern "C" void func_0016FDA0(Mat4_fda0 *arg0, const EffVec4A8 *arg1)
     } else {
         stack[1] = 1.0f;
     }
-    X_func_00237560(&arg0->x.x, stack, (float *)&arg1->x);
-    X_func_00237560(&arg0->y.x, (float *)&arg1->x, &arg0->x.x);
+    func_00237560(&arg0->x.x, stack, (float *)&arg1->x);
+    func_00237560(&arg0->y.x, (float *)&arg1->x, &arg0->x.x);
     arg0->z = *arg1;
     arg0->w.x = arg0->w.y = arg0->w.z = 0.0f;
     arg0->w.w = 1.0f;
@@ -440,16 +439,16 @@ extern "C" void func_0016FF18(int arg0, int arg1)
 
     ((m2c_v94_10_i *)(arg0))->call();
     X_func_00237408((int)&stack, arg1, arg0 + 0x30);
-    X_func_00237580(arg0 + 0x20, (int)&stack);
+    func_00237580(arg0 + 0x20, (int)&stack);
 }
 
 extern "C" void func_0016FF78(int arg0, int arg1, int arg2, float fparg0)
 {
     float v[4];
     Xviii_func_00237408(v, arg2, arg1);
-    Xvpp_func_002375D8(v, v);
-    Xvpff_func_00237360(v, v, fparg0);
-    Xviii_func_002373D8(arg0, v, arg1);
+    func_002375D8(v, v);
+    func_00237360(v, v, fparg0);
+    func_002373D8(arg0, v, arg1);
 }
 
 extern "C" short *func_0016FFEC(void *arg0, void *arg1)
@@ -461,7 +460,7 @@ extern "C" short *func_0016FFEC(void *arg0, void *arg1)
     int var_s3;
 
     var_s3 = 0;
-    temp_v0_2 = X_func_0022B6F8(arg1);
+    temp_v0_2 = func_0022B6F8(arg1);
     temp_v0 = X_alloc(&D_006E9800, (temp_v0_2 * 2) + 2, -1);
     *temp_v0 = temp_v0_2;
     if (temp_v0_2 > 0) {
@@ -469,7 +468,7 @@ extern "C" short *func_0016FFEC(void *arg0, void *arg1)
         do {
             int temp_a1 = var_s3 & 0xFFFF;
             var_s3 += 1;
-            temp_v0_3 = X_func_0022B3D8(arg0, X_func_0022B730(arg1, temp_a1));
+            temp_v0_3 = func_0022B3D8(arg0, func_0022B730(arg1, temp_a1));
             if (temp_v0_3 >= 0) {
                 *var_s0 = temp_v0_3;
             } else {
@@ -483,13 +482,13 @@ extern "C" short *func_0016FFEC(void *arg0, void *arg1)
 
 extern "C" void *func_001700B0(void *arg0, const char *arg1, int *arg2)
 {
-    int n = Xpi_func_0022AEC0(arg0);
+    int n = func_0022AEC0(arg0);
     for (int i = 0; i < n; i++) {
-        if (X_strstr(Xpi_func_0022AF08(arg0, i), arg1)) {
+        if (strstr(func_0022AF08(arg0, i), arg1)) {
             if (arg2) {
                 *arg2 = i;
             }
-            return Xpi_func_0022AED8(arg0, i);
+            return func_0022AED8(arg0, i);
         }
     }
     return 0;

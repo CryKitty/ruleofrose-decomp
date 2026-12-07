@@ -117,49 +117,49 @@ extern DwfAppearEntry D_007B2294[];
 extern "C" void *X___builtin_new(unsigned int) asm("__builtin_new");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" void X_EmyMain__vfunc_01(void *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_0010423C(int, int) asm("func_0010423C");
+extern "C" int func_0010423C(int, int);
 extern "C" unsigned int X_func_00118FEC(void *) asm("func_00118FEC__9MagSystem");
-extern "C" int X_func_0015DAA8(void *) asm("func_0015DAA8");
-extern "C" int X_func_0015DD74(void *) asm("func_0015DD74");
-extern "C" int X_func_0015F37C(DwfOutAtkNear *) asm("func_0015F37C");
-extern "C" int X_func_0015F8AC(DwfOutAtkNear *) asm("func_0015F8AC");
-extern "C" int X_func_0015FF54(DwfOutAtkNear *) asm("func_0015FF54");
-extern "C" int X_func_00165734(void) asm("func_00165734");
-extern "C" int X_func_00165794(DwfMain *) asm("func_00165794");
-extern "C" int X_func_00165A68(DwfMain *) asm("func_00165A68");
-extern "C" int X_func_00165AA8(DwfMain *) asm("func_00165AA8");
-extern "C" int X_func_00165D38(DwfMain *) asm("func_00165D38");
-extern "C" int X_func_00165D7C(DwfMain *) asm("func_00165D7C");
-extern "C" int X_func_00166004(DwfMain *) asm("func_00166004");
-extern "C" int X_func_00166048(DwfMain *) asm("func_00166048");
-extern "C" int X_func_00166108(DwfMain *) asm("func_00166108");
-extern "C" int X_func_00166128(DwfMain *) asm("func_00166128");
-extern "C" int X_func_00166178(DwfMain *) asm("func_00166178");
-extern "C" int X_func_00166198(DwfMain *) asm("func_00166198");
-extern "C" void X_func_0016649C(EmyMain *, int) asm("func_0016649C");
-extern "C" void X_func_00166A1C(EmyOut *, int, void *, EmyMain *) asm("func_00166A1C");
+extern "C" int func_0015DAA8(void *);
+extern "C" int func_0015DD74(void *);
+extern "C" int func_0015F37C(DwfOutAtkNear *);
+extern "C" int func_0015F8AC(DwfOutAtkNear *);
+extern "C" int func_0015FF54(DwfOutAtkNear *);
+extern "C" int func_00165734(void);
+extern "C" int func_00165794(DwfMain *);
+extern "C" int func_00165A68(DwfMain *);
+extern "C" int func_00165AA8(DwfMain *);
+extern "C" int func_00165D38(DwfMain *);
+extern "C" int func_00165D7C(DwfMain *);
+extern "C" int func_00166004(DwfMain *);
+extern "C" int func_00166048(DwfMain *);
+extern "C" int func_00166108(DwfMain *);
+extern "C" int func_00166128(DwfMain *);
+extern "C" int func_00166178(DwfMain *);
+extern "C" int func_00166198(DwfMain *);
+extern "C" void func_0016649C(EmyMain *, int);
+extern "C" void func_00166A1C(EmyOut *, int, void *, EmyMain *);
 extern "C" void X_func_00166AD0_v(void) asm("func_00166AD0");
 extern "C" void X_func_00166AD0_p(EmyOut *) asm("func_00166AD0");
-extern "C" void X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" void X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" int X_func_001679B4(EmyOut *, int, int, float, float) asm("func_001679B4");
-extern "C" void X_func_001682B0(EmyOut *) asm("func_001682B0");
-extern "C" void X_func_001687BC(EmyOut *, int, int) asm("func_001687BC");
-extern "C" void X_func_00168844(EmyOut *) asm("func_00168844");
-extern "C" void X_func_001694CC(EmyOut *, int) asm("func_001694CC");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_001696FC(void *, int) asm("func_001696FC");
-extern "C" int X_func_00169BAC(float, float, int, int, void *) asm("func_00169BAC");
-extern "C" unsigned short X_func_001CBEDC(void *, unsigned int) asm("func_001CBEDC");
-extern "C" void X_func_001D10D0(void *, int, int) asm("func_001D10D0");
-extern "C" void X_func_001D1410(void *, int, int) asm("func_001D1410");
-extern "C" int X_func_001D19A8(void *, int) asm("func_001D19A8");
-extern "C" void X_func_001D23F8(void *, int, int) asm("func_001D23F8");
-extern "C" void X_func_001DA228(void *, int, void *) asm("func_001DA228");
-extern "C" void X_func_001DA740(void *, int, void *) asm("func_001DA740");
-extern "C" void X_func_001DC48C(void *, int, int, void *) asm("func_001DC48C");
-extern "C" void X_func_001F9D90(int, void *) asm("func_001F9D90");
-extern "C" void X_func_00202F10(void *) asm("func_00202F10");
+extern "C" void func_00166DA4(EmyOut *, int);
+extern "C" void func_00166F50(EmyOut *, int, float);
+extern "C" int func_001679B4(EmyOut *, int, int, float, float);
+extern "C" void func_001682B0(EmyOut *);
+extern "C" void func_001687BC(EmyOut *, int, int);
+extern "C" void func_00168844(EmyOut *);
+extern "C" void func_001694CC(EmyOut *, int);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_001696FC(void *, int);
+extern "C" int func_00169BAC(float, float, int, int, void *);
+extern "C" unsigned short func_001CBEDC(void *, unsigned int);
+extern "C" void func_001D10D0(void *, int, int);
+extern "C" void func_001D1410(void *, int, int);
+extern "C" int func_001D19A8(void *, int);
+extern "C" void func_001D23F8(void *, int, int);
+extern "C" void func_001DA228(void *, int, void *);
+extern "C" void func_001DA740(void *, int, void *);
+extern "C" void func_001DC48C(void *, int, int, void *);
+extern "C" void func_001F9D90(int, void *);
+extern "C" void func_00202F10(void *);
 
 extern "C" int func_0015CE88(DwfMain *self);
 extern "C" int func_0015CF30(DwfMain *self);
@@ -181,7 +181,7 @@ extern "C" int func_0015DA00(DwfMain *self);
 
 static inline int DwfAnimDone(void *world, EmyOut *obj)
 {
-    int r = X_func_001D19A8(world, obj->m_unk00);
+    int r = func_001D19A8(world, obj->m_unk00);
     if (r) {
         obj->m_owner->m_unk2C = 1;
     }
@@ -253,90 +253,90 @@ extern "C" void func_0015C304(DwfMain *self)
     self->m_stateFlags[15] = 0;
 
     out = (EmyOut *)X___builtin_new(0x38);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutDisappear;
     ((EmyOut **)self->m_unk48)[1] = out;
 
     out = (EmyOut *)X___builtin_new(0x38);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutAppear;
     ((EmyOut **)self->m_unk48)[2] = out;
 
     out = (EmyOut *)X___builtin_new(0x84);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutAtkNear;
     ((EmyOut **)self->m_unk48)[3] = out;
 
     out = (EmyOut *)X___builtin_new(0x40);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutDead;
     ((EmyOut **)self->m_unk48)[4] = out;
 
     out = (EmyOut *)X___builtin_new(0x48);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutStared;
     ((EmyOut **)self->m_unk48)[5] = out;
 
     out = (EmyOut *)X___builtin_new(0x40);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutWin;
     ((EmyOut **)self->m_unk48)[6] = out;
 
     out = (EmyOut *)X___builtin_new(0x38);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutSerch;
     ((EmyOut **)self->m_unk48)[7] = out;
 
     out = (EmyOut *)X___builtin_new(0x50);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutWalk;
     ((EmyOut **)self->m_unk48)[8] = out;
 
     out = (EmyOut *)X___builtin_new(0x38);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutWait;
     ((EmyOut **)self->m_unk48)[9] = out;
 
     out = (EmyOut *)X___builtin_new(0x40);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutAtkFar;
     ((EmyOut **)self->m_unk48)[10] = out;
 
     out = (EmyOut *)X___builtin_new(0x40);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutPickup;
     ((EmyOut **)self->m_unk48)[11] = out;
 
     out = (EmyOut *)X___builtin_new(0x3C);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutParts;
     ((EmyOut **)self->m_unk48)[12] = out;
 
     out = (EmyOut *)X___builtin_new(0x68);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutFort;
     ((EmyOut **)self->m_unk48)[13] = out;
 
     out = (EmyOut *)X___builtin_new(0x44);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutIrritate;
     ((EmyOut **)self->m_unk48)[14] = out;
 
     out = (EmyOut *)X___builtin_new(0x38);
-    X_func_00166A1C(out, self->m_id, self->m_objStat, self);
+    func_00166A1C(out, self->m_id, self->m_objStat, self);
     out->m_vtbl = &vtbl_DwfOutTest;
     ((EmyOut **)self->m_unk48)[15] = out;
 
-    X_func_001DA228(self->m_objStat, 0x18, &stack);
+    func_001DA228(self->m_objStat, 0x18, &stack);
     {
         void *actor = self->m_objStat;
         stack.sp4 = one;
-        X_func_001DA740(actor, 0x18, &stack);
+        func_001DA740(actor, 0x18, &stack);
     }
-    self->m_unk06 = X_func_0010423C(0, 2);
-    self->m_unk07 = X_func_0010423C(0, 3);
-    self->m_unk26C = X_func_0015DAA8(self->m_objStat);
-    self->m_unk270 = X_func_0015DD74(self->m_objStat);
+    self->m_unk06 = func_0010423C(0, 2);
+    self->m_unk07 = func_0010423C(0, 3);
+    self->m_unk26C = func_0015DAA8(self->m_objStat);
+    self->m_unk270 = func_0015DD74(self->m_objStat);
 }
 
 extern "C" void DwfMain__vfunc_04(DwfMain *self)
@@ -359,8 +359,8 @@ extern "C" void DwfMain__vfunc_04(DwfMain *self)
     int temp_v1;
 
     if (D_007A3208 & 0x40000) {
-        self->m_unk26C = X_func_0015DAA8(self->m_objStat);
-        self->m_unk270 = X_func_0015DD74(self->m_objStat);
+        self->m_unk26C = func_0015DAA8(self->m_objStat);
+        self->m_unk270 = func_0015DD74(self->m_objStat);
     }
     if ((self->m_unk28 != 0) && (self->m_unk2C != 0) && (self->m_nextState == -1)) {
         if ((self->m_condFlags[21] != 0) && (func_0015DA00(self) != 0)) {
@@ -396,7 +396,7 @@ extern "C" void DwfMain__vfunc_04(DwfMain *self)
             self->m_unk266 = temp_v0_3;
             if ((temp_v1 & 0xFF) == 0) {
                 if (self->m_condFlags[6] != 0) {
-                    temp_v0_2 = X_func_001696FC(self->m_brain, 6);
+                    temp_v0_2 = func_001696FC(self->m_brain, 6);
                     if ((temp_v0_2 == 0xB) && (self->m_unk26C == 0)) {
                         var_a0 = 1;
                     } else if ((temp_v0_2 == 0xC) && (self->m_unk270 == 0)) {
@@ -442,7 +442,7 @@ extern "C" void DwfMain__vfunc_04(DwfMain *self)
         } else {
             self->m_unk266 = temp_v1;
             if (((temp_v1 & 0xFF) != 0) && (self->m_condFlags[5] != 0)) {
-                temp_v0_3 = X_func_001696FC(self->m_brain, 5);
+                temp_v0_3 = func_001696FC(self->m_brain, 5);
                 if ((temp_v0_3 == 0xB) && (self->m_unk26C == 0)) {
                     var_a0_2 = 1;
                 } else if ((temp_v0_3 == 0xC) && (self->m_unk270 == 0)) {
@@ -465,7 +465,7 @@ extern "C" void DwfMain__vfunc_04(DwfMain *self)
             }
         }
         if ((self->m_condFlags[4] != 0) && (self->m_flags30 & 1)) {
-            temp_v0_4 = X_func_001696FC(self->m_brain, 4);
+            temp_v0_4 = func_001696FC(self->m_brain, 4);
             if ((temp_v0_4 == 0xB) && (self->m_unk26C == 0)) {
                 var_a0_3 = 1;
             } else if ((temp_v0_4 == 0xC) && (self->m_unk270 == 0)) {
@@ -487,7 +487,7 @@ extern "C" void DwfMain__vfunc_04(DwfMain *self)
             }
         }
         if ((self->m_condFlags[3] != 0) && (self->m_flags30 & 8)) {
-            temp_v0_5 = X_func_001696FC(self->m_brain, 3);
+            temp_v0_5 = func_001696FC(self->m_brain, 3);
             if ((temp_v0_5 == 0xB) && (self->m_unk26C == 0)) {
                 var_a0_4 = 1;
             } else {
@@ -512,7 +512,7 @@ extern "C" void DwfMain__vfunc_04(DwfMain *self)
             }
         }
         if ((self->m_condFlags[2] != 0) && (self->m_flags30 & 4)) {
-            temp_v0_6 = X_func_001696FC(self->m_brain, 2);
+            temp_v0_6 = func_001696FC(self->m_brain, 2);
             if ((temp_v0_6 == 0xB) && (self->m_unk26C == 0)) {
                 var_a0_5 = 1;
             } else if ((temp_v0_6 == 0xC) && (self->m_unk270 == 0)) {
@@ -554,7 +554,7 @@ extern "C" void DwfMain__vfunc_05(DwfMain *self)
     } else {
         temp_v0 = self->m_nextState;
         if (temp_v0 != -1) {
-            temp_v0_2 = X_func_0016968C(self->m_brain, temp_v0);
+            temp_v0_2 = func_0016968C(self->m_brain, temp_v0);
             self->m_unk265 = 0;
             self->m_unk264 = 0;
             self->m_unk266 = 0;
@@ -623,7 +623,7 @@ extern "C" int DwfMain__vfunc_02(DwfMain *self)
 
 extern "C" int func_0015CE74(void)
 {
-    return X_func_00165734();
+    return func_00165734();
 }
 
 extern "C" int func_0015CE88(DwfMain *self)
@@ -632,7 +632,7 @@ extern "C" int func_0015CE88(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 1);
+    temp_v0 = func_001696FC(self->m_brain, 1);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -652,7 +652,7 @@ extern "C" int func_0015CE88(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00165794(self);
+    return func_00165794(self);
 }
 
 // D_002F0DD8: the end of unk/PigMain's .rodata now (config/splits_manual.tsv)
@@ -678,7 +678,7 @@ extern "C" int func_0015CF30(DwfMain *self)
     int targetId;
     DwfActorPtr *p;
 
-    X_func_001DA228(self->m_objStat, 0x5F, &sp0);
+    func_001DA228(self->m_objStat, 0x5F, &sp0);
     if (DwfHasBit0((DwfObjStatView *)self->m_objStat) || (self->m_curState == 1)) {
         switch (X_func_00118FEC(D_006E9840)) {
         case 2:
@@ -709,7 +709,7 @@ extern "C" int func_0015CF30(DwfMain *self)
     }
     {
         register float pi1 PS2_REG("$f13") = 3.1415926218032837f;
-        r1 = X_func_00169BAC(sp0, pi1, mode, targetId, self->m_objStat);
+        r1 = func_00169BAC(sp0, pi1, mode, targetId, self->m_objStat);
     }
     targetId = 0;
     p = *(DwfActorPtr **)((char *)&D_007812C0 + 0x22094);
@@ -718,7 +718,7 @@ extern "C" int func_0015CF30(DwfMain *self)
     }
     {
         register float pi2 PS2_REG("$f13") = 3.1415926218032837f;
-        r2 = X_func_00169BAC(sp0, pi2, mode, targetId, self->m_objStat);
+        r2 = func_00169BAC(sp0, pi2, mode, targetId, self->m_objStat);
     }
     return (r1 != 0) | (r2 != 0);
 }
@@ -732,7 +732,7 @@ extern "C" int func_0015D08C(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 7);
+    temp_v0 = func_001696FC(self->m_brain, 7);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -752,7 +752,7 @@ extern "C" int func_0015D08C(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00165A68(self);
+    return func_00165A68(self);
 }
 
 extern "C" int func_0015D134(DwfMain *self)
@@ -761,7 +761,7 @@ extern "C" int func_0015D134(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 8);
+    temp_v0 = func_001696FC(self->m_brain, 8);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -781,7 +781,7 @@ extern "C" int func_0015D134(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00165AA8(self);
+    return func_00165AA8(self);
 }
 
 extern "C" int func_0015D1DC(DwfMain *self)
@@ -790,7 +790,7 @@ extern "C" int func_0015D1DC(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 9);
+    temp_v0 = func_001696FC(self->m_brain, 9);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -810,7 +810,7 @@ extern "C" int func_0015D1DC(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00165D38(self);
+    return func_00165D38(self);
 }
 
 extern "C" int func_0015D284(DwfMain *self)
@@ -819,7 +819,7 @@ extern "C" int func_0015D284(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0xA);
+    temp_v0 = func_001696FC(self->m_brain, 0xA);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -839,7 +839,7 @@ extern "C" int func_0015D284(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00165D7C(self);
+    return func_00165D7C(self);
 }
 
 extern "C" int func_0015D32C(DwfMain *self)
@@ -849,7 +849,7 @@ extern "C" int func_0015D32C(DwfMain *self)
     int var_a0;
     int k = 0xB;
 
-    temp_v0 = X_func_001696FC(self->m_brain, k);
+    temp_v0 = func_001696FC(self->m_brain, k);
     if (temp_v0 == k && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -869,7 +869,7 @@ extern "C" int func_0015D32C(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00166004(self);
+    return func_00166004(self);
 }
 
 extern "C" int func_0015D3E0(DwfMain *self)
@@ -878,7 +878,7 @@ extern "C" int func_0015D3E0(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0xC);
+    temp_v0 = func_001696FC(self->m_brain, 0xC);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -898,7 +898,7 @@ extern "C" int func_0015D3E0(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00166048(self);
+    return func_00166048(self);
 }
 
 extern "C" int func_0015D488(DwfMain *self)
@@ -907,7 +907,7 @@ extern "C" int func_0015D488(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 13);
+    temp_v0 = func_001696FC(self->m_brain, 13);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -927,7 +927,7 @@ extern "C" int func_0015D488(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00166128(self);
+    return func_00166128(self);
 }
 
 extern "C" int func_0015D530(DwfMain *self)
@@ -936,7 +936,7 @@ extern "C" int func_0015D530(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0xE);
+    temp_v0 = func_001696FC(self->m_brain, 0xE);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -956,7 +956,7 @@ extern "C" int func_0015D530(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00166108(self);
+    return func_00166108(self);
 }
 
 extern "C" int func_0015D5D8(DwfMain *self)
@@ -965,7 +965,7 @@ extern "C" int func_0015D5D8(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0xF);
+    temp_v0 = func_001696FC(self->m_brain, 0xF);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -985,7 +985,7 @@ extern "C" int func_0015D5D8(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00166178(self);
+    return func_00166178(self);
 }
 
 // NON_MATCHING: 3/46 differ (bnel vs bnez, andi $a0 vs $v0), 3 edits
@@ -996,7 +996,7 @@ extern "C" int func_0015D680(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0x10);
+    temp_v0 = func_001696FC(self->m_brain, 0x10);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -1037,7 +1037,7 @@ extern "C" int func_0015D738(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0x11);
+    temp_v0 = func_001696FC(self->m_brain, 0x11);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -1077,7 +1077,7 @@ extern "C" int func_0015D7F0(DwfMain *self)
     int var_a0;
     int var_v0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0x12);
+    temp_v0 = func_001696FC(self->m_brain, 0x12);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -1107,7 +1107,7 @@ extern "C" int func_0015D890(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0x13);
+    temp_v0 = func_001696FC(self->m_brain, 0x13);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -1143,7 +1143,7 @@ extern "C" int func_0015D948(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 0x14);
+    temp_v0 = func_001696FC(self->m_brain, 0x14);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -1179,7 +1179,7 @@ extern "C" int func_0015DA00(DwfMain *self)
     int temp_v1;
     int var_a0;
 
-    temp_v0 = X_func_001696FC(self->m_brain, 21);
+    temp_v0 = func_001696FC(self->m_brain, 21);
     if (temp_v0 == 0xB && self->m_unk26C == 0) {
         var_a0 = 1;
     } else if (temp_v0 == 0xC && self->m_unk270 == 0) {
@@ -1199,7 +1199,7 @@ extern "C" int func_0015DA00(DwfMain *self)
     if (var_a0) {
         return 0;
     }
-    return X_func_00166198(self);
+    return func_00166198(self);
 }
 
 INCLUDE_ASM("asm/nonmatchings/unk/DwfMain", func_0015DAA8);
@@ -1208,22 +1208,22 @@ INCLUDE_ASM("asm/nonmatchings/unk/DwfMain", func_0015DD74);
 
 extern "C" void DwfOutDisappear__vfunc_02(EmyOut *self)
 {
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 1);
-    X_func_001687BC(self, 0x1D, 0x100);
+    func_001D23F8(&D_007812C0, self->m_unk00, 1);
+    func_001687BC(self, 0x1D, 0x100);
     self->m_owner->m_unk0C = 0;
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x40);
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x40);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
     self->m_unk04 = 0;
 }
 
 extern "C" void DwfOutDisappear__vfunc_04(EmyOut *self)
 {
-    X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
+    func_001D23F8(&D_007812C0, self->m_unk00, 0);
     self->m_owner->m_unk0C = 1;
-    X_func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
-    X_func_001D1410(&D_007812C0, self->m_unk00, 0x400);
+    func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
+    func_001D1410(&D_007812C0, self->m_unk00, 0x400);
     X_func_00166AD0_p(self);
 }
 
@@ -1243,19 +1243,19 @@ extern "C" int DwfOutAppear__vfunc_03(EmyOut *self)
 
     switch (self->m_unk04) {
     case 0:
-        X_func_001D23F8(&D_007812C0, self->m_unk00, 0);
-        X_func_001D1410(&D_007812C0, self->m_unk00, 0x40);
-        X_func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
-        X_func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
-        X_func_001687BC(self, D_007B2294[self->m_owner->m_unk1C8].m_anim, 0);
+        func_001D23F8(&D_007812C0, self->m_unk00, 0);
+        func_001D1410(&D_007812C0, self->m_unk00, 0x40);
+        func_001D10D0(&D_007812C0, self->m_unk00, 0x10000000);
+        func_001D10D0(&D_007812C0, self->m_unk00, 0x400);
+        func_001687BC(self, D_007B2294[self->m_owner->m_unk1C8].m_anim, 0);
         self->m_unk04 = 1;
         break;
     case 1:
         if (DwfAnimDone(&D_007812C0, self) != 0) {
             ret = 0x16;
-            X_func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
-            X_func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
-            X_func_001D1410(&D_007812C0, self->m_unk00, 0x400);
+            func_001D10D0(&D_007812C0, self->m_unk00, 0x40);
+            func_001D1410(&D_007812C0, self->m_unk00, 0x10000000);
+            func_001D1410(&D_007812C0, self->m_unk00, 0x400);
             self->m_owner->m_unk0C = 1;
             ((EmyObjStatView *)self->m_unk08)->m_flags &= ~0x400;
             ((EmyObjStatView *)self->m_unk08)->m_flags &= ~0x2000;
@@ -1268,9 +1268,9 @@ extern "C" int DwfOutAppear__vfunc_03(EmyOut *self)
 extern "C" void DwfOutWait__vfunc_02(EmyOut *self)
 {
     if (((DwfMainVtbl *)self->m_owner)->v3() == 2) {
-        X_func_00168844(self);
+        func_00168844(self);
     } else {
-        X_func_001682B0(self);
+        func_001682B0(self);
     }
     self->m_unk04 = 0;
 }
@@ -1297,11 +1297,11 @@ extern "C" void DwfOutWalk__vfunc_02(DwfOutWalk *self)
         break;
     }
     if (self->m_type == 2) {
-        X_func_00168844(self);
+        func_00168844(self);
     } else {
-        X_func_001682B0(self);
+        func_001682B0(self);
     }
-    X_func_00166DA4(self, 0x64);
+    func_00166DA4(self, 0x64);
     self->m_unk04 = 0;
 }
 
@@ -1330,8 +1330,8 @@ extern "C" void func_0015EAA8(DwfOutWalk *self, int state)
 
 extern "C" void DwfOutSerch__vfunc_02(EmyOut *self)
 {
-    X_func_00166DA4(self, 0x64);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    func_00166DA4(self, 0x64);
+    func_00166F50(self, self->m_unk14, 10.0f);
 }
 
 extern "C" int DwfOutSerch__vfunc_03(EmyOut *self)
@@ -1339,7 +1339,7 @@ extern "C" int DwfOutSerch__vfunc_03(EmyOut *self)
     int var_s1;
     int type;
 
-    if (X_func_001679B4(self, self->m_unk14, 0, 200.0f, 3.141592562198639f) == 0) {
+    if (func_001679B4(self, self->m_unk14, 0, 200.0f, 3.141592562198639f) == 0) {
         var_s1 = -1;
     } else {
         type = ((DwfMainVtbl *)self->m_owner)->v3();
@@ -1354,7 +1354,7 @@ extern "C" int DwfOutSerch__vfunc_03(EmyOut *self)
             var_s1 = 0x16;
             break;
         }
-        X_func_00202F10(self->m_owner->m_unk1F0);
+        func_00202F10(self->m_owner->m_unk1F0);
     }
     return var_s1;
 }
@@ -1407,13 +1407,13 @@ extern "C" int DwfOutAtkNear__vfunc_03(DwfOutAtkNear *self)
 
     switch (self->m_subMode) {
     case 0:
-        var_a2 = X_func_0015F37C(self);
+        var_a2 = func_0015F37C(self);
         break;
     case 1:
-        var_a2 = X_func_0015F8AC(self);
+        var_a2 = func_0015F8AC(self);
         break;
     case 2:
-        var_a2 = X_func_0015FF54(self);
+        var_a2 = func_0015FF54(self);
         break;
     }
     return var_a2;
@@ -1441,18 +1441,18 @@ extern "C" int func_0015F744(DwfOutAtkNear *self)
     } stack;
     unsigned short itemId;
 
-    X_func_001DA228((void *)self->m_unk08, 0x67, &stack.sp0);
+    func_001DA228((void *)self->m_unk08, 0x67, &stack.sp0);
     if (stack.sp0 != 0) {
         self->m_hitCount++;
-        X_func_0016649C(self->m_owner, 0);
+        func_0016649C(self->m_owner, 0);
         stack.sp10 = self->m_unk14;
         stack.sp14 = self->m_type;
-        itemId = X_func_001CBEDC(&D_007812C0, stack.sp0);
+        itemId = func_001CBEDC(&D_007812C0, stack.sp0);
         if (self->m_type == 2 && itemId == 0xA2E) {
             int hits = self->m_hitCount;
             stack.sp24 = stack.sp0;
             if (hits == 0) {
-                if (X_func_0010423C(0, 0x63) < 0x32) {
+                if (func_0010423C(0, 0x63) < 0x32) {
                     stack.sp18 = 0x14;
                     self->m_hitCount = 1;
                 } else {
@@ -1466,14 +1466,14 @@ extern "C" int func_0015F744(DwfOutAtkNear *self)
             stack.sp38 = self->m_range;
         } else {
             stack.sp18 = 0x12;
-            X_func_001DC48C(D_007812C0.m_itemDb, itemId, 0x28, &stack.sp40);
+            func_001DC48C(D_007812C0.m_itemDb, itemId, 0x28, &stack.sp40);
             if (stack.sp40 == 4) {
                 stack.sp38 = D_002F0FC0[self->m_type];
             } else {
                 stack.sp38 = D_002F0FD0[self->m_type];
             }
         }
-        X_func_001F9D90(self->m_unk00, &stack.sp10);
+        func_001F9D90(self->m_unk00, &stack.sp10);
         return 1;
     }
     return 0;
@@ -1506,8 +1506,8 @@ extern "C" int func_0015FEE8(DwfOutAtkNear *self)
         } else {
             anim = 0x3F;
         }
-        X_func_001687BC(self, anim, 0);
-        X_func_001694CC(self, 0xB);
+        func_001687BC(self, anim, 0);
+        func_001694CC(self, 0xB);
         ret = 1;
     }
     return ret;
