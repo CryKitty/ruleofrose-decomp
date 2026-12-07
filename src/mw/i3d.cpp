@@ -8541,7 +8541,33 @@ int func_00235440(const I3dVector theCapsule, const I3dVector theAxis,
     return func_00235228(theCapsule, theAxis, sphere, theNear, theFar);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002354B8);
+int func_002354B8(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theSphere)
+{
+    I3dVector end ALIGNED(16);
+    I3dVector direction ALIGNED(16);
+    I3dVector delta ALIGNED(16);
+    float radius = theCapsule[3] + theSphere[3];
+    float radiusSq = radius * radius;
+    float projection;
+
+    if (func_002337E0(theSphere, theCapsule, theAxis, 0) > radiusSq) {
+        return 0;
+    }
+    func_00236A38(end, theCapsule, theAxis);
+    func_00236B38(direction, theAxis);
+    func_00236A50(delta, theCapsule, theSphere);
+    projection = func_00236B10(direction, delta);
+    if (projection > theSphere[3]) {
+        return 0;
+    }
+    func_00236A50(delta, theSphere, end);
+    projection = func_00236B10(direction, delta);
+    if (projection > theSphere[3]) {
+        return 0;
+    }
+    return 1;
+}
 
 int func_002355C8(const I3dVector theCapsule, const I3dVector theAxis,
                   const I3dVector theLinePoint, const I3dVector theLineDir)
