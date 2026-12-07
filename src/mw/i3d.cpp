@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_002375D8(I3dVector, const I3dVector);
 extern int I3rRoot__CheckIdString(I3rRoot *);
 extern int func_0021A3E8(I3rRoot *);
 extern int func_0021A558(I3rRoot *);
@@ -687,7 +688,26 @@ void func_0021AC80(I3dRenderData *theData)
     theData->m_unk34 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021ACD0);
+int func_0021ACD0(I3dRenderData *theData, unsigned int theCount, const I3dVector (*theSource)[2])
+{
+    theData->m_unk10 = theCount;
+    if (theCount != 0) {
+        I3dVector (*buffer)[2] = (I3dVector (*)[2])func_0021F280(theData->m_unk38, theCount * 2);
+        unsigned int index;
+
+        for (index = 0; index < theCount; ++index) {
+            I3dVector *target = buffer[index];
+            const I3dVector *source = theSource[index];
+
+            func_002375D8(target[0], source[0]);
+            *(u_long128 *)target[1] = *(const u_long128 *)source[1];
+        }
+        theData->m_unk14 = buffer;
+    } else {
+        theData->m_unk14 = 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AD88);
 
