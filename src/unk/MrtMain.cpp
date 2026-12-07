@@ -347,7 +347,130 @@ INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF760);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF770);
 
-INCLUDE_ASM("asm/nonmatchings/unk/MrtMain", MrtOutAtk__vfunc_03);
+static inline int chkMotionEnd(MrtOutAtk *self)
+{
+    int r = func_001D19A8(&D_007812C0, self->m_unk00);
+    if (r != 0) {
+        self->m_owner->m_unk2C = 1;
+    }
+    return r;
+}
+
+static inline int chkMoveEnd(MrtOutAtk *self)
+{
+    int r = func_001E7D7C(&D_007A3D80, ((ACHRstat *)self->m_unk08)->m_moveTaskID);
+    int done = 0;
+    if (r == 0) {
+        done = 1;
+        self->m_owner->m_unk2C = done;
+    }
+    return done;
+}
+
+extern "C" int MrtOutAtk__vfunc_03(MrtOutAtk *self)
+{
+    int ret = -1;
+    int *moveTaskId = &((ACHRstat *)self->m_unk08)->m_moveTaskID;
+    int chrNo = func_001CBE38(&D_007812C0, self->m_unk00);
+
+    switch (self->m_unk04) {
+    case 0: {
+        int r = func_001679B4(self, self->m_unk14, 1, 200.0f, 0.39269906282424927f);
+        if (r != 0) {
+            if (r == 1) {
+                if (self->m_unk10 == 0) {
+                    GamMan *gm = &D_007812C0;
+                    func_001D890C(gm->m_pc, self->m_unk40);
+                } else {
+                    GamMan *gm = &D_007812C0;
+                    func_001D890C(gm->m_dog, self->m_unk40);
+                }
+                float myPos[4];
+                func_001D890C((ACHRstat *)self->m_unk08, myPos);
+                float ang = func_0026CB00(self->m_unk40[0] - myPos[0], self->m_unk40[2] - myPos[2]);
+                float myRot[4];
+                func_001D8964((ACHRstat *)self->m_unk08, myRot);
+                ang -= myRot[1];
+                if (ang < -3.14159265358979323846) {
+                    ang += 6.28318530717958647692;
+                }
+                if (ang > 3.14159265358979323846) {
+                    ang -= 6.28318530717958647692;
+                }
+                void *task = ::operator new(0x80);
+                func_001F0434(task, self->m_unk00, 0x10, -1, ang, 32769.0f, 1.0f, 1, 1);
+                func_001E71FC(&D_007A3D80, 1, -1, 1, 0, (CmnITask *)task, 0, 0, 1);
+                MagSystem *sys = &D_006E9840;
+                func_00133144(&sys->m_scene, chrNo, 0xB, 0, 0, self->m_unk00, 0.016666694f);
+                self->m_unk04 = 1;
+            } else {
+                return 0;
+            }
+        }
+        break;
+    }
+    case 1:
+        if (func_001D19F8(&D_007812C0, self->m_unk00) != 0) {
+            MagSystem *sys = &D_006E9840;
+            if (func_001330F4(&sys->m_scene, chrNo) != 0xB) {
+                if (func_001E7D7C(&D_007A3D80, *moveTaskId) != 0) {
+                    func_001E7724(&D_007A3D80, *moveTaskId);
+                    *moveTaskId = -1;
+                }
+                void *task = ::operator new(0xC0);
+                func_001E9A3C(task, self->m_unk00, 0xD, self->m_unk40, 7, 1.0f, 0.016666666f);
+                func_001E71FC(&D_007A3D80, 1, -1, 1, 0, (CmnITask *)task, 0, moveTaskId, 0x11);
+                self->m_unk04 = 2;
+            }
+        }
+        break;
+    case 2:
+        if (chkMoveEnd(self) == 0) {
+            if (self->m_unk38 == 0) {
+                ACHRstat *pc = D_007812C0.getPCPtr();
+                register int pcOid PS2_REG("$5") = pc ? pc->getOID() : 0;
+                int oid = pcOid;
+                if (func_001F5350(self->m_unk00, pcOid, 50.0f) != 0) {
+                    self->m_unk38 = 1;
+                    func_0017F8FC(&D_007B2580, 0x30);
+                    func_001FAC60(0xB, self->m_unk00, 0, 0, 0x18, oid, 0);
+                }
+            }
+            if (self->m_unk3C == 0) {
+                ACHRstat *dog = D_007812C0.getDogPtr();
+                int oid = dog ? dog->getOID() : 0;
+                if (func_001F5350(self->m_unk00, oid, 50.0f) != 0) {
+                    self->m_unk3C = 1;
+                    func_0017F8FC(&D_007B2580, 0x19);
+                    func_001FAC60(0xB, self->m_unk00, 0, 0, 0x18, oid, 0);
+                }
+            }
+        } else {
+            func_001680A0(self, 0x14, 0);
+            self->m_unk04 = 3;
+        }
+        break;
+    case 3:
+        if (chkMotionEnd(self) != 0) {
+            func_001680A0(self, 0x17, 0);
+            self->m_unk04 = 4;
+        }
+        break;
+    case 4:
+        if (chkMotionEnd(self) != 0) {
+            func_001680A0(self, 0x16, 0);
+            self->m_unk04 = 5;
+        }
+        break;
+    case 5:
+        if (chkMotionEnd(self) != 0) {
+            ret = 1;
+        }
+        break;
+    }
+
+    return ret;
+}
 
 extern "C" void MrtOutAtk__vfunc_04(EmyOut *self)
 {
@@ -374,14 +497,6 @@ extern "C" void MrtOutWin__vfunc_04(EmyOut *self)
 {
     func_00166AD0(self);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF798);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF7A0);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF7A8);
-
-INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF7B0);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF7B8);
 INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF7C8);
