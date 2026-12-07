@@ -20,20 +20,20 @@ struct PairF {
     float b;
 };
 
-extern "C" void X_func_001026B0(int, int, int) asm("func_001026B0");
+extern "C" void func_001026B0(int, int, int);
 extern "C" int func_00103654(PcTargetList *theList, float theAngle);
 extern "C" int func_0010376C(PcTargetList *theList, DogVector *theA, float theD, int theB, int theC, float theE);
-extern "C" void X_func_00119F88(...) asm("func_00119F88");
-extern "C" DogVector *X_func_00119FA4(MagLifePC *) asm("func_00119FA4");
-extern "C" float X_func_00119FB0(MagLifePC *) asm("func_00119FB0");
-extern "C" int Xiiiui_func_0011C1E8(MagLifePC *, int, unsigned int, int) asm("func_0011C1E8");
-extern "C" float X_func_0011CE5C(MagLifePC *, DogVector *, int, int) asm("func_0011CE5C");
-extern "C" int X_func_0011D15C(MagLifePC *) asm("func_0011D15C");
-extern "C" int X_func_0011D1B0(MagLifePC *, int) asm("func_0011D1B0");
-extern "C" int Xiiuui_func_0011D1CC(MagLifePC *, unsigned int, unsigned int, int) asm("func_0011D1CC");
-extern "C" int Xiiif_func_0011D3D0(MagLifePC *, int, float) asm("func_0011D3D0");
-extern "C" int Xiiiiiif_func_0011D7C0(MagLifePC *, const char *, int, const char *, int, float) asm("func_0011D7C0");
-extern "C" int Xii_func_0011DFD0(MagLifePC *) asm("func_0011DFD0");
+extern "C" void func_00119F88(...);
+extern "C" DogVector *func_00119FA4(MagLifePC *);
+extern "C" float func_00119FB0(MagLifePC *);
+extern "C" int func_0011C1E8(MagLifePC *, int, unsigned int, int);
+extern "C" float func_0011CE5C(MagLifePC *, DogVector *, int, int);
+extern "C" int func_0011D15C(MagLifePC *);
+extern "C" int func_0011D1B0(MagLifePC *, int);
+extern "C" int func_0011D1CC(MagLifePC *, unsigned int, unsigned int, int);
+extern "C" int func_0011D3D0(MagLifePC *, int, float);
+extern "C" int func_0011D7C0(MagLifePC *, const char *, int, const char *, int, float);
+extern "C" int func_0011DFD0(MagLifePC *);
 extern "C" float func_0012BC20(MagLifePC *arg0, DogVector *arg1);
 extern "C" const char *func_0012C104(MagLifePC *arg0, unsigned int theWeapon, unsigned int theHeight, unsigned int theCombo);
 extern "C" int func_0012CAA4(MagLifePC *arg0, const float *arg1, int arg2);
@@ -112,7 +112,7 @@ extern "C" void func_0012BA2C(int arg0)
 {
     int temp_v0 = *(int *)((char *)arg0 + 0x70);
     if (temp_v0 != 0) {
-        X_func_00119F88(temp_v0);
+        func_00119F88(temp_v0);
     }
 }
 
@@ -374,7 +374,7 @@ extern "C" const char *func_0012C104(MagLifePC *arg0, unsigned int theWeapon, un
     if (theHeight >= 5U) {
         Xiiii_ror_assert(D_002EC8B0, 0x252, D_002ECAF8);
     }
-    if (theWeapon == 1 && X_func_0011D15C(arg0) <= 0) {
+    if (theWeapon == 1 && func_0011D15C(arg0) <= 0) {
         return D_002ECB18;
     }
     return D_00298228[theWeapon][theHeight][theCombo];
@@ -472,9 +472,9 @@ extern "C" void func_0012C1FC(MagLifePC *arg0, unsigned int arg1, unsigned int a
     arg0->m_atk_weapon = arg1;
     arg0->m_atk_height = arg2;
     arg0->m_atk_combo = arg3;
-    Xiiiiiif_func_0011D7C0(arg0, func_0012C104(arg0, arg1, arg2, arg3), 0, 0, -1, 0.01666669361293316f);
-    Xii_func_0011DFD0(arg0);
-    X_func_001026B0(Xiiuui_func_0011D1CC(arg0, arg2, arg3, 0), 0, 0);
+    func_0011D7C0(arg0, func_0012C104(arg0, arg1, arg2, arg3), 0, 0, -1, 0.01666669361293316f);
+    func_0011DFD0(arg0);
+    func_001026B0(func_0011D1CC(arg0, arg2, arg3, 0), 0, 0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcbtl", func_0012C31C);
@@ -482,7 +482,7 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifepcbtl", func_0012C31C);
 extern "C" void func_0012C9C0(MagLifePC *arg0, int arg1, int arg2)
 {
     if ((arg0->m_actor != 0) && ((arg0->m_unk00 != 0xE) || (arg0->m_unk08 >= 8))) {
-        Xiiiui_func_0011C1E8(arg0, 0xE, (unsigned int) arg1, 1);
+        func_0011C1E8(arg0, 0xE, (unsigned int) arg1, 1);
         arg0->m_unk0C = arg2;
     }
 }
@@ -492,7 +492,7 @@ extern "C" int func_0012CA28(MagLifePC *arg0)
     int node = arg0->m_target_id;
     if (node != 0) {
         DogVector vec;
-        X_func_0011CE5C(arg0, &vec, node, 0);
+        func_0011CE5C(arg0, &vec, node, 0);
         return func_0012CAA4(arg0, &vec.m_x, arg0->m_target_id);
     }
     register int ret PS2_REG("$3") = arg0->m_unk1B0;
@@ -505,10 +505,10 @@ extern "C" int func_0012CAA4(MagLifePC *arg0, const float *arg1, int arg2)
     DogVector vec;
     func_0012BC20(arg0, &vec);
     float dist = Xf_vecDistXZ__FPCfT0(&vec.m_x, arg1);
-    if (X_func_0011D1B0(arg0, arg2) == 0 && dist <= 80.0f) {
+    if (func_0011D1B0(arg0, arg2) == 0 && dist <= 80.0f) {
         return 4;
     }
-    return Xiiif_func_0011D3D0(arg0, arg2, dist);
+    return func_0011D3D0(arg0, arg2, dist);
 }
 
 extern "C" void func_0012CB50(MagLifePC *arg0)
@@ -517,14 +517,14 @@ extern "C" void func_0012CB50(MagLifePC *arg0)
         Xiiii_ror_assert(D_002EC8B0, 0x4AF, "m_submode.getMode() == MAG_PC_MODE_TARGETTING");
     }
     if (arg0->m_unk21C == 1) {
-        X_func_001026B0(0x7D, 0, 0);
+        func_001026B0(0x7D, 0, 0);
     }
     arg0->m_target_id = 0;
     arg0->m_target_unk = -1;
     PcTargetList list;
     list.m_num = 0;
-    DogVector *a = X_func_00119FA4(arg0);
-    if (func_0010376C(&list, a, X_func_00119FB0(arg0), 0, 1, 500.0f) > 0) {
+    DogVector *a = func_00119FA4(arg0);
+    if (func_0010376C(&list, a, func_00119FB0(arg0), 0, 1, 500.0f) > 0) {
         int i = func_00103654(&list, 1.5707965f);
         if (i >= 0) {
             int id = list.m_item[i].m_id;
@@ -538,5 +538,5 @@ extern "C" void func_0012CB50(MagLifePC *arg0)
     } else {
         arg0->m_target_id = 0;
     }
-    Xiiiui_func_0011C1E8(arg0, 5, 0, 0);
+    func_0011C1E8(arg0, 5, 0, 0);
 }

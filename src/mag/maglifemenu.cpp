@@ -67,8 +67,8 @@ extern void *_vt$8MagLife0[];
 struct m2c_v10C_28_i { char pad[268]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual int call(); };
 struct m2c_v10C_30_i { char pad[268]; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual int call(); };
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-extern "C" int X_func_00139010(...) asm("func_00139010");
-extern "C" int X_func_0013CA10(...) asm("func_0013CA10");
+extern "C" int func_00139010(...);
+extern "C" int func_0013CA10(...);
 extern "C" int X_ror_assert(...) asm("ror_assert");
 extern const char D_002ECE90[];
 extern const char D_002ECEB8[];
@@ -463,8 +463,8 @@ extern "C" void MagLifeMenuBoard3D__vfunc_10(int arg0)
         if ((*(int *)(int *)((char *)(arg0) + 0x30)) == 0) {
             X_ror_assert(D_002ECE90, 0x300, D_002ECEB8);
         }
-        X_func_00139010((*(int *)(int *)((char *)(arg0) + 0x30)), (*(int *)(int *)((char *)(arg0) + 0x50)));
-        X_func_0013CA10((*(int *)(int *)((char *)(arg0) + 0x30)));
+        func_00139010((*(int *)(int *)((char *)(arg0) + 0x30)), (*(int *)(int *)((char *)(arg0) + 0x50)));
+        func_0013CA10((*(int *)(int *)((char *)(arg0) + 0x30)));
         (*(int *)(int *)((char *)(arg0) + 0x50)) = -1;
     }
 }

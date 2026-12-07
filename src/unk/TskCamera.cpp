@@ -38,7 +38,7 @@ extern "C" void func_001FBC6C(TskCamera *, void *);
 extern "C" void func_001FBD2C(TskCamera *, void *);
 extern "C" int func_001FC210(TskCamera *);
 extern "C" int func_001FC46C();
-extern "C" int Xiii_func_00218470(int, int, int) asm("func_00218470");
+extern "C" int func_00218470(int, int, int);
 extern "C" int Xiii_getInfo__9BedMemoryP13BedMemoryInfoi(int, int, int) asm("getInfo__9BedMemoryP13BedMemoryInfoi");
 extern int D_006E9800;
 
@@ -56,7 +56,7 @@ extern "C" void func_001FBBD0()
     int info[4];
 
     Xiii_getInfo__9BedMemoryP13BedMemoryInfoi((int)&D_006E9800, (int)info, 0);
-    Xiii_func_00218470((int)msg, info[0], info[1]);
+    func_00218470((int)msg, info[0], info[1]);
 }
 
 extern "C" int func_001FBC0C(TskCamera *self, int mode, void *param)

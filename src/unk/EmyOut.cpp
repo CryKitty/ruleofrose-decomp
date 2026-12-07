@@ -75,28 +75,28 @@ extern int vtbl_EmyOut asm("_vt$6EmyOut");
 
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
 extern "C" int func_0010423C(int, int);
-extern "C" int X_func_00104394(int, int, int) asm("func_00104394");
+extern "C" int func_00104394(int, int, int);
 extern "C" int X_func_00118FEC__9MagSystem(void *) asm("func_00118FEC__9MagSystem");
-extern "C" int X_func_001442D4() asm("func_001442D4");
+extern "C" int func_001442D4();
 extern "C" void func_00165280(EmyMain *, float *);
 extern "C" void func_00165570(EmyMain *);
-extern "C" void X_func_00166AD0(EmyOut *) asm("func_00166AD0");
-extern "C" void X_func_00168478(EmyOut *) asm("func_00168478");
-extern "C" void X_func_00168520(EmyOut *) asm("func_00168520");
-extern "C" void X_func_0016913C(EmyOut *) asm("func_0016913C");
+extern "C" void func_00166AD0(EmyOut *);
+extern "C" void func_00168478(EmyOut *);
+extern "C" void func_00168520(EmyOut *);
+extern "C" void func_0016913C(EmyOut *);
 extern "C" int func_00169A98(void *, void *, float);
 extern "C" void func_0016A6B4(void *);
 extern "C" float func_0026CB00(float, float);
-extern "C" int X_func_001CBEDC(void *, int) asm("func_001CBEDC");
-extern "C" void X_func_001DA130(void *, int, int) asm("func_001DA130");
-extern "C" void X_func_00202F60(void *) asm("func_00202F60");
-extern "C" void X_func_002039A4(void *) asm("func_002039A4");
+extern "C" int func_001CBEDC(void *, int);
+extern "C" void func_001DA130(void *, int, int);
+extern "C" void func_00202F60(void *);
+extern "C" void func_002039A4(void *);
 
 extern "C" void func_00165010(EmyMain *self)
 {
     EmyOut *out = self->m_curOut;
     if (out != 0) {
-        X_func_00168478(out);
+        func_00168478(out);
     }
 }
 
@@ -104,7 +104,7 @@ extern "C" void func_00165038(EmyMain *self)
 {
     EmyOut *out = self->m_curOut;
     if (out != 0) {
-        X_func_00168520(out);
+        func_00168520(out);
     }
 }
 
@@ -207,7 +207,7 @@ extern "C" void func_00165398(EmyMain *self, int arg1, int arg2, int arg3)
     self->m_unk160 = arg2;
     self->m_unk164 = 0;
     self->m_unk168 = 0;
-    self->m_unk16C = X_func_00104394(1, arg3, 4);
+    self->m_unk16C = func_00104394(1, arg3, 4);
 }
 
 extern "C" void func_00165404(EmyMain *self, int arg1, int arg2, int arg3)
@@ -327,7 +327,7 @@ extern "C" int func_00165794(EmyMain *self)
 
 extern "C" int func_00165A68()
 {
-    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 1) || !(X_func_001442D4() != 0)) {
+    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 1) || !(func_001442D4() != 0)) {
         return 1;
     }
     return 0;
@@ -357,7 +357,7 @@ extern "C" int func_00165AA8(EmyMain *self)
 
 extern "C" int func_00165D38()
 {
-    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 2) || !(X_func_001442D4() != 1)) {
+    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 2) || !(func_001442D4() != 1)) {
         return 1;
     }
     return 0;
@@ -431,7 +431,7 @@ extern "C" int func_00166178(EmyMain *self)
 
 extern "C" int func_00166198()
 {
-    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 4) || !(X_func_001442D4() != 2)) {
+    if (!(X_func_00118FEC__9MagSystem(&D_006E9840) != 4) || !(func_001442D4() != 2)) {
         return 1;
     }
     return 0;
@@ -537,10 +537,10 @@ extern "C" void func_0016649C(EmyMain *self, int arg1)
 
 extern "C" void func_001664A4(EmyMain *self, int arg1)
 {
-    X_func_001DA130(self->m_objStat, arg1, 0);
+    func_001DA130(self->m_objStat, arg1, 0);
     if (arg1 == 1) {
-        X_func_00202F60(self->m_unk1F0);
-        return X_func_002039A4(self->m_unk1F8);
+        func_00202F60(self->m_unk1F0);
+        return func_002039A4(self->m_unk1F8);
     }
     func_00202FBC(self->m_unk1F0);
     func_00203A00(self->m_unk1F8);
@@ -548,7 +548,7 @@ extern "C" void func_001664A4(EmyMain *self, int arg1)
 
 extern "C" void func_00166518(EmyMain *self)
 {
-    X_func_0016913C(self->m_curOut);
+    func_0016913C(self->m_curOut);
 }
 
 extern "C" void func_00166534(EmyMain *self)
@@ -594,7 +594,7 @@ extern "C" void *func_001669A4(EmyMain *self)
 {
     unsigned short idx;
 
-    func_001DC48C(D_007812C0.m_unq, X_func_001CBEDC(&D_007812C0, self->m_id), 0x20, &idx);
+    func_001DC48C(D_007812C0.m_unq, func_001CBEDC(&D_007812C0, self->m_id), 0x20, &idx);
     return &D_002F18B8[idx];
 }
 
@@ -622,7 +622,7 @@ extern "C" void dtor_6EmyOut(EmyOut *self, int flags) asm("_$_6EmyOut");
 extern "C" void dtor_6EmyOut(EmyOut *self, int flags)
 {
     self->m_vtbl = &vtbl_EmyOut;
-    X_func_00166AD0(self);
+    func_00166AD0(self);
     if (flags & 1) {
         return X___builtin_delete(self);
     }

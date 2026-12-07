@@ -56,10 +56,10 @@ extern int D_006FE6A0;
 
 extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
 extern "C" void X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
-extern "C" int X_func_00166108(...) asm("func_00166108");
-extern "C" int X_func_00166198(...) asm("func_00166198");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_0022B3D8(void *, const char *) asm("func_0022B3D8");
+extern "C" int func_00166108(...);
+extern "C" int func_00166198(...);
+extern "C" int func_0016968C(void *, int);
+extern "C" int func_0022B3D8(void *, const char *);
 
 INCLUDE_ASM("asm/nonmatchings/unk/NorMain", func_00150B24);
 
@@ -134,7 +134,7 @@ extern "C" void NorMain__vfunc_05(NorMain *self)
     } else {
         int next = self->m_nextState;
         if (next != -1) {
-            int st = X_func_0016968C(self->m_brain, next);
+            int st = func_0016968C(self->m_brain, next);
             self->m_unk22C = 0;
             if (st != 0) {
                 self->m_curState = st;
@@ -192,7 +192,7 @@ extern "C" int NorMain__vfunc_02(NorMain *self)
 
 extern "C" int func_00151218(NorMain *)
 {
-    return X_func_00166108();
+    return func_00166108();
 }
 
 extern "C" int func_0015122C(NorMain *self)
@@ -227,7 +227,7 @@ extern "C" int func_0015130C(NorMain *)
 
 extern "C" int func_00151314(NorMain *)
 {
-    return X_func_00166198();
+    return func_00166198();
 }
 
 extern "C" int func_00151328(NorMain *self)
@@ -323,7 +323,7 @@ extern "C" void func_00151508(NorMain *self)
         if (name == 0) {
             ror_assert("dog/dogmodel.h", 0x131, "p");
         }
-        int idx = X_func_0022B3D8(*(void **)(actor + 0x11C), name);
+        int idx = func_0022B3D8(*(void **)(actor + 0x11C), name);
         if (idx >= 0) {
             ((NorActorVtbl17 *)actor)->getNodePos(&stack, idx);
         }

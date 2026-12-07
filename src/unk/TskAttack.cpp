@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "task/cmnitask.h"
+#include "sdk/string.h"
 
 class TskAttack : public CmnITask {
 public:
@@ -18,22 +19,21 @@ public:
 }; // size 0x80
 
 extern "C" char vtbl_9TskAttack[] asm("_vt$9TskAttack");
-extern "C" void *X_memset(void *, int, int) asm("memset");
 extern "C" void *X___builtin_new(int) asm("__builtin_new");
-extern "C" void *X_func_001D2B8C(void *, int) asm("func_001D2B8C");
-extern "C" void X_func_001DA07C(void *) asm("func_001DA07C");
-extern "C" int X_func_001E71FC(int, int, int, int, int, int, int, int, int) asm("func_001E71FC");
-extern "C" int X_func_001F985C(TskAttack *, int, int) asm("func_001F985C");
-extern "C" int X_func_001F98C0(TskAttack *, int, int) asm("func_001F98C0");
+extern "C" void *func_001D2B8C(void *, int);
+extern "C" void func_001DA07C(void *);
+extern "C" int func_001E71FC(int, int, int, int, int, int, int, int, int);
+extern "C" int func_001F985C(TskAttack *, int, int);
+extern "C" int func_001F98C0(TskAttack *, int, int);
 extern int D_007812C0;
 extern int D_007A3D80;
 
 extern "C" int func_001F985C(TskAttack *self, int arg1, int arg2)
 {
     *(void **)self = vtbl_9TskAttack;
-    X_memset(&self->m_func, 0, 8);
+    memset(&self->m_func, 0, 8);
     self->m_oid = arg1;
-    return X_func_001F98C0(self, arg1, arg2);
+    return func_001F98C0(self, arg1, arg2);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskAttack", D_002FEA90);
@@ -69,12 +69,12 @@ extern "C" int func_001F9D74(TskAttack *self)
 
 extern "C" void func_001F9D90(int arg0, int arg1)
 {
-    char *obj = (char *)X_func_001D2B8C(&D_007812C0, arg0);
-    X_func_001DA07C(obj);
+    char *obj = (char *)func_001D2B8C(&D_007812C0, arg0);
+    func_001DA07C(obj);
     obj += 0x3E0;
     TskAttack *tsk = (TskAttack *)X___builtin_new(sizeof(TskAttack));
-    X_func_001F985C(tsk, arg0, arg1);
-    X_func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, (int)tsk, 0, (int)obj, 0x11);
+    func_001F985C(tsk, arg0, arg1);
+    func_001E71FC((int)&D_007A3D80, 1, -1, 1, 0, (int)tsk, 0, (int)obj, 0x11);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskAttack", D_002FEB40);

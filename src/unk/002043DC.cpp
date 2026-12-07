@@ -38,7 +38,7 @@ extern "C" void func_001C1B48(GamMan *);
 extern "C" void func_001C204C(GamMan *, int);
 extern "C" void func_00205394(SysNowLoading *);
 // Translated mechanically from m2c drafts: only what matches byte for byte.
-extern "C" int X_func_0017F164(...) asm("func_0017F164");
+extern "C" int func_0017F164(...);
 extern "C" int X_func_002049D4(...) asm("func_002049D4");
 extern "C" int X_sceDbcEnd(...) asm("sceDbcEnd");
 extern "C" int X_sceDbcInit(...) asm("sceDbcInit");
@@ -236,7 +236,7 @@ extern "C" void func_0020491C()
 
 extern "C" void func_0020499C()
 {
-    X_func_0017F164((int)&D_007B2580);
+    func_0017F164((int)&D_007B2580);
     X_sceDbcInit();
     X_scePad2Init(0);
     X_sceMcInit();

@@ -8,8 +8,8 @@ extern "C" int snprintf(char *, unsigned int, const char *, ...);
 extern "C" int Xii___builtin_delete(int) asm("__builtin_delete");
 extern "C" void Xv___builtin_delete(void *) asm("__builtin_delete");
 extern "C" void Xv_ObjStatDtor(int arg0, int arg1) asm("_$_7ObjStat");
-extern "C" int X_func_0020E690(...) asm("func_0020E690");
-extern "C" int X_func_0020F37C(...) asm("func_0020F37C");
+extern "C" int func_0020E690(...);
+extern "C" int func_0020F37C(...);
 extern int D_002D9910;
 
 extern "C" int func_0020D624() { return 0; }
@@ -615,8 +615,8 @@ extern "C" void func_0020E63C(void *arg0, int arg1)
 
 extern "C" void func_0020E664(int arg0)
 {
-    X_func_0020F37C();
-    X_func_0020E690(arg0);
+    func_0020F37C();
+    func_0020E690(arg0);
 }
 
 

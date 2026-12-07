@@ -51,13 +51,13 @@ public:
 };
 
 extern "C" char vtbl_9TskDamage[] asm("_vt$9TskDamage");
-extern "C" void Xv_func_001F9E58(TskDamage *) asm("func_001F9E58");
-extern "C" int Xiii_func_001CB460(int, int, int) asm("func_001CB460");
-extern "C" int Xiii_func_001FB624(int, int, int) asm("func_001FB624");
+extern "C" void func_001F9E58(TskDamage *);
+extern "C" int func_001CB460(int, int, int);
+extern "C" int func_001FB624(int, int, int);
 extern "C" int func_00163E10(void *, int, int);
-extern "C" int X_func_00163E48(...) asm("func_00163E48");
-extern "C" int X_func_00163E74(...) asm("func_00163E74");
-extern "C" int X_func_001DA074(...) asm("func_001DA074");
+extern "C" int func_00163E48(...);
+extern "C" int func_00163E74(...);
+extern "C" int func_001DA074(...);
 extern "C" int X_func_001DA07C(...) asm("func_001DA07C");
 extern GamMan D_007812C0;
 extern int D_007B2140;
@@ -70,7 +70,7 @@ extern "C" void func_00176CC8(void *, TskDamageEffParam *);
 extern "C" void func_001F9E38(TskDamage *self)
 {
     *(void **)self = vtbl_9TskDamage;
-    return Xv_func_001F9E58(self);
+    return func_001F9E58(self);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/TskDamage", D_002FEB60);
@@ -209,7 +209,7 @@ extern "C" void TskDamage__vfunc_05(TskDamage *self)
 {
     ACHRstat *temp_v0 = self->m_obj;
     if (temp_v0 != 0) {
-        X_func_001DA074(temp_v0);
+        func_001DA074(temp_v0);
     }
 }
 
@@ -310,8 +310,8 @@ extern "C" void func_001FB5D4(int arg0, int arg1)
 {
     int info[4];
 
-    Xiii_func_001CB460((int)&D_007812C0, 1, (int)info);
-    Xiii_func_001FB624(info[0], arg0, arg1);
+    func_001CB460((int)&D_007812C0, 1, (int)info);
+    func_001FB624(info[0], arg0, arg1);
 }
 
 // 8-byte aligned in the original .rodata after func_001FAC60's jump table.
@@ -343,10 +343,10 @@ extern "C" int func_001FBB04(TskDamage *self)
         int temp_v1_2 = self->m_oid;
         if (self->m_damage < 0x2710) {
             func_00163E10(&D_007B2140, temp_v1_2, 0);
-            X_func_00163E74((int)&D_007B2140, self->m_oid);
+            func_00163E74((int)&D_007B2140, self->m_oid);
             return 1;
         }
-        X_func_00163E48((int)&D_007B2140, temp_v1_2);
+        func_00163E48((int)&D_007B2140, temp_v1_2);
         X_func_001DA07C(self->m_obj);
         return 1;
     }

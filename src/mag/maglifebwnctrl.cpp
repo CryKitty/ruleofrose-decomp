@@ -64,9 +64,9 @@ extern "C" int Xii_getMainMotionNo__C14DogMotionBlend(const DogMotionBlend *) as
 extern "C" int Xiii_func_0010AA5C__8DogActorPCc(DogActor *, const char *) asm("func_0010AA5C__8DogActorPCc");
 extern "C" void Xiiii_ror_assert(const char *, int, const char *) asm("ror_assert");
 extern "C" float Xfi_func_0010A650__8DogActor(DogActor *) asm("func_0010A650__8DogActor");
-extern "C" int Xii_func_00103428(int) asm("func_00103428");
-extern "C" int Xii_func_0010344C(int) asm("func_0010344C");
-extern "C" void X_func_00104150(int) asm("func_00104150");
+extern "C" int func_00103428(int);
+extern "C" int func_0010344C(int);
+extern "C" void func_00104150(int);
 extern "C" int Xiiiii_func_0012A56C(MagLifeBwnCtrl *, int, int, int) asm("func_0012A56C");
 extern "C" void X_func_00126928(...) asm("func_00126928");
 extern "C" int func_00129F50(MagLifeBwnCtrlModeBark *, MagLifeBwnCtrl *, int);
@@ -431,9 +431,9 @@ extern "C" int func_00128854(MagLifeBwnCtrlModeFind *arg0, MagLifeBwnCtrl *arg1,
 extern "C" void MagLifeBwnCtrlModeFindEnd__vfunc_01(MagLifeBwnCtrlMode *arg0, MagLifeBwnCtrl *arg1)
 {
     arg1->m_unk78 = 0;
-    if (Xii_func_0010344C(arg1->m_unk64) != 0) {
+    if (func_0010344C(arg1->m_unk64) != 0) {
         arg1->m_unk7C = 1;
-        Xii_func_00103428(arg1->m_unk64);
+        func_00103428(arg1->m_unk64);
         arg1->m_unk08 = 0;
         return;
     }
@@ -469,7 +469,7 @@ extern "C" void MagLifeBwnCtrlModeFindEnd__vfunc_02(MagLifeBwnCtrlMode *arg0, Ma
         return;
     }
     case 1: {
-        if (Xii_func_0010344C(arg1->m_unk64) == 0) {
+        if (func_0010344C(arg1->m_unk64) == 0) {
             func_0012A56C(arg1, 1, 0, 0);
         }
         float t = arg1->m_bwn->getActor()->func_0010DA4C();
@@ -577,7 +577,7 @@ extern "C" void MagLifeBwnCtrlModeBark__vfunc_01(MagLifeBwnCtrlModeBark *arg0, M
     int &step = arg1->m_unk08;
     arg0->m_unk24 = 0;
     arg0->m_unk28 = 0;
-    X_func_00104150(1);
+    func_00104150(1);
     if (step == 0) {
         step = 0;
     } else {

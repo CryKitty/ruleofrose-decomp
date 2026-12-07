@@ -54,8 +54,6 @@ public:
     virtual void vfunc_07(const char *theName, int arg2, int arg3) asm("TskBGLoadArea__vfunc_07");
 };
 extern "C" int Xiii_func_001FCC68(int, int) asm("func_001FCC68");
-extern "C" int Xiiii_memset(int, int, int) asm("memset");
-extern "C" int Xiiii_strncpy(int, int, int) asm("strncpy");
 struct BgIter {
     char *m_top;                    // +0x00
     int m_unk04;

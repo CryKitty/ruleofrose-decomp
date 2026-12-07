@@ -22,11 +22,11 @@ extern const char D_002EB208[];
 extern "C" void func_00125A20(MagLifeBwn *, int);
 extern "C" float func_001040A0();
 extern "C" int func_00104004(DogVector *thePos, unsigned int *theOut, float theA);
-extern "C" int Xiii_func_00125704(MagLifeBwn *, int) asm("func_00125704");
+extern "C" int func_00125704(MagLifeBwn *, int);
 extern "C" int Xiiii_ror_assert(int, int, int) asm("ror_assert");
 extern const char D_002EB870[];
-extern "C" int Xi_func_00103F08() asm("func_00103F08");
-extern "C" int Xi_func_00103F38() asm("func_00103F38");
+extern "C" int func_00103F08();
+extern "C" int func_00103F38();
 typedef MagLifeBwn MagBwn;
 extern "C" int func_00125704(MagBwn *self, int theA);
 extern "C" void func_00125A90(MagBwn *self);
@@ -344,7 +344,7 @@ extern "C" int func_001233F4(MagLifeBwn *arg0, int arg1, int arg2, int arg3)
     }
     if ((arg0->m_unk00 != arg1) || (var_v0 = 0, (arg1 == 0))) {
         arg0->vfunc16(arg1, arg2, arg3);
-        Xiii_func_00125704(arg0, 0);
+        func_00125704(arg0, 0);
         var_v0 = 1;
     }
     return var_v0;
@@ -651,8 +651,8 @@ extern "C" int func_001252C4(MagLifeBwn *)
     int temp_s0;
     int var_v0;
 
-    temp_s0 = Xi_func_00103F08();
-    temp_f1 = (float) temp_s0 / (float) Xi_func_00103F38();
+    temp_s0 = func_00103F08();
+    temp_f1 = (float) temp_s0 / (float) func_00103F38();
     var_v0 = 4;
     if (!(temp_f1 <= 0.0f)) {
         var_v0 = 3;
