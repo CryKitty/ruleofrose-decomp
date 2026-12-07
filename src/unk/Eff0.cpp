@@ -815,7 +815,60 @@ extern "C" int EffBloodSpray2__vfunc_02(EffBloodSpray2 *arg0, EffBloodSpray2Arg 
     return var_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", func_0016BEDC);
+struct Spray2Angles { float a[9][2]; };
+extern Spray2Angles D_002F2020;
+extern "C" float func_0016FC20(void *);
+extern "C" void func_0016BEDC(EffBloodSpray2 *obj)
+{
+    int step = obj->m_unk2C % 7;
+    Spray2Angles angles = D_002F2020;
+    float matrix[4][4];
+    EffVec4A8 dir;
+    float *ang = angles.a[obj->m_unk2C % 9];
+    float *srcDir = (float *)obj->m_unk34;
+    EffVec4A8 tmp;
+    tmp.x = srcDir[0];
+    tmp.y = srcDir[1];
+    tmp.z = srcDir[2];
+    tmp.w = 0.0f;
+    dir = tmp;
+    func_002375D8((EffVec4 *)&dir, (EffVec4 *)&dir);
+    if (func_0016FC20(&dir) <= 0.9f) {
+        dir.x = 0.0f;
+        dir.y = -1.0f;
+        dir.z = 0.0f;
+        dir.w = 0.0f;
+    }
+    float rot = obj->m_unk38 * 25.0f;
+    float drot = rot * 0.05f;
+    float speed = rot * 0.5f;
+    float base = obj->m_unk38;
+    for (int i = 0; i < step; i++) {
+        speed *= 0.95f;
+        drot *= 1.02f;
+        base *= 0.95f;
+    }
+    int count = obj->m_unk2C;
+    EffBloodSpray2Particle *p = &obj->m_particles[count % 16];
+    p->m_alpha = 0x7F00;
+    p->m_unk30 = ((count >> 1) ^ 1) & 1;
+    p->m_age = 0;
+    p->m_fade = 0;
+    p->m_fadeAcc = (int)((float)(step * 256) / base) + 0x500;
+    p->m_pos.x = ((float *)obj->m_unk30)[0];
+    p->m_pos.y = ((float *)obj->m_unk30)[1];
+    p->m_pos.z = ((float *)obj->m_unk30)[2];
+    p->m_unk0C = 1.0f;
+    func_00237340(matrix);
+    func_00237818(matrix, matrix, ang[0]);
+    func_00237848(matrix, matrix, ang[1]);
+    func_002373A8(&p->m_vel, matrix, &dir);
+    p->m_speed = speed;
+    p->m_grav = (fabsf(p->m_vel.y * 0.1f) + 0.75f) * (obj->m_unk38 * 0.015f + 0.04f);
+    p->m_rot = rot;
+    p->m_drot = drot;
+    obj->m_unk2C++;
+}
 
 extern "C" int EffBloodSpray2__vfunc_05(EffBloodSpray2 *arg0)
 {
@@ -1196,7 +1249,6 @@ extern "C" int EffBloodStay2__vfunc_02(EffBloodStay2 *arg0, EffBloodStay2Arg *ar
 }
 
 extern "C" void func_00237408(void *, void *, void *);
-extern "C" float func_0016FC20(void *);
 extern "C" float func_00237580(void *, void *);
 extern "C" double cos(double);
 extern "C" void func_0016D3E4(EffBloodStay2 *, EffVec4 *, EffVec4 *, EffVec4 *);
