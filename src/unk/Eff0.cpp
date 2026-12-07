@@ -1373,7 +1373,15 @@ extern "C" int EffBloodStay3__vfunc_02(Eff0 *arg0, Eff0Arg *arg1)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodStay3__vfunc_05);
+extern "C" int EffBloodStay3__vfunc_05(EffBloodStay3 *self)
+{
+    for (int i = 0; i < 2; i++) {
+        if (self->m_unk24[i] > 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 extern "C" int func_0016D8E8(int arg0, int arg1)
 {
