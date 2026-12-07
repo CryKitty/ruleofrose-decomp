@@ -4560,7 +4560,39 @@ int func_00228618(I3dTextureCache *theCache)
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228650);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00228820);
+int func_00228820(I3dTextureCache *theCache)
+{
+    I3dTextureCacheNode *sentinel = &theCache->m_sentinel;
+    I3dTextureCacheNode *node = sentinel->m_links[0].m_next;
+    unsigned int address = theCache->m_unk00;
+
+    if (sentinel != node) {
+        do {
+            int flags = node->m_unk30;
+            unsigned int newAddress = address;
+            unsigned int oldAddress = node->m_unk34;
+            unsigned int size = node->m_unk38;
+            unsigned char used = (flags >> 16) & 1;
+
+            node->m_unk34 = address;
+            node->m_unk3C = oldAddress;
+            address += size;
+            if (used) {
+                theCache->m_unk68 += size;
+            } else if (!(flags & 1) && newAddress != oldAddress) {
+                theCache->m_unk6C += size;
+                node->m_unk30 |= 0x100000;
+                if (newAddress < oldAddress) {
+                    func_00227AC8(node, 5, theCache->m_sentinel.m_links[5].m_prev);
+                } else {
+                    func_00227AC8(node, 5, sentinel);
+                }
+            }
+            node = node->m_links[0].m_next;
+        } while (sentinel != node);
+    }
+    return 0;
+}
 
 I3dTextureCacheNode *func_00228920(I3dTextureCache *theCache)
 {
