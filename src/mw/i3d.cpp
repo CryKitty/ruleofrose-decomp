@@ -729,7 +729,27 @@ int func_0021ACD0(I3dRenderData *theData, unsigned int theCount, const I3dVector
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021AD88);
+int func_0021AD88(I3dRenderData *theData, unsigned int theCount, const I3dVector (*theSource)[3])
+{
+    theData->m_unk28 = theCount;
+    if (theCount != 0) {
+        I3dVector (*buffer)[3] = (I3dVector (*)[3])func_0021F280(theData->m_unk38, theCount * 3);
+        unsigned int index;
+
+        for (index = 0; index < theCount; ++index) {
+            I3dVector *target = buffer[index];
+            const I3dVector *source = theSource[index];
+
+            func_002375D8(target[0], source[0]);
+            *(u_long128 *)target[1] = *(const u_long128 *)source[1];
+            *(u_long128 *)target[2] = *(const u_long128 *)source[2];
+        }
+        theData->m_unk2C = buffer;
+    } else {
+        theData->m_unk2C = 0;
+    }
+    return 0;
+}
 
 int func_0021AE58(I3dRenderData *theData, unsigned int theCount, const void *theSource)
 {
