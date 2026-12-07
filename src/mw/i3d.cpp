@@ -6802,7 +6802,37 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EC48);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ED28);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EE08);
+void func_0022EE08(void *theRoot, I3dVector (*theOut)[3], int theFlags,
+                   float theTime, float theRate)
+{
+    const I3mRoot *root = (const I3mRoot *)theRoot;
+    unsigned short count = root->m_nodeCount;
+    I3dVector sample[3] ALIGNED(16);
+
+    if (count != 0) {
+        register I3dVector (*posture)[3] PS2_REG("$16") = theOut;
+        int remaining = count;
+        __SIZE_TYPE__ offset = 0;
+
+        do {
+            const I3mNode *node = (const I3mNode *)((const char *)root->m_nodes + offset);
+            const unsigned short *keyframe;
+            register I3dVector (*target)[3] PS2_REG("$4");
+            register I3dVector (*source)[3] PS2_REG("$5");
+            int sampled;
+
+            offset += sizeof(*node);
+            keyframe = func_00230380(node, root->m_unk24, theTime);
+            sampled = func_00230160(keyframe, &sample, theFlags, root, theTime);
+            target = posture;
+            source = posture++;
+            if (sampled != 0) {
+                func_0022F610(target, source, &sample, theRate);
+            }
+            --remaining;
+        } while (remaining != 0);
+    }
+}
 
 void func_0022EED8(void *theRoot, I3dVector (*theOut)[3], const float *theRates,
                    int theFlags, float theTime)
