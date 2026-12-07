@@ -6,6 +6,11 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern int I3rRoot__CheckIdString(I3rRoot *);
+extern int func_0021A3E8(I3rRoot *);
+extern int func_0021A558(I3rRoot *);
+extern int func_0022C328(I3rItemData *, const void *);
+extern int func_0022C478(I3rItemData *, const void *);
 extern I3dRenderNode *func_00223558(I3dRenderStage *, const I3dRenderNodeParams *);
 extern const unsigned long long D_00302858;
 extern void func_0022F8D0(I3dVector (*)[3], const unsigned short *, const I3mRoot *);
@@ -4389,7 +4394,43 @@ int I3rRoot__CheckIdString(I3rRoot *theRoot)
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", I3rRoot__CheckIdString);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022B280);
+int func_0022B280(I3rRoot *theRoot, int theMode)
+{
+    register int result PS2_REG("$13");
+    I3rItemData *data;
+
+    if (I3rRoot__CheckIdString(theRoot) != 0) {
+        result = 3;
+    } else if (theRoot->m_version != 0x100001) {
+        result = 4;
+    } else if (theRoot->m_unk0C == theMode) {
+        result = 0;
+    } else {
+        switch (theMode) {
+        case 0:
+            func_0021A558(theRoot);
+            data = &theRoot->m_itemData;
+            func_0022C328(data, data);
+            theRoot->m_unk0C = 0;
+            goto success;
+        case 1:
+            data = &theRoot->m_itemData;
+            result = func_0022C478(data, data);
+            if (result != 0) {
+                break;
+            }
+            theRoot->m_unk0C = theMode;
+            func_0021A3E8(theRoot);
+            result = 0;
+            break;
+        default:
+        success:
+            result = 0;
+            break;
+        }
+    }
+    return result;
+}
 
 int func_0022B330(I3rRoot *theRoot)
 {

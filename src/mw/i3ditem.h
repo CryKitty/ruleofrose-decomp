@@ -146,11 +146,17 @@ typedef struct I3rRootInfo {
 
 typedef struct tag_I3rRoot_s {
     char m_idString[8];
-    unsigned char m_pad08[8];
-    I3rRootInfo *m_unk10;
-    unsigned char m_pad14[3];
-    unsigned char m_unk17;
-    I3rItemData *m_unk18;
+    unsigned int m_version;
+    int m_unk0C;
+    union {
+        struct {
+            I3rRootInfo *m_unk10;
+            unsigned char m_pad14[3];
+            unsigned char m_unk17;
+            I3rItemData *m_unk18;
+        };
+        I3rItemData m_itemData;
+    };
 } I3rRoot;
 
 typedef struct I3mNode {
