@@ -707,7 +707,78 @@ extern "C" int EffBloodSpray1__vfunc_05(EffBloodSpray1 *arg0)
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodSpray1__vfunc_08);
+struct Spray08Entry { int index; float distance; };
+extern EffVec4A8 D_002F1FF0;
+extern EffVec4A8 D_002F2000;
+extern EffVec4A8 D_002F2010;
+extern "C" void func_0016FF78(void *, void *, void *, float);
+extern "C" int EffBloodSpray1__vfunc_08(EffBloodSpray1 *obj, EffRenderParam *render, int state, int packet)
+{
+    Spray08Entry entries[9];
+    Spray08Entry tmp;
+    EffMat4 matrix;
+    EffVec4A8 scale;
+    EffVec4A8 color;
+    EffVec4A8 uv;
+    DogEntityEx *camera = &D_00298E08->m_soundTransform;
+    EffBloodSpray1Particle *part = obj->m_particles;
+    int count = 0;
+    int i;
+    Spray08Entry *out = entries;
+    for (i = 0; i < 9; i++, part++) {
+        if (part->m_alpha >= 256) {
+            out->index = i;
+            count++;
+            out->distance = func_0016FF18(camera, part);
+            out++;
+        }
+    }
+    if (count <= 0) {
+        return packet;
+    }
+    out = entries;
+    int best;
+    int j;
+    for (i = 0; i < count - 1; i++, out++) {
+        best = i;
+        for (j = i + 1; j < count; j++) {
+            if (entries[j].distance > entries[best].distance) {
+                best = j;
+            }
+        }
+        if (best != i) {
+            tmp = *out;
+            *out = entries[best];
+            entries[best] = tmp;
+        }
+    }
+    camera->transform();
+    best = -1;
+    scale = D_002F1FF0;
+    color = D_002F2000;
+    packet = func_0021B550(func_0021B5A0(packet, render->m_unk08), 0x42, 0x44);
+    int tex = render->m_unk08;
+    uv = D_002F2010;
+    packet = func_0021E488(func_0021E5A0(packet, tex, 1), &uv);
+    func_0016AF20(&color.x);
+    func_0016AE00((EffVec3 *)&color, obj->m_zDepth);
+    out = entries;
+    for (i = 0; i < count; i++, out++) {
+        part = &obj->m_particles[out->index];
+        color.w = (float)part->m_alpha / 32768.0f;
+        matrix = *(EffMat4 *)camera->m_unk00;
+        func_0016FF78(matrix.m[3], part, matrix.m[3], 20.0f);
+        scale.x = scale.y = part->m_rot;
+        func_00237A40(&matrix, &matrix, &scale);
+        j = (out->index >= 5) ? 1 : 0;
+        if (j != best) {
+            packet = func_0021B4F8(packet, func_0021B260(state, j));
+            best = j;
+        }
+        packet = func_0021E690(func_0021E428(packet, &matrix), matrix.m[3], &color);
+    }
+    return func_0021E688(packet);
+}
 
 extern "C" void updateZDepth__14EffBloodSpray1(EffBloodSpray1 *arg0)
 {
@@ -796,10 +867,6 @@ extern "C" int EffBloodSpray2__vfunc_05(EffBloodSpray2 *arg0)
     return 1;
 }
 
-struct Spray08Entry { int index; float distance; };
-extern EffVec4A8 D_002F1FF0;
-extern EffVec4A8 D_002F2000;
-extern EffVec4A8 D_002F2010;
 extern "C" int EffBloodSpray2__vfunc_08(EffBloodSpray2 *obj, EffRenderParam *render, int state, int packet)
 {
     Spray08Entry entries[17];
