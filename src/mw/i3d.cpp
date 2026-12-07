@@ -2052,7 +2052,34 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220B58);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220CF8);
 
+// NON_MATCHING: 7/50 differ, 1 reloc differs, 6 edits
+#ifdef NON_MATCHING
+unsigned long long *func_00220FB0(unsigned long long *thePacket, const I3dVector theValue,
+                                  unsigned char theFlag, unsigned int theMode)
+{
+    unsigned int *words = (unsigned int *)func_0021B490(thePacket, 4, 0x10, 0,
+                                                        0x01000101, 0x6C038000);
+
+    words[0] = 0x190;
+    words[1] = 0x3F4;
+    words[2] = 0x3F2;
+    func_00236980((float *)&words[4], theValue);
+    words[11] = theMode;
+    words[8] = 0;
+    words[9] = theFlag ? 0x8000 : 0;
+    words[10] = 0;
+    words[14] = 0;
+    words[12] = 0x60028003;
+    words[15] = 0x14000001;
+    words[13] = 0x15;
+    {
+        register unsigned int *next PS2_REG("$16") = words + 16;
+        return (unsigned long long *)next;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00220FB0);
+#endif
 
 unsigned long long *func_00221080(unsigned long long *thePacket, const signed char *theIndices,
                                   const unsigned int *theAddresses, const unsigned int *theIndexedAddresses,
