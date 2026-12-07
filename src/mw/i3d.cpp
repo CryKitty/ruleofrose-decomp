@@ -3422,7 +3422,37 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00225FD8);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226060);
 
+// NON_MATCHING: 45/47 differ, 38 edits
+#ifdef NON_MATCHING
+unsigned long long *func_002261B8(const I3dDmaBuffer *theBuffer, unsigned long long *thePacket,
+                                  unsigned int theDestination, unsigned char theFlag)
+{
+    unsigned int address = theBuffer->m_unk00;
+
+    if (address != 0) {
+        switch (theBuffer->m_unk0C) {
+        case 1:
+            thePacket[0] = ((unsigned long long)(int)((address << 4) >> 4) << 32)
+                           | 0x30000000 | (unsigned short)theBuffer->m_unk04;
+            thePacket[1] = 0x01000101;
+            return thePacket + 2;
+        case 0: {
+            unsigned int count = (unsigned short)theBuffer->m_unk04;
+            unsigned int format = theFlag ? 0x6C008000 : 0x6C000000;
+            unsigned int unpack = theDestination | (theBuffer->m_unk04 << 16) | format;
+
+            thePacket[0] = ((unsigned long long)(int)((address << 4) >> 4) << 32)
+                           | 0x30000000 | count;
+            thePacket[1] = ((unsigned long long)(int)unpack << 32) | 0x01000101;
+            return thePacket + 2;
+        }
+        }
+    }
+    return thePacket;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002261B8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00226278);
 
