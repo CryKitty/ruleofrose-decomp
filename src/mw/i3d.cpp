@@ -6,6 +6,8 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_0022E840(I3dVector (*)[3], const I3mRoot *, const I3mNode *,
+                         const I3mRoot *, const I3mNode *, int, float, float, float);
 extern const I3dMatrix *func_00237168(void);
 extern unsigned long long *func_0021E1D8(unsigned long long *, I3dRenderStage *,
                                          const I3dMatrix *, int, const I3dVector,
@@ -6642,7 +6644,29 @@ void func_0022EA08(void *theRoot, I3dVector (*theOut)[3], const float *theTimes,
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EAB0);
+void func_0022EAB0(void *theFirst, I3dVector (*theOut)[3], void *theSecond, int theFlags,
+                   float theTimeA, float theTimeB, float theRate)
+{
+    const I3mRoot *first = (const I3mRoot *)theFirst;
+    const I3mRoot *second = (const I3mRoot *)theSecond;
+    unsigned short count = first->m_nodeCount;
+
+    if (count != 0) {
+        I3dVector (*posture)[3] = theOut;
+        int remaining = count;
+        __SIZE_TYPE__ offset = 0;
+
+        do {
+            const I3mNode *nodeA = (const I3mNode *)((const char *)first->m_nodes + offset);
+            const I3mNode *nodeB = (const I3mNode *)((const char *)second->m_nodes + offset);
+
+            offset += sizeof(*nodeA);
+            func_0022E840(posture, first, nodeA, second, nodeB, theFlags, theTimeA, theTimeB, theRate);
+            --remaining;
+            ++posture;
+        } while (remaining != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EB78);
 
