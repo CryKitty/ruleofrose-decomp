@@ -6,6 +6,9 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const int D_00302A68[16];
+extern const unsigned char D_00302AA8[16];
+extern const float D_00302AB8[5];
 extern void func_00236AF0(I3dVector, const I3dVector, const I3dVector);
 extern void func_00236B38(I3dVector, const I3dVector);
 extern const unsigned long long D_00302860;
@@ -1868,7 +1871,49 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302AA8);
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302AB8);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E8F8);
+unsigned long long *func_0021E8F8(unsigned long long *thePacket, I3dRenderStage *theStage, const I3dMatrix theMatrix, const I3dVector theCenter, const I3dVector theHalfExtents, const I3dVector theColor)
+{
+    I3dVector points[24] ALIGNED(16);
+    int i = 0;
+    I3dVector *point = points;
+    float halfX = theHalfExtents[0];
+    float centerX = theCenter[0];
+    float halfY = theHalfExtents[1];
+    float halfZ = theHalfExtents[2];
+    float centerY = theCenter[1];
+    float centerZ = theCenter[2];
+
+    do {
+        point[16][3] = 1.0f;
+
+        float x = halfX * D_00302AB8[i & 1];
+        float y = halfY * D_00302AB8[i & 2];
+        float z = halfZ * D_00302AB8[i & 4];
+
+        point[16][0] = x + centerX;
+        point[16][1] = y + centerY;
+        point[16][2] = z + centerZ;
+        ++point;
+    } while (++i < 8);
+
+    {
+        register I3dVector *corners PS2_REG("$10") = points + 16;
+        const int *index = D_00302A68;
+        register I3dVector *vertex PS2_REG("$13") = points;
+        register int remaining PS2_REG("$11") = 15;
+
+        do {
+            register int cornerIndex PS2_REG("$14") = *index++;
+
+            --remaining;
+            register const u_long128 *source PS2_REG("$14") = (const u_long128 *)corners + cornerIndex;
+            *(u_long128 *)vertex = *source;
+            ++vertex;
+        } while (remaining >= 0);
+    }
+
+    return func_0021E1D8(thePacket, theStage, (const I3dMatrix *)theMatrix, 16, theColor, (const I3dVector *)points, D_00302AA8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E9F8);
 
