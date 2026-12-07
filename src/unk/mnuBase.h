@@ -89,6 +89,16 @@ struct MnuMapEntry {
     int m_unk1C;                // +0x1C
 }; // size 0x20
 
+struct MnuQuad {
+    float m_x;                  // +0x00
+    float m_y;                  // +0x04
+    float m_w;                  // +0x08
+    float m_h;                  // +0x0C
+    float m_uv[4];              // +0x10
+    float m_color[4];           // +0x20
+    float m_rot;                // +0x30
+}; // size 0x34
+
 struct MnuBase {
     int m_type;                         // +0x000
     int m_flags;                        // +0x004
@@ -185,6 +195,7 @@ typedef char MnuTexSlot_size_check[sizeof(MnuTexSlot) == 0x10 ? 1 : -1];
 typedef char MnuBookPage_size_check[sizeof(MnuBookPage) == 0x20 ? 1 : -1];
 typedef char MnuPBookInfo_size_check[sizeof(MnuPBookInfo) == 0x30 ? 1 : -1];
 typedef char MnuMapEntry_size_check[sizeof(MnuMapEntry) == 0x20 ? 1 : -1];
+typedef char MnuQuad_size_check[sizeof(MnuQuad) == 0x34 ? 1 : -1];
 typedef char MnuBase_size_check[sizeof(MnuBase) == 0x110 ? 1 : -1];
 typedef char MnuPBook_size_check[sizeof(MnuPBook) == 0x8BC ? 1 : -1];
 typedef char MnuMap_size_check[sizeof(MnuMap) == 0x8E0 ? 1 : -1];

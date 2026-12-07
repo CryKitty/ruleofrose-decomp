@@ -24,6 +24,17 @@ struct S2dMesBuf : public S2dMes {
 };
 STATIC_ASSERT(sizeof(S2dMesBuf) == 0xB50, S2dMesBuf_size);
 
+struct UtlVector {
+    float x, y, z, w;
+} __attribute__((aligned(16)));
+
+void vecRotateZ(UtlVector *theOut, const UtlVector *theIn, float theAngle);
+float vecLength3(const float *v);
+extern "C" void func_001937C0(MnuBase *arg0, float *arg1, float *arg2);
+extern "C" int func_0021E488(int, const float *);
+extern "C" int func_0021E428(int, float (*)[4]);
+extern "C" int func_0021E690(int, const float *, const float *);
+
 int i3dCallLocked(void *, void *, void *, void *, void *);
 extern "C" void func_0019368C(MnuBase *, int, float (*)[4], int, int, int);
 extern "C" void func_002378B0(float (*)[4], float (*)[4], const float *);
@@ -1108,7 +1119,67 @@ extern "C" void func_00193210(MnuBase *arg0, int arg1)
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/unk/mnuBase", func_00193258);
+extern "C" void func_00193258(MnuBase *arg0, float x, float y, const MnuQuad *arg1)
+{
+    float mat[4][4];
+    UtlVector vec;
+    memset(&vec, 0, sizeof(vec));
+    UtlVector scale = { 1.0f, 1.0f, 1.0f, 0.0f };
+    UtlVector pos;
+    UtlVector v1;
+    UtlVector v2;
+
+    func_00237340(mat);
+
+    if (arg1->m_rot == 0.0f) {
+        mat[3][0] = arg0->m_projW * (((x - arg1->m_x) + (arg1->m_w * 0.5f)) - 256.0f) / 512.0f;
+        mat[3][1] = (arg0->m_projH * (((y - arg1->m_y) + (arg1->m_h * 0.5f)) - 224.0f)) / 448.0f;
+        func_002377D0(mat, mat, arg0->m_camMat);
+        vec.x = arg0->m_projW * arg1->m_w / 512.0f;
+        vec.y = (arg0->m_projH * arg1->m_h) / 448.0f;
+        vec.z = 1.0f;
+        func_00237A78(mat, mat, &vec.x);
+        arg0->m_unkB0 = func_0021E488(arg0->m_unkB0, arg1->m_uv);
+        arg0->m_unkB0 = func_0021E428(arg0->m_unkB0, mat);
+        arg0->m_unkB0 = func_0021E690(arg0->m_unkB0, mat[3], arg1->m_color);
+    } else {
+        vec.x = arg1->m_w;
+        vec.y = 0.0f;
+        vecRotateZ(&vec, &vec, arg1->m_rot);
+        v1.x = arg0->m_projW * vec.x / 512.0f;
+        v1.y = (arg0->m_projH * vec.y) / 448.0f;
+
+        vec.x = 0.0f;
+        vec.y = arg1->m_h;
+        vecRotateZ(&vec, &vec, arg1->m_rot);
+        v2.x = arg0->m_projW * vec.x / 512.0f;
+        v2.y = (arg0->m_projH * vec.y) / 448.0f;
+
+        vec.x = arg1->m_w * 0.5f - arg1->m_x;
+        vec.y = arg1->m_h * 0.5f - arg1->m_y;
+        vecRotateZ(&vec, &vec, arg1->m_rot);
+
+        pos.x = x + vec.x;
+        pos.y = y + vec.y;
+        func_001937C0(arg0, &pos.x, &pos.x);
+
+        func_00237848(mat, mat, arg1->m_rot);
+        mat[3][0] = pos.x;
+        mat[3][1] = pos.y;
+        func_002377D0(mat, mat, arg0->m_camMat);
+
+        vec.x = v1.x;
+        vec.y = v1.y;
+        scale.x = vecLength3(&vec.x);
+        vec.x = v2.x;
+        vec.y = v2.y;
+        scale.y = vecLength3(&vec.x);
+        func_00237A78(mat, mat, &scale.x);
+        arg0->m_unkB0 = func_0021E488(arg0->m_unkB0, arg1->m_uv);
+        arg0->m_unkB0 = func_0021E428(arg0->m_unkB0, mat);
+        arg0->m_unkB0 = func_0021E690(arg0->m_unkB0, mat[3], arg1->m_color);
+    }
+}
 
 extern "C" void func_001935C4(MnuBase *arg0, int arg1, const float *arg2, const float *arg3, const float *arg4, int arg5, int arg6, int arg7)
 {
@@ -1209,7 +1280,5 @@ extern "C" void mnuBase__vfunc_11(MnuBase *arg0)
     }
 }
 
-
-INCLUDE_RODATA("asm/nonmatchings/unk/mnuBase", D_002F7D10);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/mnuBase", D_002F7D20);
