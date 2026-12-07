@@ -19,11 +19,25 @@ struct EventEntry64 {
 };
 STATIC_ASSERT(sizeof(EventEntry64) == 0x40, EventEntry64_size);
 
+struct DbgBinHeader {
+    int m_unk00;
+    int m_unk04;
+    int m_count;
+    unsigned char m_unk0C[0x34];
+};
+STATIC_ASSERT(sizeof(DbgBinHeader) == 0x40, DbgBinHeader_size);
+
+struct DbgBinEntry {
+    char m_name[0x3C];
+    int m_id;
+};
+STATIC_ASSERT(sizeof(DbgBinEntry) == 0x40, DbgBinEntry_size);
+
 struct EventTestTask {
     void *m_vtable;                     // +0x00: _vt$13EventTestTask
     int m_unk04;                        // +0x04
-    int m_unk08;                        // +0x08
-    int m_unk0C;                        // +0x0C
+    DbgBinHeader *m_unk08;              // +0x08
+    DbgBinEntry *m_unk0C;               // +0x0C
     int m_unk10;                        // +0x10
     int m_unk14;                        // +0x14
     int m_unk18;                        // +0x18

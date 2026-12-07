@@ -326,9 +326,278 @@ INCLUDE_RODATA("asm/nonmatchings/unk/EventTestTask", D_00301C08);
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EventTestTask", D_00301C10);
 
-INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_00217260);
+// NON_MATCHING: 20/611 differ, 23 edits
+#ifdef NON_MATCHING
+extern void *nagaLoadFile(const char *theName);
+extern void heapFree(void *);
+extern "C" void func_001357B0(MagScene *, int, int);
+extern "C" int func_001D1720(GamMan *, unsigned int, int);
+extern "C" void func_001C6CCC(GamMan *, int, void *);
+extern "C" void func_001D1410(GamMan *, unsigned int, int);
+extern "C" void func_001D10D0(GamMan *, unsigned int, int);
+extern "C" int func_001C9C1C(GamMan *, unsigned int, int);
+extern "C" void func_001CD044(GamMan *, int, int, int, int, int);
+extern "C" int func_001C8A28(GamMan *, int, int);
+extern "C" int func_001C7E40(GamMan *, int, int);
+extern "C" void func_001C82F8(GamMan *, unsigned short, int);
+extern "C" void func_001C6A40(GamMan *, unsigned int);
+extern "C" void func_00217BEC(EventTestTask *self, int arg1);
+extern "C" void func_00217CAC(EventTestTask *self, int arg1, int arg2, int arg3);
+extern "C" int func_00217DA4(EventTestTask *self, int arg1, int arg2);
+extern int D_007A3210;
+extern int D_002DB2B4;
+extern int D_002DB2F8[];
+extern int D_006FE038;
+extern "C" void func_00217260(EventTestTask *self)
+{
+    MagSystem *sys = &D_006E9840;
+    BedPad *pad1 = &sys->m_pad[1];
 
-extern "C" void func_00217BEC(EventTestTask *self)
+    switch (self->m_unk10) {
+    case 0:
+        func_00217DA4(self, 8, 10);
+        func_00217BEC(self, 0x50);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            char buf[0x40];
+            switch (self->m_unk14) {
+            case 0: {
+                func_00279C98(buf, "data/seq/w%03d/DBGFLAG.BIN", D_007A3210);
+                DbgBinHeader *hdr = (DbgBinHeader *)nagaLoadFile(buf);
+                self->m_unk08 = hdr;
+                self->m_unk0C = (DbgBinEntry *)(hdr + 1);
+                if (hdr->m_count != 0) {
+                    self->m_unk14 = 0;
+                    self->m_unk10 = 1;
+                }
+                break;
+            }
+            case 1: {
+                func_00279C98(buf, "data/seq/w%03d/DBGSTEP.BIN", D_007A3210);
+                DbgBinHeader *hdr = (DbgBinHeader *)nagaLoadFile(buf);
+                self->m_unk08 = hdr;
+                self->m_unk0C = (DbgBinEntry *)(hdr + 1);
+                if (hdr->m_count != 0) {
+                    self->m_unk14 = 0;
+                    self->m_unk10 = 2;
+                }
+                break;
+            }
+            case 2: {
+                func_00279C98(buf, "data/seq/DBGITEM.BIN");
+                DbgBinHeader *hdr = (DbgBinHeader *)nagaLoadFile(buf);
+                self->m_unk08 = hdr;
+                self->m_unk0C = (DbgBinEntry *)(hdr + 1);
+                if (hdr->m_count != 0) {
+                    self->m_unk14 = 0;
+                    self->m_unk10 = 5;
+                }
+                break;
+            }
+            case 3:
+                self->m_unk14 = 0;
+                self->m_unk10 = 6;
+                break;
+            case 4:
+                self->m_unk14 = 0;
+                self->m_unk10 = 4;
+                break;
+            case 5: {
+                func_00279C98(buf, "data/seq/w%03d/DBGAREA.BIN", D_007A3210);
+                DbgBinHeader *hdr = (DbgBinHeader *)nagaLoadFile(buf);
+                self->m_unk08 = hdr;
+                self->m_unk0C = (DbgBinEntry *)(hdr + 1);
+                if (hdr->m_count != 0) {
+                    self->m_unk14 = 0;
+                    self->m_unk10 = 3;
+                }
+                break;
+            }
+            case 6: {
+                MagSystem *sys2 = &D_006E9840;
+                func_001357B0(&sys2->m_scene, 0x10003, 0);
+                D_002DB2A4 = 0;
+                break;
+            }
+            case 7:
+                self->m_unk10 = 7;
+                break;
+            }
+        }
+        break;
+    case 1: {
+        func_00217DA4(self, self->m_unk08->m_count, 0x11);
+        for (int i = 0; (i + self->m_unk18) < self->m_unk08->m_count && i < 0x11; i++) {
+            char buf[0x40];
+            func_00279C98(buf, "%05d", self->m_unk0C[i + self->m_unk18].m_id);
+        }
+        func_00217BEC(self, 0x3C);
+        func_00217CAC(self, self->m_unk18, 0x11, self->m_unk08->m_count);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            unsigned int id = self->m_unk0C[self->m_unk14].m_id;
+            unsigned int *p = &D_007B2060->m_words[id >> 5];
+            unsigned int mask = 1U << (id & 0x1F);
+            *p = ((*p & mask) == 0) ? (*p | mask) : (*p & ~mask);
+        }
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk10 = 0;
+            self->m_unk14 = 0;
+            self->m_unk18 = 0;
+            heapFree(self->m_unk08);
+            self->m_unk08 = 0;
+        }
+        break;
+    }
+    case 2: {
+        func_00217DA4(self, self->m_unk08->m_count, 0x11);
+        for (int i = 0; (i + self->m_unk18) < self->m_unk08->m_count && i < 0x11; i++) {
+            char buf[0x40];
+            func_00279C98(buf, "%05d", self->m_unk0C[i + self->m_unk18].m_id);
+        }
+        func_00217BEC(self, 0x3C);
+        func_00217CAC(self, self->m_unk18, 0x11, self->m_unk08->m_count);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            char buf[0x40];
+            *(int *)(D_007B205C->m_unk58 + 0x44) = self->m_unk0C[self->m_unk14].m_id;
+            func_00279C98(buf, "[Set Step] %s", self->m_unk0C[self->m_unk14].m_name);
+        }
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk10 = 0;
+            self->m_unk14 = 1;
+            self->m_unk18 = 0;
+            heapFree(self->m_unk08);
+            self->m_unk08 = 0;
+        }
+        break;
+    }
+    case 6: {
+        int pcFlg = D_007812C0.getPCPtr() ? D_007812C0.getPCPtr()->checkFlg(0x400) : 0;
+        int dogFlg = func_001D1720(&D_007812C0, D_007812C0.getDogPtr() ? D_007812C0.getDogPtr()->getOID() : 0, 0x400);
+        int *sp40;
+        func_001C6CCC(&D_007812C0, 0x15, &sp40);
+        func_00217DA4(self, 5, 0x11);
+        func_00217BEC(self, 0x3C);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            switch (self->m_unk14) {
+            case 0:
+                if (pcFlg != 0) {
+                    if (D_007812C0.getPCPtr() != 0) {
+                        D_007812C0.getPCPtr()->unsetFlg(0x400);
+                    }
+                } else {
+                    if (D_007812C0.getPCPtr() != 0) {
+                        D_007812C0.getPCPtr()->setFlg(0x400);
+                    }
+                }
+                break;
+            case 1:
+                if (dogFlg != 0) {
+                    func_001D1410(&D_007812C0, D_007812C0.getDogPtr() ? D_007812C0.getDogPtr()->getOID() : 0, 0x400);
+                } else {
+                    func_001D10D0(&D_007812C0, D_007812C0.getDogPtr() ? D_007812C0.getDogPtr()->getOID() : 0, 0x400);
+                }
+                break;
+            case 2:
+                D_002DB2B4 = 1 - D_002DB2B4;
+                D_006FE038 = (D_002DB2B4 == 0);
+                break;
+            case 3:
+                D_002DB2B8 = 1 - D_002DB2B8;
+                break;
+            case 4:
+                if (sp40[1] != 0) {
+                    func_001C9C1C(&D_007812C0, 7, 0);
+                } else {
+                    func_001C9C1C(&D_007812C0, 7, 1);
+                }
+                break;
+            }
+        } else if ((padRepeatU(pad1) >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk10 = 0;
+            self->m_unk14 = 3;
+            self->m_unk18 = 0;
+            self->m_unk08 = 0;
+        }
+        break;
+    }
+    case 4:
+        func_00217DA4(self, 0xD, 0x11);
+        func_00217BEC(self, 0x3C);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            func_001CD044(&D_007812C0, 1, -1, -1, D_002DB2F8[self->m_unk14], (int)0xCCCCCCCC);
+            D_002DB2A4 = 0;
+        } else if ((padRepeatU(pad1) >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk10 = 0;
+            self->m_unk14 = 4;
+            self->m_unk18 = 0;
+            self->m_unk08 = 0;
+        }
+        break;
+    case 5: {
+        func_00217DA4(self, self->m_unk08->m_count, 0x11);
+        for (int i = 0; (i + self->m_unk18) < self->m_unk08->m_count && i < 0x11; i++) {
+            char buf[0x40];
+            func_001C8A28(&D_007812C0, (unsigned short)self->m_unk0C[i + self->m_unk18].m_id, 0);
+            func_00279C98(buf, "%05d", self->m_unk0C[i + self->m_unk18].m_id);
+        }
+        func_00217BEC(self, 0x3C);
+        func_00217CAC(self, self->m_unk18, 0x11, self->m_unk08->m_count);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            unsigned short itemId = (unsigned short)self->m_unk0C[self->m_unk14].m_id;
+            if (func_001C8A28(&D_007812C0, itemId, 0) == 0) {
+                func_001C7E40(&D_007812C0, itemId, 0);
+            } else {
+                func_001C82F8(&D_007812C0, itemId, 0);
+            }
+        }
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk10 = 0;
+            self->m_unk14 = 2;
+            self->m_unk18 = 0;
+            heapFree(self->m_unk08);
+            self->m_unk08 = 0;
+        }
+        break;
+    }
+    case 3: {
+        func_00217DA4(self, self->m_unk08->m_count, 0x11);
+        for (int i = 0; (i + self->m_unk18) < self->m_unk08->m_count && i < 0x11; i++) {
+            char buf[0x40];
+            func_00279C98(buf, "%05d", self->m_unk0C[i + self->m_unk18].m_id);
+        }
+        func_00217BEC(self, 0x3C);
+        func_00217CAC(self, self->m_unk18, 0x11, self->m_unk08->m_count);
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            float pos[4] __attribute__((aligned(16)));
+            memset(pos, 0, sizeof(pos));
+            func_001C6A40(&D_007812C0, 0x20);
+            {
+                register u_long128 v PS2_REG("$6") = *(u_long128 *)pos;
+                *(u_long128 *)D_007812C0.m_pcPosAMJ = v;
+            }
+            func_001CD044(&D_007812C0, 2, self->m_unk0C[self->m_unk14].m_id, 0, -1, (int)0xCCCCCCCD);
+            D_002DB2A4 = 0;
+        }
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CIRCLE) & 1) {
+            self->m_unk10 = 0;
+            self->m_unk14 = 5;
+            self->m_unk18 = 0;
+            heapFree(self->m_unk08);
+            self->m_unk08 = 0;
+        }
+        break;
+    }
+    case 7:
+        if ((padRepeatU(pad1) >> BEDPAD_BIT_CROSS) & 1) {
+            self->m_unk10 = 0;
+        }
+        break;
+    }
+}
+#else
+INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_00217260);
+#endif
+
+extern "C" void func_00217BEC(EventTestTask *self, int arg1)
 {
     float angle = 0.25f * (float)self->m_unk04;
 
@@ -341,7 +610,7 @@ extern "C" void func_00217BEC(EventTestTask *self)
     sinf(angle);
 }
 
-extern "C" void func_00217CAC(void) {
+extern "C" void func_00217CAC(EventTestTask *self, int arg1, int arg2, int arg3) {
 }
 
 extern "C" int func_00217CB4(EventTestTask *self)
