@@ -1,10 +1,8 @@
 #include "include_asm.h"
-#include "mag/magscene.h"
-#include "dog/dogcamera.h"
+#include "mag/magscenecamera.h"
 #include "sdk/math.h"
 extern const char D_002EE5D0[];
-#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
-// Translated mechanically from m2c drafts: only what matches byte for byte.
+extern const char D_002EE5E8[];
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE5D0);
 
@@ -12,25 +10,6 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE5E8);
 
 // NON_MATCHING: 29/177 differ, 29 edits
 #ifdef NON_MATCHING
-struct MagCamPathData {
-    unsigned char m_pos_num;        // +0x00
-    signed char m_unk01;            // +0x01
-    signed char m_unk02;            // +0x02
-    unsigned char m_unk03;          // +0x03
-    unsigned char m_unk04[0x1C];
-    int m_unk20;                    // +0x20
-    int m_unk24;                    // +0x24
-    float m_unk28;                  // +0x28
-    float m_unk2C;                  // +0x2C
-    DogVector m_pos[1];             // +0x30
-};
-struct MagCamWork {
-    DogVector m_pos;                // +0x00
-    DogVector m_dir;                // +0x10
-    float m_distance;               // +0x20
-};
-void vecLerp(float *theOut, const float *a, const float *b, float t);
-extern const char D_002EE5E8[];
 extern "C" void func_0013C664(MagScene *self, MagCamWork &theWork, MagCamPathData *ppath)
 {
     int numpos = ppath->m_pos_num;
@@ -125,9 +104,6 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE778);
 
 // NON_MATCHING: 8/164 differ, 11 edits
 #ifdef NON_MATCHING
-extern "C" int func_0013DFE0(MagScene *, MagCamPathData *, const DogVector *, float);
-extern "C" float func_0013D8F8(MagScene *, MagCamPathData *, const DogVector *, int);
-extern "C" void func_0013E190(MagScene *, const DogVector *, int, int, float);
 extern "C" void func_0013D240(MagScene *self, float fparg0)
 {
     if ((unsigned int)(self->m_unk2AD50 - 3) < 2U && self->m_unk2AD58 >= 0) {
@@ -171,12 +147,10 @@ extern "C" void func_0013D240(MagScene *self, float fparg0)
 INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013D240);
 #endif
 
-extern "C" float func_0013D4D0(int arg0)
+extern "C" float func_0013D4D0(MagScene *arg0)
 {
-    int temp_v0;
-
-    temp_v0 = *(int *)((M2C_FIELD(arg0, int *, 0x2AD64) * 4) + M2C_FIELD(((M2C_FIELD(arg0, int *, 0x2AD68) * 0x520) + arg0), int *, 0x29A3C));
-    return (float) M2C_FIELD(temp_v0, int *, 0x20) + M2C_FIELD(temp_v0, float *, 0x28);
+    MagUnk29890Sub *p = (*(MagUnk29890 (*)[3])&arg0->m_unk29890)[arg0->m_unk2AD68].m_unk1AC[arg0->m_unk2AD64];
+    return (float)p->m_unk20 + p->m_unk28;
 }
 
 extern "C" void func_0013D52C(MagScene *arg0, float fparg0)
@@ -187,20 +161,18 @@ extern "C" void func_0013D52C(MagScene *arg0, float fparg0)
     p->m_unk20 = (int)ipart;
 }
 
-extern "C" int func_0013D5AC__8MagScenePi(int arg0, int arg1)
+extern "C" int func_0013D5AC__8MagScenePi(MagScene *arg0, int *arg1)
 {
     if (arg1 != 0) {
-        (*(int *)(int *)((char *)(arg1) + 0x0)) = (int) (*(int *)(int *)((char *)(arg0) + 0x2AD50));
-        (*(int *)(int *)((char *)(arg1) + 0x4)) = (int) (*(int *)(int *)((char *)(arg0) + 0x2AD58));
+        arg1[0] = arg0->m_unk2AD50;
+        arg1[1] = arg0->m_unk2AD58;
     }
-    return (*(int *)(int *)((char *)(arg0) + 0x2AD50));
+    return arg0->m_unk2AD50;
 }
 
 
 // NON_MATCHING: 52/197 differ, 63 edits
 #ifdef NON_MATCHING
-extern "C" void func_0013C664(MagScene *self, MagCamWork &theWork, MagCamPathData *ppath);
-float vecDot(float *a, float *b);
 extern "C" void func_0013D5E4(MagScene *self)
 {
     if ((unsigned int)(self->m_unk2AD50 - 3) < 2U && self->m_unk2AD58 >= 0) {
@@ -269,7 +241,6 @@ INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013D8F8);
 
 // NON_MATCHING: 73/105 differ, 1 reloc differs (size 0x1A4, game 0x1B0), 44 edits
 #ifdef NON_MATCHING
-float vecLength(float *v);
 extern "C" int func_0013DFE0(MagScene *arg0, MagCamPathData *arg1, const DogVector *arg2, float fparg0)
 {
     int n = arg1->m_pos_num;

@@ -1,0 +1,51 @@
+#ifndef MAG_MAGSCENECAMERA_H
+#define MAG_MAGSCENECAMERA_H
+
+#include "mag/magscene.h"
+#include "dog/dogcamera.h"
+
+struct MagCamPathData {
+    unsigned char m_pos_num;        // +0x00
+    signed char m_unk01;            // +0x01
+    signed char m_unk02;            // +0x02
+    unsigned char m_unk03;          // +0x03
+    unsigned char m_unk04[0x1C];    // +0x04..+0x1F
+    int m_unk20;                    // +0x20
+    int m_unk24;                    // +0x24
+    float m_unk28;                  // +0x28
+    float m_unk2C;                  // +0x2C
+    DogVector m_pos[1];             // +0x30
+};
+STATIC_ASSERT(sizeof(MagCamPathData) == 0x40, MagCamPathData_size);
+
+struct MagCamWork {
+    DogVector m_pos;                // +0x00
+    DogVector m_dir;                // +0x10
+    float m_distance;               // +0x20
+    unsigned char m_pad24[0x0C];    // +0x24..+0x2F
+};
+STATIC_ASSERT(sizeof(MagCamWork) == 0x30, MagCamWork_size);
+
+void vecLerp(float *theOut, const float *a, const float *b, float t);
+float vecDot(float *a, float *b);
+float vecLength(float *v);
+
+extern "C" {
+
+void func_0013C664(MagScene *, MagCamWork &, MagCamPathData *);
+void func_0013C928(void);
+void func_0013C930(MagScene *);
+void func_0013CA10(MagScene *);
+void func_0013CAF0__8MagSceneii(MagScene *, int, int);
+void func_0013D240(MagScene *, float);
+float func_0013D4D0(MagScene *);
+void func_0013D52C(MagScene *, float);
+int func_0013D5AC__8MagScenePi(MagScene *, int *);
+void func_0013D5E4(MagScene *);
+float func_0013D8F8(MagScene *, MagCamPathData *, const DogVector *, int);
+int func_0013DFE0(MagScene *, MagCamPathData *, const DogVector *, float);
+void func_0013E190(MagScene *, const DogVector *, int, int, float);
+
+}
+
+#endif // MAG_MAGSCENECAMERA_H
