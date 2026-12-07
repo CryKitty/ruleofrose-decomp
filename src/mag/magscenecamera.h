@@ -44,7 +44,7 @@ int func_0013D5AC__8MagScenePi(MagScene *, int *);
 void func_0013D5E4(MagScene *);
 float func_0013D8F8(MagScene *, MagCamPathData *, const DogVector *, int);
 int func_0013DFE0(MagScene *, MagCamPathData *, const DogVector *, float);
-void func_0013E190(MagScene *, const DogVector *, int, int, float);
+void func_0013E190(MagScene *, const DogVector *, int, float, int);
 
 }
 

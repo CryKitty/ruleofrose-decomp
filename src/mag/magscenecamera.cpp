@@ -1,6 +1,15 @@
 #include "include_asm.h"
 #include "mag/magscenecamera.h"
 #include "sdk/math.h"
+extern const char D_002EE768[];
+extern const char D_002EE778[];
+static inline bool isAliveModel(const DogModel *m)
+{
+    if (m->m_i3r_root) {
+        ((I3D_OK == I3rRoot__CheckIdString(m->m_i3r_root)) ? (void)0 : ror_assert(D_002EE768, 248, D_002EE778));
+    }
+    return m->m_i3r_root != __null;
+}
 extern const char D_002EE5D0[];
 extern const char D_002EE5E8[];
 
@@ -102,22 +111,20 @@ INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE768);
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE778);
 
-// NON_MATCHING: 8/164 differ, 11 edits
-#ifdef NON_MATCHING
 extern "C" void func_0013D240(MagScene *self, float fparg0)
 {
     if ((unsigned int)(self->m_unk2AD50 - 3) < 2U && self->m_unk2AD58 >= 0) {
-        if (self->m_actor[self->m_unk2AD58].isAlive()) {
+        if (isAliveModel(&self->m_actor[self->m_unk2AD58])) {
             DogVector pos;
             pos = self->m_actor[self->m_unk2AD58].m_unk40;
             pos.m_y -= 120.0f;
-            MagCamPathData *ppath = (MagCamPathData *)(*(MagUnk29890 (*)[3])&self->m_unk29890)[self->m_unk2AD68].m_unk1AC[self->m_unk2AD64];
+            MagCamPathData *ppath = (MagCamPathData *)self->m_unk29890[self->m_unk2AD68].m_unk1AC[self->m_unk2AD64];
             DogVector *ppos = ppath->m_pos;
             if (ppath->m_pos_num == 0) {
                 ror_assert(D_002EE5D0, 0x177, "ppath->m_pos_num > 0");
             }
             if (ppath->m_pos_num == 1) {
-                func_0013E190(self, ppos, 0, ppath->m_pos_num, 0.0f);
+                func_0013E190(self, ppos, 0, 0.0f, ppath->m_pos_num);
                 self->getCamera()->lookAt(pos, 0);
             } else {
                 int idx = func_0013DFE0(self, ppath, &pos, fparg0);
@@ -136,16 +143,13 @@ extern "C" void func_0013D240(MagScene *self, float fparg0)
                     if (diff < 5.0f && diff > -5.0f) {
                         break;
                     }
-                    func_0013E190(self, ppos, ppath->m_unk20, ppath->m_pos_num, ppath->m_unk28);
+                    func_0013E190(self, ppos, ppath->m_unk20, ppath->m_unk28, ppath->m_pos_num);
                 }
                 self->getCamera()->lookAt(pos, 0);
             }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013D240);
-#endif
 
 extern "C" float func_0013D4D0(MagScene *arg0)
 {
@@ -289,7 +293,7 @@ extern "C" int func_0013DFE0(MagScene *arg0, MagCamPathData *arg1, const DogVect
 INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013DFE0);
 #endif
 
-extern "C" void func_0013E190(MagScene *self, const DogVector *thePos, int theI, int theMax, float theF)
+extern "C" void func_0013E190(MagScene *self, const DogVector *thePos, int theI, float theF, int theMax)
 {
     if (!thePos) {
         ror_assert(D_002EE5D0, 0x398, "thePos");
