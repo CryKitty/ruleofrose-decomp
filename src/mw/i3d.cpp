@@ -3428,7 +3428,30 @@ void func_00225230(const I3rItem *theItem, I3dVector *theOut, float theTime)
     } while (entry != end);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002252A8);
+void func_002252A8(const I3rItem *theItem, I3dVector *theOut, float theTime, float theWeight)
+{
+    const I3rItemData *list = theItem->m_data;
+    const I3rItemEntry *entry = list->m_entries;
+    const I3rItemEntry *end = entry + I3D_U24(list->m_unk4);
+    I3dVector sample ALIGNED(16);
+
+    do {
+        const I3dVectorCurve *curve = (const I3dVectorCurve *)(__SIZE_TYPE__)entry->m_unk0;
+        float x, y, z, w;
+
+        ++entry;
+        func_00225148(curve, sample, theTime);
+        x = sample[0] * theWeight;
+        y = sample[1] * theWeight;
+        z = sample[2] * theWeight;
+        w = sample[3] * theWeight;
+        (*theOut)[0] += x;
+        (*theOut)[1] += y;
+        (*theOut)[2] += z;
+        (*theOut)[3] += w;
+        ++theOut;
+    } while (entry != end);
+}
 
 // NON_MATCHING: 10/25 differ, 6 edits
 #ifdef NON_MATCHING
