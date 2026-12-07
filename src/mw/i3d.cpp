@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_002248C0(I3dPacketState *, unsigned int);
 extern void func_00236A50(I3dVector, const I3dVector, const I3dVector);
 extern void func_0022F610(I3dVector (*)[3], I3dVector (*)[3], I3dVector (*)[3], float);
 extern void func_0022E840(I3dVector (*)[3], const I3mRoot *, const I3mNode *,
@@ -3035,7 +3036,43 @@ int func_00224698(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
     return callback->m_unk10(callback->m_unk14, callback->m_unk18) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002246C8);
+int func_002246C8(I3dPacketContext *theContext, I3dPacketState *theState)
+{
+    I3dPacketCursor *cursor = &theContext->m_unk12150;
+    register int single PS2_REG("$14") = 1;
+    I3dPacketCommand *command;
+    int done;
+
+    if (theState->m_unk18 == single) {
+        func_002248C0(theState, (unsigned int)-1);
+    } else {
+        func_002248C0(theState, 0);
+    }
+    func_00224300(theState);
+    command = theState->m_unk04;
+
+    do {
+        unsigned int address = command->m_unk08;
+        unsigned long long *packet = cursor->m_unk04;
+
+        if (address != 0) {
+            do {
+                const I3dPacketEntry *entry = (const I3dPacketEntry *)command;
+                register int physical PS2_REG("$15") = (address << 4) >> 4;
+
+                packet[1] = 0;
+                packet[0] = ((unsigned long long)physical << 32) | 0x20000000;
+                packet = (unsigned long long *)(__SIZE_TYPE__)entry->m_unk0C;
+                command = command->m_next;
+                address = command->m_unk08;
+            } while (address != 0);
+        }
+        __builtin_memcpy(&cursor->m_unk04, &packet, sizeof(packet));
+        done = command->m_callback(theContext, command);
+        command = command->m_next;
+    } while (done == 0);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224798);
 
