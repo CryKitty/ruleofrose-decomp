@@ -1692,7 +1692,35 @@ unsigned long long *func_0021E520(unsigned long long *thePacket, I3dRenderStage 
     return func_0021E428(thePacket, (const I3dVector *)matrix);
 }
 
+// NON_MATCHING: 30/59 differ, 4 relocs differ, 13 edits
+#ifdef NON_MATCHING
+extern I3dFogState *func_00223288(I3dRenderStage *);
+extern const unsigned long long D_00302A20;
+unsigned long long *func_0021E5A0(unsigned long long *thePacket, I3dRenderStage *theStage,
+                                 int theMode)
+{
+    unsigned long long mode = (unsigned char)theMode;
+    int fog = func_00223288(theStage) != 0;
+    register unsigned long long *packet PS2_REG("$17") = func_0021B5A0(thePacket, theStage);
+    unsigned long long tag;
+    const I3dVector *scale;
+
+    if (fog != 0) {
+        packet = func_0021B5D0(packet, theStage);
+    }
+
+    packet = func_0021B490(packet, 2, 0x10, 0, 0x01000101, 0x6C0203F4);
+    tag = ((fog << 5) | (mode << 4) | 0x4D) << 47;
+    tag |= D_00302A20;
+    packet[1] = 0x512A;
+    packet[0] = tag;
+    scale = mode != 0 ? &D_003026B0 : &D_003026C0;
+    *(u_long128 *)(packet + 2) = *(const u_long128 *)scale;
+    return packet + 4;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E5A0);
+#endif
 
 unsigned long long *func_0021E688(unsigned long long *thePacket)
 {
