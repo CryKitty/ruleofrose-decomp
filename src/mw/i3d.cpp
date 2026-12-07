@@ -8032,7 +8032,43 @@ int func_00236228(const I3dVector theLinePoint, const I3dVector theLineDir,
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002362A8);
 
+// NON_MATCHING: 3/59 differ, 3 edits
+#ifdef NON_MATCHING
+extern int func_002354B8(const I3dVector, const I3dVector, const I3dVector);
+int func_00236400(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theSphere, const I3dVector theRay)
+{
+    I3dVector center ALIGNED(16);
+    float near;
+    float far;
+    float length;
+    float radius;
+    int hit;
+    register int result PS2_REG("$15");
+    int overlap = func_002354B8(theCapsule, theAxis, theSphere);
+    register float half PS2_REG("$f12") = 0.5f;
+
+    result = 1;
+    if (overlap != 0) {
+        goto done;
+    }
+    func_002369D8(center, theAxis, half);
+    func_00236A38(center, center, theCapsule);
+    length = __builtin_sqrtf(func_00236B10(theAxis, theAxis));
+    radius = theSphere[3];
+    hit = func_00235768(theSphere, theRay, center, theAxis, &near, &far,
+                        length + 2.0f * radius, theCapsule[3] + radius);
+    result = 1;
+    if (hit == 0 || far < 0.0f) {
+        result = 0;
+    }
+
+done:
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00236400);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002364F0);
 
