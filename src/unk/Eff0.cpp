@@ -910,7 +910,19 @@ extern "C" int EffBloodSpray2__vfunc_08(char *obj,int render,int state,int packe
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodSpray2__vfunc_08);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", updateZDepth__14EffBloodSpray2);
+extern "C" void updateZDepth__14EffBloodSpray2(EffBloodSpray2 *arg0)
+{
+    EffVec4A8 pos;
+    EffVec4A8 tmp;
+    register float *p PS2_REG("$2") = reinterpret_cast<float *>(arg0->m_unk30);
+
+    tmp.x = p[0];
+    tmp.y = p[1];
+    tmp.z = p[2];
+    tmp.w = 1.0f;
+    pos = tmp;
+    arg0->m_zDepth = func_0016FF18(&D_00298E08->m_soundTransform, &pos);
+}
 
 extern "C" int EffBloodStay1__vfunc_02(EffBloodStay1 *arg0, EffBloodStay1Arg *arg1)
 {
