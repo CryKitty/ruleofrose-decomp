@@ -4643,7 +4643,38 @@ int func_0022C1D8(I3cRoot *theRoot, unsigned char enabled)
     return previous == 1;
 }
 
+// NON_MATCHING: 31/44 differ, 1 reloc differs, 13 edits
+#ifdef NON_MATCHING
+int func_0022C1F8(I3rItemData *theList, const char *theName)
+{
+    register int count PS2_REG("$15") = I3D_U24(theList->m_unk4);
+    I3rItemEntry *entries = theList->m_entries;
+    register int low PS2_REG("$17");
+    register int high PS2_REG("$18");
+    int middle;
+    int order;
+
+    if (count != 0) {
+        high = count - 1;
+        low = 0;
+        do {
+            register int span PS2_REG("$15") = high - low;
+            middle = low + (span >> 1);
+            order = __builtin_strcmp(theName, entries[middle].m_name);
+            if (order < 0) {
+                high = middle - 1;
+            } else if (order > 0) {
+                low = middle + 1;
+            } else {
+                return middle;
+            }
+        } while (low <= high);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022C1F8);
+#endif
 
 int func_0022C2A0(unsigned int theType)
 {

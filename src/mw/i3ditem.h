@@ -13,7 +13,10 @@ typedef struct I3rItemEntry {       /* 0x10 */
     int m_unk0;
     int m_unk4;
     int m_unk8;
-    int m_unkC;
+    union {
+        int m_unkC;
+        const char *m_name;
+    };
 } I3rItemEntry;
 
 typedef struct I3rQuadwordList {
