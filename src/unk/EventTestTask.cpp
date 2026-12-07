@@ -340,7 +340,20 @@ extern "C" void func_00218338(char *dst, const char *src)
     *dst = '\0';
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_0021838C);
+extern "C" void func_0021838C(char *dst, const char *src, int maxLen)
+{
+    int i = 0;
+
+    while (*src != '\0' && i++ < maxLen) {
+        *dst++ = *src++;
+    }
+    if (i++ < maxLen) {
+        *dst++ = '\0';
+    }
+    if (i < maxLen) {
+        *dst = '\0';
+    }
+}
 
 extern "C" void func_002183F8(int arg0, int arg1, int arg2)
 {
