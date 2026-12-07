@@ -238,7 +238,70 @@ void func_00218528(const unsigned char (*theSource)[64], unsigned char (*theDest
     }
 }
 
+// NON_MATCHING: 2/80 differ, 4 edits
+#ifdef NON_MATCHING
+extern const unsigned char D_00302078[32][2];
+extern const unsigned char D_00301E78[32][2];
+extern void func_00219F18(const unsigned char [4][64], unsigned char [4][64]);
+void func_00218638(const unsigned char *theSource, unsigned int *theDestination)
+{
+    unsigned int scratch[128];
+    register unsigned int *destination PS2_REG("$16") = theDestination;
+    unsigned int block = 0;
+    const unsigned char (*sourcePositions)[2] = D_00302078;
+    const unsigned char (*destinationPositions)[2] = D_00301E78;
+    register unsigned int *converted PS2_REG("$22") = scratch + 64;
+
+    do {
+        register unsigned int row PS2_REG("$8") = 0;
+        register unsigned char *target PS2_REG("$9") = (unsigned char *)scratch;
+        register unsigned int y PS2_REG("$14") = sourcePositions[block][1];
+        register unsigned int x PS2_REG("$13") = sourcePositions[block][0];
+        unsigned int start = (y << 7) + x;
+
+        do {
+            unsigned int column = 0;
+            register unsigned char *targetRow PS2_REG("$11") = target;
+            const unsigned char *source = (const unsigned char *)(start + (__SIZE_TYPE__)theSource);
+
+            do {
+                targetRow[column++] = *source++;
+            } while (column < 16);
+            ++row;
+            target += 16;
+            start += 128;
+        } while (row < 16);
+
+        func_00219F18((const unsigned char (*)[64])scratch, (unsigned char (*)[64])converted);
+
+        row = 0;
+        y = destinationPositions[block][1];
+        x = destinationPositions[block][0];
+        start = (y << 6) + x;
+        {
+            register const unsigned int *source PS2_REG("$9") = scratch;
+
+            do {
+                unsigned int column;
+                unsigned int *out = (unsigned int *)((__SIZE_TYPE__)(start * sizeof(*out)) +
+                                                     (__SIZE_TYPE__)destination);
+                register const unsigned int *pixels PS2_REG("$13") = source + 64;
+
+                for (column = 0; column < 8; ++column) {
+                    *out = *pixels;
+                    ++pixels;
+                    ++out;
+                }
+                ++row;
+                source += 8;
+                start += 64;
+            } while (row < 8);
+        }
+    } while (++block < 32);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218638);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218778);
 
