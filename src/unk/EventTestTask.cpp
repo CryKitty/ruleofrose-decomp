@@ -3,20 +3,44 @@
 #include "sdk/math.h"
 #include "sdk/string.h"
 #include "sdk/ctype.h"
+#include "bed/bedmemory.h"
+#include "dog/dogactor.h"
+#include "game/gamman.h"
+#include "game/gamflags.h"
+#include "game/gamtrg.h"
 #define MAGLIFE_EXTERNAL_RTTI
 #include "mag/magsystem.h"
 
 extern "C" float func_0026CAD0(float x);
+extern int D_002DB2A0;
 extern int D_002DB2A4;
+extern int D_002DB2A8;
+extern int D_002DB2AC;
+extern int D_002DB2B0;
 extern const unsigned char D_00301AF8[];
 extern unsigned char D_007B4E08[];
 extern unsigned char D_007B4E28[];
+extern char D_007B4E48[];
 extern EventEntry64 D_007B4EC8[0x28];
 extern int D_007B5968[0x28];
+extern int D_007B5A08[0x28];
+extern int D_007A3208;
+extern BedMemory D_006E9800;
 extern MagSystem D_006E9840;
+extern MagScene D_006FBD80;
+extern DogActor D_006FE6A0[];
+extern int D_00298EE0;
 extern int D_002DB2B8;
 extern "C" void func_00131618(MagScene *arg0, float fparg0);
-extern "C" int func_00216AD0(EventTestTask *self);
+extern "C" void func_00216AD0(EventTestTask *self);
+extern "C" void func_00217260(EventTestTask *self);
+extern "C" int func_00279C98(char *, const char *, ...);
+extern "C" int func_001C6C28(GamMan *);
+extern "C" GamTrgMapInfo *func_0017EA44(void *, int);
+extern "C" void func_0017EB3C(void *, float *, int, const float *);
+extern "C" int func_00144388();
+extern "C" void func_001CB460(GamMan *, int, unsigned short *);
+extern "C" void func_001CB490(GamMan *, int, unsigned short *);
 static inline unsigned int padRepeatU(const BedPad *p) { return p->m_repeat; }
 
 extern "C" void func_00216828(EventTestTask *self)
@@ -104,7 +128,193 @@ extern "C" int EventTestTask__vfunc_04(EventTestTask *self)
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EventTestTask", D_00301B00);
 
+#ifdef NON_MATCHING
+static inline void gamGetPcPos(GamMan *gm, float (&out)[4])
+{
+    register const u_long128 *src PS2_REG("$2") = (const u_long128 *)gm->m_pcPos;
+    register u_long128 copy PS2_REG("$6") = *src;
+    *(u_long128 *)out = copy;
+}
+
+static inline void gamGetPcRot(GamMan *gm, float (&out)[4])
+{
+    register const u_long128 *src PS2_REG("$2") = (const u_long128 *)gm->m_pcRot;
+    register u_long128 copy PS2_REG("$6") = *src;
+    *(u_long128 *)out = copy;
+}
+
+static inline DogEntityEx *scGetSoundTransform(MagScene *sc)
+{
+    return &sc->m_soundTransform;
+}
+
+static inline void copyEntityPos(float *out, const DogEntity *ent)
+{
+    out[0] = ent->m_unk40.m_x;
+    out[1] = ent->m_unk40.m_y;
+    out[2] = ent->m_unk40.m_z;
+}
+
+static inline void copyEntityRot(float *out, const DogEntity *ent)
+{
+    out[0] = ent->m_unk50.m_x;
+    out[1] = ent->m_unk50.m_y;
+    out[2] = ent->m_unk50.m_z;
+}
+
+static inline void dbgStub(int) {}
+
+extern "C" void func_00216AD0(EventTestTask *self)
+{
+    char buf[0x40];
+
+    if (D_002DB2AC >= 0x41) {
+        D_002DB2AC--;
+    }
+    for (int i = 0; i < 0x28; i++) {
+        if (D_007B5968[i] != 0) {
+            D_007B5968[i]--;
+        }
+    }
+    if (D_002DB2B0 != 0) {
+        D_002DB2B0++;
+        if (D_002DB2B0 < 10) {
+            float ang = ((float)D_002DB2B0 / 10.0f) * 3.1415926f * 0.5f;
+            if (ang < -3.14159265358979323846) {
+                ang += 6.28318530717958647692;
+            }
+            if (ang > 3.14159265358979323846) {
+                ang -= 6.28318530717958647692;
+            }
+            sinf(ang);
+        } else if (D_002DB2B0 >= 120) {
+            if (D_002DB2B0 >= 200) {
+                D_002DB2B0 = 0;
+            }
+        }
+    }
+
+    int step = D_002DB2A0 >> 2;
+    D_002DB2A0 -= step;
+    for (int i = 0; i < 0x28; i++) {
+        if (D_007B5968[i] != 0) {
+            D_007B5A08[i] -= step;
+            if ((D_002DB2A4 >= 2) ? (D_007B5A08[i] < 0x51) : (D_007B5A08[i] < 0x1F)) {
+                D_007B5968[i] = 0;
+            }
+        }
+    }
+
+    if (D_002DB2A4 == 3) {
+        func_00217260(self);
+        return;
+    }
+
+    if (D_002DB2A4 == 0) {
+        D_002DB2A8 = 0x40000000;
+    }
+
+    if (D_002DB2A4 >= 2) {
+        if (!D_007812C0.chkSysFlg(0x80000000)) {
+            {
+                char tmp[0x80];
+                unsigned int vc = D_007812C0.getVCount() % 10000U;
+                func_00279C98(tmp, "%04d", vc);
+                if ((int)vc % 30 < 15) {
+                    dbgStub((int)vc % 30);
+                } else {
+                    dbgStub(30 - ((int)vc % 30));
+                }
+            }
+            {
+                float pcPos[4] __attribute__((aligned(16)));
+                float pcRot[4] __attribute__((aligned(16)));
+                gamGetPcPos(&D_007812C0, pcPos);
+                gamGetPcRot(&D_007812C0, pcRot);
+                func_00279C98(buf, "%6.1f %6.1f %6.1f (%6.1f)",
+                    (double)pcPos[0], (double)pcPos[1], (double)pcPos[2],
+                    (double)(pcRot[1] * 180.0f) / 3.14159265358979323846);
+
+                if (D_007812C0.getDogChrNo() >= 0) {
+                    DogActor *dog = &D_006FE6A0[D_007812C0.getDogChrNo()];
+                    float dogPos[4] __attribute__((aligned(16)));
+                    float dogRot[4] __attribute__((aligned(16)));
+                    copyEntityPos(dogPos, dog);
+                    copyEntityRot(dogRot, dog);
+                    func_00279C98(buf, "%6.1f %6.1f %6.1f (%6.1f)",
+                        (double)dogPos[0], (double)dogPos[1], (double)dogPos[2],
+                        (double)(dogRot[1] * 180.0f) / 3.14159265358979323846);
+                }
+
+                int area = func_001C6C28(&D_007812C0);
+                if (func_0017EA44(&D_00298EE0, area) != 0) {
+                    func_0017EB3C(&D_00298EE0, pcPos, area, pcPos);
+                    func_00279C98(buf, "%7.1f %7.1f %7.1f",
+                        (double)pcPos[0], (double)pcPos[1], (double)pcPos[2]);
+                } else {
+                    func_00279C98(buf, "(%d IS INVALID AREA)", area);
+                }
+            }
+            {
+                BedMemoryInfo memInfo;
+                MagSystemInfo sysInfo;
+                D_006E9800.getInfo(&memInfo, 0);
+                if (memInfo.m_maxFree < D_002DB2A8) {
+                    D_002DB2A8 = memInfo.m_maxFree;
+                }
+                func_00279C98(buf, "%8d", memInfo.m_maxFree);
+                func_00279C98(buf, "%8d", memInfo.m_totalFree);
+                func_00279C98(buf, "%8d", D_002DB2A8);
+                sysInfo = D_006E9840.m_info;
+                func_00279C98(buf, "%.2f%%",
+                    (double)(((float)(sysInfo.m_packet_size - sysInfo.m_packet_used) / 1761280.0f) * 100.0f));
+            }
+            func_00279C98(buf, "World %d", D_007812C0.getChapter());
+            {
+                int map = func_001C6C38(&D_007812C0);
+                func_00279C98(buf, "(%s)",
+                    map == 0 ? "MAP_AIRPLANE" :
+                    map == 1 ? "MAP_ORPH" :
+                    map != 1 ? "-1" : "MAP_GREG");
+            }
+            func_00144388();
+            {
+                unsigned short maxVal;
+                unsigned short curVal;
+                func_001CB460(&D_007812C0, 0x1B, &curVal);
+                func_001CB460(&D_007812C0, 0x1C, &maxVal);
+                func_00279C98(buf, "%d", curVal);
+                func_001CB490(&D_007812C0, 0x1B, &curVal);
+                func_001CB490(&D_007812C0, 0x1C, &maxVal);
+                func_00279C98(buf, "%d", curVal);
+            }
+            {
+                float camRot[4] __attribute__((aligned(16)));
+                DogEntityEx *cam = scGetSoundTransform(&D_006FBD80);
+                copyEntityRot(camRot, cam);
+                float ry = camRot[1];
+                sinf(ry);
+                cosf(ry);
+            }
+        }
+    }
+
+    if (D_002DB2A4 > 0) {
+        if (D_007A3208 >= 0) {
+            func_00279C98(buf, "%5d", *(int *)(D_007B205C->m_unk58 + 0x44));
+            func_00279C98(buf, "%s", D_007B4E48);
+            for (int i = 0; i < 0x28; i++) {
+                if (D_007B5968[i] != 0) {
+                    int alpha = (D_007B5968[i] < 0x1E) ? (D_007B5968[i] * 4) : 0x80;
+                    dbgStub(alpha);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/unk/EventTestTask", func_00216AD0);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/unk/EventTestTask", D_00301BF0);
 
