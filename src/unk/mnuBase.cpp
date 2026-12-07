@@ -8,7 +8,21 @@
 #include "spr/sprtexture.h"
 #include "snd/rxmpeg.h"
 #include "sdk/string.h"
+#include "game/gamtrg.h"
+extern "C" GamTrgMapInfo *func_0017EA44(void *, int);
+extern "C" int func_00134730(MagScene *, int, int, int, int);
+extern "C" void func_001348B0(MagScene *, int);
+extern "C" void func_00135088(MagScene *, int, int, int, int);
+extern "C" void func_0013511C(MagScene *, int, int, int, int);
+extern "C" void func_001351B0(MagScene *, int, int);
+extern "C" int func_0013555C(MagScene *, int, const char *);
+extern "C" void func_00135594(MagScene *, int);
 inline void *operator new(size_t, void *p) { return p; }
+
+struct S2dMesBuf : public S2dMes {
+    char m_text[0x200];
+};
+STATIC_ASSERT(sizeof(S2dMesBuf) == 0xB50, S2dMesBuf_size);
 
 int i3dCallLocked(void *, void *, void *, void *, void *);
 extern "C" void func_0019368C(MnuBase *, int, float (*)[4], int, int, int);
@@ -217,7 +231,60 @@ extern "C" int func_001918C8(S2dMes *arg0)
     return var_a2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/mnuBase", func_00191938);
+extern "C" int func_00191938(S2dMes *arg0)
+{
+    S2dMesBuf *mes = static_cast<S2dMesBuf *>(arg0);
+    int ret = 0;
+
+    switch (mes->m_unk40) {
+    case 0: {
+        mes->m_unk40 = 6;
+        mes->m_text[0] = 0;
+        const char *name = 0;
+        GamTrgMapInfo *info = func_0017EA44(&D_00298EE0, mes->m_unk93C);
+        if (info != 0) {
+            name = (const char *)info->m_unk10;
+        }
+        if (name != 0) {
+            strcpy(mes->m_text, name);
+        }
+        int win = func_00134730(&mes->m_system->m_scene, 0x200, 0x100, 0, -1);
+        mes->m_unk948 = win;
+        int w = func_0013555C(&mes->m_system->m_scene, win, mes->m_text);
+        int x = 0x100 - w / 2;
+        func_00135594(&mes->m_system->m_scene, mes->m_unk948);
+        mes->m_system->func_00118980(mes->m_unk948, x, 0x168, 0xFFFF, 0x200, 0x100);
+        func_001351B0(&mes->m_system->m_scene, mes->m_unk948, 0);
+        mes->m_system->func_001189BC(mes->m_unk948, 0, 0, (int)mes->m_text, 0);
+        func_00135088(&mes->m_system->m_scene, mes->m_unk948, mes->m_unk94C, 0, 0x80);
+        MnuRpk *rpk = &mes->m_rpk;
+        rpk->m_sprTbl[2].m_basePos[0] = 0x9C0;
+        rpk->m_sprTbl[2].m_basePos[1] = 0x17C0;
+        func_0018F338(rpk, 2, mes->m_unk94C, &D_002999B0, &D_00299990);
+        break;
+    }
+    case 6:
+        if (mes->m_unk944 != 1) {
+            mes->m_unk40 = 0xF;
+        }
+        break;
+    case 15:
+        mes->m_unk940 = 0;
+        func_0018F520(&mes->m_rpk, 2, mes->m_unk94C, &D_002999B0, &D_00299990);
+        func_0013511C(&mes->m_system->m_scene, mes->m_unk948, mes->m_unk94C, 0, 0x80);
+        mes->m_unk40 = 0xE;
+        break;
+    case 14:
+        mes->m_unk940++;
+        if (mes->m_unk940 > mes->m_unk94C) {
+            ret = 1;
+            func_001348B0(&mes->m_system->m_scene, mes->m_unk948);
+            mes->m_unk40 = 0;
+        }
+        break;
+    }
+    return ret;
+}
 
 extern "C" int func_00191BA8(S2dMes *arg0, int arg1, int arg2, int arg3)
 {
