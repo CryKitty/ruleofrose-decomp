@@ -1,114 +1,34 @@
 #include "include_asm.h"
-#include "emy/emy.h"
-
-struct MrtMain : public EmyMain {
-    unsigned char m_unk204;             // +0x204
-    unsigned char m_pad205[0x03];       // +0x205..+0x207
-    int m_stateActive[12];              // +0x208..+0x237
-    unsigned char m_unk238;             // +0x238
-};
-
-struct MrtOutAtk : public EmyOut {
-    int m_unk38;                        // +0x38
-    int m_unk3C;                        // +0x3C
-};
-
-struct MrtOutWin : public EmyOut {
-    float m_unk38;                      // +0x38
-};
-
-struct MrtMainVtbl2 {
-    unsigned char m_pad[0x200];
-    virtual void v1();
-    virtual int v2();
-};
-
-struct MrtOutVtbl3 {
-    unsigned char m_pad[0x34];
-    virtual void v1();
-    virtual void v2();
-    virtual int v3();
-};
-
-struct MrtOutVtbl4 {
-    unsigned char m_pad[0x34];
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual int v4();
-};
-
-struct MrtVtblEntry {
-    short m_delta;
-    short m_index;
-    void *m_fn;
-};
-
-struct MrtStateTable {
-    unsigned char m_unk00;              // +0x00
-    unsigned char m_count;              // +0x01
-    unsigned char m_pad02[0x0A];        // +0x02..+0x0B
-    signed char *m_matrix;              // +0x0C
-};
-
-struct MrtPadBits {
-    unsigned short m_pad : 12;
-    unsigned short m_b12 : 1;
-};
-
-extern int vtbl_MrtMain asm("_vt$7MrtMain");
-extern int vtbl_MrtOutSerch asm("_vt$11MrtOutSerch");
-extern int vtbl_MrtOutAtk asm("_vt$9MrtOutAtk");
-extern int vtbl_MrtOutWin asm("_vt$9MrtOutWin");
-extern MrtPadBits D_006E98FA;
-extern void *D_007A3350;
-
-extern "C" void *X___builtin_new(int) asm("__builtin_new");
-extern "C" void X___builtin_delete(void *) asm("__builtin_delete");
-extern "C" void X_EmyMain__vfunc_01(EmyMain *, int) asm("EmyMain__vfunc_01");
-extern "C" float X_func_001044B8(float, float) asm("func_001044B8");
-extern "C" int X_func_0014D51C(EmyOut *) asm("func_0014D51C");
-extern "C" int X_func_0014D598(EmyOut *) asm("func_0014D598");
-extern "C" int X_func_00165A68(...) asm("func_00165A68");
-extern "C" int X_func_00165AA8(...) asm("func_00165AA8");
-extern "C" int X_func_00165D7C(...) asm("func_00165D7C");
-extern "C" void X_func_00166A1C(EmyOut *, int, void *, EmyMain *) asm("func_00166A1C");
-extern "C" void X_func_00166AD0_v(...) asm("func_00166AD0");
-extern "C" void X_func_00166DA4(EmyOut *, int) asm("func_00166DA4");
-extern "C" int X_func_00166F50(EmyOut *, int, float) asm("func_00166F50");
-extern "C" int X_func_001679B4(EmyOut *, int, int, float, float) asm("func_001679B4");
-extern "C" void X_func_001680A0(EmyOut *, int, int) asm("func_001680A0");
-extern "C" int X_func_0016968C(void *, int) asm("func_0016968C");
-extern "C" int X_func_00169BAC(int, int, void *, float, float) asm("func_00169BAC");
+#include "unk/MrtMain.h"
 
 extern "C" void func_0014CDE4(MrtMain *self)
 {
-    *(int *)((char *)self + 0xEC) = 1;
-    *(int *)((char *)self + 0xF0) = 1;
-    *(int *)((char *)self + 0xF8) = 7;
-    *(int *)((char *)self + 0x108) = 7;
-    *(int *)((char *)self + 0xF4) = 3;
+    ((int *)self->m_padEC)[0] = 1;
+    ((int *)self->m_padEC)[1] = 1;
+    ((int *)self->m_padEC)[3] = 7;
+    ((int *)self->m_padEC)[7] = 7;
+    ((int *)self->m_padEC)[2] = 3;
     self->m_unk204 = 0;
 
-    EmyOut *o1 = (EmyOut *)X___builtin_new(0x3C);
-    X_func_00166A1C(o1, self->m_id, self->m_objStat, self);
-    o1->m_vtbl = &vtbl_MrtOutSerch;
-    *(EmyOut **)((char *)self + 0x50) = o1;
+    EmyOut *o1 = (EmyOut *)::operator new(sizeof(MrtOutSerch));
+    func_00166A1C(o1, self->m_id, self->m_objStat, self);
+    o1->m_vtbl = &_vt$11MrtOutSerch;
+    self->m_unk48[2] = o1;
 
-    EmyOut *o2 = (EmyOut *)X___builtin_new(0x3C);
-    X_func_00166A1C(o2, self->m_id, self->m_objStat, self);
-    o2->m_vtbl = &vtbl_MrtOutSerch;
-    *(EmyOut **)((char *)self + 0x54) = o2;
+    EmyOut *o2 = (EmyOut *)::operator new(sizeof(MrtOutSerch));
+    func_00166A1C(o2, self->m_id, self->m_objStat, self);
+    o2->m_vtbl = &_vt$11MrtOutSerch;
+    self->m_unk48[3] = o2;
 
-    EmyOut *o3 = (EmyOut *)X___builtin_new(0x50);
-    X_func_00166A1C(o3, self->m_id, self->m_objStat, self);
-    o3->m_vtbl = &vtbl_MrtOutAtk;
-    *(EmyOut **)((char *)self + 0x58) = o3;
+    EmyOut *o3 = (EmyOut *)::operator new(sizeof(MrtOutAtk));
+    func_00166A1C(o3, self->m_id, self->m_objStat, self);
+    o3->m_vtbl = &_vt$9MrtOutAtk;
+    self->m_unk48[4] = o3;
 
-    EmyOut *o4 = (EmyOut *)X___builtin_new(0x3C);
-    X_func_00166A1C(o4, self->m_id, self->m_objStat, self);
-    o4->m_vtbl = &vtbl_MrtOutWin;
-    *(EmyOut **)((char *)self + 0x4C) = o4;
+    EmyOut *o4 = (EmyOut *)::operator new(sizeof(MrtOutWin));
+    func_00166A1C(o4, self->m_id, self->m_objStat, self);
+    o4->m_vtbl = &_vt$9MrtOutWin;
+    self->m_unk48[1] = o4;
 
     self->m_unk204 = 0;
     self->m_unk238 = 0;
@@ -116,10 +36,10 @@ extern "C" void func_0014CDE4(MrtMain *self)
 
 extern "C" void MrtMain__vfunc_01(MrtMain *self, int flags)
 {
-    self->m_vtbl = &vtbl_MrtMain;
-    X_EmyMain__vfunc_01(self, 0);
+    self->m_vtbl = &_vt$7MrtMain;
+    EmyMain__vfunc_01(self, 0);
     if (flags & 1) {
-        return X___builtin_delete(self);
+        return ::operator delete(self);
     }
 }
 
@@ -136,7 +56,7 @@ extern "C" void MrtMain__vfunc_05(MrtMain *self)
         int next = self->m_nextState;
         if (next != -1) {
             self->m_flags30 = 0;
-            int st = X_func_0016968C(self->m_brain, next);
+            int st = func_0016968C(self->m_brain, next);
             if (st >= 6) {
                 st = 0;
             }
@@ -183,17 +103,16 @@ extern "C" int MrtMain__vfunc_02(MrtMain *self)
     register int v2 PS2_REG("$2") = self->m_curState;
     register signed char *base PS2_REG("$7") = e8->m_matrix + (v2 * count);
     for (; i < count; i++) {
-        int *dst = (int *)((char *)self + 8);
         if (base[i] != 0) {
-            *(int *)((char *)(dst + i) + 0x200) = 1;
+            self->m_stateActive[i] = 1;
         } else {
-            *(int *)((char *)(dst + i) + 0x200) = 0;
+            self->m_stateActive[i] = 0;
         }
     }
     return 0;
 }
 
-extern "C" bool func_0014D308(void)
+extern "C" bool func_0014D308(MrtMain *)
 {
     bool cond = D_006E98FA.m_b12 != 0;
     if (cond)
@@ -203,24 +122,24 @@ extern "C" bool func_0014D308(void)
     return false;
 }
 
-extern "C" int func_0014D320()
+extern "C" int func_0014D320(MrtMain *)
 {
     return 0;
 }
 
-extern "C" int func_0014D328()
+extern "C" int func_0014D328(MrtMain *self)
 {
-    return X_func_00165A68();
+    return func_00165A68(self);
 }
 
-extern "C" int func_0014D33C()
+extern "C" int func_0014D33C(MrtMain *self)
 {
-    return X_func_00165AA8();
+    return func_00165AA8(self);
 }
 
-extern "C" int func_0014D350()
+extern "C" int func_0014D350(MrtMain *self)
 {
-    return X_func_00165D7C();
+    return func_00165D7C(self);
 }
 
 extern "C" int func_0014D364()
@@ -247,14 +166,14 @@ extern "C" int func_0014D384(MrtMain *self)
 {
     int target = 0;
     if (D_007A3350 != 0) {
-        target = *(int *)((char *)D_007A3350 + 0x100);
+        target = D_007A3350->m_oid;
     }
-    return X_func_00169BAC(1, target, self->m_objStat, 10.0f, 6.283185124397278f);
+    return func_00169BAC(1, target, self->m_objStat, 10.0f, 6.283185124397278f);
 }
 
 extern "C" void MrtOutYyy__vfunc_02(EmyOut *self)
 {
-    X_func_00166DA4(self, 0x64);
+    func_00166DA4(self, 0x64);
     self->m_unk04 = 0;
 }
 
@@ -263,20 +182,20 @@ extern "C" int MrtOutYyy__vfunc_03()
     return -1;
 }
 
-extern "C" void MrtOutYyy__vfunc_04()
+extern "C" void MrtOutYyy__vfunc_04(EmyOut *self)
 {
-    X_func_00166AD0_v();
+    func_00166AD0(self);
 }
 
 extern "C" int MrtOutSerch__vfunc_02(EmyOut *self)
 {
     switch (self->m_owner->m_curState) {
     case 2:
-        X_func_00166DA4(self, 0);
-        return X_func_00166F50(self, self->m_unk14, 10.0f);
+        func_00166DA4(self, 0);
+        return func_00166F50(self, self->m_unk14, 10.0f);
     case 3:
-        X_func_00166DA4(self, 0x64);
-        return X_func_00166F50(self, self->m_unk14, 10.0f);
+        func_00166DA4(self, 0x64);
+        return func_00166F50(self, self->m_unk14, 10.0f);
     }
 }
 
@@ -285,24 +204,24 @@ extern "C" int MrtOutSerch__vfunc_03(EmyOut *self)
     int ret = -1;
     switch (self->m_owner->m_curState) {
     case 2:
-        ret = X_func_0014D51C(self);
+        ret = func_0014D51C(self);
         break;
     case 3:
-        ret = X_func_0014D598(self);
+        ret = func_0014D598(self);
         break;
     }
     return ret;
 }
 
-extern "C" void MrtOutSerch__vfunc_04()
+extern "C" void MrtOutSerch__vfunc_04(EmyOut *self)
 {
-    X_func_00166AD0_v();
+    func_00166AD0(self);
 }
 
 extern "C" int func_0014D51C(EmyOut *self)
 {
     int ret = -1;
-    switch (X_func_001679B4(self, self->m_unk14, 0, 100.0f, 3.1415926218032837f)) {
+    switch (func_001679B4(self, self->m_unk14, 0, 100.0f, 3.1415926218032837f)) {
     case 0:
         break;
     case 1:
@@ -318,7 +237,7 @@ extern "C" int func_0014D51C(EmyOut *self)
 extern "C" int func_0014D598(EmyOut *self)
 {
     int ret = -1;
-    switch (X_func_001679B4(self, self->m_unk14, 0, 100.0f, 3.1415926218032837f)) {
+    switch (func_001679B4(self, self->m_unk14, 0, 100.0f, 3.1415926218032837f)) {
     case 0:
         break;
     case 1:
@@ -333,10 +252,10 @@ extern "C" int func_0014D598(EmyOut *self)
 
 extern "C" void MrtOutAtk__vfunc_02(MrtOutAtk *self)
 {
-    X_func_00166DA4(self, 0x64);
+    func_00166DA4(self, 0x64);
     self->m_unk38 = 0;
     self->m_unk3C = 0;
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    func_00166F50(self, self->m_unk14, 10.0f);
     self->m_unk04 = 0;
 }
 
@@ -348,30 +267,30 @@ INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF770);
 
 INCLUDE_ASM("asm/nonmatchings/unk/MrtMain", MrtOutAtk__vfunc_03);
 
-extern "C" void MrtOutAtk__vfunc_04()
+extern "C" void MrtOutAtk__vfunc_04(EmyOut *self)
 {
-    X_func_00166AD0_v();
+    func_00166AD0(self);
 }
 
 extern "C" void MrtOutWin__vfunc_02(MrtOutWin *self)
 {
-    self->m_unk38 = X_func_001044B8(100.0f, 200.0f);
-    X_func_00166F50(self, self->m_unk14, 10.0f);
+    self->m_unk38 = func_001044B8(100.0f, 200.0f);
+    func_00166F50(self, self->m_unk14, 10.0f);
     self->m_unk04 = 0;
 }
 
 extern "C" int MrtOutWin__vfunc_03(MrtOutWin *self)
 {
-    if ((self->m_unk04 == 0) && (X_func_001679B4(self, self->m_unk14, 1, self->m_unk38, 0.7853981405496597f) != 0)) {
-        X_func_001680A0(self, 0x15, 0x100);
+    if ((self->m_unk04 == 0) && (func_001679B4(self, self->m_unk14, 1, self->m_unk38, 0.7853981405496597f) != 0)) {
+        func_001680A0(self, 0x15, 0x100);
         self->m_unk04 = 1;
     }
     return -1;
 }
 
-extern "C" void MrtOutWin__vfunc_04()
+extern "C" void MrtOutWin__vfunc_04(EmyOut *self)
 {
-    X_func_00166AD0_v();
+    func_00166AD0(self);
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/MrtMain", D_002EF798);
