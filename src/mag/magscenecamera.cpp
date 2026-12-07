@@ -1,6 +1,20 @@
 #include "include_asm.h"
 #include "mag/magscenecamera.h"
 #include "sdk/math.h"
+static inline void setVec3(DogVector *dst, const DogVector *src)
+{
+    dst->m_x = src->m_x;
+    dst->m_y = src->m_y;
+    dst->m_z = src->m_z;
+    dst->m_w = 0.0f;
+}
+static inline void subVec3(DogVector *dst, const DogVector *src)
+{
+    dst->m_x -= src->m_x;
+    dst->m_w = 0.0f;
+    dst->m_y -= src->m_y;
+    dst->m_z -= src->m_z;
+}
 extern const char D_002EE768[];
 extern const char D_002EE778[];
 static inline bool isAliveModel(const DogModel *m)
@@ -241,7 +255,166 @@ extern "C" void func_0013D5E4(MagScene *self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013D8F8);
+extern "C" float func_0013D8F8(MagScene *self, MagCamPathData *thePath, const DogVector *thePos, int theFlag)
+{
+    if (!thePath) {
+        ror_assert(D_002EE5D0, 0x238, "thePath");
+    }
+    int mode = -1;
+    {
+        int c = thePath->m_unk1C - 'a';
+        if (c >= 0 && c < 8) {
+            mode = (c >> 2) & 1;
+        }
+    }
+    float maxDist;
+    float minDist;
+    minDist = self->m_unk2AD60;
+    maxDist = self->m_unk2AD5C;
+    {
+        int c = thePath->m_unk1D - 'a';
+        if (c >= 0 && c < 26) {
+            maxDist = (float)(c * 20 + 100);
+            minDist = maxDist;
+        }
+    }
+    {
+        int c = thePath->m_unk1E - 'a';
+        if (c >= 0 && c < 26) {
+            float d = (float)(c * 10);
+            minDist -= d;
+            maxDist += d;
+        }
+    }
+    int numpos = thePath->m_pos_num;
+    int isLoop = thePath->m_unk01;
+    if (!(numpos > 0 && numpos < 256)) {
+        ror_assert(D_002EE5D0, 0x27C, D_002EE5E8);
+    }
+    DogVector *ppos;
+    float distSq;
+    if (numpos >= 2) {
+        MagCamWork work;
+        ppos = thePath->m_pos;
+        func_0013C664(self, work, thePath);
+        DogVector delta = *thePos;
+        subVec3(&delta, &work.m_pos);
+        float len = vecLength(&delta.m_x);
+        float rate = 0.0f;
+        if (len > maxDist) {
+            rate = (len - maxDist) / len;
+        } else if (len < minDist) {
+            rate = (len - minDist) / len;
+        }
+        if (rate == 0.0f) {
+            distSq = len * len;
+        } else {
+            float dist = work.m_distance;
+            float dot = vecDot(&delta.m_x, &work.m_dir.m_x);
+            float step = dot * rate;
+            step /= dist;
+            if (mode != 0) {
+                step *= 0.099999996f;
+            }
+            float t = (float)thePath->m_unk20 + thePath->m_unk28;
+            t += step;
+            int na;
+            float nb;
+            if (isLoop == 0) {
+                if (t < 0.0f) {
+                    nb = 0.0f;
+                    na = 0;
+                } else if (t > (float)(numpos - 1)) {
+                    na = numpos - 1;
+                    nb = 0.0f;
+                } else {
+                    float ipart;
+                    nb = modff(t, &ipart);
+                    na = (int)ipart;
+                }
+            } else {
+                float fn = (float)numpos;
+                if (t < 0.0f) {
+                    t += fn;
+                } else if (t >= fn) {
+                    t -= fn;
+                }
+                float ipart;
+                nb = modff(t, &ipart);
+                na = (int)ipart;
+            }
+            if (!(na >= 0 && na < 256)) {
+                ror_assert(D_002EE5D0, 0x2D1, "na >= 0 && na < 256");
+            }
+            if (!(na >= 0 && na < numpos)) {
+                ror_assert(D_002EE5D0, 0x2D2, "na >= 0 && na < numpos");
+            }
+            DogVector p1, p2;
+            int next = (na + 1) % numpos;
+            setVec3(&p1, &ppos[na]);
+            setVec3(&p2, &ppos[next]);
+            DogVector np;
+            vecLerp(&np.m_x, &p1.m_x, &p2.m_x, nb);
+            delta = *thePos;
+            subVec3(&delta, &np);
+            float newLen = vecLength(&delta.m_x);
+            int accept = 0;
+            if (len > maxDist) {
+                if (newLen <= maxDist || newLen < len) {
+                    accept = 1;
+                }
+            } else if (len < minDist) {
+                if (newLen >= minDist || newLen > len) {
+                    accept = 1;
+                }
+            }
+            if (accept) {
+                thePath->m_unk20 = na;
+                thePath->m_unk28 = nb;
+                distSq = newLen * newLen;
+            } else {
+                distSq = len * len;
+            }
+        }
+    } else {
+        if (thePath->m_unk02 == 0) {
+            ppos = thePath->m_pos;
+        } else {
+            ppos = &thePath->m_pos[(thePath->m_unk03 & 1) * 4];
+        }
+        float dx = ppos->m_x - thePos->m_x;
+        float dy = ppos->m_y - thePos->m_y;
+        float dz = ppos->m_z - thePos->m_z;
+        distSq = dx * dx + dy * dy + dz * dz;
+    }
+    float minDistSq = minDist * minDist;
+    float maxDistSq = maxDist * maxDist;
+    float score = 1000000.0f;
+    if (distSq >= maxDistSq) {
+        score -= distSq - maxDistSq;
+    } else if (distSq < minDistSq) {
+        score -= minDistSq - distSq;
+    }
+    if (theFlag & 1) {
+        float pb = thePath->m_unk28;
+        DogVector p1, p2, camPos;
+        DogVector *v1 = &ppos[thePath->m_unk20];
+        if (pb != 0.0f) {
+            setVec3(&p1, v1);
+            setVec3(&p2, v1 + 1);
+            vecLerp(&camPos.m_x, &p1.m_x, &p2.m_x, pb);
+        } else {
+            setVec3(&camPos, v1);
+        }
+        DogModelHit hit;
+        hit.m_node = -1;
+        float r = func_00133454(self, &hit, &camPos, (DogVector *)thePos, -1);
+        if (r >= 0.0f && r <= 1.0f) {
+            score -= -1000000.0f;
+        }
+    }
+    return score;
+}
 
 // NON_MATCHING: 73/105 differ, 1 reloc differs (size 0x1A4, game 0x1B0), 44 edits
 #ifdef NON_MATCHING
