@@ -1,0 +1,19 @@
+# Project settings in the decomp_settings format
+# (https://github.com/ethteck/decomp_settings), read by coddog and similar tools.
+# The ELF and map are copies tools/coddog_donors.py makes (build/coddog/ours.*):
+# a merge rebuilding build/ would empty the originals under a running coddog.
+name: Rule of Rose
+repo: https://github.com/notmanrivera/ruleofrose-decomp
+platform: ps2
+versions:
+- name: us
+  fullname: NTSC-U SLUS-214.48
+  sha1: fa157dc8763b2f376f6bb73a70b6a4c250181997
+  paths:
+    target: "disc/SLUS_214.48"
+    build_dir: "build"
+    map: "build/coddog/ours.map"
+    compiled_target: "build/coddog/ours.elf"
+    elf: "build/coddog/ours.elf"
+    asm: "asm"
+    nonmatchings: "asm/nonmatchings"
