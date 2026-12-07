@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_00236A50(I3dVector, const I3dVector, const I3dVector);
 extern void func_0022F610(I3dVector (*)[3], I3dVector (*)[3], I3dVector (*)[3], float);
 extern void func_0022E840(I3dVector (*)[3], const I3mRoot *, const I3mNode *,
                          const I3mRoot *, const I3mNode *, int, float, float, float);
@@ -6987,7 +6988,30 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002333B0);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233628);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233650);
+float func_00233650(const I3dVector thePoint, const I3dVector theOrigin,
+                    const I3dVector theDirection, float *theProjection)
+{
+    I3dVector delta ALIGNED(16);
+    I3dVector projected ALIGNED(16);
+    register float lengthSq PS2_REG("$f20");
+    float projection;
+    register float zero PS2_REG("$f0");
+
+    func_00236A50(delta, thePoint, theOrigin);
+    lengthSq = func_00236B10(theDirection, theDirection);
+    zero = 0.0f;
+    projection = zero;
+    if (lengthSq > zero) {
+        float dot = func_00236B10(delta, theDirection);
+        projection = dot / lengthSq;
+        func_002369D8(projected, theDirection, projection);
+        func_00236A50(delta, delta, projected);
+    }
+    if (theProjection != 0) {
+        *theProjection = projection;
+    }
+    return func_00236B10(delta, delta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233718);
 
