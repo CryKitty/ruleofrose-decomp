@@ -2049,7 +2049,59 @@ unsigned long long *func_0021E8F8(unsigned long long *thePacket, I3dRenderStage 
     return func_0021E1D8(thePacket, theStage, (const I3dMatrix *)theMatrix, 16, theColor, (const I3dVector *)points, D_00302AA8);
 }
 
+// NON_MATCHING: function MATCH, object .rodata 0x1E40 bytes vs 0x1E38
+#ifdef NON_MATCHING
+extern void func_00236990(I3dMatrix, const I3dMatrix);
+unsigned long long *func_0021E9F8(unsigned long long *thePacket, I3dRenderStage *theStage,
+                                  const I3dMatrix theLocalMatrix, const I3dMatrix theWorldMatrix,
+                                  const I3dVector theColor)
+{
+    I3dVector points[24] ALIGNED(16);
+    I3dMatrix matrix ALIGNED(16);
+    register int i PS2_REG("$12") = 0;
+    register I3dVector *point PS2_REG("$11") = points;
+    float one = 1.0f;
+
+    do {
+        int xIndex = i & 1;
+        point[16][3] = one;
+
+        float x = D_00302AB8[xIndex];
+        float y = D_00302AB8[i & 2];
+        float z = D_00302AB8[i & 4];
+
+        point[16][0] = x;
+        point[16][1] = y;
+        point[16][2] = z;
+        ++point;
+    } while (++i < 8);
+
+    {
+        register I3dVector *corners PS2_REG("$10") = points + 16;
+        const int *index = D_00302A68;
+        register I3dVector *vertex PS2_REG("$13") = points;
+        register int remaining PS2_REG("$12") = 15;
+
+        do {
+            register int cornerIndex PS2_REG("$14") = *index++;
+
+            --remaining;
+            register const u_long128 *source PS2_REG("$14") = (const u_long128 *)corners + cornerIndex;
+            *(u_long128 *)vertex = *source;
+            ++vertex;
+        } while (remaining >= 0);
+    }
+    if (theLocalMatrix) {
+        func_00236D30(matrix, (I3dVector *)theWorldMatrix, (I3dVector *)theLocalMatrix);
+    } else {
+        func_00236990(matrix, theWorldMatrix);
+    }
+    return func_0021E1D8(thePacket, theStage, (const I3dMatrix *)matrix,
+                         16, theColor, (const I3dVector *)points, D_00302AA8);
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021E9F8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021EB28);
 
