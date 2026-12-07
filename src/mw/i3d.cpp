@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const unsigned long long D_00302860;
 extern I3dTextureCacheNode *func_002281C0(I3dTextureCache *, unsigned int, I3dTextureCacheNode *);
 extern int func_00228B50(I3dTextureCache *, I3dTextureCacheNode *);
 extern void func_0021B110(I3dRenderData *);
@@ -1134,7 +1135,28 @@ unsigned long long *func_0021B928(unsigned long long *thePacket, const I3dVector
     return func_0021B4D0(thePacket, 5, 0x10, 0) + 10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B9D0);
+unsigned long long *func_0021B9D0(unsigned long long *thePacket, const I3dVector theVertex0,
+                                  const I3dVector theVertex1, const I3dVector theVertex2,
+                                  const I3dVector theUv0, const I3dVector theUv1,
+                                  const I3dVector theUv2, const I3dVector theColor)
+{
+    register unsigned long long registers PS2_REG("$15") = 0x5353531;
+    register const unsigned long long *tagAddress PS2_REG("$14");
+    register unsigned long long tag PS2_REG("$15");
+
+    thePacket[3] = registers;
+    tagAddress = &D_00302860;
+    tag = *tagAddress;
+    thePacket[2] = tag;
+    func_0021B790((int *)&thePacket[4], theColor, D_003026B0);
+    func_00237610((int *)&thePacket[6], theUv0);
+    func_0021B740((int *)&thePacket[8], theVertex0);
+    func_00237610((int *)&thePacket[10], theUv1);
+    func_0021B740((int *)&thePacket[12], theVertex1);
+    func_00237610((int *)&thePacket[14], theUv2);
+    func_0021B740((int *)&thePacket[16], theVertex2);
+    return func_0021B4D0(thePacket, 8, 0x10, 0) + 16;
+}
 
 // NON_MATCHING: 6/60 differ, 6 edits
 #ifdef NON_MATCHING
