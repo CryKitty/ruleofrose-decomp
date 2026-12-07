@@ -2759,7 +2759,44 @@ int func_00224438(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
     return 1;
 }
 
+// NON_MATCHING: 12/43 differ, 10 edits
+#ifdef NON_MATCHING
+int func_00224440(I3dPacketContext *theContext, I3dPacketCommand *theCommand)
+{
+    I3dPacketCursor *cursor = &theContext->m_unk12150;
+    I3dPacketDmaPair *call = (I3dPacketDmaPair *)theCommand;
+    unsigned int slot = call->m_unk10;
+    unsigned int tag = call->m_unk14;
+    unsigned int *slotEntry = &cursor->m_unk08[slot];
+
+    if (tag != *slotEntry) {
+        int address;
+        unsigned long long *packet;
+        unsigned long long *previous;
+        unsigned long long link;
+        unsigned long long transfer;
+        unsigned int end;
+
+        *slotEntry = tag;
+        address = func_0021F320((I3dDraw *)theContext);
+        previous = cursor->m_unk04;
+        packet = (unsigned long long *)(__SIZE_TYPE__)address;
+        link = ((unsigned long long)(int)(((unsigned int)address << 4) >> 4) << 32) | 0x20000000;
+        previous[1] = 0;
+        previous[0] = link;
+        transfer = ((unsigned long long)(int)tag << 32) | 0x50000000;
+        tag = address + 0x10;
+        packet[0] = transfer;
+        packet[1] = 0;
+        end = tag + 0x10;
+        func_0021F328((I3dDraw *)theContext, end);
+        cursor->m_unk04 = (unsigned long long *)(__SIZE_TYPE__)tag;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224440);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002244F0);
 
