@@ -180,24 +180,23 @@ extern "C" int func_0013D5AC__8MagScenePi(MagScene *arg0, int *arg1)
 }
 
 
-// NON_MATCHING: 52/197 differ, 63 edits
-#ifdef NON_MATCHING
 extern "C" void func_0013D5E4(MagScene *self)
 {
     if ((unsigned int)(self->m_unk2AD50 - 3) < 2U && self->m_unk2AD58 >= 0) {
-        if (self->m_actor[self->m_unk2AD58].isAlive()) {
+        if (isAliveModel(&self->m_actor[self->m_unk2AD58])) {
             if (self->m_unk2AD68 < 0) {
                 ror_assert(D_002EE5D0, 0x1DC, "m_cam_map_no >= 0");
             }
             if (self->m_unk2AD64 < 0) {
                 ror_assert(D_002EE5D0, 0x1DD, "m_cam_path_no >= 0");
             }
-            MagCamPathData *ppath = (MagCamPathData *)(*(MagUnk29890 (*)[3])&self->m_unk29890)[self->m_unk2AD68].m_unk1AC[self->m_unk2AD64];
+            MagCamPathData *ppath = (MagCamPathData *)self->m_unk29890[self->m_unk2AD68].m_unk1AC[self->m_unk2AD64];
             int numpos = ppath->m_pos_num;
             if (numpos == 1) {
                 if (ppath->m_unk02 == 1) {
                     ppath->m_unk03 = (ppath->m_unk03 + 1) & 1;
-                    goto update;
+                    self->m_unk2AD54 = 0;
+                    self->m_unk2AD50 |= 0x10;
                 }
             } else {
                 DogVector pos;
@@ -207,15 +206,17 @@ extern "C" void func_0013D5E4(MagScene *self)
                 MagCamWork *pwork = &work;
                 func_0013C664(self, *pwork, ppath);
                 DogVector delta = pos;
-                delta.m_x -= pwork->m_pos.m_x;
+                DogVector *pdelta = &delta;
+                pdelta->m_x -= pwork->m_pos.m_x;
                 delta.m_w = 0.0f;
-                delta.m_y -= pwork->m_pos.m_y;
-                delta.m_z -= pwork->m_pos.m_z;
+                delta.m_y -= work.m_pos.m_y;
+                delta.m_z -= work.m_pos.m_z;
                 float dist = pwork->m_distance;
-                float d = vecDot(&delta.m_x, &pwork->m_dir.m_x) / dist;
+                float d = vecDot(&pdelta->m_x, &pwork->m_dir.m_x) / dist;
                 float pb = ppath->m_unk28;
                 int pa = ppath->m_unk20;
-                float t = ((float)pa + pb) + 2.0f * d;
+                float t = (float)pa + pb;
+                t += d * 2.0f;
                 int new_pa;
                 float new_pb;
                 if (t < 0.0f) {
@@ -230,21 +231,15 @@ extern "C" void func_0013D5E4(MagScene *self)
                     new_pa = (int)ipart;
                 }
                 if (new_pa != pa || new_pb != pb) {
-                    ppath->m_unk2C = new_pb;
                     ppath->m_unk24 = new_pa;
-                    goto update;
+                    ppath->m_unk2C = new_pb;
+                    self->m_unk2AD54 = 0;
+                    self->m_unk2AD50 |= 0x10;
                 }
             }
-            return;
-        update:
-            self->m_unk2AD54 = 0;
-            self->m_unk2AD50 |= 0x10;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013D5E4);
-#endif
 
 INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013D8F8);
 
