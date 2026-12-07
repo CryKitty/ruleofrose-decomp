@@ -1,15 +1,19 @@
+#define EFF0_DEFINE_DTOR
 #include "include_asm.h"
 #include "unk/Eff0.h"
 #include "unk/EffLight2.h"
 #include "dog/doglightpool.h"
+#include "mag/magscene.h"
+#include "game/gamman.h"
 #include "sdk/string.h"
 inline void *operator new(size_t, void *p) { return p; }
 extern "C" void func_00174BB0(EffGeneric1 *, EffGenericChunk *);
 extern "C" void func_00174BD8(EffGeneric1 *, EffUvTrack *);
 struct EffBg1TexTrack;
 extern "C" void func_0016B50C(EffGeneric1 *, EffBg1TexTrack *);
-extern "C" void X_dtor_11EffGeneric1(EffGeneric1 *, int) asm("_$_11EffGeneric1");
-extern "C" void dtor_6EffBg1(EffGeneric1 *, int) asm("_$_6EffBg1");
+struct EffBg1 : public EffGeneric1 {
+    ~EffBg1();
+};
 extern "C" int func_0016AD94();
 extern "C" void Eff0__vfunc_03(Eff0 *);
 extern "C" void func_0016BEDC(EffBloodSpray2 *);
@@ -18,33 +22,6 @@ struct Model_DCC8 {
     void *m_i3r_root;                   // +0x11C
     unsigned char m_pad120[0x1A0 - 0x120];
     int m_unk1A0;                       // +0x1A0
-};
-struct EffBreath1Arg : public Eff0Arg {
-    EffVec3 m_unk10;                    // +0x10
-    EffVec3 m_unk1C;                    // +0x1C
-    float m_unk28;                      // +0x28
-    EffVec4 m_unk2C;                    // +0x2C
-    Model_DCC8 *m_model;                // +0x3C
-};
-struct EffBreath1_02 : public Eff0 {
-    EffVec3 m_unk24;                    // +0x24
-    EffVec3 m_unk30;                    // +0x30
-    float m_unk3C;                      // +0x3C
-    EffVec4 m_unk40;                    // +0x40
-    Model_DCC8 *m_model;                // +0x50
-    int m_node;                         // +0x54
-    unsigned char m_pad58[0x08];        // +0x58
-    float m_unk60;                      // +0x60
-    float m_unk64;                      // +0x64
-    float m_unk68;                      // +0x68
-    float m_unk6C;                      // +0x6C
-    int m_unk70;                        // +0x70
-    unsigned char m_pad74[0x180 - 0x74];
-    int m_unk180;                       // +0x180
-    float m_unk184;                     // +0x184
-    float m_unk188;                     // +0x188
-    float m_unk18C;                     // +0x18C
-    float m_unk190;                     // +0x190
 };
 struct Scale4_CEBC {
     float v[4];
@@ -83,9 +60,8 @@ struct EffBg1MatItem {
 };
 extern "C" void *func_001700B0(void *, const void *, int *);
 extern "C" int func_0022AAB8(void *);
-extern "C" EffBg1MatItem **func_0022AAD0(void *, int);
 extern "C" int strcasecmp(const char *, const char *);
-extern "C" void func_00139568(int, const char *, const char *);
+extern "C" void func_00139568(MagScene *, const char *, const char *);
 struct FogParam_AE00 {
     float m_color[3];                   // +0x00
     float m_unk0C;                      // +0x0C
@@ -94,10 +70,6 @@ struct FogParam_AE00 {
     float m_far;                        // +0x18
     float m_max;                        // +0x1C
 };
-struct Scene_AE00 {
-    unsigned char m_pad00[0x2AAE0];     // +0x0000
-    FogParam_AE00 m_fog;                // +0x2AAE0
-};
 extern "C" float func_0026CB30(float, float);
 struct Model_E9F4 {
     unsigned char m_pad00[0x40];        // +0x00
@@ -105,48 +77,12 @@ struct Model_E9F4 {
     unsigned char m_pad4C[0x11C - 0x4C];
     void *m_i3r_root;                   // +0x11C
 };
-extern "C" int func_0022B3D8(void *, const char *);
 extern const char D_002F21C0[];
 extern const char D_002F21E0[];
 extern const char D_002F21F0[];
-struct EffBreath1 : public Eff0 {
-    unsigned char m_pad24[0x4C];        // +0x24
-    int m_unk70;                        // +0x70
-    unsigned char m_pad74[0x110];       // +0x74
-    float m_unk184;                     // +0x184
-    float m_unk188;                     // +0x188
-    float m_unk18C;                     // +0x18C
-    float m_unk190;                     // +0x190
-};
 struct Obj_E65C;
 extern "C" int func_0016E65C(Obj_E65C *);
 extern "C" void func_0016E438(char *);
-struct EffBreath1SpaceArg : public Eff0Arg {
-    float m_p0[3];                      // +0x10
-    float m_p1[3];                      // +0x1C
-    float m_unk28;                      // +0x28
-    EffVec4 m_unk2C;                    // +0x2C
-};
-struct EffBreath1Space_02 : public Eff0 {
-    float m_min[3];                     // +0x24
-    float m_max[3];                     // +0x30
-    float m_unk3C;                      // +0x3C
-    EffVec4 m_unk40;                    // +0x40
-    int m_unk50[0x80];                  // +0x50
-    int m_unk250;                       // +0x250
-};
-struct EffStay2Pair {
-    EffVec4 a;
-    EffVec4 b;
-};
-struct Obj_Stay2_D3E4 {
-    unsigned char m_pad00[0x30];        // +0x00
-    EffStay2Pair m_30[32];              // +0x30
-    unsigned char m_pad430[0x4B8 - 0x430];
-    float m_4B8;                        // +0x4B8
-    unsigned char m_pad4BC[0x4C8 - 0x4BC];
-    int m_4C8;                          // +0x4C8
-};
 extern "C" void func_00237360(EffVec4 *, EffVec4 *, float);
 extern "C" void func_002373D8(EffVec4 *, EffVec4 *, EffVec4 *);
 extern "C" void func_00237560(EffVec4 *, EffVec4 *, EffVec4 *);
@@ -165,39 +101,10 @@ struct EffMgr_D8E8 {
     int m_00;
     Entry_D8E8 *m_04[1];
 };
-struct Scene_D8E8 {
-    unsigned char pad00[0x837E0];
-    EffMgr_D8E8 m_effMgr;
-};
 extern "C" int func_00176CC8(void *, void *);
 extern "C" float modff(float, float *);
-struct Arg_Stay2 {
-    unsigned char pad00[0x10];
-    float *m_10;
-    int m_14;
-    float m_18;
-    float m_1C;
-};
-struct Obj_Stay2 {
-    unsigned char pad00[0x4B0];
-    float *m_4B0;
-    int m_4B4;
-    float m_4B8;
-    float m_4BC;
-    float m_4C0;
-    float m_4C4;
-    int m_4C8;
-    int m_4CC;
-    float m_4D0[4];
-    float m_4E0[4];
-};
 struct ALIGNED(8) Stay02Vec { float x,y,z,w; };
-extern "C" void stay02Matrix(int, Stay02Vec *) asm("func_0016FDA0");
-struct Scene_AF20 {
-    unsigned char unk[0x2050];
-    DogLightPool m_light_pool;
-};
-extern Scene_AF20 *D_00298E08_AF20 asm("D_00298E08");
+extern "C" void func_0016FDA0(void *, void *);
 struct Eff0VCall {
     unsigned short m_flags;             // +0x00
     unsigned short m_pad02;             // +0x02
@@ -243,43 +150,61 @@ struct Obj_E65C {
 #define M2C_ULONG(expr, offset) (((m2c_ulong *)((char *)(expr) + (offset)))->v)
 struct m2c_block12 { int w[3]; };
 struct m2c_ulong { long v; } __attribute__((packed));
-extern "C" float Xii_func_0016FF18(int, int) asm("func_0016FF18");
-extern "C" int Xii_func_0016A914(int) asm("func_0016A914");
-extern "C" char vtbl_4Eff0[] asm("_vt$4Eff0");
+extern "C" float func_0016FF18(void *, void *);
+extern "C" char _vt$4Eff0[];
 extern int _vt$14EffBloodSpray1;
 extern int _vt$14EffBloodSpray2;
 extern int _vt$6EffBg1;
+extern "C" char _vt$13EffBloodStay3[];
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 extern const char D_002F21D0[];
-extern int D_00298E08;
+extern MagScene *D_00298E08;
 extern int D_00308050;
-extern int D_007812C0;
 extern int D_007B2140;
 extern int D_008282A0[];
 extern int D_00828378;
 extern float D_002F1ED0;
-extern "C" void X_func_0016A594(int, float *) asm("func_0016A594");
-extern "C" int X_func_00163EA0(void *, int, int) asm("func_00163EA0");
-extern "C" int X_func_001E4EBC(void *, int, int, float *, int) asm("func_001E4EBC");
-extern "C" void X_func_00223228(int, int) asm("func_00223228");
-extern "C" int X_func_00223298(int, float) asm("func_00223298");
-extern "C" void X_func_002232F0(int, int) asm("func_002232F0");
+extern "C" void func_0016A594(int, float *);
+extern "C" int func_00163EA0(void *, int, int);
+extern "C" int func_001E4EBC(void *, int, int, float *, int);
+extern "C" void func_00223228(int, int);
+extern "C" int func_00223298(int, float);
+extern "C" void func_002232F0(int, int);
+struct Arg223558_PE {
+    float unk00;
+    void *unk04;
+    int unk08;
+    int unk0C;
+    int unk10;
+    int unk14;
+};
+extern "C" int func_00223558(int, Arg223558_PE *);
+extern "C" int func_0016CCB8(EffBloodStay1 *, void *);
+extern "C" int func_0021B260(int, int);
+extern "C" int func_0021B4F8(int, int);
+extern "C" int func_0021B550(int, int, unsigned long long);
+extern "C" int func_0021B5A0(int, int);
+extern "C" int func_0021E428(int, void *);
+extern "C" int func_0021E488(int, void *);
+extern "C" int func_0021E5A0(int, int, int);
+extern "C" int func_0021E688(int);
+extern "C" int func_0021E690(int, void *, void *);
+extern "C" void func_00237A40(void *, void *, void *);
 
 extern "C" int func_0016A8A4(int arg0, int arg1)
 {
     float pos[4];
     int id;
-    int off = 0x18E00;
 
-    X_func_0016A594(arg0, pos);
-    id = X_func_00163EA0(&D_007B2140, arg0, arg1);
-    return X_func_001E4EBC((char *)&D_007812C0 + off, id, 0, pos, 0);
+    func_0016A594(arg0, pos);
+    id = func_00163EA0(&D_007B2140, arg0, arg1);
+    return func_001E4EBC(D_007812C0.getGamSnd(), id, 0, pos, 0);
 }
 
 extern "C" void func_0016A914(Eff0 *self)
 {
-    register void *vt PS2_REG("$2") = vtbl_4Eff0;
+    register void *vt PS2_REG("$2") = _vt$4Eff0;
     float z = D_002F1ED0;
     self->m_timer = -1;
     self->m_vtbl = vt;
@@ -292,15 +217,10 @@ extern "C" void func_0016A914(Eff0 *self)
     self->m_parent = 0;
 }
 
-extern "C" void dtor_4Eff0(Eff0 *, int) asm("_$_4Eff0");
-
-extern "C" void dtor_4Eff0(Eff0 *self, int arg1)
+Eff0::~Eff0()
 {
-    self->m_vtbl = vtbl_4Eff0;
-    Eff0__vfunc_03(self);
-    if (arg1 & 1) {
-        return operator delete(self);
-    }
+    m_vtbl = _vt$4Eff0;
+    Eff0__vfunc_03(this);
 }
 
 extern "C" int Eff0__vfunc_02(Eff0 *self, Eff0Arg *arg1)
@@ -376,21 +296,12 @@ extern "C" void renderPreMain__4Eff0PQ24Eff011RENDERPARAM(Eff0 *self, EffRenderP
         tbl[self->m_kind] = ((Eff0VCall *)self)->createPacketEntry(param->m_unk08);
     }
     int pkt = tbl[self->m_kind];
-    X_func_00223228(param->m_unk08, pkt);
-    int ctx = X_func_00223298(param->m_unk08, 0.0f);
+    func_00223228(param->m_unk08, pkt);
+    int ctx = func_00223298(param->m_unk08, 0.0f);
     int res = ((Eff0VCall *)self)->renderMain(param, pkt, ctx);
-    X_func_002232F0(param->m_unk08, res);
+    func_002232F0(param->m_unk08, res);
 }
 
-struct Arg223558_PE {
-    float unk00;
-    void *unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-};
-extern "C" int X_func_00223558_PE(int, Arg223558_PE *) asm("func_00223558");
 extern "C" int createPacketEntry__4Eff0P20tag_I3dRenderStage_s(Eff0 *self, int arg1)
 {
   int arr[8];
@@ -417,7 +328,7 @@ extern "C" int createPacketEntry__4Eff0P20tag_I3dRenderStage_s(Eff0 *self, int a
     q.unk0C = 0;
     q.unk10 = 0;
     q.unk14 = 0;
-    ret = X_func_00223558_PE(arg1, &q);
+    ret = func_00223558(arg1, &q);
   }
   return ret;
 }
@@ -476,7 +387,7 @@ extern "C" void func_0016ADD8()
 
 extern "C" void func_0016AE00(EffVec3 *arg0, float dist)
 {
-    FogParam_AE00 *fog = &((Scene_AE00 *)D_00298E08)->m_fog;
+    FogParam_AE00 *fog = (FogParam_AE00 *)(D_00298E08->m_unk2AA90 + 0x50);
     float near = fog->m_near;
     if (dist <= near) {
         return;
@@ -515,7 +426,7 @@ INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1ED0);
 
 extern "C" void func_0016AF20(float *arg0)
 {
-    DogLightAmbient *amb = D_00298E08_AF20->m_light_pool.getAmbient(0);
+    DogLightAmbient *amb = ((DogLightPool *)D_00298E08->m_light_pool)->getAmbient(0);
     arg0[0] *= amb->m_color[0];
     arg0[1] *= amb->m_color[1];
     arg0[2] *= amb->m_color[2];
@@ -528,14 +439,10 @@ extern "C" void func_0016AFCC(EffGeneric1 *arg0)
 }
 
 
-extern "C" void dtor_6EffBg1(EffGeneric1 *arg0, int arg1)
+EffBg1::~EffBg1()
 {
-    arg0->m_buf24 = 0;
-    arg0->m_vtbl = &_vt$6EffBg1;
-    X_dtor_11EffGeneric1(arg0, 0);
-    if (arg1 & 1) {
-        return operator delete((void *)arg0);
-    }
+    m_buf24 = 0;
+    m_vtbl = &_vt$6EffBg1;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F1F38);
@@ -566,7 +473,7 @@ extern "C" int EffBg1__vfunc_02(int obj,int param)
     Bg02Pack pack;
     register int result PS2_REG("$2")=Eff0__vfunc_02(reinterpret_cast<Eff0 *>(obj), reinterpret_cast<Eff0Arg *>(param));
     if (result!=0) {
-        int scene=D_00298E08+0x29550;
+        int scene=reinterpret_cast<int>(D_00298E08)+0x29550;
         result=0;
         if (scene!=0) {
             int data=M2C_FIELD(scene,int *,0x11C);
@@ -704,7 +611,7 @@ extern "C" void func_0016B50C(EffGeneric1 *self, EffBg1TexTrack *track)
             if (i >= 0) {
                 int n = func_0022AAB8(mat);
                 for (i = 0; i < n; i++) {
-                    EffBg1MatItem *item = *func_0022AAD0(mat, i);
+                    EffBg1MatItem *item = *(EffBg1MatItem **)func_0022AAD0(mat, i);
                     if (item->m_name != 0 && strcasecmp(item->m_name, k->m_name) != 0) {
                         func_00139568(D_00298E08, item->m_name, k->m_name);
                     }
@@ -842,7 +749,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodSpray1__vfunc_08);
 
 extern "C" void updateZDepth__14EffBloodSpray1(EffBloodSpray1 *arg0)
 {
-    arg0->m_zDepth = Xii_func_0016FF18(D_00298E08 + 0x2AB70, reinterpret_cast<int>(&arg0->m_origin));
+    arg0->m_zDepth = func_0016FF18(&D_00298E08->m_soundTransform, &arg0->m_origin);
 }
 
 extern "C" void *func_0016BE14(EffBloodSpray2 *arg0)
@@ -1005,19 +912,14 @@ INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodSpray2__vfunc_08);
 
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", updateZDepth__14EffBloodSpray2);
 
-extern "C" int EffBloodStay1__vfunc_02(EffBloodStay1 *in0, EffBloodStay1Arg *in1)
+extern "C" int EffBloodStay1__vfunc_02(EffBloodStay1 *arg0, EffBloodStay1Arg *arg1)
 {
-    register EffBloodStay1 *arg0 PS2_REG("$19") = in0;
-    register EffBloodStay1Arg *arg1 PS2_REG("$16") = in1;
     struct { Stay02Vec copy; Stay02Vec temp; } stack;
     float temp_f4;
     float temp_f5;
-    int temp_s0;
-    register int temp_s1 PS2_REG("$17");
     int temp_v0;
     int var_s4;
     int var_v0;
-    register int temp_s2 PS2_REG("$18");
 
     var_v0 = Eff0__vfunc_02(arg0, arg1);
     if (var_v0 != 0) {
@@ -1033,7 +935,7 @@ extern "C" int EffBloodStay1__vfunc_02(EffBloodStay1 *in0, EffBloodStay1Arg *in1
         long long hi=*((long long *)&stack.temp+1);
         *(long long *)&stack.copy=lo;
         *((long long *)&stack.copy+1)=hi;
-        stay02Matrix(reinterpret_cast<int>(arg0->m_matrix), &stack.copy);
+        func_0016FDA0(arg0->m_matrix, &stack.copy);
         temp_f5 = arg1->m_origin.x;
         arg0->m_origin.x = temp_f5;
         temp_f4 = arg1->m_origin.y;
@@ -1054,17 +956,14 @@ extern "C" int EffBloodStay1__vfunc_02(EffBloodStay1 *in0, EffBloodStay1Arg *in1
         arg0->m_count = temp_v0;
         if (temp_v0 != 0) {
             do {
-                temp_s0 = var_s4 * 0x10;
-                temp_s1 = temp_s0 + 0x20;
-                temp_s2 = reinterpret_cast<int>(arg0) + 4;
+                arg0->m_points[var_s4].m_pos[0] = arg0->m_radius * ((((float) func_0016AD94() / 255.0f) * 0.8f) - 0.4f);
+                arg0->m_points[var_s4].m_pos[1] = arg0->m_radius * ((((float) func_0016AD94() / 255.0f) * 0.8f) - 0.4f);
+                arg0->m_points[var_s4].m_rot = ((((float) func_0016AD94() * 360.0f) / 255.0f) * 3.14159265f) / 180.0f;
                 var_s4 += 1;
-                *(float *)(temp_s2 + temp_s1) = arg0->m_radius * ((((float) func_0016AD94() / 255.0f) * 0.8f) - 0.4f);
-                M2C_FIELD((temp_s0 + temp_s2), float *, 0x24) = (float) (arg0->m_radius * ((((float) func_0016AD94() / 255.0f) * 0.8f) - 0.4f));
-                M2C_FIELD((reinterpret_cast<int>(arg0) + temp_s1), float *, 0xC) = (float) (((((float) func_0016AD94() * 360.0f) / 255.0f) * 3.14159265f) / 180.0f);
             } while (var_s4 < arg0->m_count);
         }
         var_v0 = 1;
-        arg0->m_points[0].x = arg0->m_points[0].y = 0.0f;
+        arg0->m_points[0].m_pos[0] = arg0->m_points[0].m_pos[1] = 0.0f;
     }
     return var_v0;
 }
@@ -1093,15 +992,6 @@ extern "C" int EffBloodStay1__vfunc_05(EffBloodStay1 *arg0)
     return 1;
 }
 
-extern "C" float Stay08_distance(int, int) asm("func_0016FF18");
-extern "C" int X_func_0016CCB8(...) asm("func_0016CCB8");
-extern "C" int X_func_0021B260(...) asm("func_0021B260");
-extern "C" int X_func_0021B4F8(...) asm("func_0021B4F8");
-extern "C" int Stay08_write(int,int,unsigned long long) asm("func_0021B550");
-extern "C" int X_func_0021B5A0(...) asm("func_0021B5A0");
-extern "C" int X_func_0021E488(...) asm("func_0021E488");
-extern "C" int Stay08_start(int,int,int) asm("func_0021E5A0");
-extern "C" int X_func_0021E688(...) asm("func_0021E688");
 extern int D_002F20A0;
 extern int D_002F20B0;
 extern int D_002F20C0;
@@ -1121,16 +1011,16 @@ extern "C" void EffBloodStay1__vfunc_08(EffBloodStay1 *arg0, EffRenderParam *arg
     int temp_a2;
 
     var_s4 = 0;
-    temp_s0 = Stay08_write(X_func_0021B5A0(arg3, arg1->m_unk08), 0x42, 0x44);
-    temp_a0 = Stay08_write(X_func_0021B4F8(temp_s0, X_func_0021B260(arg2, 0)), 0x47, 0x51001);
+    temp_s0 = func_0021B550(func_0021B5A0(arg3, arg1->m_unk08), 0x42, 0x44);
+    temp_a0 = func_0021B550(func_0021B4F8(temp_s0, func_0021B260(arg2, 0)), 0x47, 0x51001);
     int texture = arg1->m_unk08;
     *(Stay08Pair *)&stack.words = *(Stay08Pair *)&D_002F20A0;
-    temp_v0 = X_func_0021E488(Stay08_start(temp_a0, texture, 1), (int)&stack);
+    temp_v0 = func_0021E488(func_0021E5A0(temp_a0, texture, 1), &stack);
     temp_a2 = reinterpret_cast<int>(arg0->m_points);
     stack.sp10 = temp_a2;
     stack.sp20 = reinterpret_cast<int>(arg1);
     stack.sp24 = temp_v0;
-    float distance = Stay08_distance((*(int *)&D_00298E08) + 0x2AB70, reinterpret_cast<int>(&arg0->m_origin));
+    float distance = func_0016FF18(&D_00298E08->m_soundTransform, &arg0->m_origin);
     register int count PS2_REG("$4") = arg0->m_count;
     stack.sp14 = distance;
     stack.words = *(Stay08Words *)&D_002F20B0;
@@ -1147,7 +1037,7 @@ loop_3:
         temp_v0_2 = (*(int *)(var_s0));
         var_s0 += 4;
         stack.sp1C = age - temp_v0_2;
-        temp_v0 = X_func_0016CCB8(arg0, (int)&stack.sp10);
+        temp_v0 = func_0016CCB8(arg0, &stack.sp10);
         int next = stack.sp10 + 0x10;
         count = arg0->m_count;
         stack.sp24 = temp_v0;
@@ -1159,7 +1049,7 @@ loop_3:
             }
         }
     }
-    Stay08_write(X_func_0021E688(stack.sp24), 0x47, 0x5000D);
+    func_0021B550(func_0021E688(stack.sp24), 0x47, 0x5000D);
 }
 
 // NON_MATCHING: 106/129 differ, 9 relocs differ, 76 edits
@@ -1173,7 +1063,7 @@ extern "C" void ccLight(VecCCB8 *) asm("func_0016AF20");
 extern "C" void ccColor(VecCCB8 *, float) asm("func_0016AE00");
 extern "C" int ccMatrix(int, MatCCB8 *) asm("func_0021E428");
 extern "C" int ccVertex(int, VecCCB8 *, VecCCB8 *) asm("func_0021E690");
-extern "C" int func_0016CCB8(int obj, int param)
+extern "C" int func_0016CCB8(EffBloodStay1 *obj, void *param)
 {
     MatCCB8 matrix;
     VecCCB8 scale;
@@ -1235,7 +1125,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/Eff0", func_0016CCB8);
 extern "C" int func_0016CEBC(EffBloodStay1 *arg0, void *arg1)
 {
     CollCheck_CEBC chk;
-    EffVec4 *pt = arg0->m_points;
+    EffVec4 *pt = (EffVec4 *)arg0->m_points;
     chk.m_actor = arg1;
     chk.m_cx = arg0->m_origin.x + pt->x;
     chk.m_cy = arg0->m_origin.y + pt->y;
@@ -1264,10 +1154,10 @@ extern "C" int func_0016CEBC(EffBloodStay1 *arg0, void *arg1)
     return 0;
 }
 
-extern "C" int EffBloodStay2__vfunc_02(Obj_Stay2 *arg0, Arg_Stay2 *arg1)
+extern "C" int EffBloodStay2__vfunc_02(EffBloodStay2 *arg0, EffBloodStay2Arg *arg1)
 {
   float new_var;
-  if (!Eff0__vfunc_02(reinterpret_cast<Eff0 *>(arg0), reinterpret_cast<Eff0Arg *>(arg1)))
+  if (!Eff0__vfunc_02(arg0, arg1))
   {
     return 0;
   }
@@ -1372,7 +1262,7 @@ extern "C" int EffBloodStay2__vfunc_05(char *obj) {
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodStay2__vfunc_05);
 #endif
 
-extern "C" void func_0016D3E4(Obj_Stay2_D3E4 *arg0, EffVec4 *arg1, EffVec4 *arg2, EffVec4 *arg3)
+extern "C" void func_0016D3E4(EffBloodStay2 *arg0, EffVec4 *arg1, EffVec4 *arg2, EffVec4 *arg3)
 {
     EffVec4 side;
     func_00237560(&side, arg2, arg3);
@@ -1466,18 +1356,12 @@ extern "C" int EffBloodStay2__vfunc_08(char *obj,int render,int state,int packet
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBloodStay2__vfunc_08);
 #endif
 
-extern "C" char vtbl_13EffBloodStay3[] asm("_vt$13EffBloodStay3");
 extern int D_00298E10;
-extern "C" void dtor_13EffBloodStay3(Eff0 *, int) asm("_$_13EffBloodStay3");
 
-extern "C" void dtor_13EffBloodStay3(Eff0 *arg0, int arg1)
+EffBloodStay3::~EffBloodStay3()
 {
-    arg0->m_vtbl = vtbl_13EffBloodStay3;
+    m_vtbl = _vt$13EffBloodStay3;
     D_00298E10 = -1;
-    dtor_4Eff0(arg0, 0);
-    if (arg1 & 1) {
-        return operator delete(arg0);
-    }
 }
 
 extern "C" int EffBloodStay3__vfunc_02(Eff0 *arg0, Eff0Arg *arg1)
@@ -1497,12 +1381,12 @@ extern "C" int func_0016D8E8(int arg0, int arg1)
     if (D_00298E10 == -1) {
         param.m_kind = 5;
         param.m_unk08 = 0;
-        D_00298E10 = func_00176CC8(&((Scene_D8E8 *)D_00298E08)->m_effMgr, &param);
+        D_00298E10 = func_00176CC8(D_00298E08->m_unk837E0, &param);
         if (D_00298E10 == -1) {
             return 0;
         }
     }
-    EffMgr_D8E8 *mgr = &((Scene_D8E8 *)D_00298E08)->m_effMgr;
+    EffMgr_D8E8 *mgr = (EffMgr_D8E8 *)D_00298E08->m_unk837E0;
     mgr->m_04[D_00298E10]->m_24[arg0] = arg1;
     return 1;
 }
@@ -1537,20 +1421,7 @@ extern "C" int EffBloodStay3Prim__vfunc_05(EffBloodStay3Prim *arg0)
 
 struct ALIGNED(8) Prim08Vec { float x,y,z,w; };
 struct Prim08Pair { long long a,b; };
-extern "C" int prim08Write(int,int,unsigned long long) asm("func_0021B550");
-extern "C" int prim08Texture(int,int) asm("func_0021B5A0");
-extern "C" int prim08State(int,int) asm("func_0021B260");
-extern "C" int prim08Join(int,int) asm("func_0021B4F8");
-extern "C" int prim08Start(int,int,int) asm("func_0021E5A0");
-extern "C" int prim08UV(int,Prim08Vec *) asm("func_0021E488");
-extern "C" void prim08Light(Prim08Vec *) asm("func_0016AF20");
-extern "C" void prim08Matrix(void *,Prim08Vec *) asm("func_0016FDA0");
-extern "C" void prim08Rotate(void *,void *,float) asm("func_00237830");
-extern "C" void prim08Scale(void *,void *,Prim08Vec *) asm("func_00237A40");
-extern "C" int prim08Packet(int,void *) asm("func_0021E428");
-extern "C" int prim08Vertex(int,void *,Prim08Vec *) asm("func_0021E690");
-extern "C" void prim08End(int) asm("func_0021E688");
-extern "C" void EffBloodStay3Prim__vfunc_08(int obj, int render, int state, int packet)
+extern "C" void EffBloodStay3Prim__vfunc_08(EffBloodStay3Prim *obj, EffRenderParam *render, int state, int packet)
 {
   Prim08Vec uv;
   Prim08Vec color;
@@ -1558,12 +1429,12 @@ extern "C" void EffBloodStay3Prim__vfunc_08(int obj, int render, int state, int 
   Prim08Vec temp;
   long long matrix[8];
   float size = 0.0f;
-  int cmd = prim08Texture(prim08Write(packet, 0x42, 0x44), *((int *) (((char *) render) + 8)));
-  cmd = prim08Start(prim08Join(cmd, prim08State(state, 0)), *((int *) (((char *) render) + 8)), 1);
-  switch (*((int *) (((char *) obj) + 0x24)))
+  int cmd = func_0021B5A0(func_0021B550(packet, 0x42, 0x44), render->m_unk08);
+  cmd = func_0021E5A0(func_0021B4F8(cmd, func_0021B260(state, 0)), render->m_unk08, 1);
+  switch (obj->m_unk24)
   {
     case 0:
-      if ((*((int *) (((char *) obj) + 0x28))) == 0)
+      if (obj->m_unk28 == 0)
     {
       uv.x = 0.0f;
       uv.z = 0.5f;
@@ -1579,7 +1450,7 @@ extern "C" void EffBloodStay3Prim__vfunc_08(int obj, int render, int state, int 
       break;
 
     case 1:
-      if (!((*((int *) (((char *) obj) + 0x28))) & 2))
+      if (!(obj->m_unk28 & 2))
     {
       uv.x = 0.5f;
       uv.z = 0.5f;
@@ -1596,15 +1467,15 @@ extern "C" void EffBloodStay3Prim__vfunc_08(int obj, int render, int state, int 
 
   }
 
-  cmd = prim08UV(cmd, &uv);
-  temp.w = *((float *) (((char *) obj) + 0x44));
+  cmd = func_0021E488(cmd, &uv);
+  temp.w = obj->m_unk44;
   temp.x = 1.0f;
   temp.y = 1.0f;
   new_var = &color;
   temp.z = 1.0f;
   color = temp;
-  prim08Light(new_var);
-  int age = *((int *) (((char *) obj) + 0x48));
+  func_0016AF20(&new_var->x);
+  int age = obj->m_age;
   register float fade PS2_REG("$f0");
   register float alpha PS2_REG("$f1");
   register float denominator PS2_REG("$f2");
@@ -1636,17 +1507,17 @@ extern "C" void EffBloodStay3Prim__vfunc_08(int obj, int render, int state, int 
   }
   memset(&temp, 0, 16);
   temp.y = -1.0f;
-  prim08Matrix(matrix, &temp);
-  prim08Rotate(matrix, matrix, *((float *) (((char *) obj) + 0x40)));
+  func_0016FDA0(matrix, &temp);
+  func_00237830((float (*)[4])matrix, (float (*)[4])matrix, obj->m_unk40);
   temp.y = size;
   temp.x = size;
   temp.w = 1.0f;
   temp.z = 1.0f;
-  prim08Scale(matrix, matrix, &temp);
-  prim08End(prim08Vertex(prim08Packet(cmd, matrix), (void *) (obj + 0x30), new_var));
+  func_00237A40(matrix, matrix, &temp);
+  func_0021E688(func_0021E690(func_0021E428(cmd, matrix), &obj->m_pos, new_var));
 }
 
-extern "C" int EffBreath1__vfunc_02(EffBreath1_02 *arg0, EffBreath1Arg *arg1)
+extern "C" int EffBreath1__vfunc_02(EffBreath1 *arg0, EffBreath1Arg *arg1)
 {
     if (!Eff0__vfunc_02(arg0, arg1)) {
         return 0;
@@ -1656,7 +1527,7 @@ extern "C" int EffBreath1__vfunc_02(EffBreath1_02 *arg0, EffBreath1Arg *arg1)
     arg0->m_unk30 = arg1->m_unk1C;
     arg0->m_unk3C = arg1->m_unk28;
     arg0->m_unk40 = arg1->m_unk2C;
-    Model_DCC8 *model = arg1->m_model;
+    Model_DCC8 *model = (Model_DCC8 *)arg1->m_model;
     arg0->m_model = model;
     if (model->m_i3r_root == 0) {
         ror_assert(D_002F21D0, 0x131, D_002F21E0);
@@ -1665,7 +1536,7 @@ extern "C" int EffBreath1__vfunc_02(EffBreath1_02 *arg0, EffBreath1Arg *arg1)
         ror_assert(D_002F21D0, 0x131, D_002F21F0);
     }
     arg0->m_node = func_0022B3D8(model->m_i3r_root, p);
-    if ((arg0->m_model->m_unk1A0 & 0xFF00) == 0x2400) {
+    if ((((Model_DCC8 *)arg0->m_model)->m_unk1A0 & 0xFF00) == 0x2400) {
         arg0->m_unk68 = 0.0f;
         arg0->m_unk60 = 8.0f;
         arg0->m_unk64 = 25.0f;
@@ -1718,10 +1589,9 @@ extern "C" int EffBreath1__vfunc_05(EffBreath1 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", EffBreath1__vfunc_08);
 
-extern "C" void updateZDepth__10EffBreath1(int arg0)
+extern "C" void updateZDepth__10EffBreath1(EffBreath1 *arg0)
 {
-    M2C_FIELD(arg0, float *, 0x10) = Xii_func_0016FF18(D_00298E08 + 0x2AB70,
-        arg0 + (M2C_FIELD(arg0, int *, 0x180) << 5) + 0x80);
+    arg0->m_zDepth = func_0016FF18(&D_00298E08->m_soundTransform, &arg0->m_points[arg0->m_unk180]);
 }
 
 // NON_MATCHING: 22/136 differ, 2 relocs differ (size 0x220, game 0x224), 4 edits
@@ -1793,7 +1663,7 @@ extern "C" int func_0016E65C(Obj_E65C *arg0)
     return 0;
 }
 
-extern "C" int EffBreath1Space__vfunc_02(EffBreath1Space_02 *arg0, EffBreath1SpaceArg *arg1)
+extern "C" int EffBreath1Space__vfunc_02(EffBreath1Space *arg0, EffBreath1SpaceArg *arg1)
 {
     if (!Eff0__vfunc_02(arg0, arg1)) {
         return 0;
@@ -1870,15 +1740,13 @@ INCLUDE_RODATA("asm/nonmatchings/unk/Eff0", D_002F2240);
 
 // NON_MATCHING: 87/94 differ, 11 relocs differ (size 0x178, game 0x160), 39 edits
 #ifdef NON_MATCHING
-struct EffBreath1Space;
-extern "C" int I3rRoot__CheckIdString(void *);
 extern "C" void func_0017756C(void *, int);
-extern "C" int func_0016E9F4(EffBreath1Space_02 *, Model_E9F4 *);
+extern "C" int func_0016E9F4(EffBreath1Space *, Model_E9F4 *);
 extern "C" void func_0016E92C(EffBreath1Space *, int);
 
 struct Model_E7CC {
     unsigned char m_pad00[0x11C];       // +0x000
-    void *m_i3r_root;                   // +0x11C
+    tag_I3rRoot_s *m_i3r_root;          // +0x11C
     unsigned char m_pad120[0x4D0 - 0x120];
     bool isAlive(const char *file) const {
         if (m_i3r_root) {
@@ -1897,7 +1765,7 @@ struct Scene_E7CC {
     int m_effMgr;                       // +0x837E0
 };
 
-extern "C" int EffBreath1Space__vfunc_05(EffBreath1Space_02 *arg0)
+extern "C" int EffBreath1Space__vfunc_05(EffBreath1Space *arg0)
 {
     int slot = ++arg0->m_unk250;
     int idx = (slot & 0xF) * 8;
@@ -1907,7 +1775,7 @@ extern "C" int EffBreath1Space__vfunc_05(EffBreath1Space_02 *arg0)
         Model_E7CC *m = &((Scene_E7CC *)D_00298E08)->m_models[idx];
         if (*p == -1) {
             if (m->isAlive(D_002F21D0) && func_0016E9F4(arg0, (Model_E9F4 *)m)) {
-                func_0016E92C((EffBreath1Space *)arg0, idx);
+                func_0016E92C(arg0, idx);
             }
         } else {
             if (!m->isAlive(D_002F21D0)) {
@@ -1939,14 +1807,6 @@ struct EffBreath1Param {
     unsigned char m_pad40[0x40];        // +0x40
 };
 
-struct EffBreath1Space : public Eff0 {
-    EffVec3 m_unk24;                    // +0x24
-    EffVec3 m_unk30;                    // +0x30
-    float m_unk3C;                      // +0x3C
-    EffVec4 m_unk40;                    // +0x40
-    int m_unk50[1];                     // +0x50
-};
-
 struct SceneUnk2920 {
     unsigned char m_pad00[0x4D0];       // +0x000
 };
@@ -1966,8 +1826,8 @@ extern "C" void func_0016E92C(EffBreath1Space *arg0, int arg1)
     param.m_unk28 = arg0->m_unk3C;
     param.m_unk3C = &scene->m_unk2920[arg1];
     param.m_unk08 = 0;
-    param.m_unk10 = arg0->m_unk24;
-    param.m_unk1C = arg0->m_unk30;
+    param.m_unk10 = *(EffVec3 *)arg0->m_min;
+    param.m_unk1C = *(EffVec3 *)arg0->m_max;
     param.m_unk2C = arg0->m_unk40;
     int *slot = arg0->m_unk50 + arg1;
     *slot = func_00176CC8(&scene->m_effMgr, &param);
@@ -1976,7 +1836,7 @@ extern "C" void func_0016E92C(EffBreath1Space *arg0, int arg1)
 INCLUDE_ASM("asm/nonmatchings/unk/Eff0", func_0016E92C);
 #endif
 
-extern "C" int func_0016E9F4(EffBreath1Space_02 *arg0, Model_E9F4 *arg1)
+extern "C" int func_0016E9F4(EffBreath1Space *arg0, Model_E9F4 *arg1)
 {
     const char *pName = D_002F21C0;
     if (arg1->m_i3r_root == 0) {
