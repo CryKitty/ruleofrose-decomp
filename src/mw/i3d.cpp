@@ -4818,7 +4818,78 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A050);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A448);
 
+// NON_MATCHING: missing 8 bytes of .rodata padding after jtbl_00303938
+#ifdef NON_MATCHING
+unsigned long long *func_0022A638(unsigned long long *thePacket, const I3rRenderItemInfo *theInfo)
+{
+    unsigned int mode = theInfo->m_unk24;
+    register unsigned long long alpha PS2_REG("$12") = 0;
+    unsigned long long *end = thePacket;
+
+    if (mode != 0) {
+        switch (mode) {
+        case 1:
+            alpha = 0x40;
+            break;
+        case 2:
+            alpha = 0;
+            break;
+        case 16:
+            alpha = 0x44;
+            break;
+        case 17:
+            alpha = 0x48;
+            break;
+        case 18:
+            alpha = 0x42;
+            break;
+        case 32:
+            alpha = 0x54;
+            break;
+        case 33:
+            alpha = 0x58;
+            break;
+        case 34:
+            alpha = 0x52;
+            break;
+        case 0:
+        case 35:
+        default:
+            break;
+        }
+        thePacket[0] = alpha;
+        thePacket[1] = 0x42;
+        end = thePacket + 2;
+    }
+    return end;
+}
+
+void func_0022A6C0(I3rItemPointerList *theList)
+{
+    register unsigned int count PS2_REG("$10") = theList->m_count;
+    unsigned int i;
+
+    for (i = 0; i < count; ++i) {
+        register void **entry PS2_REG("$14") = theList->m_unk04;
+        entry += i;
+
+        if (*entry != 0) {
+            *entry = (void *)((__SIZE_TYPE__)*entry - (__SIZE_TYPE__)theList);
+        }
+    }
+    if (theList->m_unk00 != 0) {
+        theList->m_unk00 = (void *)((__SIZE_TYPE__)theList->m_unk00 - (__SIZE_TYPE__)theList);
+    }
+    if (theList->m_unk04 != 0) {
+        theList->m_unk04 = (void **)((__SIZE_TYPE__)theList->m_unk04 - (__SIZE_TYPE__)theList);
+    }
+    if (theList->m_unk08 != 0) {
+        theList->m_unk08 = (void *)((__SIZE_TYPE__)theList->m_unk08 - (__SIZE_TYPE__)theList);
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022A638);
+#endif
 
 void func_0022A730(I3rItemPointerList *theList)
 {
