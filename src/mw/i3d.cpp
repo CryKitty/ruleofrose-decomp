@@ -7007,7 +7007,28 @@ void func_0022EB78(void *theFirst, I3dVector (*theOut)[3], void *theSecond,
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EB78);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022EC48);
+void func_0022EC48(const I3mRoot *theFirst, I3dVector (*theOut)[3], const float *theTimesA,
+                   const I3mRoot *theSecond, const float *theTimesB, int theFlags, float theRate)
+{
+    int index = 0;
+    register int count PS2_REG("$23") = theFirst->m_nodeCount;
+
+    if (count != 0) {
+        I3dVector (*posture)[3] = theOut;
+        __SIZE_TYPE__ offset = 0;
+
+        do {
+            const I3mNode *nodeA = (const I3mNode *)((const char *)theFirst->m_nodes + offset);
+            const I3mNode *nodeB = (const I3mNode *)((const char *)theSecond->m_nodes + offset);
+
+            func_0022E840(posture, theFirst, nodeA, theSecond, nodeB, theFlags,
+                          theTimesA[index], theTimesB[index], theRate);
+            ++index;
+            offset += sizeof(*nodeA);
+            ++posture;
+        } while (index < count);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022ED28);
 
