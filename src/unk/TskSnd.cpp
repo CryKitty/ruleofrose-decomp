@@ -46,8 +46,6 @@ public:
     virtual ~TskSnd() {}
 };
 
-extern "C" int X_func_001E6734(...) asm("func_001E6734");
-
 extern "C" void func_001F8FB8(void) {
 }
 
@@ -85,7 +83,7 @@ extern "C" void TskSnd__vfunc_05(TskSnd *self)
 
     if (self->m_mode == 2) {
         temp_a2 = self->m_val84;
-        X_func_001E6734((int)&D_007812C0 + off, 0xD, temp_a2, temp_a2, 0, -1);
+        func_001E6734((GamSndMan *)((int)&D_007812C0 + off), 0xD, temp_a2, temp_a2, 0, -1);
     }
 }
 
@@ -151,7 +149,7 @@ extern "C" int func_001F9550(TskSnd *self, int arg1, int arg2)
 {
     int off = 0x18E00;
 
-    X_func_001E6734((int)&D_007812C0 + off, 0xD, arg1, arg2, 0, -1);
+    func_001E6734((GamSndMan *)((int)&D_007812C0 + off), 0xD, arg1, arg2, 0, -1);
     return self->m_cnt > self->m_maxCnt;
 }
 
@@ -159,7 +157,7 @@ extern "C" int func_001F95A8(TskSnd *self, int arg1, int arg2)
 {
     int off = 0x18E00;
 
-    X_func_001E6734((int)&D_007812C0 + off, 0xE, arg1, arg2, 0, -1);
+    func_001E6734((GamSndMan *)((int)&D_007812C0 + off), 0xE, arg1, arg2, 0, -1);
     return self->m_cnt > self->m_maxCnt;
 }
 
@@ -167,7 +165,7 @@ extern "C" int func_001F9600(TskSnd *self, int arg1, int arg2)
 {
     int off = 0x18E00;
 
-    X_func_001E6734((int)&D_007812C0 + off, 0xF, arg1, arg2, 0, -1);
+    func_001E6734((GamSndMan *)((int)&D_007812C0 + off), 0xF, arg1, arg2, 0, -1);
     return self->m_cnt > self->m_maxCnt;
 }
 
