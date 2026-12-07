@@ -1228,6 +1228,9 @@ def main():
     ap.add_argument("--only", default="", help="only files under these prefixes, comma-separated (e.g. mw/)")
     ap.add_argument("--avoid", default="", help="skip files under these prefixes (another worker's), comma-separated")
     ap.add_argument("--skip", help="file of '<file> <function>' lines to leave out (another worker's)")
+    ap.add_argument("--oracle-same", action="store_true",
+                    help="only attempts tools/oracle.py found to behave like the game's code "
+                         "(build/oracle.tsv 'same'): their logic is right, only the codegen is left")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--merge", action="store_true", help="merge each MATCH right away (tools/merge_worker.sh)")
     ap.add_argument("--prepare", action="store_true", help="only make the directory (to look at base.c)")
@@ -1249,6 +1252,11 @@ def main():
             skip = {tuple(ln.split()[:2]) for ln in Path(a.skip).read_text().splitlines() if ln.strip()}
         jobs = [q for q in permute_queue.near_misses(a.max_off, set()) if (q[1], q[2]) not in done
                 and not q[1].startswith(avoid or ("\0",)) and q[1].startswith(only) and (q[1], q[2]) not in skip]
+        if a.oracle_same:
+            ot = ROOT / "build/oracle.tsv"
+            same = {tuple(ln.split("\t")[:2]) for ln in ot.read_text(encoding="utf8").splitlines()
+                    if not ln.startswith("#") and ln.split("\t")[2:3] == ["same"]} if ot.exists() else set()
+            jobs = [q for q in jobs if (q[1], q[2]) in same]
     if a.list:
         for off, name, fn, st in jobs:
             print(f"{off:4} off  {name} {fn}  ({st})")
