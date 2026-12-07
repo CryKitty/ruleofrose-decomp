@@ -6,6 +6,7 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const unsigned long long D_00302888;
 extern void func_002375D8(I3dVector, const I3dVector);
 extern int I3rRoot__CheckIdString(I3rRoot *);
 extern int func_0021A3E8(I3rRoot *);
@@ -1085,7 +1086,21 @@ unsigned long long *func_0021BCE0(unsigned long long *thePacket, const I3dVector
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BD78);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BE40);
+unsigned long long *func_0021BE40(unsigned long long *thePacket, const I3dVector theVertex0,
+                                  const I3dVector theVertex1, const I3dVector theColor0,
+                                  const I3dVector theColor1)
+{
+    register unsigned long long tag PS2_REG("$15") = 0x5151;
+
+    thePacket[3] = tag;
+    tag = D_00302888;
+    thePacket[2] = tag;
+    func_0021B790((int *)&thePacket[4], theColor0, D_003026C0);
+    func_0021B740((int *)&thePacket[6], theVertex0);
+    func_0021B790((int *)&thePacket[8], theColor1, D_003026C0);
+    func_0021B740((int *)&thePacket[10], theVertex1);
+    return func_0021B4D0(thePacket, 5, 0x10, 0) + 10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021BEF8);
 
