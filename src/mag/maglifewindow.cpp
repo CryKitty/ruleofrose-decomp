@@ -195,6 +195,7 @@ INCLUDE_ASM("asm/nonmatchings/mag/maglifewindow", func_0012FE68);
 
 // NON_MATCHING: 2/35 differ, 2 edits
 #ifdef NON_MATCHING
+#define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
 extern "C" void func_0012FEF8(MagLifeWindow *self, int a1, int a2, int a3)
 {
     register int durationPositive PS2_REG("$3") = a1 > 0;
