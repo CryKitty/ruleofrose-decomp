@@ -4685,7 +4685,44 @@ void func_0022BA50(I3cTreeNode *theNode, unsigned int theBase)
     }
 }
 
+// NON_MATCHING: 4/45 differ, 4 edits
+#ifdef NON_MATCHING
+void func_0022BAE8(I3cTreeNode *theNode, unsigned int theBase)
+{
+    register I3cTreeNode *node PS2_REG("$19") = theNode;
+    register unsigned int base PS2_REG("$20") = theBase;
+    register int count PS2_REG("$17") = theNode->m_countAndFlags;
+    register unsigned int offset PS2_REG("$4");
+
+    if (count != 0 && !(count & 0x8000)) {
+        register unsigned int dataAddress PS2_REG("$4") = theNode->m_dataOffset;
+        I3cTreeNode *child = (I3cTreeNode *)(__SIZE_TYPE__)dataAddress;
+        register int index PS2_REG("$18") = 0;
+
+        while (index < count) {
+            func_0022BAE8(child, base);
+            ++index;
+            ++child;
+        }
+    }
+
+    offset = node->m_dataOffset;
+    if (offset >= base) {
+        register unsigned int adjustment PS2_REG("$5") = -base;
+        register unsigned int relative PS2_REG("$15");
+        if (offset == (unsigned int)-1) {
+            node->m_dataOffset = 0;
+            offset = 0;
+        }
+        if (offset != 0) {
+            relative = offset + adjustment;
+            node->m_dataOffset = relative;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BAE8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0022BBA0);
 
