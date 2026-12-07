@@ -8725,7 +8725,52 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237A78);
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303C10);
 
+// NON_MATCHING: missing 8 bytes of .rodata padding after D_00303C54
+#ifdef NON_MATCHING
+extern void func_002373A8(I3dVector, const I3dMatrix, const I3dVector);
+extern void func_00237390(I3dVector, const I3dVector, float);
+void func_00237AB0(int theOut[4], const I3dMatrix theMatrix, const I3dVector thePoint,
+                   int theMode)
+{
+    I3dVector projected ALIGNED(16);
+    float x;
+    float y;
+
+    func_002373A8(projected, theMatrix, thePoint);
+    func_00237390(projected, projected, 1.0f / projected[3]);
+    x = projected[0] * 16.0f;
+    y = projected[1] * 16.0f;
+    theOut[0] = (int)x;
+    theOut[1] = (int)y;
+
+    switch (theMode) {
+        case 0: {
+            float z = projected[2] * 16.0f;
+            float w = projected[3] * 16.0f;
+            int zWord = (int)z;
+            int wWord = (int)w;
+
+            theOut[2] = zWord;
+            theOut[3] = wWord;
+            break;
+        }
+        case 1: {
+            float w = projected[3];
+            register float z PS2_REG("$f1") = projected[2];
+            int zWord = (int)z;
+            int wWord = (int)w;
+
+            theOut[2] = zWord;
+            theOut[3] = wWord;
+            break;
+        }
+        default:
+            break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237AB0);
+#endif
 
 void func_00237BA0(I3dMatrix theOut, const I3dVector thePosition,
                    const I3dVector theDirection, const I3dVector theUp)
