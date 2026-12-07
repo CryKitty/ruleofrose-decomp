@@ -43,7 +43,89 @@ extern "C" void MrtMain__vfunc_01(MrtMain *self, int flags)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/unk/MrtMain", MrtMain__vfunc_04);
+extern "C" void MrtMain__vfunc_04(MrtMain *self)
+{
+    if (self->m_unk28 == 0) {
+        return;
+    }
+    if (self->m_unk2C == 0) {
+        return;
+    }
+    if (self->m_nextState != -1) {
+        return;
+    }
+
+    if (self->m_stateActive[4] != 0) {
+        if (func_0014D320(self) != 0) {
+            self->m_nextState = 4;
+        }
+    }
+    if (self->m_stateActive[5] != 0) {
+        if (func_0014D328(self) != 0) {
+            self->m_nextState = 5;
+        }
+    }
+    if (self->m_stateActive[6] != 0) {
+        if (func_0014D33C(self) != 0) {
+            self->m_nextState = 6;
+        }
+    }
+    if (self->m_stateActive[7] != 0) {
+        if (func_0014D350(self) != 0) {
+            self->m_nextState = 7;
+        }
+    }
+    if (self->m_stateActive[3] != 0) {
+        if (func_0014D308(self) != 0) {
+            self->m_nextState = 3;
+        }
+    }
+    if (func_0014D308(self) == 1) {
+        self->m_nextState = 3;
+        return;
+    }
+
+    int see = func_0014D384(self);
+    if (self->m_unk204 != 0) {
+        if ((unsigned char)(self->m_unk204 = see) == 0) {
+            if (self->m_stateActive[4] != 0) {
+                self->m_nextState = 4;
+            }
+            return;
+        }
+        if (self->m_stateActive[4] != 0) {
+            if (func_0014D320(self) != 0) {
+                self->m_nextState = 4;
+            }
+        }
+        if (self->m_stateActive[5] != 0) {
+            if (func_0014D328(self) != 0) {
+                self->m_nextState = 5;
+            }
+        }
+        if (self->m_stateActive[6] != 0) {
+            if (func_0014D33C(self) != 0) {
+                self->m_nextState = 6;
+            }
+        }
+        if (self->m_stateActive[7] != 0) {
+            if (func_0014D350(self) != 0) {
+                self->m_nextState = 7;
+            }
+        }
+        if (self->m_stateActive[3] != 0) {
+            if (func_0014D308(self) != 0) {
+                self->m_nextState = 3;
+            }
+        }
+    } else {
+        if ((unsigned char)(self->m_unk204 = see) != 0) {
+            if (self->m_stateActive[2] != 0) {
+                self->m_nextState = 2;
+            }
+        }
+    }
+}
 
 #ifdef NON_MATCHING
 extern "C" void MrtMain__vfunc_05(MrtMain *self)
