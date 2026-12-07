@@ -6,6 +6,10 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern void func_00237340(I3dMatrix);
+extern void func_00237560(I3dVector, const I3dVector, const I3dVector);
+extern void func_00237640(I3dMatrix, const I3dMatrix, const I3dVector);
+extern void func_00237678(I3dMatrix, const I3dMatrix);
 extern const unsigned long long D_00302888;
 extern void func_002375D8(I3dVector, const I3dVector);
 extern int I3rRoot__CheckIdString(I3rRoot *);
@@ -7659,7 +7663,20 @@ INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00303C10);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237AB0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237BA0);
+void func_00237BA0(I3dMatrix theOut, const I3dVector thePosition,
+                   const I3dVector theDirection, const I3dVector theUp)
+{
+    I3dMatrix matrix ALIGNED(16);
+    I3dVector side ALIGNED(16);
+
+    func_00237340(matrix);
+    func_00237560(side, theUp, theDirection);
+    func_002375D8(matrix[0], side);
+    func_002375D8(matrix[2], theDirection);
+    func_00237560(matrix[1], matrix[2], matrix[0]);
+    func_00237640(matrix, matrix, thePosition);
+    func_00237678(theOut, matrix);
+}
 
 const I3dMatrix *func_00237C58(void)
 {
