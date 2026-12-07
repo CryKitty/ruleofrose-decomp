@@ -3137,7 +3137,48 @@ int func_002246C8(I3dPacketContext *theContext, I3dPacketState *theState)
     return 0;
 }
 
+// NON_MATCHING: 39/55 differ, 4 relocs differ, 14 edits
+#ifdef NON_MATCHING
+int func_00224798(I3dDraw *theDraw)
+{
+    I3dPacketContext *context = (I3dPacketContext *)theDraw;
+    I3dPacketCursor *cursor = &context->m_unk12150;
+    unsigned int address = func_0021F320(theDraw);
+    unsigned long long *packet;
+    I3dDmaEndTag *end;
+    register unsigned long long *previous PS2_REG("$13");
+    register int physical PS2_REG("$15");
+    I3dDmaEndTag *next;
+    unsigned long long tag;
+    unsigned int count;
+    unsigned int *slot;
+
+    theDraw->m_dmaTag = (void *)(__SIZE_TYPE__)((address << 4) >> 4);
+    packet = func_0021B698((unsigned long long *)(__SIZE_TYPE__)address);
+    cursor->m_unk04 = packet;
+    end = (I3dDmaEndTag *)(packet + 2);
+    func_0021F328(theDraw, (unsigned int)(__SIZE_TYPE__)end);
+
+    count = 0;
+    slot = cursor->m_unk08;
+    do {
+        *slot++ = 0;
+    } while (++count < 4);
+
+    func_002246C8(context, theDraw->m_unkE0);
+    address = func_0021F320(theDraw);
+    previous = cursor->m_unk04;
+    physical = (address << 4) >> 4;
+    tag = ((unsigned long long)physical << 32) | 0x20000000;
+    previous[1] = 0;
+    __builtin_memcpy(previous, &tag, sizeof(tag));
+    next = theDraw->m_unk12120((I3dDmaEndTag *)(__SIZE_TYPE__)address, theDraw->m_unk12124);
+    func_0021F328(theDraw, (unsigned int)(__SIZE_TYPE__)next);
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224798);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224878);
 
