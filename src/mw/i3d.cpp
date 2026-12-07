@@ -6,6 +6,9 @@
 #include "utl/utltm2.h"
 #include "sdk/stdio.h"
 #include "sdk/libdma.h"
+extern const unsigned char D_00301EB8[128];
+extern const unsigned char D_00301F38[128];
+extern void func_002184C0(unsigned char *, unsigned int, unsigned int);
 extern const int D_00302A68[16];
 extern const unsigned char D_00302AA8[16];
 extern const float D_00302AB8[5];
@@ -204,7 +207,33 @@ unsigned int func_00218500(const unsigned char *theData, unsigned int theIndex)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218528);
+void func_00218528(const unsigned char (*theSource)[64], unsigned char (*theDestination)[64])
+{
+    register const unsigned char (*sourceRows)[64] PS2_REG("$21") = theSource;
+    register unsigned char (*destinationRows)[64] PS2_REG("$22") = theDestination;
+    unsigned int row;
+    for (row = 0; row < 4; ++row) {
+        const unsigned char *source = sourceRows[row];
+        unsigned char *destination = destinationRows[row];
+        unsigned int index;
+
+        if (__builtin_expect((row & 1) == 0, 0)) {
+            index = 0;
+            const unsigned char *indices = D_00301EB8;
+            do {
+                unsigned int pixel = func_00218500(source, *(const unsigned char *)((__SIZE_TYPE__)index + (__SIZE_TYPE__)indices));
+                func_002184C0(destination, index++, pixel);
+            } while (index < 128);
+        } else {
+            index = 0;
+            const unsigned char *indices = D_00301F38;
+            do {
+                unsigned int pixel = func_00218500(source, *(const unsigned char *)((__SIZE_TYPE__)index + (__SIZE_TYPE__)indices));
+                func_002184C0(destination, index++, pixel);
+            } while (index < 128);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00218638);
 
