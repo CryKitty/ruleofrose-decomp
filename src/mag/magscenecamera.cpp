@@ -124,7 +124,146 @@ extern "C" void func_0013CA10(MagScene *arg0)
     arg0->m_unk2AD80--;
 }
 
+// NON_MATCHING: 6/468 differ, 6 edits
+#ifdef NON_MATCHING
+static inline int getCameraMaxPath(MagScene *self, int no)
+{
+    if (!(no >= 0 && no < 4)) {
+        ror_assert("mag/magscene.h", 0x330, "no >= 0 && no < MAX_MAP_MODEL");
+    }
+    return self->m_unk29890[no].m_unk1A8;
+}
+
+static inline void setPos(DogEntity *e, float x, float y, float z)
+{
+    e->m_unk40.m_x = x;
+    e->m_unk40.m_y = y;
+    e->m_unk40.m_z = z;
+    e->m_unk90 = 1;
+}
+
+static inline void setCameraFallback(MagScene *self, int *theOpt)
+{
+    if (theOpt != 0) {
+        self->m_unk2AD58 = theOpt[2];
+    }
+    DogCamera *cam = self->getCamera();
+    cam->setParent(&self->m_actor[self->m_unk2AD58]);
+    setPos(cam, 0.0f, -150.0f, -500.0f);
+    cam->setRot(-0.16999999f, 0.0f, 0.0f);
+}
+
+extern "C" void func_0013CAF0__8MagSceneii(MagScene *self, int theMode, int theParam, int *theOpt)
+{
+    self->m_unk2AD50 = theMode;
+    switch (theMode) {
+    case 1:
+        self->getCamera()->setParent(0);
+        self->m_unk2AD58 = theParam;
+        break;
+    case 2:
+        if (!(0 <= theParam && theParam < 128)) {
+            ror_assert(D_002EE5D0, 0xBE, "0 <= theParam && theParam < 128");
+        }
+        {
+            DogCamera *cam = self->getCamera();
+            cam->setParent(&self->m_actor[theParam]);
+            setPos(cam, 0.0f, -50.0f, -50.0f);
+            cam->setRot(-0.5f, 0.0f, 0.0f);
+        }
+        self->m_unk2AD58 = theParam;
+        break;
+    case 0:
+        self->getCamera()->setParent(0);
+        break;
+    case 3:
+        if (self->m_unk29890[0].m_unk1AC == 0) {
+            setCameraFallback(self, theOpt);
+        } else {
+            DogCamera *cam = self->getCamera();
+            cam->setParent(0);
+            self->m_unk2AD64 = 0;
+            self->m_unk2AD68 = 0;
+            cam->m_fov = (((MagCamPathData *)self->m_unk29890[0].m_unk1AC[0])->m_fov * DOG_PI) / 180.0f;
+            if (theOpt != 0) {
+                if (theOpt[0] > 0) {
+                    self->m_unk2AD60 = (float)theOpt[0];
+                }
+                if (theOpt[1] > 0) {
+                    self->m_unk2AD5C = (float)theOpt[1];
+                }
+                if (theOpt[2] > 0) {
+                    self->m_unk2AD58 = theOpt[2];
+                }
+            }
+        }
+        break;
+    case 4:
+        if (self->m_unk29890[0].m_unk1AC == 0) {
+            setCameraFallback(self, theOpt);
+        } else {
+            int mapNo = theParam >> 8;
+            int pathNo = theParam & 0xFF;
+            if (pathNo < getCameraMaxPath(self, mapNo)) {
+                self->getCamera()->setParent(0);
+                self->m_unk2AD64 = pathNo;
+                self->m_unk2AD68 = mapNo;
+                if (!(0 <= self->m_unk2AD68 && self->m_unk2AD68 < 4)) {
+                    ror_assert(D_002EE5D0, 0x10D, "0 <= m_cam_map_no && m_cam_map_no < MAX_MAP_MODEL");
+                }
+                if (!(0 <= self->m_unk2AD64 && self->m_unk2AD64 < getCameraMaxPath(self, self->m_unk2AD68))) {
+                    ror_assert(D_002EE5D0, 0x10E, "0 <= m_cam_path_no && m_cam_path_no < getCameraMaxPath( m_cam_map_no )");
+                }
+                self->getCamera()->m_fov =
+                    (((MagCamPathData *)self->m_unk29890[self->m_unk2AD68].m_unk1AC[self->m_unk2AD64])->m_fov *
+                     DOG_PI) /
+                    180.0f;
+                if (theOpt != 0) {
+                    if (theOpt[0] > 0) {
+                        self->m_unk2AD60 = (float)theOpt[0];
+                    }
+                    if (theOpt[1] > 0) {
+                        self->m_unk2AD5C = (float)theOpt[1];
+                    }
+                    if (theOpt[2] >= 0) {
+                        self->m_unk2AD58 = theOpt[2];
+                    }
+                }
+            }
+        }
+        break;
+    case 5:
+        if (self->m_unk29890[0].m_unk1AC == 0) {
+            setCameraFallback(self, theOpt);
+        } else {
+            DogCamera *cam = self->getCamera();
+            cam->setParent(0);
+            self->m_unk2AD64 = theParam & 0xFF;
+            self->m_unk2AD68 = theParam >> 8;
+            MagCamPathData *ppath =
+                (MagCamPathData *)self->m_unk29890[self->m_unk2AD68].m_unk1AC[self->m_unk2AD64];
+            cam->m_fov = (ppath->m_fov * DOG_PI) / 180.0f;
+            if (theOpt != 0) {
+                if (theOpt[0] > 0) {
+                    ppath->m_unk20 = theOpt[0];
+                }
+                if (theOpt[1] > 0) {
+                    ppath->m_unk28 = (float)theOpt[1] / 1000.0f;
+                }
+                if (theOpt[2] >= 0) {
+                    self->m_unk2AD58 = theOpt[2];
+                }
+            } else {
+                ppath->m_unk20 = 0;
+                ppath->m_unk28 = 0.0f;
+            }
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mag/magscenecamera", func_0013CAF0__8MagSceneii);
+#endif
 
 INCLUDE_RODATA("asm/nonmatchings/mag/magscenecamera", D_002EE768);
 

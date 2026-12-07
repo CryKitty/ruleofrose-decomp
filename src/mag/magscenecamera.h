@@ -9,7 +9,8 @@ struct MagCamPathData {
     signed char m_unk01;            // +0x01
     signed char m_unk02;            // +0x02
     unsigned char m_unk03;          // +0x03
-    unsigned char m_unk04[0x18];    // +0x04..+0x1B
+    float m_fov;                    // +0x04
+    unsigned char m_unk08[0x14];    // +0x08..+0x1B
     signed char m_unk1C;            // +0x1C
     signed char m_unk1D;            // +0x1D
     signed char m_unk1E;            // +0x1E
@@ -41,7 +42,7 @@ void func_0013C664(MagScene *, MagCamWork &, MagCamPathData *);
 void func_0013C928(void);
 void func_0013C930(MagScene *);
 void func_0013CA10(MagScene *);
-void func_0013CAF0__8MagSceneii(MagScene *, int, int);
+void func_0013CAF0__8MagSceneii(MagScene *, int, int, int *);
 void func_0013D240(MagScene *, float);
 float func_0013D4D0(MagScene *);
 void func_0013D52C(MagScene *, float);
