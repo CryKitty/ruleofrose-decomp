@@ -8384,7 +8384,39 @@ int func_002350E0(const I3dVector theCapsule, const I3dVector theAxis,
     return func_00234390(theCapsule, theAxis, theOtherCapsule, theOtherAxis, 0, 0) <= radiusSq;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00235128);
+int func_00235128(const I3dVector theCapsule, const I3dVector theAxis,
+                  const I3dVector theSphere, float *theNear, float *theFar)
+{
+    I3dVector delta ALIGNED(16);
+    float radius = theSphere[3];
+    float radiusSq;
+    float axisSq;
+    float projection;
+    float distanceSq;
+    float discriminant;
+    float root;
+    float invAxisSq;
+
+    func_00236A50(delta, theSphere, theCapsule);
+    radiusSq = radius * radius;
+    axisSq = func_00236B10(theAxis, theAxis);
+    projection = func_00236B10(delta, theAxis);
+    distanceSq = func_00236B10(delta, delta);
+    discriminant = projection * projection - axisSq * (distanceSq - radiusSq);
+    if (discriminant < 0.0f) {
+        return 0;
+    }
+
+    root = __builtin_sqrtf(discriminant);
+    invAxisSq = 1.0f / axisSq;
+    if (theNear) {
+        *theNear = (projection - root) * invAxisSq;
+    }
+    if (theFar) {
+        *theFar = (projection + root) * invAxisSq;
+    }
+    return 0x111;
+}
 
 int func_00235228(const I3dVector theCapsule, const I3dVector theAxis,
                   const I3dVector theSphere, float *theNear, float *theFar)
