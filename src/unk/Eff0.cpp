@@ -1026,75 +1026,53 @@ loop_3:
     func_0021B550(func_0021E688(stack.sp24), 0x47, 0x5000D);
 }
 
-// NON_MATCHING: 106/129 differ, 9 relocs differ, 76 edits
-#ifdef NON_MATCHING
-struct ALIGNED(8) VecCCB8 { float x,y,z,w; };
-struct ALIGNED(8) MatCCB8 { long long a,b,c,d,e,f,g,h; };
-extern VecCCB8 ccScale asm("D_002F20D0");
-extern "C" double ccSin(double) asm("sin");
-extern "C" void ccScaleMat(MatCCB8 *, MatCCB8 *, VecCCB8 *) asm("func_00237A40");
-extern "C" void ccLight(VecCCB8 *) asm("func_0016AF20");
-extern "C" void ccColor(VecCCB8 *, float) asm("func_0016AE00");
-extern "C" int ccMatrix(int, MatCCB8 *) asm("func_0021E428");
-extern "C" int ccVertex(int, VecCCB8 *, VecCCB8 *) asm("func_0021E690");
-extern "C" int func_0016CCB8(EffBloodStay1 *obj, void *param)
+struct Stay1DrawParam {
+    float *m_pos;                       // +0x00
+    float m_dist;                       // +0x04
+    float m_radius;                     // +0x08
+    int m_age;                          // +0x0C
+    EffRenderParam *m_render;           // +0x10
+    int m_packet;                       // +0x14
+};
+extern EffVec4A8 D_002F20D0;
+extern "C" double sin(double);
+extern "C" int func_0016CCB8(EffBloodStay1 *obj, void *inParam)
 {
-    MatCCB8 matrix;
-    VecCCB8 scale;
-    VecCCB8 color;
-    VecCCB8 temp;
-    register float ratio PS2_REG("$f20") = (float)M2C_FIELD(param,int *,12) / 20.0f;
-    register float one PS2_REG("$f0") = 1.0f;
-    float capped = one;
-    if (!(ratio > one)) capped = ratio;
-    ratio = capped;
-    long long scale0 = *(long long *)&ccScale;
-    long long scale1 = *((long long *)&ccScale + 1);
-    long long r0 = M2C_FIELD(obj,long long *,0x70);
-    long long r2 = M2C_FIELD(obj,long long *,0x80);
-    long long r3 = M2C_FIELD(obj,long long *,0x88);
-    long long r4 = M2C_FIELD(obj,long long *,0x90);
-    long long r6 = M2C_FIELD(obj,long long *,0xA0);
-    long long r1 = M2C_FIELD(obj,long long *,0x78);
-    long long r7 = M2C_FIELD(obj,long long *,0xA8);
-    long long r5 = M2C_FIELD(obj,long long *,0x98);
-    matrix.a = r0;
-    matrix.b = r1;
-    matrix.c = r2;
-    matrix.d = r3;
-    matrix.e = r4;
-    matrix.f = r5;
-    matrix.g = r6;
-    matrix.h = r7;
-    *(long long *)&scale = scale0;
-    *((long long *)&scale + 1) = scale1;
-    float amount = (float)(ccSin((double)((((ratio * 45.0f) + 45.0f) * 3.14159265f) / 180.0f)) * (double)M2C_FIELD(param,float *,8));
+    Stay1DrawParam *param = (Stay1DrawParam *)inParam;
+    EffMat4 matrix;
+    EffVec4A8 scale;
+    EffVec4A8 color;
+    EffVec4A8 temp;
+    float ratio = (float)param->m_age / 20.0f;
+    ratio = (ratio > 1.0f) ? 1.0f : ratio;
+    matrix = *(EffMat4 *)obj->m_matrix;
+    scale = D_002F20D0;
+    float amount = (float)(sin((double)((((ratio * 45.0f) + 45.0f) * 3.14159265f) / 180.0f)) * (double)param->m_radius);
     scale.y = amount;
     scale.x = amount;
-    ccScaleMat(&matrix, &matrix, &scale);
+    func_00237A40(&matrix, &matrix, &scale);
     temp.x = 1.0f;
     temp.y = 1.0f;
     temp.z = 1.0f;
-    temp.w = 2.0f * (M2C_FIELD(obj,float *,0xB8) * ratio);
+    temp.w = 2.0f * (obj->m_alpha * ratio);
     color = temp;
-    one = 1.0f;
-    float alpha = one;
-    if (!(color.w > one)) alpha = color.w;
-    color.w = alpha;
-    ccLight(&color);
-    ccColor(&color, M2C_FIELD(param,float *,4));
-    float *pos = M2C_FIELD(param,float **,0);
-    VecCCB8 *translation = (VecCCB8 *)((char *)&matrix + 0x30);
-    translation->x += pos[0];
-    translation->y += -2.0f;
-    translation->z += pos[1];
-    int packet = ccMatrix(M2C_FIELD(param,int *,0x14), &matrix);
-    M2C_FIELD(param,int *,0x14) = packet;
-    return ccVertex(packet,translation,&color);
+    color.w = (color.w > 1.0f) ? 1.0f : color.w;
+    func_0016AF20(&color.x);
+    func_0016AE00((EffVec3 *)&color, param->m_dist);
+    float *pos = param->m_pos;
+    register float x PS2_REG("$f2") = matrix.m[3][0];
+    register float px PS2_REG("$f0") = pos[0];
+    x += px;
+    register float y PS2_REG("$f0") = matrix.m[3][1];
+    y += -2.0f;
+    matrix.m[3][0] = x;
+    register float z PS2_REG("$f3") = matrix.m[3][2];
+    z += pos[1];
+    matrix.m[3][1] = y;
+    matrix.m[3][2] = z;
+    param->m_packet = func_0021E428(param->m_packet, &matrix);
+    return func_0021E690(param->m_packet, matrix.m[3], &color);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/unk/Eff0", func_0016CCB8);
-#endif
 
 extern "C" int func_0016CEBC(EffBloodStay1 *arg0, void *arg1)
 {
