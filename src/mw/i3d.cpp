@@ -7013,7 +7013,30 @@ float func_00233650(const I3dVector thePoint, const I3dVector theOrigin,
     return func_00236B10(delta, delta);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00233718);
+float func_00233718(const I3dVector thePoint, const I3dVector theOrigin,
+                    const I3dVector theDirection, float *theProjection)
+{
+    I3dVector delta ALIGNED(16);
+    I3dVector projected ALIGNED(16);
+    register float projection PS2_REG("$f20");
+    register float zero PS2_REG("$f0");
+
+    func_00236A50(delta, thePoint, theOrigin);
+    projection = func_00236B10(delta, theDirection);
+    zero = 0.0f;
+    if (projection <= zero) {
+        projection = zero;
+    } else {
+        float lengthSq = func_00236B10(theDirection, theDirection);
+        projection /= lengthSq;
+        func_002369D8(projected, theDirection, projection);
+        func_00236A50(delta, delta, projected);
+    }
+    if (theProjection != 0) {
+        *theProjection = projection;
+    }
+    return func_00236B10(delta, delta);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002337E0);
 
