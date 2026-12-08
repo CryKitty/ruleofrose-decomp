@@ -116,8 +116,10 @@ done
 #    with open tasks, OpenCode's debt loop, and loops stopped on a quota or
 #    a stale handle (after a reboot this script is the only thing to run).
 if [ -n "$START" ]; then
-  if powershell -NoProfile -Command "Get-CimInstance Win32_Process | ForEach-Object { (\$_.CommandLine -replace '[\r\n]+', ' ') }" 2>/dev/null |
-       grep -v ' -c ' | grep -q 'tick.py.*--loop'; then
+  # only python.exe processes: a shell whose command line mentions tick.py
+  # fooled the old check after the 2026-12-07 power cut (tick never started)
+  if powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ForEach-Object { \$_.CommandLine }" 2>/dev/null |
+       grep -q 'tools/orca/tick.py --loop'; then
     echo "tick.py: already running"
   else
     nohup "$PY" tools/orca/tick.py --loop 600 >> "$ST/tick-loop.out" 2>&1 &
