@@ -3295,7 +3295,27 @@ unsigned long long *func_00223B88(I3dPacketState *theState, unsigned int theSort
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223B88);
 #endif
 
+// NON_MATCHING: 9/12 differ, 5 edits
+#ifdef NON_MATCHING
+int func_00223BE0(I3dPacketState *theState, unsigned long long *thePacketEnd)
+{
+    register I3dPacketDmaPair *entry PS2_REG("$13") = (I3dPacketDmaPair *)theState->m_unk20;
+    register int result PS2_REG("$2") = 0;
+    register unsigned int used PS2_REG("$14") = theState->m_unk28;
+    register unsigned int start PS2_REG("$15") = (unsigned int)(__SIZE_TYPE__)entry->m_unk18;
+    register I3dDraw *draw PS2_REG("$15");
+
+    used += (unsigned int)(__SIZE_TYPE__)thePacketEnd - start;
+    theState->m_unk28 = used;
+    __builtin_memcpy(&entry->m_unk1C, &thePacketEnd, sizeof(thePacketEnd));
+    draw = theState->m_unk10;
+    __builtin_memcpy(&thePacketEnd, &entry->m_unk1C, sizeof(thePacketEnd));
+    draw->m_unkF4 = (unsigned int)(__SIZE_TYPE__)(thePacketEnd + 2);
+    return result;
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00223BE0);
+#endif
 
 // NON_MATCHING: 2/25 differ, 2 edits
 #ifdef NON_MATCHING
