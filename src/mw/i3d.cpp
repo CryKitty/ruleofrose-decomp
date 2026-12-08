@@ -1760,7 +1760,21 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C428);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C4B0);
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C538);
+unsigned long long *func_0021C538(unsigned long long *thePacket, unsigned long long theVertex0,
+                                  unsigned long long theVertex1, unsigned long long theColor)
+{
+    register unsigned long long *packet PS2_REG("$4") = thePacket;
+    register unsigned long long vertex0 PS2_REG("$13") = theVertex0;
+    register unsigned long long color PS2_REG("$14") = theColor;
+
+    packet[7] = theVertex1;
+    packet[2] = 0x4400000000008001ULL;
+    packet[3] = 0x5510;
+    packet[4] = 0x41;
+    packet[5] = color;
+    packet[6] = vertex0;
+    return func_0021B4D0(packet, 3, 0x10, 0) + 6;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021C598);
 
