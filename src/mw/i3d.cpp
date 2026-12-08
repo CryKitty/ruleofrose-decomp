@@ -10098,7 +10098,34 @@ INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237678);
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237718);
 
+// NON_MATCHING: 25/25 differ, 32 edits
+#ifdef NON_MATCHING
+void func_00237788(I3dMatrix theOut, const I3dMatrix theIn)
+{
+    union {
+        unsigned int words[4][4];
+        u_long128 rows[4];
+    } transposed;
+    int row;
+
+    for (row = 0; row < 4; ++row) {
+        __builtin_memcpy(&transposed.words[row][0], &theIn[0][row], sizeof(unsigned int));
+        __builtin_memcpy(&transposed.words[row][1], &theIn[1][row], sizeof(unsigned int));
+        __builtin_memcpy(&transposed.words[row][2], &theIn[2][row], sizeof(unsigned int));
+        __builtin_memcpy(&transposed.words[row][3], &theIn[3][row], sizeof(unsigned int));
+    }
+#ifdef TARGET_PS2
+    *(u_long128 *)theOut[0] = transposed.rows[0];
+    *(u_long128 *)theOut[1] = transposed.rows[1];
+    *(u_long128 *)theOut[2] = transposed.rows[2];
+    *(u_long128 *)theOut[3] = transposed.rows[3];
+#else
+    __builtin_memcpy(theOut, transposed.words, sizeof(transposed.words));
+#endif
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237788);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002377D0);
 
