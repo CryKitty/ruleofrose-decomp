@@ -4000,7 +4000,41 @@ void func_00224A30(I3dPacketState *theState, unsigned int theSortKey, const char
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224A30);
 #endif
 
+// NON_MATCHING: 2/19 differ, 2 edits
+#ifdef NON_MATCHING
+void func_00224AD8(I3dPacketState *theState, unsigned int theSortKey,
+                   int (*theCallback)(I3dRenderStage *, int), I3dRenderStage *theStage, int theArg)
+{
+    register I3dDraw *draw PS2_REG("$15") = theState->m_unk10;
+    register unsigned char *end PS2_REG("$14") = draw->m_unkF8;
+    I3dPacketCallback *entry;
+    I3dPacketCommand *command;
+    int (*callback)(I3dPacketContext *, I3dPacketCommand *);
+    register I3dPacketCommand *tail PS2_REG("$15");
+    unsigned int count;
+    const unsigned int empty = 0;
+
+    end -= sizeof(*entry);
+    draw->m_unkF8 = end;
+    entry = (I3dPacketCallback *)end;
+    command = &entry->m_command;
+    callback = func_00224698;
+    __builtin_memcpy(&entry->m_unk10, &theCallback, sizeof(theCallback));
+    __builtin_memcpy(&entry->m_unk14, &theStage, sizeof(theStage));
+    __builtin_memcpy(&entry->m_unk18, &theArg, sizeof(theArg));
+    __builtin_memcpy(&command->m_callback, &callback, sizeof(callback));
+    __builtin_memcpy(&command->m_sortKey, &theSortKey, sizeof(theSortKey));
+    tail = theState->m_tail;
+    __builtin_memcpy(&command->m_unk08, &empty, sizeof(empty));
+    __builtin_memcpy(&tail->m_next, &command, sizeof(command));
+    __builtin_memcpy(&theState->m_tail, &command, sizeof(command));
+    __builtin_memcpy(&count, &theState->m_unk24, sizeof(count));
+    ++count;
+    __builtin_memcpy(&theState->m_unk24, &count, sizeof(count));
+}
+#else
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224AD8);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00224B28);
 

@@ -331,11 +331,14 @@ typedef struct I3dPacketPrint {
     unsigned char m_pad14[0xC];
 } I3dPacketPrint;
 
+struct tag_I3dRenderStage_s;
+
 typedef struct I3dPacketCallback {
     I3dPacketCommand m_command;
-    int (*m_unk10)(int, int);
-    int m_unk14;
+    int (*m_unk10)(struct tag_I3dRenderStage_s *, int);
+    struct tag_I3dRenderStage_s *m_unk14;
     int m_unk18;
+    unsigned char m_pad1C[4];
 } I3dPacketCallback;
 
 typedef struct I3dPacketState {
