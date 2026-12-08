@@ -1235,7 +1235,22 @@ unsigned long long *func_0021B5A0(unsigned long long *thePacket, const I3dRender
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B5A0);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_0021B5D0);
+unsigned long long *func_0021B5D0(unsigned long long *thePacket, const I3dRenderStage *theStage)
+{
+    const I3dFogState *fog = theStage->m_unk830;
+    unsigned long long *next = thePacket + 2;
+
+    if (fog != 0) {
+        unsigned int address;
+
+        __builtin_memcpy(&address, &fog->m_unk18, sizeof(address));
+        thePacket[1] = 0;
+        thePacket[0] = ((unsigned long long)address << 32) | 0x50000000ULL;
+    } else {
+        next = thePacket;
+    }
+    return next;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/mw/i3d", D_00302554);
 
