@@ -58,7 +58,7 @@ extern "C" int func_00163E10(void *, int, int);
 extern "C" int func_00163E48(...);
 extern "C" int func_00163E74(...);
 extern "C" int func_001DA074(...);
-extern "C" int X_func_001DA07C(...) asm("func_001DA07C");
+extern "C" void func_001DA07C(void *);
 extern GamMan D_007812C0;
 extern int D_007B2140;
 extern GamTaskMan D_007A3D80;
@@ -146,7 +146,6 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskDamage", func_001FA768);
 // NON_MATCHING: 2/43 differ, 2 edits
 #ifdef NON_MATCHING
 extern "C" void func_001D9F10(void *, int);
-extern "C" void func_001DA07C(void *);
 extern "C" void func_00212FBC(void *, int);
 extern "C" void func_00163624(void *, int, int);
 extern "C" void func_001D1D5C(void *, unsigned int, int, void *);
@@ -347,7 +346,7 @@ extern "C" int func_001FBB04(TskDamage *self)
             return 1;
         }
         func_00163E48((int)&D_007B2140, temp_v1_2);
-        X_func_001DA07C(self->m_obj);
+        func_001DA07C(self->m_obj);
         return 1;
     }
     return 0;
