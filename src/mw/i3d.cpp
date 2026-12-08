@@ -9925,7 +9925,16 @@ done:
 INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371E0);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_00237210);
+unsigned char func_00237210(const unsigned long long *theLeft, const unsigned long long *theRight)
+{
+    int equal;
+
+    if (theLeft[0] != theRight[0] ||
+        (equal = 1, theLeft[1] != theRight[1])) {
+        equal = 0;
+    }
+    return equal;
+}
 
 // NON_MATCHING: 8/8 differ, 1 reloc differs, 8 edits
 #ifdef NON_MATCHING
