@@ -9888,7 +9888,19 @@ void func_002371B0(I3dVector theOut, float theX, float theY, float theZ, float t
     theOut[3] = theW;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mw/i3d", func_002371C8);
+void func_002371C8(I3dMatrix theMatrix)
+{
+#ifdef TARGET_PS2
+    u_long128 *rows = (u_long128 *)theMatrix;
+
+    rows[1] = i3dZeroQuadword;
+    rows[2] = i3dZeroQuadword;
+    rows[3] = i3dZeroQuadword;
+    rows[0] = i3dZeroQuadword;
+#else
+    __builtin_memset(theMatrix, 0, sizeof(I3dMatrix));
+#endif
+}
 
 // NON_MATCHING: 2/11 differ, 2 edits
 #ifdef NON_MATCHING
