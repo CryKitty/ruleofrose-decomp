@@ -11,7 +11,7 @@ struct TskMtnMoveActor {
     float m_mtnSpeed;                   // +0x1E8
 };
 
-extern "C" int X_func_0010A834__8DogActor(...) asm("func_0010A834__8DogActor");
+extern "C" int func_0010A834__8DogActor(void *);
 extern "C" float func_00133440(void *, int);
 extern "C" void func_001DA228(void *, int, float *);
 extern "C" void func_001DA740(void *, int, float *);
@@ -79,7 +79,7 @@ INCLUDE_ASM("asm/nonmatchings/unk/TskMtnMove", func_001E89C0);
 
 extern "C" int func_001E8F88(TskMtnMove *self)
 {
-    return X_func_0010A834__8DogActor((int)&D_006FE6A0 + (self->m_chrID * 0x4D0)) == 0;
+    return func_0010A834__8DogActor((void *)((int)&D_006FE6A0 + (self->m_chrID * 0x4D0))) == 0;
 }
 
 extern "C" int func_001E8FBC()
