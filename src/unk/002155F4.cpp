@@ -2,7 +2,7 @@
 // Translated mechanically from m2c drafts: only what matches byte for byte.
 extern "C" int func_001A1244(...);
 extern "C" int func_001A12A8(...);
-extern "C" int X_func_00215998(...) asm("func_00215998");
+extern "C" void func_00215998(int, int);
 extern "C" int X_func_00260110(...) asm("scePrintf");
 extern "C" int X_s(...) asm("s");
 extern int D_002D9E80;
@@ -56,12 +56,12 @@ extern "C" void func_00215998(int arg0, int arg1)
 
 extern "C" void func_002159F0()
 {
-    X_func_00215998(1, 0xFFFF);
+    func_00215998(1, 0xFFFF);
 }
 
 
 extern "C" void func_00215A10()
 {
-    X_func_00215998(0, 0xFFFF);
+    func_00215998(0, 0xFFFF);
 }
 
