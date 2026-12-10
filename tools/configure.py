@@ -481,14 +481,14 @@ def write_overlay(n, objs, ld, overlays):
     overlay_objs = []
     wraps = []
     sections = "__ror_bss_end = 0x00828E94;\n    "
-    for _, source, section, hook in overlays:
+    for _, source, section, hooks in overlays:
         obj = f"build/src/{source.removesuffix('.cpp')}.o"
         n.build(obj, "cc", f"src/{source}",
                 variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}")},
                 implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
                          [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
         overlay_objs.append(obj)
-        wraps.append(f"--wrap={hook}")
+        wraps.extend(f"--wrap={hook}" for hook in hooks)
         sections += (
             f".{section}.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : {{ *(.{section}.text) }}\n    "
             f".{section}.data ALIGN(16) : {{ *(.{section}.data) }}\n    "
@@ -510,7 +510,7 @@ def write_overlay(n, objs, ld, overlays):
     n.build(target, "phony", elf)
 
 
-def write_ninja(hp_bars=False, inventory_qol=False):
+def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -519,8 +519,11 @@ def write_ninja(hp_bars=False, inventory_qol=False):
                  if str(p.relative_to(ROOT).with_suffix("")) in linked)
     # Declaration order is the order of the sections in the combined ELF.
     overlays = [
-        (hp_bars, "hp-bars", "spr/hpbars.cpp", "ror_hp", "S2dMes__vfunc_06"),
-        (inventory_qol, "inventory-qol", "mnu/inventoryqol.cpp", "ror_inventory", "func_001B099C"),
+        (hp_bars, "hp-bars", "spr/hpbars.cpp", "ror_hp", ("S2dMes__vfunc_06",)),
+        (inventory_qol, "inventory-qol", "mnu/inventoryqol.cpp", "ror_inventory", ("func_001B099C",)),
+        (combat_qol, "combat-qol", "mag/combatqol.cpp", "ror_combat",
+         ("func_001F5350", "func_00169F94", "func_0016A1DC", "func_001F5410",
+          "func_0010B1B0__8DogActoriifii")),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -644,6 +647,7 @@ def main():
     ap.add_argument("--no-split", action="store_true")
     ap.add_argument("--hp-bars", action="store_true", help="enable HP bars (ninja hp-bars, or qol with other overlays)")
     ap.add_argument("--inventory-qol", action="store_true", help="enable inventory QoL (ninja inventory-qol, or qol with other overlays)")
+    ap.add_argument("--combat-qol", action="store_true", help="enable combat QoL (ninja combat-qol, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -671,7 +675,7 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
