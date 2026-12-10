@@ -525,7 +525,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
          ("func_001F5350", "func_00169F94", "func_0016A1DC", "func_001F5410",
           "func_0010B1B0__8DogActoriifii")),
         (locomotion_qol, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
-         ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0")),
+         ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -651,7 +651,7 @@ def main():
     ap.add_argument("--inventory-qol", action="store_true", help="enable inventory QoL (ninja inventory-qol, or qol with other overlays)")
     ap.add_argument("--combat-qol", action="store_true", help="enable combat QoL (ninja combat-qol, or qol with other overlays)")
     ap.add_argument("--locomotion-qol", action="store_true",
-                    help="enable walk by default and L3 sprint (ninja locomotion-qol, or qol with other overlays)")
+                    help="enable walk by default and R2 sprint (ninja locomotion-qol, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()

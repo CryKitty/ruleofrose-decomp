@@ -5,7 +5,7 @@
 #define LOCOMOTION_CODE __attribute__((section(".ror_locomotion.text")))
 #define LOCOMOTION_DATA __attribute__((section(".ror_locomotion.data")))
 
-static const unsigned int SprintButton = 1 << BEDPAD_BIT_L3;
+static const unsigned int SprintButton = 1 << BEDPAD_BIT_R2;
 static const float WalkMagnitudeLimit = 0.96999997f; // func_0011AC24 uses >
 static const float SprintMagnitude = 1.0f;
 static const float SprintSpeedScale = 1.1f;
@@ -19,6 +19,7 @@ extern "C" {
 void __real_MagLifePC__vfunc_16(MagLifePC *, BedPad *);
 void __real_func_0011EE00(MagLifePC *, DogVector *, float, float);
 void __real_func_0011BDC0(MagLifePC *);
+void __real_func_0013D5E4(MagScene *);
 }
 
 struct SprintState {
@@ -29,6 +30,24 @@ struct SprintState {
 };
 
 static SprintState sprint LOCOMOTION_DATA = {0, 0, 0, 0};
+
+// MagScene::func_001327DC calls the camera swap for either trigger in
+// player-control submode 1. Keep the stock action if L2 also triggered.
+extern "C" LOCOMOTION_CODE void __wrap_func_0013D5E4(MagScene *scene)
+{
+    const MagSystem &system = D_006E9840;
+    if (scene == &system.m_scene) {
+        const unsigned int playerControlSubMode = 1;
+        const unsigned int subMode =
+            *reinterpret_cast<const unsigned int *>(&scene->m_sub_mode.m_cur);
+        const unsigned int trigger = system.m_pad[0].m_trigger;
+        if (subMode == playerControlSubMode &&
+            (trigger & SprintButton) && !(trigger & (1 << BEDPAD_BIT_L2))) {
+            return;
+        }
+    }
+    __real_func_0013D5E4(scene);
+}
 
 // The gameplay pad vtable entry is in a separate object from its code.
 // Remap magnitude for this dispatch. The stock classifier still handles
