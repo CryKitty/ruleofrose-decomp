@@ -461,7 +461,7 @@ def align_jump_tables():
           + (f"; .rodata start not a multiple of 16 in {len(wrong)} files with tables: {' '.join(wrong)}" if wrong else ""))
 
 
-def write_hp_bars(n, objs, ld, hp_src):
+def write_overlay(n, objs, ld, target, source, section, hook):
     # crt0 uses _end for both the BSS clear and the heap base. Keep the
     # original clear limit so startup does not zero the loaded overlay.
     crt_src = "asm/sdk/crt0.s"
@@ -473,45 +473,47 @@ def write_hp_bars(n, objs, ld, hp_src):
     clear_hi, clear_lo = refs[:2]
     startup = (startup[:clear_hi.start()] + startup[clear_hi.start():clear_lo.end()]
                .replace("(_end)", "(__ror_bss_end)") + startup[clear_lo.end():])
-    hp_crt = "build/crt0.hp-bars"
-    (ROOT / (hp_crt + ".s")).write_text(startup)
-    n.build(hp_crt + ".o", "as", hp_crt + ".s")
+    overlay_crt = f"build/crt0.{target}"
+    (ROOT / (overlay_crt + ".s")).write_text(startup)
+    n.build(overlay_crt + ".o", "as", overlay_crt + ".s")
 
-    hp_obj = "build/src/spr/hpbars.o"
-    n.build(hp_obj, "cc", str(hp_src.relative_to(ROOT)),
-            variables={"compile": compile_cmd("spr/hpbars", "spr/hpbars.cpp", f"../{hp_obj}")},
+    obj = f"build/src/{source.removesuffix('.cpp')}.o"
+    n.build(obj, "cc", f"src/{source}",
+            variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}")},
             implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
                      [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
-    hp_elf = f"build/{BASENAME}.hp-bars.elf"
-    hp_ld = f"build/{BASENAME}.hp-bars.ld"
+    elf = f"build/{BASENAME}.{target}.elf"
+    overlay_ld = f"build/{BASENAME}.{target}.ld"
     # Claim the overlay sections before splat's catch-all discard.
-    ld = ld.replace(crt_obj + "(", hp_crt + ".o(")
+    ld = ld.replace(crt_obj + "(", overlay_crt + ".o(")
     discard = ld.index("/DISCARD/")
-    hp_sections = (
+    sections = (
         "__ror_bss_end = 0x00828E94;\n"
-        "    .ror_hp.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : { *(.ror_hp.text) }\n"
-        "    .ror_hp.data ALIGN(16) : { *(.ror_hp.data) }\n"
-        "    __ror_hp_end = ALIGN(16);\n    "
+        f"    .{section}.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : {{ *(.{section}.text) }}\n"
+        f"    .{section}.data ALIGN(16) : {{ *(.{section}.data) }}\n"
+        f"    __{section}_end = ALIGN(16);\n    "
     )
-    (ROOT / hp_ld).write_text(ld[:discard] + hp_sections + ld[discard:])
-    hp_objs = [hp_crt + ".o" if obj == crt_obj else obj for obj in objs]
-    n.build(hp_elf, "ld", hp_objs + [hp_obj],
-            variables={"map": f"{BASENAME}.hp-bars.map",
-                       "ld_script": hp_ld,
-                       "extra_ld": f"--wrap=S2dMes__vfunc_06 --defsym=_end=__ror_hp_end {hp_obj}"},
-            implicit=[hp_ld, "build/cpp_syms.ld", "config/linker_extra.ld"])
-    n.build("hp-bars", "phony", hp_elf)
+    (ROOT / overlay_ld).write_text(ld[:discard] + sections + ld[discard:])
+    overlay_objs = [overlay_crt + ".o" if obj == crt_obj else obj for obj in objs]
+    n.build(elf, "ld", overlay_objs + [obj],
+            variables={"map": f"{BASENAME}.{target}.map",
+                       "ld_script": overlay_ld,
+                       "extra_ld": f"--wrap={hook} --defsym=_end=__{section}_end {obj}"},
+            implicit=[overlay_ld, "build/cpp_syms.ld", "config/linker_extra.ld"])
+    n.build(target, "phony", elf)
 
 
-def write_ninja(hp_bars=False):
+def write_ninja(hp_bars=False, inventory_qol=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
     linked = set(re.findall(r"build/(asm/\S+?)\.o\(", ld))
     asm = sorted(p for p in ROOT.glob("asm/**/*.s")
                  if str(p.relative_to(ROOT).with_suffix("")) in linked)
-    hp_src = ROOT / "src/spr/hpbars.cpp"
-    src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p != hp_src)
+    hp_src = "spr/hpbars.cpp"
+    inventory_src = "mnu/inventoryqol.cpp"
+    overlay_sources = {ROOT / "src" / source for source in (hp_src, inventory_src)}
+    src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
     write_cpp_syms(asm)
     with open(ROOT / "build.ninja", "w") as f:
         n = ninja_syntax.Writer(f, width=120)
@@ -571,7 +573,9 @@ def write_ninja(hp_bars=False):
         n.build(f"build/{BASENAME}.built.rom", "rom", elf)
         n.build("build/ok", "check", f"build/{BASENAME}.built.rom")
         if hp_bars:
-            write_hp_bars(n, objs, ld, hp_src)
+            write_overlay(n, objs, ld, "hp-bars", hp_src, "ror_hp", "S2dMes__vfunc_06")
+        if inventory_qol:
+            write_overlay(n, objs, ld, "inventory-qol", inventory_src, "ror_inventory", "func_001B099C")
         n.default("build/ok")
         write_objdiff(n, src)
 
@@ -630,6 +634,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-split", action="store_true")
     ap.add_argument("--hp-bars", action="store_true", help="enable the optional ninja hp-bars target")
+    ap.add_argument("--inventory-qol", action="store_true", help="enable the optional ninja inventory-qol target")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -657,7 +662,7 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars)
+    write_ninja(a.hp_bars, a.inventory_qol)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
