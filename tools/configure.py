@@ -481,10 +481,20 @@ def write_overlay(n, objs, ld, overlays):
     overlay_objs = []
     wraps = []
     sections = "__ror_bss_end = 0x00828E94;\n    "
+    sources = {source for _, source, _, _ in overlays}
+    free_combat_with_locomotion = {"mag/freecombat.cpp", "mag/locomotionqol.cpp"} <= sources
     for _, source, section, hooks in overlays:
+        extra = ""
+        if free_combat_with_locomotion and source == "mag/locomotionqol.cpp":
+            # Jennifer's pad vtable slot has one wrapper. Let free combat call
+            # the locomotion handler before deciding whether Cross can attack.
+            extra = "-D__wrap_MagLifePC__vfunc_16=locomotionPad"
+            hooks = tuple(hook for hook in hooks if hook != "MagLifePC__vfunc_16")
+        elif free_combat_with_locomotion and source == "mag/freecombat.cpp":
+            extra = "-DFREE_COMBAT_WITH_LOCOMOTION"
         obj = f"build/src/{source.removesuffix('.cpp')}.o"
         n.build(obj, "cc", f"src/{source}",
-                variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}")},
+                variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}", extra)},
                 implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
                          [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
         overlay_objs.append(obj)
@@ -510,7 +520,8 @@ def write_overlay(n, objs, ld, overlays):
     n.build(target, "phony", elf)
 
 
-def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False, skip_splash=False):
+def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False, skip_splash=False,
+                free_combat=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -527,6 +538,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (locomotion_qol, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
          ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")),
         (skip_splash, "skip-splash", "mnu/skipsplash.cpp", "ror_skip_splash", ("func_001A92A0",)),
+        (free_combat, "free-combat", "mag/freecombat.cpp", "ror_free_combat", ("MagLifePC__vfunc_16", "MagLifePCModeAttacking__vfunc_02")),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -655,6 +667,8 @@ def main():
                     help="enable walk by default and R2 sprint (ninja locomotion-qol, or qol with other overlays)")
     ap.add_argument("--skip-splash", action="store_true",
                     help="bypass boot splashes (ninja skip-splash, or qol with other overlays)")
+    ap.add_argument("--free-combat", action="store_true",
+                    help="attack with Cross without holding R1 (ninja free-combat, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -682,7 +696,8 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol,
+                a.skip_splash, a.free_combat)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
