@@ -20,6 +20,35 @@ unsigned long long func_0021C8C8(int, int, int, int, float);
 
 #define HP_BAR_CODE __attribute__((section(".ror_hp.text")))
 
+#ifdef ROR_STORYBOOK_HUD
+static const int PetalCount = 10;
+static const int PetalPitch = 10;
+static const int PetalWidth = 8;
+static const int PetalBaseline = 409;
+static const unsigned char PetalHeights[PetalCount] __attribute__((section(".ror_hp.data"))) = {
+    5, 7, 6, 8, 9, 8, 7, 8, 6, 5
+};
+static const int PlayerX = 24;
+static const int EnemyX = 184;
+static const int EnemyY = 30;
+static const int EnemyRowPitch = 5;
+static const int EnemyBarWidth = 144;
+static const int EnemyBarInset = 1;
+static const int StrokeHeight = 2;
+static const int UnderstrokeOffset = 1;
+static const int ScreenLeft = 0x7000;
+static const int ScreenTop = 0x7200;
+static const int Subpixels = 16;
+static const int HudDepth = 0x80000;
+static const int HudAlpha = 0x80;
+static const float HudQ = 1.0f;
+
+static const unsigned int FullPetalRgb = 0x802836;
+static const unsigned int EmptyPetalRgb = 0x321922;
+static const unsigned int EnemyStrokeRgb = 0xA0363B;
+static const unsigned int EnemyUnderstrokeRgb = 0x512028;
+#endif
+
 struct EnemyHpSample {
     unsigned short hp;
     unsigned short maxHp;
@@ -47,6 +76,42 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
     return count;
 }
 
+#ifdef ROR_STORYBOOK_HUD
+static HP_BAR_CODE void *drawCrayonQuad(void *packet, int x, int y, int width, int height,
+                                      unsigned int rgb)
+{
+    const int left = ScreenLeft + x * Subpixels;
+    const int top = ScreenTop + y * Subpixels;
+    return func_0021C140(packet, func_0021C940(left, top, HudDepth),
+                         func_0021C940(left + width, top + height * Subpixels, HudDepth),
+                         func_0021C8C8(rgb >> 16, (rgb >> 8) & 0xFF, rgb & 0xFF, HudAlpha, HudQ));
+}
+
+static HP_BAR_CODE void *drawPetals(void *packet, int hp, int maxHp)
+{
+    const int clampedHp = hp < maxHp ? hp : maxHp;
+    // Keep a petal filled while any LP remains in its tenth.
+    const int filled = (clampedHp * PetalCount + maxHp - 1) / maxHp;
+    for (int i = 0; i < PetalCount; ++i) {
+        packet = drawCrayonQuad(packet, PlayerX + i * PetalPitch, PetalBaseline - PetalHeights[i],
+                                PetalWidth * Subpixels, PetalHeights[i], i < filled ? FullPetalRgb : EmptyPetalRgb);
+    }
+    return packet;
+}
+
+static HP_BAR_CODE void *drawEnemyStrokes(void *packet, int row, int hp, int maxHp)
+{
+    const int innerWidth = (EnemyBarWidth - 2 * EnemyBarInset) * Subpixels;
+    const int fill = maxHp ? innerWidth * (hp < maxHp ? hp : maxHp) / maxHp : 0;
+    if (fill > 0) {
+        const int x = EnemyX + EnemyBarInset;
+        const int y = EnemyY + row * EnemyRowPitch + EnemyBarInset;
+        packet = drawCrayonQuad(packet, x, y + UnderstrokeOffset, fill, StrokeHeight, EnemyUnderstrokeRgb);
+        packet = drawCrayonQuad(packet, x, y, fill, StrokeHeight, EnemyStrokeRgb);
+    }
+    return packet;
+}
+#else
 static HP_BAR_CODE void *drawBar(void *packet, int x, int y, int width, int hp, int maxHp)
 {
     // Use the UI's 512-by-448 canvas and the fader's screen-space depth.
@@ -66,6 +131,7 @@ static HP_BAR_CODE void *drawBar(void *packet, int x, int y, int width, int hp, 
     }
     return packet;
 }
+#endif
 
 extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderStage_s *stage)
 {
@@ -88,10 +154,17 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
         void *packet = func_00223298(stage, 0.0f);
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
+#ifdef ROR_STORYBOOK_HUD
+            packet = drawPetals(packet, player->m_lp, player->m_unqStat->m_maxLp);
+            for (int i = 0; i < enemyCount; ++i) {
+                packet = drawEnemyStrokes(packet, i, enemies[i].hp, enemies[i].maxHp);
+            }
+#else
             packet = drawBar(packet, 24, 400, 100, player->m_lp, player->m_unqStat->m_maxLp);
             for (int i = 0; i < enemyCount; ++i) {
                 packet = drawBar(packet, 184, 30 + i * 5, 144, enemies[i].hp, enemies[i].maxHp);
             }
+#endif
             func_002232F0(stage, packet);
         }
     }
