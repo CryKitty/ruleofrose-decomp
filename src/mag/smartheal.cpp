@@ -60,7 +60,10 @@ static SMART_HEAL_CODE void healFromBag(MagLifePC *pc)
     if (best) {
         const int gain = best->restore < missing ? best->restore : missing;
         func_0011C494(pc, current + gain);
-        func_001C82F8(&game, best->uid, 1);
+        // Spend one only once the stock setter has applied the LP gain.
+        if (func_0011C464(pc) > current) {
+            func_001C82F8(&game, best->uid, 1);
+        }
     }
 }
 
