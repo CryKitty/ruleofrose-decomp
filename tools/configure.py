@@ -489,6 +489,8 @@ def write_overlay(n, objs, ld, overlays):
                  if any(entry[0] == name and pad_hook in entry[3] for entry in overlays)]
     for name, source, section, hooks in overlays:
         extra = ""
+        if name == "storybook-hud":
+            extra = "-DROR_STORYBOOK_HUD"
         if name in pad_chain:
             index = pad_chain.index(name)
             if index > 0:
@@ -504,8 +506,8 @@ def write_overlay(n, objs, ld, overlays):
                          [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
         overlay_objs.append(obj)
         wraps.extend(f"--wrap={hook}" for hook in hooks)
-        # GCC emits floating-point literals for dodge into regular .rodata.
-        constants = f" {obj}(.rodata .rodata.*)" if name == "dodge" else ""
+        # GCC emits some dodge and storybook constants into regular .rodata.
+        constants = f" {obj}(.rodata .rodata.*)" if name in ("dodge", "storybook-hud") else ""
         sections += (
             f".{section}.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : {{ *(.{section}.text) }}\n    "
             f".{section}.data ALIGN(16) : {{ *(.{section}.data){constants} }}\n    "
@@ -529,7 +531,7 @@ def write_overlay(n, objs, ld, overlays):
 
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
-                respawn_delay=False):
+                respawn_delay=False, storybook_hud=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -538,7 +540,8 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
                  if str(p.relative_to(ROOT).with_suffix("")) in linked)
     # Declaration order is the order of the sections in the combined ELF.
     overlays = [
-        (hp_bars, "hp-bars", "spr/hpbars.cpp", "ror_hp", ("S2dMes__vfunc_06",)),
+        (hp_bars or storybook_hud, "storybook-hud" if storybook_hud else "hp-bars",
+         "spr/hpbars.cpp", "ror_hp", ("S2dMes__vfunc_06",)),
         (inventory_qol, "inventory-qol", "mnu/inventoryqol.cpp", "ror_inventory", ("func_001B099C",)),
         (combat_qol, "combat-qol", "mag/combatqol.cpp", "ror_combat",
          ("func_001F5350", "func_00169F94", "func_0016A1DC", "func_001F5410",
@@ -676,6 +679,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-split", action="store_true")
     ap.add_argument("--hp-bars", action="store_true", help="enable HP bars (ninja hp-bars, or qol with other overlays)")
+    ap.add_argument("--storybook-hud", action="store_true",
+                    help="enable storybook-style HP bars (ninja storybook-hud, or qol with other overlays)")
     ap.add_argument("--inventory-qol", action="store_true", help="enable inventory QoL (ninja inventory-qol, or qol with other overlays)")
     ap.add_argument("--combat-qol", action="store_true", help="enable combat QoL (ninja combat-qol, or qol with other overlays)")
     ap.add_argument("--locomotion-qol", action="store_true",
@@ -717,7 +722,8 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash, a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash,
+                a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
