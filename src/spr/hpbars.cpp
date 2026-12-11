@@ -26,11 +26,19 @@ extern "C" int func_0011C520(MagLifePC *self);
 
 #ifdef ROR_STORYBOOK_HUD
 static const int PetalCount = 10;
-static const int PetalPitch = 10;
-static const int PetalWidth = 8;
+static const int PetalPitch = 20;
+static const int PetalMaxWidth = 18;
+static const int PetalSliceCount = 8;
 static const int PetalBaseline = 409;
 static const unsigned char PetalHeights[PetalCount] __attribute__((section(".ror_hp.data"))) = {
-    5, 7, 6, 8, 9, 8, 7, 8, 6, 5
+    30, 34, 37, 39, 40, 40, 39, 37, 34, 30
+};
+static const unsigned char PetalRise[PetalCount] __attribute__((section(".ror_hp.data"))) = {
+    0, 3, 6, 8, 9, 9, 8, 6, 3, 0
+};
+// Percentage of the maximum width, from base to tip.
+static const unsigned char PetalSliceWidths[PetalSliceCount] __attribute__((section(".ror_hp.data"))) = {
+    45, 75, 95, 100, 95, 82, 60, 32
 };
 static const int PlayerX = 24;
 static const int EnemyX = 184;
@@ -91,14 +99,30 @@ static HP_BAR_CODE void *drawCrayonQuad(void *packet, int x, int y, int width, i
                          func_0021C8C8(rgb >> 16, (rgb >> 8) & 0xFF, rgb & 0xFF, HudAlpha, HudQ));
 }
 
+static HP_BAR_CODE void *drawPetal(void *packet, int centerX, int baseY, int height,
+                                  unsigned int rgb)
+{
+    int bottom = baseY;
+    for (int i = 0; i < PetalSliceCount; ++i) {
+        // Snap each boundary to a pixel so slices share edges and span the full height.
+        const int top = baseY - ((i + 1) * height + PetalSliceCount / 2) / PetalSliceCount;
+        const int width = PetalMaxWidth * Subpixels * PetalSliceWidths[i] / 100;
+        const int left = centerX - (width + Subpixels) / (2 * Subpixels);
+        packet = drawCrayonQuad(packet, left, top, width, bottom - top, rgb);
+        bottom = top;
+    }
+    return packet;
+}
+
 static HP_BAR_CODE void *drawPetals(void *packet, int hp, int maxHp)
 {
     const int clampedHp = hp < maxHp ? hp : maxHp;
     // Keep a petal filled while any LP remains in its tenth.
     const int filled = (clampedHp * PetalCount + maxHp - 1) / maxHp;
     for (int i = 0; i < PetalCount; ++i) {
-        packet = drawCrayonQuad(packet, PlayerX + i * PetalPitch, PetalBaseline - PetalHeights[i],
-                                PetalWidth * Subpixels, PetalHeights[i], i < filled ? FullPetalRgb : EmptyPetalRgb);
+        const int centerX = PlayerX + i * PetalPitch + PetalMaxWidth / 2;
+        packet = drawPetal(packet, centerX, PetalBaseline - PetalRise[i], PetalHeights[i],
+                           i < filled ? FullPetalRgb : EmptyPetalRgb);
     }
     return packet;
 }
