@@ -528,7 +528,7 @@ def write_overlay(n, objs, ld, overlays):
 
 
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
-                skip_splash=False, dodge=False):
+                skip_splash=False, controls=False, dodge=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -545,6 +545,8 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (locomotion_qol, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
          ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")),
         (skip_splash, "skip-splash", "mnu/skipsplash.cpp", "ror_skip_splash", ("func_001A92A0",)),
+        (controls, "controls", "mag/controls.cpp", "ror_controls",
+         ("MagLifePC__vfunc_16", "func_0011C1E8")),
         (dodge, "dodge", "mag/dodge.cpp", "ror_dodge",
          ("MagLifePC__vfunc_16", "live__9MagLifePC", "func_0013166C", "func_001FAC60")),
     ]
@@ -675,6 +677,8 @@ def main():
                     help="enable walk by default and R2 sprint (ninja locomotion-qol, or qol with other overlays)")
     ap.add_argument("--skip-splash", action="store_true",
                     help="bypass boot splashes (ninja skip-splash, or qol with other overlays)")
+    ap.add_argument("--controls", action="store_true",
+                    help="enable Square attack and D-pad commands for Brown (ninja controls, or qol with other overlays)")
     ap.add_argument("--dodge", action="store_true",
                     help="enable Circle dodge in gameplay (ninja dodge, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
@@ -704,7 +708,7 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash, a.dodge)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash, a.controls, a.dodge)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
