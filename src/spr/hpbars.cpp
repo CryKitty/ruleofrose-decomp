@@ -26,19 +26,20 @@ extern "C" int func_0011C520(MagLifePC *self);
 #define HP_BAR_CODE __attribute__((section(".ror_hp.text")))
 
 #ifdef ROR_STORYBOOK_HUD
+// Legacy artwork is only used by an unpatched ELF.
 static const int PetalCount = 10;
 static const int PetalPitch = 20;
 static const int PetalMaxWidth = 18;
 static const int PetalSliceCount = 8;
 static const int PetalBaseline = 409;
-static const unsigned char PetalHeights[PetalCount] __attribute__((section(".ror_hp.data"))) = {
+static unsigned char PetalHeights[PetalCount] __attribute__((section(".ror_hp.data"))) = {
     30, 34, 37, 39, 40, 40, 39, 37, 34, 30
 };
-static const unsigned char PetalRise[PetalCount] __attribute__((section(".ror_hp.data"))) = {
+static unsigned char PetalRise[PetalCount] __attribute__((section(".ror_hp.data"))) = {
     0, 3, 6, 8, 9, 9, 8, 6, 3, 0
 };
 // Percentage of the maximum width, from base to tip.
-static const unsigned char PetalSliceWidths[PetalSliceCount] __attribute__((section(".ror_hp.data"))) = {
+static unsigned char PetalSliceWidths[PetalSliceCount] __attribute__((section(".ror_hp.data"))) = {
     45, 75, 95, 100, 95, 82, 60, 32
 };
 static const int PlayerX = 24;
@@ -99,6 +100,113 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
 }
 
 #ifdef ROR_STORYBOOK_HUD
+// The stock cache split (func_0021ED10) consumes every page from 0x158
+// through 0x1ff, including CLUTs. Reserve 32 8-KiB pages before it splits.
+enum { AtlasPage = 0x1E0, AtlasBlock = AtlasPage * 32 };
+unsigned char rorHudAtlas[262144] __attribute__((section(".ror_hp.data"), aligned(16))) = { 0xFF };
+static bool atlasReserved __attribute__((section(".ror_hp.data"))) = false;
+static bool atlasUploaded __attribute__((section(".ror_hp.data"))) = false;
+
+extern "C" {
+int __real_func_0021ED10(I3dDraw *, int, unsigned int);
+void *func_00218FA8(void *, unsigned long long, unsigned long long, unsigned long long, const void *, int);
+void *func_0021C1A0(void *, unsigned long long, unsigned long long, unsigned long long,
+                    unsigned long long, unsigned long long);
+unsigned long long func_0021C928(int, int);
+}
+
+static HP_BAR_CODE bool atlasReady()
+{
+    return rorHudAtlas[0] == 'R' && rorHudAtlas[1] == 'H' &&
+           rorHudAtlas[2] == 'A' && rorHudAtlas[3] == '1';
+}
+
+extern "C" HP_BAR_CODE int __wrap_func_0021ED10(I3dDraw *draw, int start, unsigned int pages)
+{
+    atlasReserved = atlasReady() && start == 0x158 && pages == 0xA8;
+    if (atlasReserved) {
+        pages = AtlasPage - start;
+        atlasUploaded = false;
+    }
+    return __real_func_0021ED10(draw, start, pages);
+}
+
+static HP_BAR_CODE void *bindAtlas(void *packet)
+{
+    if (!atlasUploaded) {
+        // BITBLTBUF DBW=4, DPSM=0. The DMA REF points directly at the ELF data.
+        packet = func_00218FA8(packet, (4ULL << 48) | ((unsigned long long)AtlasBlock << 32),
+                               0, (256ULL << 32) | 256, rorHudAtlas, sizeof(rorHudAtlas) / 16);
+        packet = func_0021B550(packet, 0x3F, 0); // TEXFLUSH
+        atlasUploaded = true;
+    }
+    // TEX0_1: 256 square, RGBA, MODULATE. Nearest sampling keeps tiles isolated.
+    packet = func_0021B550(packet, 0x06, AtlasBlock | (4ULL << 14) | (8ULL << 26) |
+                           (8ULL << 30) | (1ULL << 34));
+    packet = func_0021B550(packet, 0x14, 1); // TEX1_1, fixed LOD 0
+    return func_0021B550(packet, 0x08, 5); // CLAMP_1
+}
+
+struct HudRect {
+    unsigned char x, y, w, h;
+};
+
+static HudRect slots[] __attribute__((section(".ror_hp.data"))) = {
+    {102, 33, 30, 51}, {133, 33, 30, 51}, {163, 33, 31, 51}, {201, 41, 38, 48}
+};
+
+// Destination and source width are in 12.4 units so a partial hatch can
+// end between texels. Other source coordinates are whole atlas pixels.
+static HP_BAR_CODE void *sprite(void *packet, int x, int y, int w, int h,
+                                int u, int v, int du, int sourceHeight)
+{
+    x += ScreenLeft;
+    y += ScreenTop;
+    return func_0021C1A0(packet, func_0021C940(x, y, HudDepth),
+                         func_0021C940(x + w, y + h, HudDepth),
+                         func_0021C928(u * 16, v * 16),
+                         func_0021C928(u * 16 + du, (v + sourceHeight) * 16),
+                         func_0021C8C8(128, 128, 128, currentHudAlpha, HudQ));
+}
+
+static HP_BAR_CODE int scaled(int pixels)
+{
+    return (pixels * 180 * Subpixels + 128) / 256;
+}
+
+static HP_BAR_CODE void *drawRose(void *packet, int hp, int maxHp)
+{
+    const int x = 6 * Subpixels;
+    const int y = (448 - 6) * Subpixels - scaled(111);
+    packet = sprite(packet, x, y, scaled(256), scaled(111), 0, 0, 256 * 16, 111);
+    const int filled = hp <= 0 || maxHp <= 0 ? 0 : hp >= maxHp ? 4 : (hp * 4 + maxHp - 1) / maxHp;
+    for (int i = 0; i < 4; ++i) {
+        const HudRect &s = slots[i];
+        packet = sprite(packet, x + scaled(s.x), y + scaled(s.y), scaled(s.w), scaled(s.h),
+                        i < filled ? 0 : 34, 120, (i < filled ? 30 : 38) * 16, i < filled ? 51 : 48);
+    }
+    return packet;
+}
+
+static HP_BAR_CODE void *drawEnemySprites(void *packet, int row, int hp, int maxHp)
+{
+    const int x = EnemyX * Subpixels;
+    const int y = (EnemyY + row * EnemyRowPitch) * Subpixels;
+    const int height = EnemyRowPitch * Subpixels;
+    const int cap = height * 28 / 35;
+    const int inner = EnemyBarWidth * Subpixels - 2 * cap;
+    packet = sprite(packet, x, y, cap, height, 76, 120, 28 * 16, 35);
+    packet = sprite(packet, x + cap, y, inner, height, 140, 120, 28 * 16, 35);
+    packet = sprite(packet, x + cap + inner, y, cap, height, 108, 120, 28 * 16, 35);
+    if (hp > 0 && maxHp > 0) {
+        const int amount = hp < maxHp ? hp : maxHp;
+        const int inset = EnemyBarInset * Subpixels;
+        packet = sprite(packet, x + cap, y + inset, inner * amount / maxHp, height - 2 * inset,
+                        172, 120, 43 * 16 * amount / maxHp, 12);
+    }
+    return packet;
+}
+
 static HP_BAR_CODE void *drawCrayonQuad(void *packet, int x, int y, int width, int height,
                                       unsigned int rgb)
 {
@@ -287,9 +395,18 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
 #ifdef ROR_STORYBOOK_HUD
-            packet = drawPetals(packet, player->m_lp, player->m_unqStat->m_maxLp);
-            for (int i = 0; i < enemyCount; ++i) {
-                packet = drawEnemyStrokes(packet, i, enemies[i].hp, enemies[i].maxHp);
+            if (atlasReserved && atlasReady()) {
+                // Inherit the message stage TEST and ZBUF just like the flat sprites.
+                packet = bindAtlas(packet);
+                packet = drawRose(packet, player->m_lp, player->m_unqStat->m_maxLp);
+                for (int i = 0; i < enemyCount; ++i) {
+                    packet = drawEnemySprites(packet, i, enemies[i].hp, enemies[i].maxHp);
+                }
+            } else {
+                packet = drawPetals(packet, player->m_lp, player->m_unqStat->m_maxLp);
+                for (int i = 0; i < enemyCount; ++i) {
+                    packet = drawEnemyStrokes(packet, i, enemies[i].hp, enemies[i].maxHp);
+                }
             }
 #else
             packet = drawBar(packet, 24, 400, 100, player->m_lp, player->m_unqStat->m_maxLp);

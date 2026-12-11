@@ -502,6 +502,7 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False,
         extra = ""
         if name == "storybook-hud":
             extra = "-DROR_STORYBOOK_HUD"
+            hooks += ("func_0021ED10",)
         vitality_hud = vitality and source == "spr/hpbars.cpp"
         if vitality_hud:
             extra = f"{extra} -DROR_VITALITY".strip()
