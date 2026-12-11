@@ -461,7 +461,7 @@ def align_jump_tables():
           + (f"; .rodata start not a multiple of 16 in {len(wrong)} files with tables: {' '.join(wrong)}" if wrong else ""))
 
 
-def write_overlay(n, objs, ld, overlays, vitality=False):
+def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False):
     target = overlays[0][0] if len(overlays) == 1 else "qol"
     # crt0 uses _end for both the BSS clear and the heap base. Keep the
     # original clear limit so startup does not zero the loaded overlay.
@@ -494,6 +494,9 @@ def write_overlay(n, objs, ld, overlays, vitality=False):
         vitality_hud = vitality and source == "spr/hpbars.cpp"
         if vitality_hud:
             extra = f"{extra} -DROR_VITALITY".strip()
+        damage_mult_hud = damage_mult and source == "spr/hpbars.cpp"
+        if damage_mult_hud:
+            extra = f"{extra} -DROR_DAMAGE_MULT".strip()
         if name in pad_chain:
             index = pad_chain.index(name)
             if index > 0:
@@ -511,7 +514,7 @@ def write_overlay(n, objs, ld, overlays, vitality=False):
         wraps.extend(f"--wrap={hook}" for hook in hooks)
         # GCC can emit overlay constants into regular .rodata.
         constants = (f" {obj}(.rodata .rodata.*)"
-                     if vitality_hud or name in ("dodge", "storybook-hud", "smooth-steps") else "")
+                     if vitality_hud or damage_mult_hud or name in ("dodge", "storybook-hud", "smooth-steps") else "")
         state = " *(.ror_hp.state)" if vitality_hud else ""
         sections += (
             f".{section}.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : {{ *(.{section}.text) }}\n    "
@@ -549,7 +552,7 @@ def write_overlay(n, objs, ld, overlays, vitality=False):
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
                 respawn_delay=False, storybook_hud=False, reach=False, sic_em=False,
-                smooth_steps=False, vitality=False):
+                smooth_steps=False, vitality=False, damage_mult=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -557,9 +560,9 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
     asm = sorted(p for p in ROOT.glob("asm/**/*.s")
                  if str(p.relative_to(ROOT).with_suffix("")) in linked)
     # Declaration order is the order of the sections in the combined ELF.
-    hud_target = "storybook-hud" if storybook_hud else "hp-bars" if hp_bars else "vitality"
+    hud_target = "storybook-hud" if storybook_hud else "hp-bars" if hp_bars else "vitality" if vitality else "damage-mult"
     overlays = [
-        (hp_bars or storybook_hud or vitality, hud_target,
+        (hp_bars or storybook_hud or vitality or damage_mult, hud_target,
          "spr/hpbars.cpp", "ror_hp", ("S2dMes__vfunc_06",)),
         (inventory_qol, "inventory-qol", "mnu/inventoryqol.cpp", "ror_inventory", ("func_001B099C",)),
         (combat_qol, "combat-qol", "mag/combatqol.cpp", "ror_combat",
@@ -644,7 +647,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         n.build("build/ok", "check", f"build/{BASENAME}.built.rom")
         enabled = [overlay[1:] for overlay in overlays if overlay[0]]
         if enabled:
-            write_overlay(n, objs, ld, enabled, vitality=vitality)
+            write_overlay(n, objs, ld, enabled, vitality=vitality, damage_mult=damage_mult)
         n.default("build/ok")
         write_objdiff(n, src)
 
@@ -707,6 +710,8 @@ def main():
                     help="enable storybook-style HP bars (ninja storybook-hud, or qol with other overlays)")
     ap.add_argument("--vitality", action="store_true",
                     help="scale Jennifer's max LP with her weapon (ninja vitality, or the selected HUD or qol target)")
+    ap.add_argument("--damage-mult", action="store_true",
+                    help="triple Jennifer's weapon damage (ninja damage-mult, or the selected HUD or qol target)")
     ap.add_argument("--reach", action="store_true",
                     help="extend Jennifer's melee reach (ninja reach, or qol with other overlays)")
     ap.add_argument("--sic-em", action="store_true",
@@ -756,7 +761,7 @@ def main():
     write_asm_words()      # also without a split: the pieces may be newer
     write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash,
                 a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud, reach=a.reach, sic_em=a.sic_em,
-                smooth_steps=a.smooth_steps, vitality=a.vitality)
+                smooth_steps=a.smooth_steps, vitality=a.vitality, damage_mult=a.damage_mult)
     print("Configured. Build and verify with: tools/dock ninja")
 
 

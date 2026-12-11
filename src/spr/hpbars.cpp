@@ -195,6 +195,29 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
         }
     }
 #endif
+#ifdef ROR_DAMAGE_MULT
+    if (playable) {
+        char *manager = reinterpret_cast<char *>(&D_007812C0) + 0x22220;
+        GamUnq200 *defs = *reinterpret_cast<GamUnq200 **>(manager + 0x14);
+        const int damageOffset = 0x134;
+        // Only the stock pair needs patching. A patched or unknown pair is left alone.
+        if (defs &&
+            *reinterpret_cast<float *>(reinterpret_cast<char *>(&defs[54]) + damageOffset) == 1.0f &&
+            *reinterpret_cast<float *>(reinterpret_cast<char *>(&defs[60]) + damageOffset) == 20.0f) {
+            static const struct {
+                int index;
+                float stockDamage;
+            } weapons[] = {
+                {54, 1.0f}, {55, 3.0f}, {56, 4.5f}, {57, 7.0f}, {58, 17.0f},
+                {60, 20.0f}, {64, 7.0f}, {65, 3.5f}, {67, 7.0f}, {68, 15.0f},
+            };
+            for (unsigned int i = 0; i < sizeof(weapons) / sizeof(weapons[0]); ++i) {
+                char *entry = reinterpret_cast<char *>(&defs[weapons[i].index]);
+                *reinterpret_cast<float *>(entry + damageOffset) = weapons[i].stockDamage * 3.0f;
+            }
+        }
+    }
+#endif
     EnemyHpSample enemies[EnemySlots];
     const int enemyCount = playable ? sampleEnemies(enemies) : 0;
     if (enemyCount) {
