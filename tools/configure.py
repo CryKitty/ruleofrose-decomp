@@ -495,7 +495,7 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False,
     pad_hook = "MagLifePC__vfunc_16"
     # Order the opt-in chain from the dodge to the other pad handlers.
     # A controls overlay can join by declaring the same hook in its entry.
-    pad_handlers = {"dodge": "dodgePad", "controls": "controlsPad", "locomotion-qol": "locomotionPad"}
+    pad_handlers = {"dodge": "dodgePad", "controls": "controlsPad"}
     pad_chain = [name for name in pad_handlers
                  if any(entry[0] == name and pad_hook in entry[3] for entry in overlays)]
     for name, source, section, hooks in overlays:
@@ -516,11 +516,8 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False,
             if index + 1 < len(pad_chain):
                 next_pad = pad_handlers[pad_chain[index + 1]]
                 extra += f" -D__real_{pad_hook}={next_pad}"
-        if name == "locomotion-qol":
-            if locomotion_qol:
-                extra += " -DROR_LOCOMOTION_QOL"
-            if smooth_steps:
-                extra += " -DROR_SMOOTH_STEPS"
+        if name == "locomotion-qol" and smooth_steps:
+            extra += " -DROR_SMOOTH_STEPS"
         obj = f"build/src/{source.removesuffix('.cpp')}.o"
         n.build(obj, "cc", f"src/{source}",
                 variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}", extra)},
@@ -584,8 +581,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
          ("func_001F5350", "func_00169F94", "func_0016A1DC", "func_001F5410",
           "func_0010B1B0__8DogActoriifii")),
         (locomotion_qol or smooth_steps, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
-         ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")
-         if locomotion_qol else ("func_0011EE00",)),
+         ("func_0011EE00",)),
         (skip_splash, "skip-splash", "mnu/skipsplash.cpp", "ror_skip_splash", ("func_001A92A0",)),
         (controls, "controls", "mag/controls.cpp", "ror_controls",
          ("MagLifePC__vfunc_16", "func_0011C1E8")),
@@ -732,7 +728,7 @@ def main():
     ap.add_argument("--inventory-qol", action="store_true", help="enable inventory QoL (ninja inventory-qol, or qol with other overlays)")
     ap.add_argument("--combat-qol", action="store_true", help="enable combat QoL (ninja combat-qol, or qol with other overlays)")
     ap.add_argument("--locomotion-qol", action="store_true",
-                    help="enable walk by default and R2 sprint (ninja locomotion-qol, or qol with other overlays)")
+                    help="use stock analog walk/run through the movement wrapper (ninja locomotion-qol, or qol with other overlays)")
     ap.add_argument("--skip-splash", action="store_true",
                     help="bypass boot splashes (ninja skip-splash, or qol with other overlays)")
     ap.add_argument("--controls", action="store_true",
