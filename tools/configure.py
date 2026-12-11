@@ -529,7 +529,7 @@ def write_overlay(n, objs, ld, overlays):
 
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
-                respawn_delay=False):
+                respawn_delay=False, sic_em=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -554,6 +554,9 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
          ("init__19MagLifePCModeDamageR9MagLifePC",)),
         (respawn_delay, "respawn-delay", "mag/respawndelay.cpp", "ror_respawn_delay",
          ("func_001C526C", "func_00165074", "func_00162AFC", "func_001D68A0")),
+        (sic_em, "sic-em", "mag/sicem.cpp", "ror_sic_em",
+         ("func_001327DC__8MagSceneP6BedPadT1", "func_0012B4A0", "func_0012B5F8",
+          "func_0012B65C", "func_00144244")),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -690,6 +693,8 @@ def main():
                     help="halve Jennifer's knockdowns (ninja fewer-knockdowns, or qol with other overlays)")
     ap.add_argument("--respawn-delay", action="store_true",
                     help="delay cleared enemy group respawns (ninja respawn-delay, or qol with other overlays)")
+    ap.add_argument("--sic-em", action="store_true",
+                    help="enable D-pad Left to send Brown to bark at the nearest enemy (ninja sic-em, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -717,7 +722,9 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash, a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol,
+                a.skip_splash, a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay,
+                sic_em=a.sic_em)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
