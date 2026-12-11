@@ -176,7 +176,11 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
             }
 
             // Undo the previous bonus from the current max so external changes carry over.
-            const int base = (curMax * 100 + lastMultPercent / 2) / lastMultPercent;
+            int base = (curMax * 100 + lastMultPercent / 2) / lastMultPercent;
+            // The double-health cheat only patches the stat template.
+            // Enforce the doubled base on the live stat.
+            if (base < 6000)
+                base = 6000;
             const int newMax = (base * newMultPercent + 50) / 100;
             if (newMax != curMax) {
                 const int delta = newMax - curMax;
