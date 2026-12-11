@@ -1,4 +1,5 @@
 // Optional HUD overlay linked outside the original game sections.
+#include "bed/bedpad.h"
 #include "emy/emy.h"
 #include "game/gamman.h"
 #include "game/gamtrg.h"
@@ -52,7 +53,6 @@ static const int ScreenLeft = 0x7000;
 static const int ScreenTop = 0x7200;
 static const int Subpixels = 16;
 static const int HudDepth = 0x80000;
-static const int HudAlpha = 0x80;
 static const float HudQ = 1.0f;
 
 static const unsigned int FullPetalRgb = 0x802836;
@@ -60,6 +60,16 @@ static const unsigned int EmptyPetalRgb = 0x321922;
 static const unsigned int EnemyStrokeRgb = 0xA0363B;
 static const unsigned int EnemyUnderstrokeRgb = 0x512028;
 #endif
+
+static const int HudAlpha = 0x80;
+static const unsigned int RevealFullFields = 240;
+static const unsigned int FadeFields = 60;
+static const unsigned int NoField = ~0u;
+
+static unsigned int lastL3Press __attribute__((section(".ror_hp.data"))) = NoField;
+static bool previousL3Down __attribute__((section(".ror_hp.data"))) = false;
+static unsigned int lastFullAlphaEnd __attribute__((section(".ror_hp.data"))) = NoField;
+static int currentHudAlpha __attribute__((section(".ror_hp.data"))) = HudAlpha;
 
 struct EnemyHpSample {
     unsigned short hp;
@@ -96,7 +106,7 @@ static HP_BAR_CODE void *drawCrayonQuad(void *packet, int x, int y, int width, i
     const int top = ScreenTop + y * Subpixels;
     return func_0021C140(packet, func_0021C940(left, top, HudDepth),
                          func_0021C940(left + width, top + height * Subpixels, HudDepth),
-                         func_0021C8C8(rgb >> 16, (rgb >> 8) & 0xFF, rgb & 0xFF, HudAlpha, HudQ));
+                         func_0021C8C8(rgb >> 16, (rgb >> 8) & 0xFF, rgb & 0xFF, currentHudAlpha, HudQ));
 }
 
 static HP_BAR_CODE void *drawPetal(void *packet, int centerX, int baseY, int height,
@@ -150,12 +160,12 @@ static HP_BAR_CODE void *drawBar(void *packet, int x, int y, int width, int hp, 
     unsigned long long corner = func_0021C940(left, top, depth);
     unsigned long long end = func_0021C940(left + width * 16, top + height, depth);
     // The message UI uses black backing and neutral 0x80 sprite tint.
-    packet = func_0021C140(packet, corner, end, func_0021C8C8(0, 0, 0, 0x80, 1.0f));
+    packet = func_0021C140(packet, corner, end, func_0021C8C8(0, 0, 0, currentHudAlpha, 1.0f));
     int fill = maxHp ? (width - 2) * (hp < maxHp ? hp : maxHp) * 16 / maxHp : 0;
     if (fill > 0) {
         corner = func_0021C940(left + 16, top + 16, depth);
         end = func_0021C940(left + 16 + fill, top + height - 16, depth);
-        packet = func_0021C140(packet, corner, end, func_0021C8C8(0x80, 0x80, 0x80, 0x80, 1.0f));
+        packet = func_0021C140(packet, corner, end, func_0021C8C8(0x80, 0x80, 0x80, currentHudAlpha, 1.0f));
     }
     return packet;
 }
@@ -244,9 +254,35 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
         }
     }
 #endif
+    // m_v_rate is the number of fields per game frame.
+    const unsigned int fieldsPerFrame = system.m_v_rate;
+    const unsigned int fieldCount = static_cast<unsigned int>(system.m_frame) * fieldsPerFrame;
+    const bool l3Down = (system.m_pad[0].m_press >> BEDPAD_BIT_L3) & 1;
+    if (l3Down && !previousL3Down) {
+        lastL3Press = fieldCount;
+    }
+    previousL3Down = l3Down;
+
+    const bool revealFull = lastL3Press != NoField && fieldCount - lastL3Press < RevealFullFields;
+    if (!revealFull) {
+        lastL3Press = NoField;
+    }
+
     EnemyHpSample enemies[EnemySlots];
     const int enemyCount = playable ? sampleEnemies(enemies) : 0;
-    if (enemyCount) {
+    const bool fullAlpha = enemyCount || revealFull;
+    if (fullAlpha) {
+        // The fade starts at the end of the last fully visible frame.
+        lastFullAlphaEnd = fieldCount + fieldsPerFrame;
+    }
+    const unsigned int fadeElapsed = fieldCount - lastFullAlphaEnd;
+    const bool fading = lastFullAlphaEnd != NoField && fadeElapsed < FadeFields;
+    if (!fullAlpha && !fading) {
+        lastFullAlphaEnd = NoField;
+    }
+    currentHudAlpha = fullAlpha ? HudAlpha : fading ? HudAlpha * (FadeFields - fadeElapsed) / FadeFields : 0;
+
+    if (playable && (fullAlpha || fading)) {
         void *packet = func_00223298(stage, 0.0f);
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
