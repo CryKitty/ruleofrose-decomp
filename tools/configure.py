@@ -461,8 +461,19 @@ def align_jump_tables():
           + (f"; .rodata start not a multiple of 16 in {len(wrong)} files with tables: {' '.join(wrong)}" if wrong else ""))
 
 
-def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False):
-    target = overlays[0][0] if len(overlays) == 1 else "qol"
+def cpp_dependencies(src):
+    return ([str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
+            [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")] +
+            # The .s files its INCLUDE_ASM/INCLUDE_RODATA pull in.
+            [str(s.relative_to(ROOT)).replace("$", "$$") for s in
+             (ROOT / "asm/nonmatchings" / src.with_suffix("")).glob("*.s")])
+
+
+def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False,
+                  locomotion_qol=False, smooth_steps=False):
+    targets = [entry[0] for entry in overlays
+               if entry[0] != "locomotion-qol" or locomotion_qol]
+    target = targets[0] if len(targets) == 1 else "qol"
     # crt0 uses _end for both the BSS clear and the heap base. Keep the
     # original clear limit so startup does not zero the loaded overlay.
     crt_src = "asm/sdk/crt0.s"
@@ -505,6 +516,11 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False):
             if index + 1 < len(pad_chain):
                 next_pad = pad_handlers[pad_chain[index + 1]]
                 extra += f" -D__real_{pad_hook}={next_pad}"
+        if name == "locomotion-qol":
+            if locomotion_qol:
+                extra += " -DROR_LOCOMOTION_QOL"
+            if smooth_steps:
+                extra += " -DROR_SMOOTH_STEPS"
         obj = f"build/src/{source.removesuffix('.cpp')}.o"
         n.build(obj, "cc", f"src/{source}",
                 variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}", extra)},
@@ -524,17 +540,16 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False):
     sections += f"{end} = ALIGN(16);\n    "
     elf = f"build/{BASENAME}.{target}.elf"
     overlay_ld = f"build/{BASENAME}.{target}.ld"
-    # Redirect the mode object's resolver call only in ELFs with smooth steps.
-    # Other objects (including dodge) retain their original resolver calls.
     objects_to_replace = {crt_obj: overlay_crt + ".o"}
-    if any(entry[0] == "smooth-steps" for entry in overlays):
-        mode_obj = "build/src/mag/maglifepcmode.o"
-        mode_hook = f"build/maglifepcmode.{target}.o"
-        n.rule("smooth_steps_hook",
-               "mips-linux-gnu-objcopy --redefine-sym func_0011EE00=smoothStepsMove $in $out",
-               description="HOOK $out")
-        n.build(mode_hook, "smooth_steps_hook", mode_obj)
-        objects_to_replace[mode_obj] = mode_hook
+    if smooth_steps:
+        # Compile the same-object walking call through the wrapper for this ELF.
+        move = "mag/maglifepcmove"
+        move_obj = f"build/src/{move}.{target}.o"
+        n.build(move_obj, "cc", f"src/{move}.cpp",
+                variables={"compile": compile_cmd(move, f"{move}.cpp", f"../{move_obj}",
+                                                  "-DROR_SMOOTH_STEPS")},
+                implicit=cpp_dependencies(Path(f"{move}.cpp")))
+        objects_to_replace[f"build/src/{move}.o"] = move_obj
     # Claim the overlay sections before splat's catch-all discard.
     for original, replacement in objects_to_replace.items():
         ld = ld.replace(original + "(", replacement + "(")
@@ -568,8 +583,9 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (combat_qol, "combat-qol", "mag/combatqol.cpp", "ror_combat",
          ("func_001F5350", "func_00169F94", "func_0016A1DC", "func_001F5410",
           "func_0010B1B0__8DogActoriifii")),
-        (locomotion_qol, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
-         ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")),
+        (locomotion_qol or smooth_steps, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
+         ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")
+         if locomotion_qol else ("func_0011EE00",)),
         (skip_splash, "skip-splash", "mnu/skipsplash.cpp", "ror_skip_splash", ("func_001A92A0",)),
         (controls, "controls", "mag/controls.cpp", "ror_controls",
          ("MagLifePC__vfunc_16", "func_0011C1E8")),
@@ -634,11 +650,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
             fname = str(rel.relative_to("src").with_suffix("")).replace("\\", "/")
             srcrel = str(p.relative_to(ROOT / "src")).replace("\\", "/")
             n.build(o, "cc", str(rel), variables={"compile": compile_cmd(fname, srcrel, f"../{o}")},
-                    implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
-                             [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")] +
-                             # the .s files its INCLUDE_ASM/INCLUDE_RODATA pull in
-                             [str(s.relative_to(ROOT)).replace("$", "$$") for s in  # _$_6BedPad.s
-                              (ROOT / "asm/nonmatchings" / rel.relative_to("src").with_suffix("")).glob("*.s")])
+                    implicit=cpp_dependencies(rel.relative_to("src")))
             objs.append(o)
         elf = f"build/{BASENAME}.elf"
         n.build(elf, "ld", objs, variables={"map": f"{BASENAME}.map", "ld_script": ld_script},
@@ -647,7 +659,8 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         n.build("build/ok", "check", f"build/{BASENAME}.built.rom")
         enabled = [overlay[1:] for overlay in overlays if overlay[0]]
         if enabled:
-            write_overlay(n, objs, ld, enabled, vitality=vitality, damage_mult=damage_mult)
+            write_overlay(n, objs, ld, enabled, vitality=vitality, damage_mult=damage_mult,
+                          locomotion_qol=locomotion_qol, smooth_steps=smooth_steps)
         n.default("build/ok")
         write_objdiff(n, src)
 
