@@ -9,8 +9,8 @@ static const float MaxStep = 24.0f; // Near the stock 20-unit movement-probe mar
 static const float LevelTolerance = 0.25f;
 static const float FloorTolerance = 1.0f;
 static const float FlatNormalY = 0.999f;
-static const float Blend = 0.5f;
-static const float MaxYPerFrame = 6.0f;
+static const float Blend = 0.35f;
+static const float MaxYPerFrame = 2.5f;
 static const float SettleDistance = 1.0f;
 
 extern MagSystem D_006E9840;
