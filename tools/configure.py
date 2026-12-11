@@ -531,7 +531,7 @@ def write_overlay(n, objs, ld, overlays):
 
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
-                respawn_delay=False, storybook_hud=False):
+                respawn_delay=False, storybook_hud=False, reach=False, sic_em=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -557,6 +557,10 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
          ("init__19MagLifePCModeDamageR9MagLifePC",)),
         (respawn_delay, "respawn-delay", "mag/respawndelay.cpp", "ror_respawn_delay",
          ("func_001C526C", "func_00165074", "func_00162AFC", "func_001D68A0")),
+        (reach, "reach", "mag/reach.cpp", "ror_reach", ("func_0010376C", "func_0012BC98")),
+        (sic_em, "sic-em", "mag/sicem.cpp", "ror_sic_em",
+         ("func_001327DC__8MagSceneP6BedPadT1", "func_0012B4A0", "func_0012B5F8",
+          "func_0012B65C", "func_00144244")),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -681,6 +685,10 @@ def main():
     ap.add_argument("--hp-bars", action="store_true", help="enable HP bars (ninja hp-bars, or qol with other overlays)")
     ap.add_argument("--storybook-hud", action="store_true",
                     help="enable storybook-style HP bars (ninja storybook-hud, or qol with other overlays)")
+    ap.add_argument("--reach", action="store_true",
+                    help="extend Jennifer's melee reach (ninja reach, or qol with other overlays)")
+    ap.add_argument("--sic-em", action="store_true",
+                    help="enable D-pad Left to send Brown to bark at the nearest enemy (ninja sic-em, or qol with other overlays)")
     ap.add_argument("--inventory-qol", action="store_true", help="enable inventory QoL (ninja inventory-qol, or qol with other overlays)")
     ap.add_argument("--combat-qol", action="store_true", help="enable combat QoL (ninja combat-qol, or qol with other overlays)")
     ap.add_argument("--locomotion-qol", action="store_true",
@@ -723,7 +731,7 @@ def main():
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
     write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash,
-                a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud)
+                a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud, reach=a.reach, sic_em=a.sic_em)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
