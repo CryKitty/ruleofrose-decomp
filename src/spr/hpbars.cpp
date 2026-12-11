@@ -62,12 +62,13 @@ static const unsigned int EnemyUnderstrokeRgb = 0x512028;
 #endif
 
 static const int HudAlpha = 0x80;
-static const unsigned int RevealFields = 300;
+static const unsigned int RevealFullFields = 240;
 static const unsigned int FadeFields = 60;
-static const unsigned int NoL3Press = ~0u;
+static const unsigned int NoField = ~0u;
 
-static unsigned int lastL3Press __attribute__((section(".ror_hp.data"))) = NoL3Press;
+static unsigned int lastL3Press __attribute__((section(".ror_hp.data"))) = NoField;
 static bool previousL3Down __attribute__((section(".ror_hp.data"))) = false;
+static unsigned int lastFullAlphaEnd __attribute__((section(".ror_hp.data"))) = NoField;
 static int currentHudAlpha __attribute__((section(".ror_hp.data"))) = HudAlpha;
 
 struct EnemyHpSample {
@@ -254,25 +255,34 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     }
 #endif
     // m_v_rate is the number of fields per game frame.
-    const unsigned int fieldCount = static_cast<unsigned int>(system.m_frame) * system.m_v_rate;
+    const unsigned int fieldsPerFrame = system.m_v_rate;
+    const unsigned int fieldCount = static_cast<unsigned int>(system.m_frame) * fieldsPerFrame;
     const bool l3Down = (system.m_pad[0].m_press >> BEDPAD_BIT_L3) & 1;
     if (l3Down && !previousL3Down) {
         lastL3Press = fieldCount;
     }
     previousL3Down = l3Down;
 
-    const unsigned int elapsed = fieldCount - lastL3Press;
-    const bool revealActive = lastL3Press != NoL3Press && elapsed < RevealFields;
-    if (!revealActive) {
-        lastL3Press = NoL3Press;
+    const bool revealFull = lastL3Press != NoField && fieldCount - lastL3Press < RevealFullFields;
+    if (!revealFull) {
+        lastL3Press = NoField;
     }
-    currentHudAlpha = revealActive && elapsed >= RevealFields - FadeFields
-                          ? HudAlpha * (RevealFields - elapsed) / FadeFields
-                          : HudAlpha;
 
     EnemyHpSample enemies[EnemySlots];
     const int enemyCount = playable ? sampleEnemies(enemies) : 0;
-    if (playable && (enemyCount || revealActive)) {
+    const bool fullAlpha = enemyCount || revealFull;
+    if (fullAlpha) {
+        // The fade starts at the end of the last fully visible frame.
+        lastFullAlphaEnd = fieldCount + fieldsPerFrame;
+    }
+    const unsigned int fadeElapsed = fieldCount - lastFullAlphaEnd;
+    const bool fading = lastFullAlphaEnd != NoField && fadeElapsed < FadeFields;
+    if (!fullAlpha && !fading) {
+        lastFullAlphaEnd = NoField;
+    }
+    currentHudAlpha = fullAlpha ? HudAlpha : fading ? HudAlpha * (FadeFields - fadeElapsed) / FadeFields : 0;
+
+    if (playable && (fullAlpha || fading)) {
         void *packet = func_00223298(stage, 0.0f);
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
