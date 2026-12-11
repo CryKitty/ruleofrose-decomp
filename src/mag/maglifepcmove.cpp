@@ -2,7 +2,11 @@
 #include "mag/maglifepc.h"
 void vecTurnY(float *, float);
 extern "C" int func_0011D7C0(MagLifePC *, const char *, int, const char *, int, float);
+#ifdef ROR_SMOOTH_STEPS
+extern "C" void __wrap_func_0011EE00(MagLifePC *, DogVector *, float, float);
+#else
 extern "C" void func_0011EE00(MagLifePC *, DogVector *, float, float);
+#endif
 void vecTurnY(float *, float);
 extern const char D_002EA9C0[];
 extern const char D_002EAA58[];
@@ -164,7 +168,12 @@ extern "C" void func_0011F884(MagLifePC *arg0, const char *theMotion, float theR
     move.m_y = 0.0f;
     move.m_w = 1.0f;
     vecTurnY(&move.m_x, theRotY);
+#ifdef ROR_SMOOTH_STEPS
+    // The resolver is defined in this object, so ld --wrap cannot redirect this call.
+    __wrap_func_0011EE00(arg0, &move, rot, turn);
+#else
     func_0011EE00(arg0, &move, rot, turn);
+#endif
 }
 
 INCLUDE_ASM("asm/nonmatchings/mag/maglifepcmove", func_0011F9F8);

@@ -3,6 +3,13 @@
 #include "mag/magsystem.h"
 
 #define LOCOMOTION_CODE __attribute__((section(".ror_locomotion.text")))
+#ifdef ROR_SMOOTH_STEPS
+extern "C" void smoothStepsMove(MagLifePC *, DogVector *, float, float);
+#else
+extern "C" void __real_func_0011EE00(MagLifePC *, DogVector *, float, float);
+#endif
+
+#ifdef ROR_LOCOMOTION_QOL
 #define LOCOMOTION_DATA __attribute__((section(".ror_locomotion.data")))
 
 static const unsigned int SprintButton = 1 << BEDPAD_BIT_R2;
@@ -17,7 +24,6 @@ extern MagSystem D_006E9840;
 
 extern "C" {
 void __real_MagLifePC__vfunc_16(MagLifePC *, BedPad *);
-void __real_func_0011EE00(MagLifePC *, DogVector *, float, float);
 void __real_func_0011BDC0(MagLifePC *);
 void __real_func_0013D5E4(MagScene *);
 }
@@ -104,14 +110,22 @@ extern "C" LOCOMOTION_CODE void __wrap_func_0011BDC0(MagLifePC *pc)
     }
 }
 
+#endif
+
 // Scale horizontal root motion before the game's normal collision handling.
 extern "C" LOCOMOTION_CODE void __wrap_func_0011EE00(
     MagLifePC *pc, DogVector *move, float rotation, float turn)
 {
+#ifdef ROR_LOCOMOTION_QOL
     if (pc == &D_006E9840.m_scene.m_pc &&
         pc->m_unk134 == &pc->m_mode_run2d && pc->m_unkE0 == 2) {
         move->m_x *= SprintSpeedScale;
         move->m_z *= SprintSpeedScale;
     }
+#endif
+#ifdef ROR_SMOOTH_STEPS
+    smoothStepsMove(pc, move, rotation, turn);
+#else
     __real_func_0011EE00(pc, move, rotation, turn);
+#endif
 }

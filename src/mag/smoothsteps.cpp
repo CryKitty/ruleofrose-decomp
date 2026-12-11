@@ -15,7 +15,7 @@ static const float SettleDistance = 1.0f;
 
 extern MagSystem D_006E9840;
 
-extern "C" void func_0011EE00(MagLifePC *, DogVector *, float, float);
+extern "C" void __real_func_0011EE00(MagLifePC *, DogVector *, float, float);
 extern "C" float func_00133454(MagScene *, DogModelHit *, DogVector *, DogVector *, int);
 
 struct StepState {
@@ -49,7 +49,7 @@ static STEP_CODE bool onFlatFloor(MagScene *scene, const DogVector &pos)
 extern "C" STEP_CODE void smoothStepsMove(MagLifePC *pc, DogVector *move, float height, float turn)
 {
     if (pc != &D_006E9840.m_scene.m_pc) {
-        func_0011EE00(pc, move, height, turn);
+        __real_func_0011EE00(pc, move, height, turn);
         return;
     }
 
@@ -58,7 +58,7 @@ extern "C" STEP_CODE void smoothStepsMove(MagLifePC *pc, DogVector *move, float 
     if (!actor || (mode != &pc->m_mode_walk2d && mode != &pc->m_mode_run2d) ||
         !(pc->m_unk104 > 0.0f) || pc->m_unkDC != 0) {
         step.actor = 0;
-        func_0011EE00(pc, move, height, turn);
+        __real_func_0011EE00(pc, move, height, turn);
         return;
     }
 
@@ -76,7 +76,7 @@ extern "C" STEP_CODE void smoothStepsMove(MagLifePC *pc, DogVector *move, float 
     }
     const DogVector before = pos;
     step.actor = 0;
-    func_0011EE00(pc, move, height, turn);
+    __real_func_0011EE00(pc, move, height, turn);
     if (pc->m_actor != actor || pc->m_unk134 != mode) {
         return;
     }
