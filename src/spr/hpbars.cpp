@@ -199,11 +199,13 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     if (playable) {
         char *manager = reinterpret_cast<char *>(&D_007812C0) + 0x22220;
         GamUnq200 *defs = *reinterpret_cast<GamUnq200 **>(manager + 0x14);
+        // m_a5 points to the first entry's name, 0x160 bytes into its frame.
+        char *entryBase = defs ? reinterpret_cast<char *>(defs) - 0x160 : 0;
         const int damageOffset = 0x134;
         // Only the stock pair needs patching. A patched or unknown pair is left alone.
-        if (defs &&
-            *reinterpret_cast<float *>(reinterpret_cast<char *>(&defs[54]) + damageOffset) == 1.0f &&
-            *reinterpret_cast<float *>(reinterpret_cast<char *>(&defs[60]) + damageOffset) == 20.0f) {
+        if (entryBase &&
+            *reinterpret_cast<float *>(entryBase + 54 * sizeof(GamUnq200) + damageOffset) == 1.0f &&
+            *reinterpret_cast<float *>(entryBase + 60 * sizeof(GamUnq200) + damageOffset) == 20.0f) {
             static const struct {
                 int index;
                 float stockDamage;
@@ -212,7 +214,7 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
                 {60, 20.0f}, {64, 7.0f}, {65, 3.5f}, {67, 7.0f}, {68, 15.0f},
             };
             for (unsigned int i = 0; i < sizeof(weapons) / sizeof(weapons[0]); ++i) {
-                char *entry = reinterpret_cast<char *>(&defs[weapons[i].index]);
+                char *entry = entryBase + weapons[i].index * sizeof(GamUnq200);
                 *reinterpret_cast<float *>(entry + damageOffset) = weapons[i].stockDamage * 3.0f;
             }
         }
