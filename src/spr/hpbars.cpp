@@ -18,6 +18,10 @@ unsigned long long func_0021C940(int, int, int);
 unsigned long long func_0021C8C8(int, int, int, int, float);
 }
 
+#ifdef ROR_VITALITY
+extern "C" int func_0011C520(MagLifePC *self);
+#endif
+
 #define HP_BAR_CODE __attribute__((section(".ror_hp.text")))
 
 #ifdef ROR_STORYBOOK_HUD
@@ -135,10 +139,10 @@ static HP_BAR_CODE void *drawBar(void *packet, int x, int y, int width, int hp, 
 
 extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderStage_s *stage)
 {
-    const ACHRstat *player = D_007812C0.getPCPtr();
-    const MagSystem &system = D_006E9840;
-    const MagScene &scene = system.m_scene;
-    const MagLifePC &pc = scene.m_pc;
+    ACHRstat *player = D_007812C0.getPCPtr();
+    MagSystem &system = D_006E9840;
+    MagScene &scene = system.m_scene;
+    MagLifePC &pc = scene.m_pc;
     // Submode 1 dispatches pad input to the player in MagScene::func_001327DC.
     const unsigned int playerControlSubMode = 1;
     const unsigned int subMode = *reinterpret_cast<const unsigned int *>(&scene.m_sub_mode.m_cur);
@@ -148,6 +152,45 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
                           subMode == playerControlSubMode &&
                           !scene.m_unk2BE5C && D_007812C0.chkSysFlg(4) &&
                           !D_007812C0.chkSysFlg(0x400) && !D_007812C0.chkSysFlg2(0x800);
+#ifdef ROR_VITALITY
+    if (playable) {
+        static int lastUid __attribute__((section(".ror_hp.state"))) = -1;
+        static int lastMultPercent __attribute__((section(".ror_hp.state"))) = 100;
+        const int uid = func_0011C520(&pc);
+        const int curMax = player->m_unqStat->m_maxLp;
+        if (uid != lastUid && curMax && lastMultPercent) {
+            // Stock weapon damage, doubled to represent half points as integers.
+            static const struct {
+                int uid;
+                int damageTwice;
+            } weapons[] = {
+                {0xA36, 2}, {0xA37, 6}, {0xA38, 9}, {0xA39, 14}, {0xA3A, 34},
+                {0xA3C, 40}, {0xA40, 14}, {0xA41, 7}, {0xA43, 14}, {0xA44, 30},
+            };
+            int newMultPercent = 100;
+            for (unsigned int i = 0; i < sizeof(weapons) / sizeof(weapons[0]); ++i) {
+                if (weapons[i].uid == uid) {
+                    newMultPercent += (weapons[i].damageTwice - 2) * 5 / 2;
+                    break;
+                }
+            }
+
+            // Undo the previous bonus from the current max so external changes carry over.
+            const int base = (curMax * 100 + lastMultPercent / 2) / lastMultPercent;
+            const int newMax = (base * newMultPercent + 50) / 100;
+            if (newMax != curMax) {
+                const int delta = newMax - curMax;
+                player->m_unqStat->m_maxLp = newMax;
+                int lp = player->m_lp;
+                if (delta > 0)
+                    lp += delta;
+                player->m_lp = lp > newMax ? newMax : lp;
+            }
+            lastUid = uid;
+            lastMultPercent = newMultPercent;
+        }
+    }
+#endif
     EnemyHpSample enemies[EnemySlots];
     const int enemyCount = playable ? sampleEnemies(enemies) : 0;
     if (enemyCount) {
