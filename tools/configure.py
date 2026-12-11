@@ -481,17 +481,34 @@ def write_overlay(n, objs, ld, overlays):
     overlay_objs = []
     wraps = []
     sections = "__ror_bss_end = 0x00828E94;\n    "
-    for _, source, section, hooks in overlays:
+    pad_hook = "MagLifePC__vfunc_16"
+    # Order the opt-in chain from the dodge to the other pad handlers.
+    # A controls overlay can join by declaring the same hook in its entry.
+    pad_handlers = {"dodge": "dodgePad", "controls": "controlsPad", "locomotion-qol": "locomotionPad"}
+    pad_chain = [name for name in pad_handlers
+                 if any(entry[0] == name and pad_hook in entry[3] for entry in overlays)]
+    for name, source, section, hooks in overlays:
+        extra = ""
+        if name in pad_chain:
+            index = pad_chain.index(name)
+            if index > 0:
+                extra = f"-D__wrap_{pad_hook}={pad_handlers[name]}"
+                hooks = tuple(hook for hook in hooks if hook != pad_hook)
+            if index + 1 < len(pad_chain):
+                next_pad = pad_handlers[pad_chain[index + 1]]
+                extra += f" -D__real_{pad_hook}={next_pad}"
         obj = f"build/src/{source.removesuffix('.cpp')}.o"
         n.build(obj, "cc", f"src/{source}",
-                variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}")},
+                variables={"compile": compile_cmd(source.removesuffix(".cpp"), source, f"../{obj}", extra)},
                 implicit=[str(h.relative_to(ROOT)) for h in (ROOT / "src").glob("**/*.h")] +
                          [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
         overlay_objs.append(obj)
         wraps.extend(f"--wrap={hook}" for hook in hooks)
+        # GCC emits floating-point literals for dodge into regular .rodata.
+        constants = f" {obj}(.rodata .rodata.*)" if name == "dodge" else ""
         sections += (
             f".{section}.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : {{ *(.{section}.text) }}\n    "
-            f".{section}.data ALIGN(16) : {{ *(.{section}.data) }}\n    "
+            f".{section}.data ALIGN(16) : {{ *(.{section}.data){constants} }}\n    "
         )
     end = f"__{overlays[-1][2]}_end"
     sections += f"{end} = ALIGN(16);\n    "
@@ -510,7 +527,8 @@ def write_overlay(n, objs, ld, overlays):
     n.build(target, "phony", elf)
 
 
-def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False, skip_splash=False):
+def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
+                skip_splash=False, dodge=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -527,6 +545,8 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (locomotion_qol, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
          ("MagLifePC__vfunc_16", "func_0011EE00", "func_0011BDC0", "func_0013D5E4")),
         (skip_splash, "skip-splash", "mnu/skipsplash.cpp", "ror_skip_splash", ("func_001A92A0",)),
+        (dodge, "dodge", "mag/dodge.cpp", "ror_dodge",
+         ("MagLifePC__vfunc_16", "live__9MagLifePC", "func_0013166C", "func_001FAC60")),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -655,6 +675,8 @@ def main():
                     help="enable walk by default and R2 sprint (ninja locomotion-qol, or qol with other overlays)")
     ap.add_argument("--skip-splash", action="store_true",
                     help="bypass boot splashes (ninja skip-splash, or qol with other overlays)")
+    ap.add_argument("--dodge", action="store_true",
+                    help="enable Circle dodge in gameplay (ninja dodge, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -682,7 +704,7 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash, a.dodge)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
