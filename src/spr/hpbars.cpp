@@ -31,14 +31,14 @@ static const int PetalPitch = 20;
 static const int PetalMaxWidth = 18;
 static const int PetalSliceCount = 8;
 static const int PetalBaseline = 409;
-static const unsigned char PetalHeights[PetalCount] = {
+static const unsigned char PetalHeights[PetalCount] __attribute__((section(".ror_hp.data"))) = {
     30, 34, 37, 39, 40, 40, 39, 37, 34, 30
 };
-static const unsigned char PetalRise[PetalCount] = {
+static const unsigned char PetalRise[PetalCount] __attribute__((section(".ror_hp.data"))) = {
     0, 3, 6, 8, 9, 9, 8, 6, 3, 0
 };
 // Percentage of the maximum width, from base to tip.
-static const unsigned char PetalSliceWidths[PetalSliceCount] = {
+static const unsigned char PetalSliceWidths[PetalSliceCount] __attribute__((section(".ror_hp.data"))) = {
     45, 75, 95, 100, 95, 82, 60, 32
 };
 static const int PlayerX = 24;
