@@ -32,6 +32,7 @@ int __real_func_0013166C(MagScene *, int, int);
 void __real_func_001FAC60(unsigned int, void *, int, int, int, unsigned int, int);
 void func_0011C1E8(MagLifePC *, int, int, int);
 void func_0011EE00(MagLifePC *, DogVector *, float, float);
+float func_0011D720(MagLifePC *);
 int func_0011AB88(MagLifePC *);
 }
 
@@ -164,8 +165,24 @@ extern "C" DODGE_CODE void __wrap_live__9MagLifePC(MagLifePC *pc)
                 fields = DodgeFields - dodge.elapsedFields;
             }
             const float distance = DistancePerField * fields;
+            // Keep the animation's model-height offset when replacing root motion.
+            DogActor *actor = pc->m_actor;
+            float height = 0.0f;
+            if (actor->func_0010DB18() < 0) {
+                const float frame = actor->func_0010DA4C();
+                if (frame >= 0.0f) {
+                    DogVector motionMove;
+                    DogVector motionBase;
+                    float motionTurn;
+                    const float advance = func_0011D720(pc);
+                    if (actor->func_00109348(frame * 2.0f, (frame + advance) * 2.0f,
+                                             motionMove, &motionTurn, &motionBase)) {
+                        height = motionBase.m_y;
+                    }
+                }
+            }
             DogVector move(dodge.x * distance, 0.0f, dodge.z * distance, 1.0f);
-            func_0011EE00(pc, &move, 0.0f, 0.0f);
+            func_0011EE00(pc, &move, height, 0.0f);
             dodge.elapsedFields += fields;
             dodge.lastStepFields = fields;
             dodge.lastFrame = D_006E9840.m_frame;
