@@ -506,8 +506,8 @@ def write_overlay(n, objs, ld, overlays):
                          [str(h.relative_to(ROOT)) for h in (ROOT / "include").glob("*.[hi]*")])
         overlay_objs.append(obj)
         wraps.extend(f"--wrap={hook}" for hook in hooks)
-        # GCC emits some dodge and storybook constants into regular .rodata.
-        constants = f" {obj}(.rodata .rodata.*)" if name in ("dodge", "storybook-hud") else ""
+        # GCC can emit overlay floating-point literals into regular .rodata.
+        constants = f" {obj}(.rodata .rodata.*)" if name in ("dodge", "storybook-hud", "smooth-steps") else ""
         sections += (
             f".{section}.text MAX(ALIGN(16), ALIGN(__ror_bss_end, 16)) : {{ *(.{section}.text) }}\n    "
             f".{section}.data ALIGN(16) : {{ *(.{section}.data){constants} }}\n    "
@@ -516,11 +516,23 @@ def write_overlay(n, objs, ld, overlays):
     sections += f"{end} = ALIGN(16);\n    "
     elf = f"build/{BASENAME}.{target}.elf"
     overlay_ld = f"build/{BASENAME}.{target}.ld"
+    # Redirect the mode object's resolver call only in ELFs with smooth steps.
+    # Other objects (including dodge) retain their original resolver calls.
+    objects_to_replace = {crt_obj: overlay_crt + ".o"}
+    if any(entry[0] == "smooth-steps" for entry in overlays):
+        mode_obj = "build/src/mag/maglifepcmode.o"
+        mode_hook = f"build/maglifepcmode.{target}.o"
+        n.rule("smooth_steps_hook",
+               "mips-linux-gnu-objcopy --redefine-sym func_0011EE00=smoothStepsMove $in $out",
+               description="HOOK $out")
+        n.build(mode_hook, "smooth_steps_hook", mode_obj)
+        objects_to_replace[mode_obj] = mode_hook
     # Claim the overlay sections before splat's catch-all discard.
-    ld = ld.replace(crt_obj + "(", overlay_crt + ".o(")
+    for original, replacement in objects_to_replace.items():
+        ld = ld.replace(original + "(", replacement + "(")
     discard = ld.index("/DISCARD/")
     (ROOT / overlay_ld).write_text(ld[:discard] + sections + ld[discard:])
-    base_objs = [overlay_crt + ".o" if obj == crt_obj else obj for obj in objs]
+    base_objs = [objects_to_replace.get(obj, obj) for obj in objs]
     n.build(elf, "ld", base_objs + overlay_objs,
             variables={"map": f"{BASENAME}.{target}.map",
                        "ld_script": overlay_ld,
@@ -531,7 +543,8 @@ def write_overlay(n, objs, ld, overlays):
 
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
-                respawn_delay=False, storybook_hud=False, reach=False, sic_em=False):
+                respawn_delay=False, storybook_hud=False, reach=False, sic_em=False,
+                smooth_steps=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -561,6 +574,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (sic_em, "sic-em", "mag/sicem.cpp", "ror_sic_em",
          ("func_001327DC__8MagSceneP6BedPadT1", "func_0012B4A0", "func_0012B5F8",
           "func_0012B65C", "func_00144244")),
+        (smooth_steps, "smooth-steps", "mag/smoothsteps.cpp", "ror_smooth_steps", ()),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -703,6 +717,8 @@ def main():
                     help="halve Jennifer's knockdowns (ninja fewer-knockdowns, or qol with other overlays)")
     ap.add_argument("--respawn-delay", action="store_true",
                     help="delay cleared enemy group respawns (ninja respawn-delay, or qol with other overlays)")
+    ap.add_argument("--smooth-steps", action="store_true",
+                    help="smooth Jennifer's stair movement (ninja smooth-steps, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -731,7 +747,8 @@ def main():
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
     write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash,
-                a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud, reach=a.reach, sic_em=a.sic_em)
+                a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud, reach=a.reach, sic_em=a.sic_em,
+                smooth_steps=a.smooth_steps)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
