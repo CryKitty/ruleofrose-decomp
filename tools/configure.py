@@ -482,9 +482,13 @@ def write_overlay(n, objs, ld, overlays):
     wraps = []
     sections = "__ror_bss_end = 0x00828E94;\n    "
     pad_hook = "MagLifePC__vfunc_16"
-    # Order the opt-in chain from the dodge to the other pad handlers.
-    # A controls overlay can join by declaring the same hook in its entry.
-    pad_handlers = {"dodge": "dodgePad", "controls": "controlsPad", "locomotion-qol": "locomotionPad"}
+    # Smart heal reads the physical Triangle edge before controls translates D-pad Find.
+    pad_handlers = {
+        "smart-heal": "smartHealPad",
+        "dodge": "dodgePad",
+        "controls": "controlsPad",
+        "locomotion-qol": "locomotionPad",
+    }
     pad_chain = [name for name in pad_handlers
                  if any(entry[0] == name and pad_hook in entry[3] for entry in overlays)]
     for name, source, section, hooks in overlays:
@@ -529,7 +533,7 @@ def write_overlay(n, objs, ld, overlays):
 
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
-                respawn_delay=False):
+                respawn_delay=False, smart_heal=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -554,6 +558,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
          ("init__19MagLifePCModeDamageR9MagLifePC",)),
         (respawn_delay, "respawn-delay", "mag/respawndelay.cpp", "ror_respawn_delay",
          ("func_001C526C", "func_00165074", "func_00162AFC", "func_001D68A0")),
+        (smart_heal, "smart-heal", "mag/smartheal.cpp", "ror_smart_heal", ("MagLifePC__vfunc_16",)),
     ]
     overlay_sources = {ROOT / "src" / source for _, _, source, _, _ in overlays}
     src = sorted(p for p in ROOT.glob("src/**/*.cpp") if p not in overlay_sources)
@@ -690,6 +695,8 @@ def main():
                     help="halve Jennifer's knockdowns (ninja fewer-knockdowns, or qol with other overlays)")
     ap.add_argument("--respawn-delay", action="store_true",
                     help="delay cleared enemy group respawns (ninja respawn-delay, or qol with other overlays)")
+    ap.add_argument("--smart-heal", action="store_true",
+                    help="enable Triangle smart heal (ninja smart-heal, or qol with other overlays)")
     ap.add_argument("--new", action="append", default=[], metavar="FILE",
                     help="start decompiling FILE (e.g. bed/bedpad): write src/FILE.cpp with INCLUDE_ASM")
     a = ap.parse_args()
@@ -717,7 +724,9 @@ def main():
             src.write_text(src.read_text().replace(f'"{ROOT}/', '"').rstrip("\n") + "\n")
             print(f"Wrote src/{name}.cpp")
     write_asm_words()      # also without a split: the pieces may be newer
-    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash, a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay)
+    write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol,
+                a.skip_splash, a.controls, a.dodge, a.fewer_knockdowns,
+                a.respawn_delay, smart_heal=a.smart_heal)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
