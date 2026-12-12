@@ -411,7 +411,7 @@ static HP_BAR_CODE void *noteLine(void *packet, const char *line, int x, int y, 
     }
     int step = title ? 24 : Subpixels; // 10.5 and 7 screen units above the baseline
     if (width * step > 144 * Subpixels) step = 144 * Subpixels / width;
-    x += title ? (176 * Subpixels - width * step) / 2 : 16 * Subpixels;
+    x += (176 * Subpixels - width * step) / 2;
     for (int n = 0; n < count; ++n) {
         int i = glyphs[n];
         if (i == LetterCount) {
