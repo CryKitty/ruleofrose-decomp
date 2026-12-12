@@ -101,9 +101,9 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
 
 #ifdef ROR_STORYBOOK_HUD
 // The stock cache split (func_0021ED10) consumes every page from 0x158
-// through 0x1ff, including CLUTs. Reserve 32 8-KiB pages before it splits.
-enum { AtlasPage = 0x1E0, AtlasBlock = AtlasPage * 32 };
-unsigned char rorHudAtlas[262144] __attribute__((section(".ror_hp.data"), aligned(16))) = { 0xFF };
+// through 0x1ff, including CLUTs. Reserve the final eight 8-KiB pages.
+enum { AtlasPage = 0x1F8, AtlasBlock = AtlasPage * 32 };
+unsigned char rorHudAtlas[65536] __attribute__((section(".ror_hp.data"), aligned(16))) = { 0xFF };
 static bool atlasReserved __attribute__((section(".ror_hp.data"))) = false;
 static bool atlasUploaded __attribute__((section(".ror_hp.data"))) = false;
 
@@ -125,7 +125,7 @@ extern "C" HP_BAR_CODE int __wrap_func_0021ED10(I3dDraw *draw, int start, unsign
 {
     atlasReserved = atlasReady() && start == 0x158 && pages == 0xA8;
     if (atlasReserved) {
-        pages = AtlasPage - start;
+        pages = 0xA0; // Keep pool B at (pages >> 4) + 1 = 11 pages.
         atlasUploaded = false;
     }
     return __real_func_0021ED10(draw, start, pages);
@@ -134,25 +134,25 @@ extern "C" HP_BAR_CODE int __wrap_func_0021ED10(I3dDraw *draw, int start, unsign
 static HP_BAR_CODE void *bindAtlas(void *packet)
 {
     if (!atlasUploaded) {
-        // BITBLTBUF DBW=4, DPSM=0. The DMA REF points directly at the ELF data.
-        packet = func_00218FA8(packet, (4ULL << 48) | ((unsigned long long)AtlasBlock << 32),
-                               0, (256ULL << 32) | 256, rorHudAtlas, sizeof(rorHudAtlas) / 16);
+        // BITBLTBUF DBW=2, DPSM=0. The DMA REF points directly at the ELF data.
+        packet = func_00218FA8(packet, (2ULL << 48) | ((unsigned long long)AtlasBlock << 32),
+                               0, (128ULL << 32) | 128, rorHudAtlas, sizeof(rorHudAtlas) / 16);
         packet = func_0021B550(packet, 0x3F, 0); // TEXFLUSH
         atlasUploaded = true;
     }
-    // TEX0_1: 256 square, RGBA, MODULATE. Nearest sampling keeps tiles isolated.
-    packet = func_0021B550(packet, 0x06, AtlasBlock | (4ULL << 14) | (8ULL << 26) |
-                           (8ULL << 30) | (1ULL << 34));
+    // TEX0_1: 128 square, RGBA, MODULATE. Nearest sampling keeps tiles isolated.
+    packet = func_0021B550(packet, 0x06, AtlasBlock | (4ULL << 14) | (7ULL << 26) |
+                           (7ULL << 30) | (1ULL << 34));
     packet = func_0021B550(packet, 0x14, 1); // TEX1_1, fixed LOD 0
     return func_0021B550(packet, 0x08, 5); // CLAMP_1
 }
 
-struct HudRect {
-    unsigned char x, y, w, h;
+struct LeafSlot {
+    unsigned char x, y, w, h, u;
 };
 
-static HudRect slots[] __attribute__((section(".ror_hp.data"))) = {
-    {102, 33, 30, 51}, {133, 33, 30, 51}, {163, 33, 31, 51}, {201, 41, 38, 48}
+static LeafSlot slots[] __attribute__((section(".ror_hp.data"))) = {
+    {50, 15, 17, 28, 0}, {65, 15, 17, 28, 19}, {80, 15, 21, 28, 38}, {100, 19, 20, 26, 61}
 };
 
 // Destination and source width are in 12.4 units so a partial hatch can
@@ -171,19 +171,19 @@ static HP_BAR_CODE void *sprite(void *packet, int x, int y, int w, int h,
 
 static HP_BAR_CODE int scaled(int pixels)
 {
-    return (pixels * 180 * Subpixels + 128) / 256;
+    return (pixels * 180 * Subpixels + 64) / 128;
 }
 
 static HP_BAR_CODE void *drawRose(void *packet, int hp, int maxHp)
 {
     const int x = 6 * Subpixels;
-    const int y = (448 - 6) * Subpixels - scaled(111);
-    packet = sprite(packet, x, y, scaled(256), scaled(111), 0, 0, 256 * 16, 111);
+    const int y = (448 - 6) * Subpixels - scaled(55);
+    packet = sprite(packet, x, y, scaled(128), scaled(55), 0, 0, 128 * 16, 55);
     const int filled = hp <= 0 || maxHp <= 0 ? 0 : hp >= maxHp ? 4 : (hp * 4 + maxHp - 1) / maxHp;
     for (int i = 0; i < 4; ++i) {
-        const HudRect &s = slots[i];
+        const LeafSlot &s = slots[i];
         packet = sprite(packet, x + scaled(s.x), y + scaled(s.y), scaled(s.w), scaled(s.h),
-                        i < filled ? 0 : 34, 120, (i < filled ? 30 : 38) * 16, i < filled ? 51 : 48);
+                        s.u, i < filled ? 58 : 90, s.w * 16, s.h);
     }
     return packet;
 }
@@ -193,16 +193,16 @@ static HP_BAR_CODE void *drawEnemySprites(void *packet, int row, int hp, int max
     const int x = EnemyX * Subpixels;
     const int y = (EnemyY + row * EnemyRowPitch) * Subpixels;
     const int height = EnemyRowPitch * Subpixels;
-    const int cap = height * 28 / 35;
+    const int cap = height * 14 / 18;
     const int inner = EnemyBarWidth * Subpixels - 2 * cap;
-    packet = sprite(packet, x, y, cap, height, 76, 120, 28 * 16, 35);
-    packet = sprite(packet, x + cap, y, inner, height, 140, 120, 28 * 16, 35);
-    packet = sprite(packet, x + cap + inner, y, cap, height, 108, 120, 28 * 16, 35);
+    packet = sprite(packet, x, y, cap, height, 83, 58, 14 * 16, 18);
+    packet = sprite(packet, x + cap, y, inner, height, 83, 90, 14 * 16, 18);
+    packet = sprite(packet, x + cap + inner, y, cap, height, 99, 58, 14 * 16, 18);
     if (hp > 0 && maxHp > 0) {
         const int amount = hp < maxHp ? hp : maxHp;
         const int inset = EnemyBarInset * Subpixels;
         packet = sprite(packet, x + cap, y + inset, inner * amount / maxHp, height - 2 * inset,
-                        172, 120, 43 * 16 * amount / maxHp, 12);
+                        99, 90, 22 * 16 * amount / maxHp, 6);
     }
     return packet;
 }
