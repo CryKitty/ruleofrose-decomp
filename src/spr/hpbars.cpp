@@ -100,6 +100,35 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
 }
 
 #ifdef ROR_STORYBOOK_HUD
+static const unsigned int CombatHoldFields = 240;
+static unsigned int lastCombatActivity __attribute__((section(".ror_hp.data"))) = NoField;
+static int previousPlayerLp __attribute__((section(".ror_hp.data"))) = -1;
+static int previousEnemyLp __attribute__((section(".ror_hp.data"))) = 0;
+// Read by the external telemetry logger even when gameplay is gated off.
+static volatile unsigned int wrapCallCount __attribute__((section(".ror_hp.data"))) = 0;
+
+static HP_BAR_CODE bool combatActive(unsigned int field, const ACHRstat *player,
+                                     const EnemyHpSample *enemies, int count)
+{
+    if (player) {
+        int total = 0;
+        for (int i = 0; i < count; ++i)
+            total += enemies[i].hp;
+        // A disappearing enemy also bridges a temporary sampler dropout.
+        if (player->m_lp < previousPlayerLp || total < previousEnemyLp)
+            lastCombatActivity = field;
+        previousPlayerLp = player->m_lp;
+        previousEnemyLp = total;
+    } else {
+        previousPlayerLp = -1;
+        previousEnemyLp = 0;
+    }
+    if (lastCombatActivity != NoField && field - lastCombatActivity < CombatHoldFields)
+        return true;
+    lastCombatActivity = NoField;
+    return false;
+}
+
 // The stock cache split (func_0021ED10) consumes every page from 0x158
 // through 0x1ff, including CLUTs. Reserve the final eight 8-KiB pages.
 enum { AtlasPage = 0x1F8, AtlasBlock = AtlasPage * 32 };
@@ -283,7 +312,19 @@ static HP_BAR_CODE void *drawBar(void *packet, int x, int y, int width, int hp, 
 }
 #endif
 
+#ifdef ROR_STORYBOOK_HUD
+// The stage's final overlay queue (also used by func_001AE040) is independent
+// of the current texture node used by the normal message packet.
+extern "C" void *func_002233E8(void *);
+extern "C" int func_00223408(void *, void *);
+static const unsigned int RecoveryFields = 60;
+static unsigned int lastPrimaryPacket __attribute__((section(".ror_hp.data"))) = NoField;
+static unsigned int lastHandledField __attribute__((section(".ror_hp.data"))) = NoField;
+
+static HP_BAR_CODE void renderHud(tag_I3dRenderStage_s *stage, bool fallback)
+#else
 extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderStage_s *stage)
+#endif
 {
     ACHRstat *player = D_007812C0.getPCPtr();
     MagSystem &system = D_006E9840;
@@ -293,7 +334,11 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     const unsigned int playerControlSubMode = 1;
     const unsigned int subMode = *reinterpret_cast<const unsigned int *>(&scene.m_sub_mode.m_cur);
     // GamMan's menu admission check also requires 0x4 and rejects flag2 0x800.
+#ifdef ROR_STORYBOOK_HUD
+    const bool playable = stage && player && player->m_unqStat &&
+#else
     const bool playable = stage && hud->m_open && player && player->m_unqStat &&
+#endif
                           player->m_unqStat->m_maxLp && pc.m_actor &&
                           subMode == playerControlSubMode &&
                           !scene.m_unk2BE5C && D_007812C0.chkSysFlg(4) &&
@@ -382,7 +427,12 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
 
     EnemyHpSample enemies[EnemySlots];
     const int enemyCount = playable ? sampleEnemies(enemies) : 0;
+#ifdef ROR_STORYBOOK_HUD
+    const bool recentCombat = combatActive(fieldCount, playable ? player : 0, enemies, enemyCount);
+    const bool fullAlpha = enemyCount || revealFull || recentCombat;
+#else
     const bool fullAlpha = enemyCount || revealFull;
+#endif
     if (fullAlpha) {
         // The fade starts at the end of the last fully visible frame.
         lastFullAlphaEnd = fieldCount + fieldsPerFrame;
@@ -394,8 +444,21 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     }
     currentHudAlpha = fullAlpha ? HudAlpha : fading ? HudAlpha * (FadeFields - fadeElapsed) / FadeFields : 0;
 
+#ifdef ROR_STORYBOOK_HUD
+    // An intentionally hidden HUD also needs no second pass this field.
+    if (!playable || !currentHudAlpha)
+        lastHandledField = fieldCount;
+#endif
     if (playable && (fullAlpha || fading)) {
+#ifdef ROR_STORYBOOK_HUD
+        if (lastHandledField == fieldCount)
+            return;
+        if (fallback && lastPrimaryPacket != NoField && fieldCount - lastPrimaryPacket <= RecoveryFields)
+            return;
+        void *packet = fallback ? func_002233E8(stage) : func_00223298(stage, 0.0f);
+#else
         void *packet = func_00223298(stage, 0.0f);
+#endif
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
 #ifdef ROR_STORYBOOK_HUD
@@ -415,7 +478,7 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
             // Reuse the rose pages only after all atlas A sprites are queued.
             if (atlasReserved && atlasReady(rorHudAtlasB)) {
                 packet = bindAtlas(packet, rorHudAtlasB);
-                packet = sprite(packet, (640 - 6 - 176) * Subpixels, 6 * Subpixels,
+                packet = sprite(packet, (512 - 6 - 176) * Subpixels, 6 * Subpixels,
                                 176 * Subpixels, 111 * Subpixels, 0, 0, 128 * Subpixels, 81);
             }
 #else
@@ -424,8 +487,58 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
                 packet = drawBar(packet, 184, 30 + i * 5, 144, enemies[i].hp, enemies[i].maxHp);
             }
 #endif
+#ifdef ROR_STORYBOOK_HUD
+            if (fallback) {
+                func_00223408(stage, packet);
+            } else {
+                func_002232F0(stage, packet);
+                lastPrimaryPacket = fieldCount;
+            }
+            lastHandledField = fieldCount;
+#else
             func_002232F0(stage, packet);
+#endif
         }
     }
+#ifdef ROR_STORYBOOK_HUD
+}
+
+extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderStage_s *stage)
+{
+    ++wrapCallCount;
+    MagScene &scene = D_006E9840.m_scene;
+    MagLifeManager &manager = scene.m_life_man;
+    // Insert a render-only life between messages (800A) and windows (800C).
+    // term() deletes it and init() clears the pods. Keep only the slot index,
+    // never an object or stage pointer across a scene change.
+    static int recoverySlot __attribute__((section(".ror_hp.data"))) = -1;
+    static volatile unsigned int primaryCallCount __attribute__((section(".ror_hp.data"))) = 0;
+    const int recoveryFlags = 0x800B;
+    const bool registered = recoverySlot >= 0 && manager.m_life_buf[recoverySlot].plife &&
+                            manager.m_life_buf[recoverySlot].flags == recoveryFlags;
+    if (hud == &scene.m_s2dMes) {
+        ++primaryCallCount;
+        if (!registered && manager.m_head && manager.m_head->plife) {
+            int slot = 0;
+            while (slot < MAX_LIFE && manager.m_life_buf[slot].plife)
+                ++slot;
+            S2dMes *recovery = slot < MAX_LIFE ? new S2dMes : 0;
+            if (recovery) {
+                recovery->m_unk10 = 0;
+                recoverySlot = manager.add(recovery, recoveryFlags);
+                if (recoverySlot < 0)
+                    delete recovery;
+            }
+        }
+        if (stage && hud->m_open)
+            renderHud(stage, false);
+    } else if (registered && manager.m_life_buf[recoverySlot].plife == hud) {
+        // This closed object has no message resources. Never run its RPK.
+        const unsigned int field = static_cast<unsigned int>(D_006E9840.m_frame) * D_006E9840.m_v_rate;
+        if (stage && lastHandledField != field)
+            renderHud(stage, true);
+        return;
+    }
+#endif
     __real_S2dMes__vfunc_06(hud, stage);
 }
