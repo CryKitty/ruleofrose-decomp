@@ -354,7 +354,7 @@ struct NoteChapter {
 };
 
 static NoteChapter chapters[] __attribute__((section(".ror_hp.data"))) = {
-    {1, "The Little Girl", "Follow the boy.", 0},
+    {1, "The Little Princess", "Follow the boy.", 0},
     {2, "The Funeral", "Find the floral letter.", "Look where Brown points."},
     {3, "Sir Peter", "Look for Sir Peter.", "Look for a trail here."},
     {4, "The Red Rose", "Find the red rose.", "Look for a clue here."},
@@ -364,7 +364,7 @@ static NoteChapter chapters[] __attribute__((section(".ror_hp.data"))) = {
     {8, "The Rag Princess", "Find the rag doll.", "Look for a clue here."},
     {10, "The Stray Dog and the Lying Princess", "Find Wendy.", "Search this room."},
     {11, "Once Upon a Time", "Remember the promise.", 0},
-    {12, "The Four-Leaf Clover", "Look for a four-leaf clover.", 0},
+    {12, "The Clover Field", "Look for a four-leaf clover.", 0},
     {13, "Epilogue", "Keep the promise.", 0},
     {0, "Rule of Rose", "Look for the next clue.", 0}
 };
