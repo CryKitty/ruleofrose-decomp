@@ -255,6 +255,192 @@ static HP_BAR_CODE void *sprite(void *packet, int x, int y, int w, int h,
                          func_0021C8C8(104, 104, 104, alpha, HudQ));
 }
 
+// Atlas C shares B's DMA upload and TEX0. The paper ends at row 80.
+// Each pen path is a sequence of xy pairs in a 7x9 cell, with spaces
+// lifting the pen. Baseline 6 leaves two rows for tails.
+struct Letter {
+    char key;
+    int advance;
+    const char *path;
+};
+
+static Letter letters[] __attribute__((section(".ror_hp.data"))) = {
+    {'A',6,"06203046 1434"}, {'B',6,"060030413343453606 0333"},
+    {'C',6,"4130100105163645"}, {'D',6,"06002041453606"},
+    {'E',6,"40100646 0333"}, {'F',5,"401006 0333"},
+    {'G',6,"413010010516464323"}, {'H',6,"1006 4046 0343"},
+    {'I',4,"0020 1016 0626"}, {'J',5,"0030352605"},
+    {'K',6,"1006 400345"}, {'L',5,"100636"},
+    {'M',7,"0600234056"}, {'N',6,"06004640"},
+    {'O',6,"103041453616050210"}, {'P',6,"06003041423303"},
+    {'Q',6,"103041453616050210 2457"}, {'R',6,"06003041423303 2346"},
+    {'S',6,"4130100112233445361605"}, {'T',6,"0040 2016"},
+    {'U',6,"000516364540"}, {'V',6,"002640"},
+    {'W',7,"0016233650"}, {'X',6,"0046 4006"},
+    {'Y',6,"002340 2326"}, {'Z',6,"00400646"},
+    {'a',5,"3322120305163532 3536"}, {'b',5,"1006 041232352606"},
+    {'c',5,"331203051636"}, {'d',5,"3036 331203051635"},
+    {'e',5,"0434321203051636"}, {'f',4,"30201108 0323"},
+    {'g',5,"331203051635 32372808"}, {'h',5,"1006 04122336"},
+    {'i',3,"1216 10"}, {'j',3,"121708 10"},
+    {'k',5,"1006 32041636"}, {'l',3,"100516"},
+    {'m',7,"0206 04122326 24325356"}, {'n',5,"0206 04123336"},
+    {'o',5,"122233352616050312"}, {'p',5,"0208 041233352606"},
+    {'q',5,"331203051635 3238"}, {'r',4,"0206 041232"},
+    {'s',5,"32120324352606"}, {'t',4,"111526 0323"},
+    {'u',5,"0205163532 3536"}, {'v',5,"021632"},
+    {'w',7,"0216233652"}, {'x',5,"0236 3206"},
+    {'y',5,"021532 321808"}, {'z',5,"02320636"},
+    {'0',6,"103041453616050210 1541"}, {'1',4,"021016 0626"},
+    {'2',6,"01103041420646"}, {'3',6,"00402334453606"},
+    {'4',6,"300444 3036"}, {'5',6,"4010033344352606"},
+    {'6',6,"301003051636453303"}, {'7',6,"004016"},
+    {'8',6,"1333424130100113051636453313"}, {'9',6,"43331301103041443616"},
+    {'.',2,"06"}, {',',3,"1607"}, {'!',3,"1004 06"}, {'?',5,"011031322314 16"},
+    {'-',4,"0323"}, {':',3,"12 16"}, {';',3,"12 1607"}, {39,2,"0001"},
+    {'"',4,"0001 2021"}, {'(',4,"20020527"}, {')',4,"00222507"}, {'/',5,"3006"}
+};
+enum { LetterCount = sizeof(letters) / sizeof(letters[0]), InkRow = 82, Columns = 18 };
+STATIC_ASSERT(InkRow + ((LetterCount + Columns - 1) / Columns) * 9 <= 128, note_ink_fit);
+
+static HP_BAR_CODE void prepareInk()
+{
+    static bool ready __attribute__((section(".ror_hp.data"))) = false;
+    if (ready) return;
+    for (int b = InkRow * 128 * 4; b < 65536; ++b) rorHudAtlasB[b] = 0;
+    for (int i = 0; i < LetterCount; ++i) {
+        const char *p = letters[i].path;
+        int origin = (InkRow + i / Columns * 9) * 128 + i % Columns * 7;
+        int x = 0, y = 0;
+        bool lift = true;
+        while (*p) {
+            if (*p == ' ') {
+                lift = true;
+                ++p;
+                continue;
+            }
+            int u = *p++ - '0';
+            int v = *p++ - '0';
+            if (lift) {
+                x = u;
+                y = v;
+                lift = false;
+            }
+            // Sample at eighths so even the longest stroke is continuous.
+            for (int t = 0; t <= 8; ++t) {
+                int a = (x * (8 - t) + u * t + 4) / 8;
+                int b = (y * (8 - t) + v * t + 4) / 8;
+                unsigned char *ink = &rorHudAtlasB[(origin + b * 128 + a) * 4];
+                ink[0] = 99;
+                ink[1] = 40;
+                ink[2] = 29;
+                ink[3] = 128 - (a * 7 + b * 3 + i) % 14;
+            }
+            x = u;
+            y = v;
+        }
+    }
+    ready = true;
+}
+
+// World IDs, not zero-based save slots. See docs/formats/ara.md (no W009).
+// The title order and hints are editorial and need checking against the
+// retail scripts. No chapter event bits have verified objective meanings.
+struct NoteChapter {
+    int world;
+    const char *title;
+    const char *hint;
+    const char *nearby;
+};
+
+static NoteChapter chapters[] __attribute__((section(".ror_hp.data"))) = {
+    {1, "The Little Girl", "Follow the boy.", 0},
+    {2, "The Funeral", "Find the floral letter.", "Look where Brown points."},
+    {3, "Sir Peter", "Look for Sir Peter.", "Look for a trail here."},
+    {4, "The Red Rose", "Find the red rose.", "Look for a clue here."},
+    {5, "The Bird of Happiness", "Look for the little bird.", "Search this room."},
+    {6, "The Mermaid Princess", "Follow the mermaid's song.", "Look where Brown leads."},
+    {7, "The Goat Sisters", "Look for the missing girls.", "Search this room."},
+    {8, "The Rag Princess", "Find the rag doll.", "Look for a clue here."},
+    {10, "The Stray Dog and the Lying Princess", "Find Wendy.", "Search this room."},
+    {11, "Once Upon a Time", "Remember the promise.", 0},
+    {12, "The Four-Leaf Clover", "Look for a four-leaf clover.", 0},
+    {13, "Epilogue", "Keep the promise.", 0},
+    {0, "Rule of Rose", "Look for the next clue.", 0}
+};
+
+// Resolve the milestone area from this chapter's live scent targets. A
+// room revisit with no active search must not latch a previous objective.
+static HP_BAR_CODE const char *objective(const NoteChapter &chapter, int area)
+{
+    MagLifeBwnCtrl *ctrl = reinterpret_cast<MagLifeBwnCtrl *>(&D_006E9840.m_scene.m_unk2BD20);
+    enum { Find = 4, FindEnd = 5 };
+    if (!chapter.nearby || area < 0 || !ctrl->m_bwn || !ctrl->m_bwn->m_actor ||
+        (ctrl->m_unk00 != Find && ctrl->m_unk00 != FindEnd))
+        return chapter.hint;
+
+    const UtlFind &targets = ctrl->m_find;
+    if (targets.m_num <= 0 || targets.m_num > 4) return chapter.hint;
+    // Same UID lookup as utlFindFirst, checking all candidates like
+    // utlFindNearest so a distant first match cannot hide a local one.
+    GamList<ObjStat *> *objects = D_007812C0.getVFchrListPtr();
+    const char *hint = chapter.hint;
+    for (GamList<ObjStat *>::iterator it = objects->begin(); it != objects->end(); ++it) {
+        ObjStat *obj = *it;
+        for (int i = 0; i < targets.m_num; ++i) {
+            if (targets.m_uid[i] > 0 && targets.m_uid[i] == obj->getUID() && obj->m_areaNo >= 0) {
+                if (obj->m_areaNo == area) return chapter.nearby;
+                hint = "Follow Brown.";
+            }
+        }
+    }
+    return hint;
+}
+
+static HP_BAR_CODE void *noteLine(void *packet, const char *line, int x, int y, bool title)
+{
+    int glyphs[40];
+    int width = 0;
+    int count = 0;
+    while (*line && count < 40) {
+        int i = 0;
+        while (i < LetterCount && letters[i].key != *line) ++i;
+        glyphs[count++] = i;
+        width += i == LetterCount ? 3 : letters[i].advance;
+        ++line;
+    }
+    int step = title ? 24 : Subpixels; // 10.5 and 7 screen units above the baseline
+    if (width * step > 144 * Subpixels) step = 144 * Subpixels / width;
+    x += title ? (176 * Subpixels - width * step) / 2 : 16 * Subpixels;
+    for (int n = 0; n < count; ++n) {
+        int i = glyphs[n];
+        if (i == LetterCount) {
+            x += 3 * step;
+            continue;
+        }
+        int advance = letters[i].advance;
+        packet = sprite(packet, x, y, advance * step, 9 * (title ? 24 : Subpixels),
+                        i % Columns * 7, InkRow + i / Columns * 9,
+                        advance * Subpixels, 9, currentNoteAlpha);
+        x += advance * step;
+    }
+    return packet;
+}
+
+static HP_BAR_CODE void *drawNote(void *packet)
+{
+    const int x = (512 - 6 - 176) * Subpixels;
+    const int y = 6 * Subpixels;
+    prepareInk();
+    packet = bindAtlas(packet, rorHudAtlasB);
+    packet = sprite(packet, x, y, 176 * Subpixels, 111 * Subpixels,
+                    0, 0, 128 * Subpixels, 81, currentNoteAlpha);
+    const NoteChapter *chapter = chapters;
+    while (chapter->world && chapter->world != D_007812C0.getChapter()) ++chapter;
+    packet = noteLine(packet, chapter->title, x, y + 22 * Subpixels, true);
+    return noteLine(packet, objective(*chapter, D_007812C0.m_unk21F7C), x, y + 47 * Subpixels, false);
+}
+
 static HP_BAR_CODE int scaled(int pixels)
 {
     return (pixels * 180 * Subpixels + 64) / 128;
@@ -542,9 +728,7 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
             }
             // Reuse the rose pages only after all atlas A sprites are queued.
             if (currentNoteAlpha && atlasReserved && atlasReady(rorHudAtlasB)) {
-                packet = bindAtlas(packet, rorHudAtlasB);
-                packet = sprite(packet, (512 - 6 - 176) * Subpixels, 6 * Subpixels,
-                                176 * Subpixels, 111 * Subpixels, 0, 0, 128 * Subpixels, 81, currentNoteAlpha);
+                packet = drawNote(packet);
             }
 #else
             packet = drawBar(packet, 24, 400, 100, player->m_lp, player->m_unqStat->m_maxLp);
