@@ -141,7 +141,7 @@ static HP_BAR_CODE void *bindAtlas(void *packet)
         atlasUploaded = true;
     }
     // TEX0_1: 128 square, RGBA, MODULATE. Nearest sampling keeps tiles isolated.
-    packet = func_0021B550(packet, 0x06, AtlasBlock | (4ULL << 14) | (7ULL << 26) |
+    packet = func_0021B550(packet, 0x06, AtlasBlock | (2ULL << 14) | (7ULL << 26) |
                            (7ULL << 30) | (1ULL << 34));
     packet = func_0021B550(packet, 0x14, 1); // TEX1_1, fixed LOD 0
     return func_0021B550(packet, 0x08, 5); // CLAMP_1
