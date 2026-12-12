@@ -1,0 +1,30 @@
+# Pause settings investigation
+
+## Decision
+
+Keep `--pause-settings` proposed until we can verify input routing and resource ownership. This draft changes documentation only. Options has a caller-controlled exit, which makes reuse plausible. I found no verified push/pop operation that suspends a live bag and restores it.
+
+## How title options works
+
+See `src/unk/001A6830.{h,cpp}` and `src/mag/maglifemenu.cpp`.
+
+* MnuTitle embeds a 0x10E8-byte MnuOpt at +0x3B80. Its constructor calls func_001AB474 to initialize two message windows, an RPK and cursor limits. The standalone MagLifeMenuOpt wrapper also exists. Its vfunc_09 copies the owner’s scene field into the child, vfunc_12 updates it and vfunc_06 renders it.
+* In func_001AAF98 the title opens the child with func_001AB598 and the title’s m_param. It advances to substep 0xF and on subsequent frames passes the pad to func_001AB66C. On nonzero completion the caller runs func_001AB5E4, resets its substep and returns 1. There is no explicit title jump in that close path. A bag implementation should own its own child and consume completion locally. Never start MnuTitle or forward the child result as a bag transition.
+* Open allocates 0x41 sprite entries via func_0018BCC0, installs a DogTexInfo pointer and initializes the open state and message window. Allocation can fail (src/spr/sprman.cpp), and open ignores the result. func_001ABA98 uses the current MagSystem and option sprite tables. Rendering needs a context via func_001AB680. Close frees loader and sprite resources (src/unk/0018BD94.cpp), calls two MagScene routines with m_winId and closes the message window.
+
+## Bag input and blockers
+
+* func_001AEACC receives its own texture parameter, allocates 0x78 entries and loads mnuitem.rpk and fonts. func_001AED08 renders three RPKs. The compatible parameter type alone cannot establish that option textures are resident or that the two windows have distinct IDs. Verify both before allowing option cleanup while the bag is alive.
+* func_001B1BA0 dispatches on m_unk58. Case 0 calls func_001B1CD4 and sets m_unk54 to 6 on result 1. Other cases handle separate interactions. The m_canOpt fields follow a system flag bit, which alone does not establish a settings command. Do not change progression flags to force access.
+* src/mnu/inventoryqol.cpp already wraps func_001B099C for Select sorting. It checks open, active, substate zero and an exact new press, then runs stock update and rechecks state. A modal must intercept Triangle **before** stock handling and suppress bag input while open. Share that hook with inventory QoL. Use BedPad::m_trigger with BEDPAD_BIT_TRIANGLE and wait for release on return to prevent accidental actions.
+* func_001B099C and func_001B1CD4 are INCLUDE_ASM, as are the options driver func_001AB720, helpers func_001ABB58 and func_001AC5B0, and title render func_001A972C. The checkout lacks the SLUS executable and generated assembly. We cannot establish which steps accept Triangle, the required texture/window setup, or all side effects of applying and cancelling settings. Wrapping only the bag update also leaves its render and forced teardown paths running independently.
+
+## Smallest alternative
+
+After confirming a free input in the idle bag, toggle vibration without allocating a menu. Read func_00103484 (src/utl/utlgame.cpp, selector 18), then call func_001C9C1C(&D_007812C0, 7, !current). The reconstructed mode 7 in src/game/gamman.cpp updates both the stored value and live vibration flag. The generic selector setter alone writes only the stored value. Verify mode 7 against the executable, test disabling during rumble and provide visible feedback. This would cover vibration only.
+
+## Verification needed
+
+Trace the missing routines with a local disc split. Compare title and bag texture sources, window IDs, render order and heap usage. Exercise repeated open, apply, cancel and forced close, including held Triangle, submenus and Select sorting. Verify brightness, contrast, sound and vibration in gameplay. Compare bag slots, equipment, player position and game flags before and after. Confirm no title transition and test both with and without inventory QoL. Check the default matching build with the flag omitted.
+
+Investigation was static. No ELF build or emulator test was possible in this checkout.
