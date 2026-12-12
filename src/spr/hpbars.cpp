@@ -100,6 +100,59 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
 }
 
 #ifdef ROR_STORYBOOK_HUD
+static int currentNoteAlpha __attribute__((section(".ror_hp.data"))) = 0;
+static unsigned int lastNoteFullEnd __attribute__((section(".ror_hp.data"))) = NoField;
+static unsigned int idleSince __attribute__((section(".ror_hp.data"))) = NoField;
+static float idleOrigin[3] __attribute__((section(".ror_hp.data"))) = {};
+static const unsigned int IdleFields = 300;
+
+static HP_BAR_CODE bool idleLongEnough(unsigned int field, const DogVector *pos)
+{
+    if (!pos) {
+        idleSince = NoField;
+        return false;
+    }
+    // Anchor the whole interval so slow movement accumulates past the tolerance.
+    const float epsilon = 0.01f;
+    const float dx = pos->m_x - idleOrigin[0];
+    const float dy = pos->m_y - idleOrigin[1];
+    const float dz = pos->m_z - idleOrigin[2];
+    if (idleSince == NoField || dx * dx + dy * dy + dz * dz > epsilon * epsilon) {
+        idleSince = field;
+        idleOrigin[0] = pos->m_x;
+        idleOrigin[1] = pos->m_y;
+        idleOrigin[2] = pos->m_z;
+    }
+    return field - idleSince >= IdleFields;
+}
+
+static HP_BAR_CODE int elementAlpha(bool show, unsigned int field, unsigned int step,
+                                    unsigned int &fullEnd)
+{
+    if (show) {
+        fullEnd = field + step;
+        return HudAlpha;
+    }
+    const unsigned int elapsed = field - fullEnd;
+    if (fullEnd != NoField && elapsed < FadeFields)
+        return HudAlpha * (FadeFields - elapsed) / FadeFields;
+    fullEnd = NoField;
+    return 0;
+}
+
+// Live ACHRstat layout. Keep the overlay independent of recovered member layout.
+static HP_BAR_CODE unsigned short storyLp(const ACHRstat *player)
+{
+    return *reinterpret_cast<const unsigned short *>(reinterpret_cast<const char *>(player) + 0x126);
+}
+
+static HP_BAR_CODE unsigned short storyMaxLp(const ACHRstat *player)
+{
+    const unsigned short *stats = *reinterpret_cast<const unsigned short *const *>(
+        reinterpret_cast<const char *>(player) + 0x404);
+    return stats ? *stats : 0;
+}
+
 static const unsigned int CombatHoldFields = 240;
 static unsigned int lastCombatActivity __attribute__((section(".ror_hp.data"))) = NoField;
 static int previousPlayerLp __attribute__((section(".ror_hp.data"))) = -1;
@@ -115,9 +168,9 @@ static HP_BAR_CODE bool combatActive(unsigned int field, const ACHRstat *player,
         for (int i = 0; i < count; ++i)
             total += enemies[i].hp;
         // A disappearing enemy also bridges a temporary sampler dropout.
-        if (player->m_lp < previousPlayerLp || total < previousEnemyLp)
+        if (storyLp(player) < previousPlayerLp || total < previousEnemyLp)
             lastCombatActivity = field;
-        previousPlayerLp = player->m_lp;
+        previousPlayerLp = storyLp(player);
         previousEnemyLp = total;
     } else {
         previousPlayerLp = -1;
@@ -191,7 +244,7 @@ static LeafSlot slots[] __attribute__((section(".ror_hp.data"))) = {
 // Destination and source width are in 12.4 units so a partial hatch can
 // end between texels. Other source coordinates are whole atlas pixels.
 static HP_BAR_CODE void *sprite(void *packet, int x, int y, int w, int h,
-                                int u, int v, int du, int sourceHeight)
+                                int u, int v, int du, int sourceHeight, int alpha = currentHudAlpha)
 {
     x += ScreenLeft;
     y += ScreenTop;
@@ -199,7 +252,7 @@ static HP_BAR_CODE void *sprite(void *packet, int x, int y, int w, int h,
                          func_0021C940(x + w, y + h, HudDepth),
                          func_0021C928(u * 16, v * 16),
                          func_0021C928(u * 16 + du, (v + sourceHeight) * 16),
-                         func_0021C8C8(128, 128, 128, currentHudAlpha, HudQ));
+                         func_0021C8C8(104, 104, 104, alpha, HudQ));
 }
 
 static HP_BAR_CODE int scaled(int pixels)
@@ -212,11 +265,15 @@ static HP_BAR_CODE void *drawRose(void *packet, int hp, int maxHp)
     const int x = 6 * Subpixels;
     const int y = (448 - 6) * Subpixels - scaled(55);
     packet = sprite(packet, x, y, scaled(128), scaled(55), 0, 0, 128 * 16, 55);
-    const int filled = hp <= 0 || maxHp <= 0 ? 0 : hp >= maxHp ? 4 : (hp * 4 + maxHp - 1) / maxHp;
+    // Keep the fractional quarter as an integer numerator until alpha scaling.
+    const int quarters = hp * 4;
     for (int i = 0; i < 4; ++i) {
         const LeafSlot &s = slots[i];
+        const int remaining = quarters - i * maxHp;
+        const int alpha = remaining > 0 && remaining < maxHp
+                        ? currentHudAlpha * remaining / maxHp : currentHudAlpha;
         packet = sprite(packet, x + scaled(s.x), y + scaled(s.y), scaled(s.w), scaled(s.h),
-                        s.u, i < filled ? 58 : 90, s.w * 16, s.h);
+                        s.u, remaining > 0 ? 58 : 90, s.w * 16, s.h, alpha);
     }
     return packet;
 }
@@ -335,11 +392,11 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     const unsigned int subMode = *reinterpret_cast<const unsigned int *>(&scene.m_sub_mode.m_cur);
     // GamMan's menu admission check also requires 0x4 and rejects flag2 0x800.
 #ifdef ROR_STORYBOOK_HUD
-    const bool playable = stage && player && player->m_unqStat &&
+    const bool playable = stage && player && storyMaxLp(player) && pc.m_actor &&
 #else
     const bool playable = stage && hud->m_open && player && player->m_unqStat &&
-#endif
                           player->m_unqStat->m_maxLp && pc.m_actor &&
+#endif
                           subMode == playerControlSubMode &&
                           !scene.m_unk2BE5C && D_007812C0.chkSysFlg(4) &&
                           !D_007812C0.chkSysFlg(0x400) && !D_007812C0.chkSysFlg2(0x800);
@@ -429,10 +486,17 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     const int enemyCount = playable ? sampleEnemies(enemies) : 0;
 #ifdef ROR_STORYBOOK_HUD
     const bool recentCombat = combatActive(fieldCount, playable ? player : 0, enemies, enemyCount);
-    const bool fullAlpha = enemyCount || revealFull || recentCombat;
+    const bool combat = enemyCount || recentCombat;
+    const bool idle = idleLongEnough(fieldCount, playable && !combat ? &pc.m_actor->m_unk40 : 0);
+    currentHudAlpha = elementAlpha(combat || revealFull, fieldCount, fieldsPerFrame, lastFullAlphaEnd);
+    currentNoteAlpha = elementAlpha(idle || revealFull, fieldCount, fieldsPerFrame, lastNoteFullEnd);
+    // An intentionally hidden HUD also needs no second pass this field.
+    if (!playable || (!currentHudAlpha && !currentNoteAlpha)) {
+        lastHandledField = fieldCount;
+        return;
+    }
 #else
     const bool fullAlpha = enemyCount || revealFull;
-#endif
     if (fullAlpha) {
         // The fade starts at the end of the last fully visible frame.
         lastFullAlphaEnd = fieldCount + fieldsPerFrame;
@@ -444,12 +508,9 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     }
     currentHudAlpha = fullAlpha ? HudAlpha : fading ? HudAlpha * (FadeFields - fadeElapsed) / FadeFields : 0;
 
-#ifdef ROR_STORYBOOK_HUD
-    // An intentionally hidden HUD also needs no second pass this field.
-    if (!playable || !currentHudAlpha)
-        lastHandledField = fieldCount;
+    if (playable && (fullAlpha || fading))
 #endif
-    if (playable && (fullAlpha || fading)) {
+    {
 #ifdef ROR_STORYBOOK_HUD
         if (lastHandledField == fieldCount)
             return;
@@ -462,24 +523,28 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
 #ifdef ROR_STORYBOOK_HUD
-            if (atlasReserved && atlasReady(rorHudAtlas)) {
-                // Inherit the message stage TEST and ZBUF just like the flat sprites.
-                packet = bindAtlas(packet, rorHudAtlas);
-                packet = drawRose(packet, player->m_lp, player->m_unqStat->m_maxLp);
-                for (int i = 0; i < enemyCount; ++i) {
-                    packet = drawEnemySprites(packet, i, enemies[i].hp, enemies[i].maxHp);
-                }
-            } else {
-                packet = drawPetals(packet, player->m_lp, player->m_unqStat->m_maxLp);
-                for (int i = 0; i < enemyCount; ++i) {
-                    packet = drawEnemyStrokes(packet, i, enemies[i].hp, enemies[i].maxHp);
+            if (currentHudAlpha) {
+                const int hp = storyLp(player);
+                const int maxHp = storyMaxLp(player);
+                if (atlasReserved && atlasReady(rorHudAtlas)) {
+                    // Inherit the message stage TEST and ZBUF just like the flat sprites.
+                    packet = bindAtlas(packet, rorHudAtlas);
+                    packet = drawRose(packet, hp, maxHp);
+                    for (int i = 0; i < enemyCount; ++i) {
+                        packet = drawEnemySprites(packet, i, enemies[i].hp, enemies[i].maxHp);
+                    }
+                } else {
+                    packet = drawPetals(packet, hp, maxHp);
+                    for (int i = 0; i < enemyCount; ++i) {
+                        packet = drawEnemyStrokes(packet, i, enemies[i].hp, enemies[i].maxHp);
+                    }
                 }
             }
             // Reuse the rose pages only after all atlas A sprites are queued.
-            if (atlasReserved && atlasReady(rorHudAtlasB)) {
+            if (currentNoteAlpha && atlasReserved && atlasReady(rorHudAtlasB)) {
                 packet = bindAtlas(packet, rorHudAtlasB);
                 packet = sprite(packet, (512 - 6 - 176) * Subpixels, 6 * Subpixels,
-                                176 * Subpixels, 111 * Subpixels, 0, 0, 128 * Subpixels, 81);
+                                176 * Subpixels, 111 * Subpixels, 0, 0, 128 * Subpixels, 81, currentNoteAlpha);
             }
 #else
             packet = drawBar(packet, 24, 400, 100, player->m_lp, player->m_unqStat->m_maxLp);
