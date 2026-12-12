@@ -104,6 +104,14 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
 // through 0x1ff, including CLUTs. Reserve the final eight 8-KiB pages.
 enum { AtlasPage = 0x1F8, AtlasBlock = AtlasPage * 32 };
 unsigned char rorHudAtlas[65536] __attribute__((section(".ror_hp.data"), aligned(16))) = { 0xFF };
+// Fill every byte of the unpatched note with 0xFF.
+#define HUD_FF4(...) __VA_ARGS__, __VA_ARGS__, __VA_ARGS__, __VA_ARGS__
+#define HUD_FF16(...) HUD_FF4(HUD_FF4(__VA_ARGS__))
+unsigned char rorHudAtlasB[65536] __attribute__((section(".ror_hp.data"), aligned(16))) = {
+    HUD_FF16(HUD_FF16(HUD_FF16(HUD_FF16(0xFF))))
+};
+#undef HUD_FF16
+#undef HUD_FF4
 static bool atlasReserved __attribute__((section(".ror_hp.data"))) = false;
 
 extern "C" {
@@ -114,26 +122,27 @@ void *func_0021C1A0(void *, unsigned long long, unsigned long long, unsigned lon
 unsigned long long func_0021C928(int, int);
 }
 
-static HP_BAR_CODE bool atlasReady()
+static HP_BAR_CODE bool atlasReady(const unsigned char *atlas)
 {
-    return rorHudAtlas[0] == 'R' && rorHudAtlas[1] == 'H' &&
-           rorHudAtlas[2] == 'A' && rorHudAtlas[3] == '1';
+    return atlas[0] == 'R' && atlas[1] == 'H' &&
+           atlas[2] == 'A' && atlas[3] == '1';
 }
 
 extern "C" HP_BAR_CODE int __wrap_func_0021ED10(I3dDraw *draw, int start, unsigned int pages)
 {
-    atlasReserved = atlasReady() && start == 0x158 && pages == 0xA8;
+    atlasReserved = start == 0x158 && pages == 0xA8 &&
+                    (atlasReady(rorHudAtlas) || atlasReady(rorHudAtlasB));
     if (atlasReserved) {
         pages = 0xA0; // Keep pool B at (pages >> 4) + 1 = 11 pages.
     }
     return __real_func_0021ED10(draw, start, pages);
 }
 
-static HP_BAR_CODE void *bindAtlas(void *packet)
+static HP_BAR_CODE void *bindAtlas(void *packet, unsigned char (&atlas)[65536])
 {
     // BITBLTBUF DBW=2, DPSM=0. The DMA REF points directly at the ELF data.
     packet = func_00218FA8(packet, (2ULL << 48) | ((unsigned long long)AtlasBlock << 32),
-                           0, (128ULL << 32) | 128, rorHudAtlas, sizeof(rorHudAtlas) / 16);
+                           0, (128ULL << 32) | 128, atlas, sizeof(atlas) / 16);
     packet = func_0021B550(packet, 0x3F, 0); // TEXFLUSH
     // TEX0_1: 128 square, RGBA, MODULATE. Nearest sampling keeps tiles isolated.
     packet = func_0021B550(packet, 0x06, AtlasBlock | (2ULL << 14) | (7ULL << 26) |
@@ -390,9 +399,9 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
         if (packet) {
             packet = func_0021B550(packet, 0x42, 0x44);
 #ifdef ROR_STORYBOOK_HUD
-            if (atlasReserved && atlasReady()) {
+            if (atlasReserved && atlasReady(rorHudAtlas)) {
                 // Inherit the message stage TEST and ZBUF just like the flat sprites.
-                packet = bindAtlas(packet);
+                packet = bindAtlas(packet, rorHudAtlas);
                 packet = drawRose(packet, player->m_lp, player->m_unqStat->m_maxLp);
                 for (int i = 0; i < enemyCount; ++i) {
                     packet = drawEnemySprites(packet, i, enemies[i].hp, enemies[i].maxHp);
@@ -402,6 +411,12 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
                 for (int i = 0; i < enemyCount; ++i) {
                     packet = drawEnemyStrokes(packet, i, enemies[i].hp, enemies[i].maxHp);
                 }
+            }
+            // Reuse the rose pages only after all atlas A sprites are queued.
+            if (atlasReserved && atlasReady(rorHudAtlasB)) {
+                packet = bindAtlas(packet, rorHudAtlasB);
+                packet = sprite(packet, (640 - 6 - 176) * Subpixels, 6 * Subpixels,
+                                176 * Subpixels, 111 * Subpixels, 0, 0, 128 * Subpixels, 81);
             }
 #else
             packet = drawBar(packet, 24, 400, 100, player->m_lp, player->m_unqStat->m_maxLp);
