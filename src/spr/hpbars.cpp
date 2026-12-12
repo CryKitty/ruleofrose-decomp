@@ -105,7 +105,6 @@ static HP_BAR_CODE int sampleEnemies(EnemyHpSample *samples)
 enum { AtlasPage = 0x1F8, AtlasBlock = AtlasPage * 32 };
 unsigned char rorHudAtlas[65536] __attribute__((section(".ror_hp.data"), aligned(16))) = { 0xFF };
 static bool atlasReserved __attribute__((section(".ror_hp.data"))) = false;
-static bool atlasUploaded __attribute__((section(".ror_hp.data"))) = false;
 
 extern "C" {
 int __real_func_0021ED10(I3dDraw *, int, unsigned int);
@@ -126,20 +125,16 @@ extern "C" HP_BAR_CODE int __wrap_func_0021ED10(I3dDraw *draw, int start, unsign
     atlasReserved = atlasReady() && start == 0x158 && pages == 0xA8;
     if (atlasReserved) {
         pages = 0xA0; // Keep pool B at (pages >> 4) + 1 = 11 pages.
-        atlasUploaded = false;
     }
     return __real_func_0021ED10(draw, start, pages);
 }
 
 static HP_BAR_CODE void *bindAtlas(void *packet)
 {
-    if (!atlasUploaded) {
-        // BITBLTBUF DBW=2, DPSM=0. The DMA REF points directly at the ELF data.
-        packet = func_00218FA8(packet, (2ULL << 48) | ((unsigned long long)AtlasBlock << 32),
-                               0, (128ULL << 32) | 128, rorHudAtlas, sizeof(rorHudAtlas) / 16);
-        packet = func_0021B550(packet, 0x3F, 0); // TEXFLUSH
-        atlasUploaded = true;
-    }
+    // BITBLTBUF DBW=2, DPSM=0. The DMA REF points directly at the ELF data.
+    packet = func_00218FA8(packet, (2ULL << 48) | ((unsigned long long)AtlasBlock << 32),
+                           0, (128ULL << 32) | 128, rorHudAtlas, sizeof(rorHudAtlas) / 16);
+    packet = func_0021B550(packet, 0x3F, 0); // TEXFLUSH
     // TEX0_1: 128 square, RGBA, MODULATE. Nearest sampling keeps tiles isolated.
     packet = func_0021B550(packet, 0x06, AtlasBlock | (2ULL << 14) | (7ULL << 26) |
                            (7ULL << 30) | (1ULL << 34));
