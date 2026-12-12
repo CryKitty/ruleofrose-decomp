@@ -25,6 +25,90 @@ extern "C" int func_0011C520(MagLifePC *self);
 
 #define HP_BAR_CODE __attribute__((section(".ror_hp.text")))
 
+#ifdef ROR_DAMAGE_MULT
+#include "bed/bedmemory.h"
+extern BedMemory D_006E9800;
+
+// G000.GRB_1 has six names at 0x29080 + i*0x200. The allocation can
+// move independently of m_a5. Validate the entire group before writing.
+struct MasterPower {
+    float power;
+    char reserved[0x28];
+    char name[32];
+    char tail[0x200 - 0x4C];
+};
+
+static HP_BAR_CODE bool patchMasterGroup(MasterPower *group)
+{
+    static const char names[6][16] = {
+        "Master Umbrella", "Master Racket", "Master Syringe",
+        "Master Sword", "Master Wrench", "Master Tuna"
+    };
+    for (int i = 0; i < 6; ++i) {
+        for (int j = 0; j < 16; ++j) {
+            if (group[i].name[j] != names[i][j])
+                return false;
+            if (!names[i][j])
+                break;
+        }
+        float stock = i ? 15.0f : 1.0f;
+        if (group[i].power != stock && group[i].power != stock * 3.0f)
+            return false;
+    }
+    for (int k = 0; k < 6; ++k) {
+        float stock = k ? 15.0f : 1.0f;
+        if (group[k].power == stock)
+            group[k].power = stock * 3.0f;
+    }
+    return true;
+}
+
+// Use heap-relative offsets, never retain a header across frees. Check the
+// known file layout and last match immediately on reload. For embedded or
+// relocated copies spread discovery across playable frames.
+static HP_BAR_CODE void patchMasterWeapons(BedMemory &heap)
+{
+    static int cursor __attribute__((section(".ror_hp.data"))) = 0;
+    static int cached __attribute__((section(".ror_hp.data"))) = -1;
+    const int span = 5 * sizeof(MasterPower) + 32;
+    // Keep looking for a second live copy at a lower cost after discovery.
+    int budget = cached < 0 ? 0x20000 : 0x2000;
+    int match = -1;
+    for (BEDMEMHEADER *h = heap.m_buffer; h; h = h->m_next) {
+        if (h->m_flag != 1 || h->m_chunk_size < span + 0x2C)
+            continue;
+        char *data = static_cast<char *>(h->m_ptr);
+        int base = data - reinterpret_cast<char *>(heap.m_buffer);
+        int last = h->m_chunk_size - span;
+        int known = cached - base;
+        if (known >= 0x2C && known <= last &&
+            patchMasterGroup(reinterpret_cast<MasterPower *>(data + known - 0x2C)))
+            match = cached;
+        if (last >= 0x29080 && known != 0x29080 &&
+            patchMasterGroup(reinterpret_cast<MasterPower *>(data + 0x29080 - 0x2C)))
+            match = base + 0x29080;
+        if (!budget || base + last < cursor)
+            continue;
+        // G000 names are 16-byte aligned. Leave room for the first power.
+        int start = cursor > base ? cursor - base : 0x30;
+        for (int off = start; off <= last; off += 16) {
+            if (data[off] == 'M' && data[off + 1] == 'a' &&
+                patchMasterGroup(reinterpret_cast<MasterPower *>(data + off - 0x2C))) {
+                match = base + off;
+            }
+            budget -= 16;
+            if (!budget) {
+                cursor = base + off + 16;
+                break;
+            }
+        }
+    }
+    cached = match;
+    if (budget)
+        cursor = 0;
+}
+#endif
+
 #ifdef ROR_STORYBOOK_HUD
 // Legacy artwork is only used by an unpatched ELF.
 static const int PetalCount = 10;
@@ -631,8 +715,8 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
 #endif
 #ifdef ROR_DAMAGE_MULT
     if (playable) {
-        char *manager = reinterpret_cast<char *>(&D_007812C0) + 0x22220;
-        GamUnq200 *defs = *reinterpret_cast<GamUnq200 **>(manager + 0x14);
+        patchMasterWeapons(D_006E9800);
+        GamUnq200 *defs = reinterpret_cast<GamUnqMan *>(D_007812C0.m_unq)->m_a5;
         // m_a5 points to the first entry's name, 0x160 bytes into its frame.
         char *entryBase = defs ? reinterpret_cast<char *>(defs) - 0x160 : 0;
         const int damageOffset = 0x134;
