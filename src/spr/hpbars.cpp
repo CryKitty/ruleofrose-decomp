@@ -5,6 +5,12 @@
 #include "game/gamtrg.h"
 #include "mag/magsystem.h"
 #include "spr/sprtexture.h"
+#ifdef ROR_STORYBOOK_HUD
+#include "game/gamsnd.h"
+#include "mag/maglifewindow.h"
+
+extern GamTaskMan D_007A3D80;
+#endif
 
 extern MagSystem D_006E9840;
 extern EmyManager D_007B2140;
@@ -564,6 +570,30 @@ static const unsigned int RecoveryFields = 60;
 static unsigned int lastPrimaryPacket __attribute__((section(".ror_hp.data"))) = NoField;
 static unsigned int lastHandledField __attribute__((section(".ror_hp.data"))) = NoField;
 
+static HP_BAR_CODE bool storyOverlayVisible(MagScene &scene)
+{
+    // Use the same movie task check as sysnowloading.
+    if (func_001E7D7C(&D_007A3D80, D_007812C0.m_movieTaskID))
+        return true;
+
+    // Match MagLifeManager::render. A retained menu may be off the draw
+    // list or hidden. MagScene registers menus at 8002 and windows at 800C.
+    for (MagLifePod *pod = scene.m_life_man.m_head; pod; pod = pod->next) {
+        if (pod->flags == 0x8002 && pod->plife == scene.m_unk2BE5C &&
+            pod->plife && !pod->plife->getHide())
+            return true;
+        if (pod->flags == 0x800C) {
+            // Only positive window timers hold up player control in func_001327DC.
+            for (int i = 0; i < 4; ++i) {
+                MagLifeWindow *window = scene.m_window[i];
+                if (window && window == pod->plife && window->m_unk80 > 0 && !window->getHide())
+                    return true;
+            }
+        }
+    }
+    return false;
+}
+
 static HP_BAR_CODE void renderHud(tag_I3dRenderStage_s *stage, bool fallback)
 #else
 extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderStage_s *stage)
@@ -573,19 +603,21 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     MagSystem &system = D_006E9840;
     MagScene &scene = system.m_scene;
     MagLifePC &pc = scene.m_pc;
+#ifdef ROR_STORYBOOK_HUD
+    const bool playable = stage && player && storyMaxLp(player) && pc.m_actor &&
+                          D_007812C0.chkSysFlg(4) && !D_007812C0.chkSysFlg(0x400) &&
+                          !D_007812C0.chkSysFlg2(0x800) && !storyOverlayVisible(scene);
+#else
     // Submode 1 dispatches pad input to the player in MagScene::func_001327DC.
     const unsigned int playerControlSubMode = 1;
     const unsigned int subMode = *reinterpret_cast<const unsigned int *>(&scene.m_sub_mode.m_cur);
     // GamMan's menu admission check also requires 0x4 and rejects flag2 0x800.
-#ifdef ROR_STORYBOOK_HUD
-    const bool playable = stage && player && storyMaxLp(player) && pc.m_actor &&
-#else
     const bool playable = stage && hud->m_open && player && player->m_unqStat &&
                           player->m_unqStat->m_maxLp && pc.m_actor &&
-#endif
                           subMode == playerControlSubMode &&
                           !scene.m_unk2BE5C && D_007812C0.chkSysFlg(4) &&
                           !D_007812C0.chkSysFlg(0x400) && !D_007812C0.chkSysFlg2(0x800);
+#endif
 #ifdef ROR_VITALITY
     if (playable) {
         static int lastUid __attribute__((section(".ror_hp.state"))) = -1;
