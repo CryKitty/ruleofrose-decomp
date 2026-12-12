@@ -1,8 +1,43 @@
 # Pause settings investigation
 
-## Decision
+## Current behavior
 
-Keep `--pause-settings` proposed until we can verify input routing and resource ownership. This draft changes documentation only. Options has a caller-controlled exit, which makes reuse plausible. I found no verified push/pop operation that suspends a live bag and restores it.
+Configure with `--pause-settings` and build `ninja pause-settings`. Add
+`--inventory-qol` and use `ninja qol` to include Select sorting. Both
+options share one inventory update hook.
+
+**Triangle currently does nothing in the idle bag.** The stock update is
+skipped on that new press. Neither safety guarantee below has been established
+for SLUS-214.48, so the overlay declines entry before constructing a child.
+The host test exercises successful entry with simulated guarantees.
+
+## Admission requirements
+
+* **Sprite and texture residency.** The bag allocates 120 sprite entries
+  and options needs another 65. The two tables are separately allocated.
+  In `src/dog/dogtexinfo.cpp`, loadTM2 can share by name and increment a
+  reference count. findFree selects an empty or unused entry and reports
+  exhaustion. releaseTex decrements the reference count. This does not
+  establish the peak resource requirement, texture name compatibility or
+  availability of the second sprite allocation. AB598 ignores the allocation
+  error. Keep optionResourcesReady false until these are guaranteed for the
+  entire child lifetime.
+* **Window ownership.** MagScene has four slots. In `src/mag/magscene.cpp`,
+  func_00135594 accesses per-slot texture state and func_001348B0 removes
+  and deletes the window at that index. Both menus have two message window
+  objects and a scene window ID. No recovered contract reserves a distinct
+  slot for options or proves the driver honors one through cleanup.
+  optionWindow therefore returns -1. An empty slot observed at entry would
+  be insufficient. The controller also rejects invalid and bag-owned IDs.
+
+## Controller
+
+The overlay keeps aligned child storage keyed to the active bag, preserving
+the game's object layout. On admission it constructs and opens MnuOpt,
+routes update and rendering exclusively to it, consumes completion locally,
+closes and destroys the child, then waits for button release. The bag
+destructor also cleans up an outstanding child. No title transition or bag
+reinitialization is involved.
 
 ## How title options works
 
@@ -23,8 +58,12 @@ See `src/unk/001A6830.{h,cpp}` and `src/mag/maglifemenu.cpp`.
 
 After confirming a free input in the idle bag, toggle vibration without allocating a menu. Read func_00103484 (src/utl/utlgame.cpp, selector 18), then call func_001C9C1C(&D_007812C0, 7, !current). The reconstructed mode 7 in src/game/gamman.cpp updates both the stored value and live vibration flag. The generic selector setter alone writes only the stored value. Verify mode 7 against the executable, test disabling during rumble and provide visible feedback. This would cover vibration only.
 
-## Verification needed
+## Verification
+
+Compile and run `tests/pause_settings.cpp` using the command at its top.
+It simulates both admission outcomes, input routing, rendering, completion,
+button release and forced cleanup. It cannot verify the game's allocators.
+
+### Before enabling entry on console
 
 Trace the missing routines with a local disc split. Compare title and bag texture sources, window IDs, render order and heap usage. Exercise repeated open, apply, cancel and forced close, including held Triangle, submenus and Select sorting. Verify brightness, contrast, sound and vibration in gameplay. Compare bag slots, equipment, player position and game flags before and after. Confirm no title transition and test both with and without inventory QoL. Check the default matching build with the flag omitted.
-
-Investigation was static. No ELF build or emulator test was possible in this checkout.
