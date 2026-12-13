@@ -1,6 +1,9 @@
 // Optional HUD overlay linked outside the original game sections.
 #include "bed/bedpad.h"
 #include "emy/emy.h"
+#ifdef ROR_STORYBOOK_HUD
+#include "game/gamflags.h"
+#endif
 #include "game/gamman.h"
 #include "game/gamtrg.h"
 #include "mag/magsystem.h"
@@ -459,22 +462,47 @@ static NoteChapter chapters[] __attribute__((section(".ror_hp.data"))) = {
     {0, "Rule of Rose", "Look for the next clue.", 0}
 };
 
+// DBGSTEP IDs are local to a world. Only add exact IDs verified in its
+// scripts. A null hint on a known step retires an obsolete chapter hint
+// when the next instruction is unknown. Never infer order from numeric IDs.
+struct NoteStep {
+    int world;
+    int id;
+    const char *hint;
+};
+
+static NoteStep steps[] __attribute__((section(".ror_hp.data"))) = {
+    {0, 0, 0}
+};
+
+static HP_BAR_CODE const char *storyHint(const NoteChapter &chapter, const MagGameState *state)
+{
+    if (state) {
+        for (const NoteStep *step = steps; step->world; ++step) {
+            if (step->world == chapter.world && step->id == state->m_step)
+                return step->hint ? step->hint : "Look for the next clue.";
+        }
+    }
+    return chapter.hint;
+}
+
 // Resolve the milestone area from this chapter's live scent targets. A
 // room revisit with no active search must not latch a previous objective.
 static HP_BAR_CODE const char *objective(const NoteChapter &chapter, int area)
 {
+    const char *base = storyHint(chapter, D_007B205C);
     MagLifeBwnCtrl *ctrl = reinterpret_cast<MagLifeBwnCtrl *>(&D_006E9840.m_scene.m_unk2BD20);
     enum { Find = 4, FindEnd = 5 };
     if (!chapter.nearby || area < 0 || !ctrl->m_bwn || !ctrl->m_bwn->m_actor ||
         (ctrl->m_unk00 != Find && ctrl->m_unk00 != FindEnd))
-        return chapter.hint;
+        return base;
 
     const UtlFind &targets = ctrl->m_find;
-    if (targets.m_num <= 0 || targets.m_num > 4) return chapter.hint;
+    if (targets.m_num <= 0 || targets.m_num > 4) return base;
     // Same UID lookup as utlFindFirst, checking all candidates like
     // utlFindNearest so a distant first match cannot hide a local one.
     GamList<ObjStat *> *objects = D_007812C0.getVFchrListPtr();
-    const char *hint = chapter.hint;
+    const char *hint = base;
     for (GamList<ObjStat *>::iterator it = objects->begin(); it != objects->end(); ++it) {
         ObjStat *obj = *it;
         for (int i = 0; i < targets.m_num; ++i) {

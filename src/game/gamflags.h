@@ -4,7 +4,9 @@
 struct MagGameState {
     unsigned char m_unk00[0x54];
     int m_unk54;
-    unsigned char m_unk58[0x5C];
+    unsigned char m_unk58[0x44];
+    int m_step; // +0x9C: EventTestTask reads and writes DBGSTEP.BIN IDs here
+    unsigned char m_unkA0[0x14];
     int m_unkB4;
     unsigned int m_unkB8;
     unsigned char m_unkBC[0xB0];
