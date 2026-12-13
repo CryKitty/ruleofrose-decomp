@@ -509,6 +509,12 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False,
         damage_mult_hud = damage_mult and source == "spr/hpbars.cpp"
         if damage_mult_hud:
             extra = f"{extra} -DROR_DAMAGE_MULT".strip()
+        # Let Sic Em cancel its order before starting a new Find leg.
+        if name == "sic-em" and any(entry[0] == "find-detours" for entry in overlays):
+            extra += " -D__real_func_0012B65C=startFindLeg"
+        if name == "find-detours" and any(entry[0] == "sic-em" for entry in overlays):
+            extra += " -D__wrap_func_0012B65C=startFindLeg"
+            hooks = tuple(hook for hook in hooks if hook != "func_0012B65C")
         if name in pad_chain:
             index = pad_chain.index(name)
             if index > 0:
@@ -565,7 +571,7 @@ def write_overlay(n, objs, ld, overlays, vitality=False, damage_mult=False,
 def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion_qol=False,
                 skip_splash=False, controls=False, dodge=False, fewer_knockdowns=False,
                 respawn_delay=False, storybook_hud=False, reach=False, sic_em=False,
-                smooth_steps=False, vitality=False, damage_mult=False):
+                smooth_steps=False, vitality=False, damage_mult=False, find_detours=False):
     # Only the asm the linker script uses: a re-split leaves stale files behind.
     ld_script = f"build/{BASENAME}.ld"
     ld = (ROOT / ld_script).read_text()
@@ -593,6 +599,8 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (respawn_delay, "respawn-delay", "mag/respawndelay.cpp", "ror_respawn_delay",
          ("func_001C526C", "func_00165074", "func_00162AFC", "func_001D68A0")),
         (reach, "reach", "mag/reach.cpp", "ror_reach", ("func_0010376C", "func_0012BC98")),
+        (find_detours, "find-detours", "mag/finddetours.cpp", "ror_find_detours",
+         ("func_0012B65C", "MagLifeBwnCtrl__vfunc_02", "utlFindNearest__FP7UtlFindPfi")),
         (sic_em, "sic-em", "mag/sicem.cpp", "ror_sic_em",
          ("func_001327DC__8MagSceneP6BedPadT1", "func_0012B4A0", "func_0012B5F8",
           "func_0012B65C", "func_00144244")),
@@ -724,6 +732,8 @@ def main():
                     help="triple Jennifer's weapon damage (ninja damage-mult, or the selected HUD or qol target)")
     ap.add_argument("--reach", action="store_true",
                     help="extend Jennifer's melee reach (ninja reach, or qol with other overlays)")
+    ap.add_argument("--find-detours", action="store_true",
+                    help="experimental local food diversion during Find (ninja find-detours or qol)")
     ap.add_argument("--sic-em", action="store_true",
                     help="enable D-pad Left to send Brown to bark at the nearest enemy (ninja sic-em, or qol with other overlays)")
     ap.add_argument("--inventory-qol", action="store_true", help="enable inventory QoL (ninja inventory-qol, or qol with other overlays)")
@@ -771,7 +781,7 @@ def main():
     write_asm_words()      # also without a split: the pieces may be newer
     write_ninja(a.hp_bars, a.inventory_qol, a.combat_qol, a.locomotion_qol, a.skip_splash,
                 a.controls, a.dodge, a.fewer_knockdowns, a.respawn_delay, storybook_hud=a.storybook_hud, reach=a.reach, sic_em=a.sic_em,
-                smooth_steps=a.smooth_steps, vitality=a.vitality, damage_mult=a.damage_mult)
+                find_detours=a.find_detours, smooth_steps=a.smooth_steps, vitality=a.vitality, damage_mult=a.damage_mult)
     print("Configured. Build and verify with: tools/dock ninja")
 
 
