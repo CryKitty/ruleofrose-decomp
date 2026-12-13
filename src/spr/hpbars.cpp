@@ -8,6 +8,12 @@
 #include "game/gamtrg.h"
 #include "mag/magsystem.h"
 #include "spr/sprtexture.h"
+#ifdef ROR_STORYBOOK_HUD
+#include "game/gamsnd.h"
+#include "mag/maglifewindow.h"
+
+extern GamTaskMan D_007A3D80;
+#endif
 
 extern MagSystem D_006E9840;
 extern EmyManager D_007B2140;
@@ -27,6 +33,90 @@ extern "C" int func_0011C520(MagLifePC *self);
 #endif
 
 #define HP_BAR_CODE __attribute__((section(".ror_hp.text")))
+
+#ifdef ROR_DAMAGE_MULT
+#include "bed/bedmemory.h"
+extern BedMemory D_006E9800;
+
+// G000.GRB_1 has six names at 0x29080 + i*0x200. The allocation can
+// move independently of m_a5. Validate the entire group before writing.
+struct MasterPower {
+    float power;
+    char reserved[0x28];
+    char name[32];
+    char tail[0x200 - 0x4C];
+};
+
+static HP_BAR_CODE bool patchMasterGroup(MasterPower *group)
+{
+    static const char names[6][16] = {
+        "Master Umbrella", "Master Racket", "Master Syringe",
+        "Master Sword", "Master Wrench", "Master Tuna"
+    };
+    for (int i = 0; i < 6; ++i) {
+        for (int j = 0; j < 16; ++j) {
+            if (group[i].name[j] != names[i][j])
+                return false;
+            if (!names[i][j])
+                break;
+        }
+        float stock = i ? 15.0f : 1.0f;
+        if (group[i].power != stock && group[i].power != stock * 3.0f)
+            return false;
+    }
+    for (int k = 0; k < 6; ++k) {
+        float stock = k ? 15.0f : 1.0f;
+        if (group[k].power == stock)
+            group[k].power = stock * 3.0f;
+    }
+    return true;
+}
+
+// Use heap-relative offsets, never retain a header across frees. Check the
+// known file layout and last match immediately on reload. For embedded or
+// relocated copies spread discovery across playable frames.
+static HP_BAR_CODE void patchMasterWeapons(BedMemory &heap)
+{
+    static int cursor __attribute__((section(".ror_hp.data"))) = 0;
+    static int cached __attribute__((section(".ror_hp.data"))) = -1;
+    const int span = 5 * sizeof(MasterPower) + 32;
+    // Keep looking for a second live copy at a lower cost after discovery.
+    int budget = cached < 0 ? 0x20000 : 0x2000;
+    int match = -1;
+    for (BEDMEMHEADER *h = heap.m_buffer; h; h = h->m_next) {
+        if (h->m_flag != 1 || h->m_chunk_size < span + 0x2C)
+            continue;
+        char *data = static_cast<char *>(h->m_ptr);
+        int base = data - reinterpret_cast<char *>(heap.m_buffer);
+        int last = h->m_chunk_size - span;
+        int known = cached - base;
+        if (known >= 0x2C && known <= last &&
+            patchMasterGroup(reinterpret_cast<MasterPower *>(data + known - 0x2C)))
+            match = cached;
+        if (last >= 0x29080 && known != 0x29080 &&
+            patchMasterGroup(reinterpret_cast<MasterPower *>(data + 0x29080 - 0x2C)))
+            match = base + 0x29080;
+        if (!budget || base + last < cursor)
+            continue;
+        // G000 names are 16-byte aligned. Leave room for the first power.
+        int start = cursor > base ? cursor - base : 0x30;
+        for (int off = start; off <= last; off += 16) {
+            if (data[off] == 'M' && data[off + 1] == 'a' &&
+                patchMasterGroup(reinterpret_cast<MasterPower *>(data + off - 0x2C))) {
+                match = base + off;
+            }
+            budget -= 16;
+            if (!budget) {
+                cursor = base + off + 16;
+                break;
+            }
+        }
+    }
+    cached = match;
+    if (budget)
+        cursor = 0;
+}
+#endif
 
 #ifdef ROR_STORYBOOK_HUD
 // Legacy artwork is only used by an unpatched ELF.
@@ -439,7 +529,7 @@ static HP_BAR_CODE void *noteLine(void *packet, const char *line, int x, int y, 
     }
     int step = title ? 24 : Subpixels; // 10.5 and 7 screen units above the baseline
     if (width * step > 144 * Subpixels) step = 144 * Subpixels / width;
-    x += title ? (176 * Subpixels - width * step) / 2 : 16 * Subpixels;
+    x += (176 * Subpixels - width * step) / 2;
     for (int n = 0; n < count; ++n) {
         int i = glyphs[n];
         if (i == LetterCount) {
@@ -592,6 +682,30 @@ static const unsigned int RecoveryFields = 60;
 static unsigned int lastPrimaryPacket __attribute__((section(".ror_hp.data"))) = NoField;
 static unsigned int lastHandledField __attribute__((section(".ror_hp.data"))) = NoField;
 
+static HP_BAR_CODE bool storyOverlayVisible(MagScene &scene)
+{
+    // Use the same movie task check as sysnowloading.
+    if (func_001E7D7C(&D_007A3D80, D_007812C0.m_movieTaskID))
+        return true;
+
+    // Match MagLifeManager::render. A retained menu may be off the draw
+    // list or hidden. MagScene registers menus at 8002 and windows at 800C.
+    for (MagLifePod *pod = scene.m_life_man.m_head; pod; pod = pod->next) {
+        if (pod->flags == 0x8002 && pod->plife == scene.m_unk2BE5C &&
+            pod->plife && !pod->plife->getHide())
+            return true;
+        if (pod->flags == 0x800C) {
+            // Only positive window timers hold up player control in func_001327DC.
+            for (int i = 0; i < 4; ++i) {
+                MagLifeWindow *window = scene.m_window[i];
+                if (window && window == pod->plife && window->m_unk80 > 0 && !window->getHide())
+                    return true;
+            }
+        }
+    }
+    return false;
+}
+
 static HP_BAR_CODE void renderHud(tag_I3dRenderStage_s *stage, bool fallback)
 #else
 extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderStage_s *stage)
@@ -601,19 +715,21 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
     MagSystem &system = D_006E9840;
     MagScene &scene = system.m_scene;
     MagLifePC &pc = scene.m_pc;
+#ifdef ROR_STORYBOOK_HUD
+    const bool playable = stage && player && storyMaxLp(player) && pc.m_actor &&
+                          D_007812C0.chkSysFlg(4) && !D_007812C0.chkSysFlg(0x400) &&
+                          !D_007812C0.chkSysFlg2(0x800) && !storyOverlayVisible(scene);
+#else
     // Submode 1 dispatches pad input to the player in MagScene::func_001327DC.
     const unsigned int playerControlSubMode = 1;
     const unsigned int subMode = *reinterpret_cast<const unsigned int *>(&scene.m_sub_mode.m_cur);
     // GamMan's menu admission check also requires 0x4 and rejects flag2 0x800.
-#ifdef ROR_STORYBOOK_HUD
-    const bool playable = stage && player && storyMaxLp(player) && pc.m_actor &&
-#else
     const bool playable = stage && hud->m_open && player && player->m_unqStat &&
                           player->m_unqStat->m_maxLp && pc.m_actor &&
-#endif
                           subMode == playerControlSubMode &&
                           !scene.m_unk2BE5C && D_007812C0.chkSysFlg(4) &&
                           !D_007812C0.chkSysFlg(0x400) && !D_007812C0.chkSysFlg2(0x800);
+#endif
 #ifdef ROR_VITALITY
     if (playable) {
         static int lastUid __attribute__((section(".ror_hp.state"))) = -1;
@@ -659,8 +775,8 @@ extern "C" HP_BAR_CODE void __wrap_S2dMes__vfunc_06(S2dMes *hud, tag_I3dRenderSt
 #endif
 #ifdef ROR_DAMAGE_MULT
     if (playable) {
-        char *manager = reinterpret_cast<char *>(&D_007812C0) + 0x22220;
-        GamUnq200 *defs = *reinterpret_cast<GamUnq200 **>(manager + 0x14);
+        patchMasterWeapons(D_006E9800);
+        GamUnq200 *defs = reinterpret_cast<GamUnqMan *>(D_007812C0.m_unq)->m_a5;
         // m_a5 points to the first entry's name, 0x160 bytes into its frame.
         char *entryBase = defs ? reinterpret_cast<char *>(defs) - 0x160 : 0;
         const int damageOffset = 0x134;

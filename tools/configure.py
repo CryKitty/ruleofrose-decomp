@@ -580,7 +580,7 @@ def write_ninja(hp_bars=False, inventory_qol=False, combat_qol=False, locomotion
         (inventory_qol, "inventory-qol", "mnu/inventoryqol.cpp", "ror_inventory", ("func_001B099C",)),
         (combat_qol, "combat-qol", "mag/combatqol.cpp", "ror_combat",
          ("func_001F5350", "func_00169F94", "func_0016A1DC", "func_001F5410",
-          "func_0010B1B0__8DogActoriifii")),
+          "func_0010B1B0__8DogActoriifii", "func_0011D1B0")),
         (locomotion_qol or smooth_steps, "locomotion-qol", "mag/locomotionqol.cpp", "ror_locomotion",
          ("func_0011EE00",)),
         (skip_splash, "skip-splash", "mnu/skipsplash.cpp", "ror_skip_splash", ("func_001A92A0",)),
