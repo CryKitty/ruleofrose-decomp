@@ -13,6 +13,7 @@ static const float KnockdownMotionSpeedScale = 2.0f;
 extern MagSystem D_006E9840;
 
 extern "C" {
+int __real_func_0011D1B0(MagLifePC *, int);
 int __real_func_00169F94(unsigned int attacker, int boneCount, unsigned int target, float reach);
 int __real_func_0016A1DC(unsigned int attacker, int boneCount, unsigned int target, float reach);
 int __real_func_001F5410(unsigned int attacker, unsigned int target, const char *bone, float reach);
@@ -21,6 +22,14 @@ int __real_func_0010B1B0__8DogActoriifii(DogActor *, int, int, float, int, int);
 int func_001D05F4(GamMan *, unsigned int, float *);
 int func_001D06B8(GamMan *, unsigned int, float *);
 float func_0026CB00(float x, float z);
+}
+
+// func_0012CAA4 selects ATK_HEIGHT_STOMP only on a zero result within
+// 80 units. Let its normal weapon height lookup handle that range too.
+extern "C" COMBAT_QOL_CODE int __wrap_func_0011D1B0(MagLifePC *pc, int target)
+{
+    const int state = __real_func_0011D1B0(pc, target);
+    return state == 0 ? 1 : state;
 }
 
 // MrtOutAtk's moving contact hit uses a sphere at the attacker origin.
